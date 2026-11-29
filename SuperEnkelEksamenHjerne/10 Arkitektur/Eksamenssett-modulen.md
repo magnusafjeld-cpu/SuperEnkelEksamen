@@ -1,6 +1,6 @@
 ---
 tags: [arkitektur, moduler, eksamen]
-oppdatert: 2026-11-28
+oppdatert: 2026-11-29
 ---
 
 # Eksamenssett-modulen
@@ -477,7 +477,7 @@ alle funnet.
 
 | Nøkkel | Innhold |
 |---|---|
-| `state.exams["<settId>-run"]` | `{ mode, startedAt, submittedAt, wrongFactor }` — selve økta |
+| `state.exams["<settId>-run"]` | `{ mode, startedAt, submittedAt, pausedAt, pausedMs, wrongFactor }`: selve økta |
 | `state.exams["<settId>-e<n>"]` | `{ revealed, åpne, score, scoredAt, valg }` per oppgave. `åpne` er `{ "<etikett>": 1 }` for deloppgavene med åpnet fasit i øving |
 | `state.exams["<settId>-u<n>[-<del>]"]` | `{ u: 1 \| 0, t }`, usikker-merket per deloppgave |
 | `state.exams["<settId>-f<n>[-<del>]"]` | `{ f: 1 \| 0, t }`, feil fra et rettet svar, skrevet før svaret slettes |
@@ -488,6 +488,14 @@ overlever en påbegynt eksamen at fanen lukkes eller lastes på nytt.
 
 Etter levering viser klokka **brukt tid** («Levert · brukt tid»), ikke den frosne
 nedtellingen. Den ble lest som brukt tid (endret 26. oktober 2026).
+
+**Pause** (29. november 2026). Knappen «Pause» i klokkelinja setter `pausedAt`.
+Klokka står da stille, linja blir oransje og oppgavene skjules bak et pausekort
+med «Fortsett eksamen», så pausen ikke blir ekstra tid. «Fortsett» legger pausen
+til `pausedMs` og nullstiller `pausedAt`. Brukt tid er `bruktMs(r)`: fra
+`startedAt` til levering, pausestart eller nå, minus `pausedMs`. Levering
+avslutter en åpen pause først. Pausen overlever omlasting og synk som resten av
+økta. Gjelder også kartleggingen, der klokka viser brukt tid.
 
 Se [[Datamodell og lagring]] for resten av lagringsmodellen.
 

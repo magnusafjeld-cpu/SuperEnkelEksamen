@@ -193,9 +193,10 @@ window.EDU = window.EDU || {};
     const st = S.store.get(); const set = setById(setId);
     if (set) noterFeil(set);
     ((set && set.exercises) || []).forEach((ex) => delete st.exams[exKey(setId, ex.n)]);
-    S.store.setExam(runKey(setId), { mode: m, startedAt: S.u.nowTs(), submittedAt: null, wrongFactor: wrongFactor });
+    S.store.setExam(runKey(setId), { mode: m, startedAt: S.u.nowTs(), submittedAt: null, pausedAt: null, pausedMs: 0, wrongFactor: wrongFactor });
   }
   function submitRun(setId) {
+    fortsett(setId);
     S.store.setExam(runKey(setId), { submittedAt: S.u.nowTs() });
     const set = setById(setId); if (set) noterFeil(set);
   }
@@ -384,11 +385,26 @@ window.EDU = window.EDU || {};
   }
 
   /* ---------- tid ---------- */
+  /* Pause: pausedAt er når pausen startet (null mens klokka går), pausedMs er
+     summen av pausene før. Brukt tid er fra start til levering, pausestart eller
+     nå, minus pausene. Levering avslutter en pause først, så den ikke telles. */
+  function bruktMs(r) {
+    if (!r.startedAt) return 0;
+    return (r.submittedAt || r.pausedAt || S.u.nowTs()) - r.startedAt - (r.pausedMs || 0);
+  }
+  const erPauset = (setId) => { const r = run(setId); return !!r.pausedAt && !r.submittedAt; };
+  function pause(setId) {
+    const r = run(setId);
+    if (!r.startedAt || r.submittedAt || r.pausedAt) return;
+    S.store.setExam(runKey(setId), { pausedAt: S.u.nowTs() });
+  }
+  function fortsett(setId) {
+    const r = run(setId);
+    if (!r.pausedAt) return;
+    S.store.setExam(runKey(setId), { pausedAt: null, pausedMs: (r.pausedMs || 0) + Math.max(0, S.u.nowTs() - r.pausedAt) });
+  }
   function remainingMs(set) {
-    const r = run(set.id);
-    if (!r.startedAt) return (set.minutes || 180) * 60000;
-    const end = r.startedAt + (set.minutes || 180) * 60000;
-    return end - (r.submittedAt || S.u.nowTs());
+    return (set.minutes || 180) * 60000 - bruktMs(run(set.id));
   }
   function fmtClock(ms) {
     const over = ms < 0; const t = Math.floor(Math.abs(ms) / 1000);
@@ -1378,6 +1394,15 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
 
     const submitted = !!r.submittedAt;
     wrap.appendChild(clockBar(set, submitted));
+    /* Under pausen er oppgavene skjult, så pausen ikke blir ekstra tid. */
+    if (!submitted && erPauset(set.id)) {
+      wrap.appendChild(el(".card.pad-lg", { style: { textAlign: "center" } },
+        el("h3", { style: { fontSize: "18px", marginBottom: "6px" } }, "Pause"),
+        el("p.tiny.muted", { style: { margin: "0 auto 14px", maxWidth: "420px" } },
+          "Klokka står stille og oppgavene er skjult til du fortsetter. Svarene dine er lagret."),
+        el("button.btn.primary.lg", { onclick: () => { fortsett(set.id); S.app.refresh(); } }, "Fortsett eksamen")));
+      return wrap;
+    }
     const rk = rettingKort(set, submitted);
     if (rk) wrap.appendChild(rk);
 
@@ -1482,14 +1507,18 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
     /* Etter levering viser klokka brukt tid. Fryst nedtelling ble lest som brukt tid.
        Kartleggingen har ingen nedtelling: klokka viser brukt tid hele veien. */
     const kart = erKart(set);
-    const brukt = () => { const r = run(set.id); return (r.submittedAt || S.u.nowTs()) - r.startedAt; };
+    const brukt = () => bruktMs(run(set.id));
+    const pauset = !submitted && erPauset(set.id);
+    if (pauset) bar.classList.add("paused");
     const ms = kart ? brukt() : submitted ? (set.minutes || 180) * 60000 - remainingMs(set) : remainingMs(set);
     const time = el(".ec-t", fmtClock(ms));
-    bar.appendChild(el(".ec-l", submitted ? "Levert · brukt tid" : kart ? "Brukt tid" : "Tid igjen"));
+    bar.appendChild(el(".ec-l", submitted ? "Levert · brukt tid" : pauset ? "Pause" : kart ? "Brukt tid" : "Tid igjen"));
     bar.appendChild(time);
     bar.appendChild(el(".spacer"));
     bar.appendChild(el(".tiny", { style: { opacity: .85 } }, kart ? `${set.points} ledd · rundt ${set.minutes} min` : `${set.points} poeng · ${(set.exercises || []).length} oppgaver`));
-    if (!submitted) {
+    if (!submitted) bar.appendChild(el("button.ec-p", { onclick: () => { if (pauset) fortsett(set.id); else pause(set.id); S.app.refresh(); } },
+      pauset ? "Fortsett" : "Pause"));
+    if (!submitted && !pauset) {
       ticker = setInterval(() => {
         if (!document.body.contains(time)) return stopTicker();
         if (kart) { time.textContent = fmtClock(brukt()); return; }
