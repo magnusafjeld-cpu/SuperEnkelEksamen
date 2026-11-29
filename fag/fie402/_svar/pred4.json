@@ -1,0 +1,310 @@
+{
+  "pred4:1:": {
+    "type": "tekst"
+  },
+  "pred4:2:": {
+    "type": "tekst"
+  },
+  "pred4:3:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Price of the bond",
+        "verdi": 115.38461538461539,
+        "enhet": "£ m"
+      },
+      {
+        "navn": "Value of the equity",
+        "verdi": 46.63461538461538,
+        "enhet": "£ m"
+      }
+    ]
+  },
+  "pred4:3:b": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Value of the bond after the switch",
+        "verdi": 90.72115384615384,
+        "enhet": "£ m"
+      },
+      {
+        "navn": "Value of the equity after the switch",
+        "verdi": 50.769230769230774,
+        "enhet": "£ m"
+      }
+    ],
+    "tallPoeng": 3,
+    "tekstLedd": "Will the CEO switch?",
+    "merknad": "Fellen uten brannsalg (108.8942) og udiskontert (94.3500, 52.8000) faller utenfor."
+  },
+  "pred4:3:c": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Change in the value of the bond (negative for a fall)",
+        "verdi": -24.663461538461547,
+        "enhet": "£ m"
+      },
+      {
+        "navn": "Change in the value of the assets without debt (negative for a fall)",
+        "verdi": -2.3557692307692264,
+        "enhet": "£ m",
+        "abs": 0.03
+      },
+      {
+        "navn": "Present value of expected fire-sale losses (as a positive amount)",
+        "verdi": 18.173076923076923,
+        "enhet": "£ m",
+        "alt": [
+          -18.173076923076923
+        ]
+      }
+    ],
+    "merknad": "Fortegnet teller for endringene. Toleransen for eiendelene er 0,03 (1 % av endringen er for lite til avrunding av de to nåverdiene hver for seg)."
+  },
+  "pred4:3:d": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Shareholders' total value, no covenant",
+        "verdi": 141.4903846153846,
+        "enhet": "£ m"
+      },
+      {
+        "navn": "Shareholders' total value, with the covenant",
+        "verdi": 162.01923076923077,
+        "enhet": "£ m"
+      }
+    ],
+    "merknad": "Fellen der obligasjonen er priset til dagens plan (166.1538) faller utenfor."
+  },
+  "pred4:3:e": {
+    "type": "tekst"
+  },
+  "pred4:4:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Price per share",
+        "verdi": 28.75,
+        "enhet": "DKK"
+      }
+    ]
+  },
+  "pred4:4:b": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Share price after the issue",
+        "verdi": 30.75,
+        "enhet": "DKK"
+      },
+      {
+        "navn": "Number of new shares",
+        "verdi": 4.878048780487805,
+        "enhet": "m shares",
+        "alt": [
+          4878048.780487805
+        ]
+      }
+    ],
+    "merknad": "Fellen med gammel kurs (5.2174) faller utenfor. alt godtar antallet skrevet ut."
+  },
+  "pred4:4:c": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Change in the existing shareholders' value, good firm (negative for a fall)",
+        "verdi": -23.725490196078567,
+        "enhet": "DKK m"
+      },
+      {
+        "navn": "Change in the existing shareholders' value, bad firm (negative for a fall)",
+        "verdi": 74.31372549019602,
+        "enhet": "DKK m"
+      }
+    ],
+    "tallPoeng": 3,
+    "tekstLedd": "Is it an equilibrium that both types issue?",
+    "merknad": "Fortegnet teller. Markedsverdifellen (40.0000 for begge) faller utenfor."
+  },
+  "pred4:4:d": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Share price after the issue",
+        "verdi": 22.0,
+        "enhet": "DKK"
+      },
+      {
+        "navn": "Change in the share price on the announcement",
+        "verdi": -23.478260869565215,
+        "enhet": "%",
+        "abs": 0.1
+      }
+    ],
+    "merknad": "Fellene: 20.00, 29.50 og endring mot (b) -28.4553% faller utenfor."
+  },
+  "pred4:4:e": {
+    "type": "tekst"
+  },
+  "pred4:5:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Value of the bond if it were risk-free",
+        "verdi": 451.9230769230769,
+        "enhet": "NOK m"
+      }
+    ],
+    "merknad": "Utbetalingene per tilstand står i løsningen og rettes ved selvvurdering."
+  },
+  "pred4:5:b": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Risk-neutral probability of default",
+        "verdi": 17.249999999999975,
+        "enhet": "%",
+        "abs": 0.1
+      },
+      {
+        "navn": "Value of the bond",
+        "verdi": 436.9951923076923,
+        "enhet": "NOK m",
+        "tol": 0.005
+      },
+      {
+        "navn": "Value of the equity",
+        "verdi": 183.00480769230774,
+        "enhet": "NOK m"
+      }
+    ],
+    "merknad": "Fellene: ρ og 1 − ρ byttet, ρ uten rente (75.00%), reelle sannsynligheter (445.0000 og 203.4615) faller utenfor. Obligasjonens toleranse er 0,5 % så den reelle fellen (1,8 % unna) faller utenfor."
+  },
+  "pred4:5:c": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Value of the put",
+        "verdi": 14.927884615384595,
+        "enhet": "NOK m"
+      }
+    ],
+    "tallPoeng": 2,
+    "tekstLedd": "Write the bond and the equity as positions in a risk-free bond and options on the assets.",
+    "merknad": "Fellene udiskontert (15.5250) og med reell sannsynlighet (6.9231) faller utenfor."
+  },
+  "pred4:5:d": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Promised yield",
+        "verdi": 7.5526706639529095,
+        "enhet": "%",
+        "abs": 0.05
+      },
+      {
+        "navn": "Expected return on the bond",
+        "verdi": 5.90505528356895,
+        "enhet": "%",
+        "abs": 0.05
+      },
+      {
+        "navn": "y − r<sub>D</sub>",
+        "verdi": 1.64761538038396,
+        "enhet": "%",
+        "abs": 0.05
+      }
+    ],
+    "merknad": "Fellene: (F − D)/F = 7.0223%, tap per pålydende 1.5319%, hele spreaden og risikopremien 1.9051% faller utenfor."
+  },
+  "pred4:5:e": {
+    "type": "tekst"
+  },
+  "pred4:6:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Highest price, Aurel",
+        "verdi": 160.0,
+        "enhet": "EUR m"
+      },
+      {
+        "navn": "Highest price, Brisk",
+        "verdi": 165.0,
+        "enhet": "EUR m"
+      },
+      {
+        "navn": "Highest price, Corsa",
+        "verdi": 150.0,
+        "enhet": "EUR m"
+      }
+    ]
+  },
+  "pred4:6:b": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Highest price, Aurel",
+        "verdi": 170.0,
+        "enhet": "EUR m",
+        "tol": 0.005
+      },
+      {
+        "navn": "Highest price, Brisk",
+        "verdi": 167.0,
+        "enhet": "EUR m",
+        "tol": 0.005
+      },
+      {
+        "navn": "Highest price, Corsa",
+        "verdi": 180.0,
+        "enhet": "EUR m",
+        "tol": 0.005
+      }
+    ]
+  },
+  "pred4:6:c": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Price paid",
+        "verdi": 170.0,
+        "enhet": "EUR m",
+        "tol": 0.005
+      },
+      {
+        "navn": "Change in the winner's value (negative for a fall)",
+        "verdi": -20.0,
+        "enhet": "EUR m",
+        "abs": 0.5
+      },
+      {
+        "navn": "Change in the value of Delmar's shareholders (negative for a fall)",
+        "verdi": 50.0,
+        "enhet": "EUR m",
+        "abs": 0.5
+      }
+    ],
+    "tallPoeng": 4,
+    "tekstLedd": "Who wins?",
+    "merknad": "Prisen godtas innenfor 0,5 % (170 pluss en liten margin). Brisks grense 167 og Corsas 180 faller utenfor. Endringen mot alternativet (+10) faller utenfor."
+  },
+  "pred4:6:d": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Change in the combined value to the shareholders of all four firms",
+        "verdi": 18.0,
+        "enhet": "EUR m",
+        "abs": 0.5
+      }
+    ],
+    "merknad": "Synergiene alene (30) og Brisk-alternativet (5) faller utenfor."
+  },
+  "pred4:6:e": {
+    "type": "tekst"
+  }
+}

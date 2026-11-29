@@ -11180,6 +11180,345 @@ window.EDU_DATA.sets.push(
       ]
     }
   ]
+},
+{
+  "id": "pred4",
+  "kind": "mock",
+  "fane": "pred",
+  "nr": 4,
+  "label": "Prediksjon 4",
+  "minutes": 180,
+  "points": 100,
+  "format": "6 oppgaver · 100 poeng · ingen flervalg",
+  "note": "Nye runder etter prediksjon 2 på forklaringer med mekanisme og på kreditt. Resten er temaer de tre første settene ikke dekket: styret, kapitalkostnad for et nytt prosjekt, brannsalg, emisjon når ledelsen vet mer og en budkamp. Ta den på tid med penn og papir.",
+  "facts": [
+    "Prediction exam in Kurbatov's format: 6 exercises, 100 points, 180 minutes, no multiple choice, calculator and one bilingual dictionary permitted.",
+    "Points per exercise: 12 · 12 · 18 · 18 · 20 · 20. Two verbal exercises with sentence budgets, then four computational exercises.",
+    "The formula sheet is handed out.",
+    "Recommended precision: 4 decimal places. An error carried forward is not penalised again in later parts.",
+    "Written for this app from the prediction of the 2026 exam. Every number in the solutions is computed in a script."
+  ],
+  "exercises": [
+    {
+      "n": 1,
+      "title": "Governance",
+      "points": 12,
+      "topic": "Corporate governance",
+      "chapters": [
+        27
+      ],
+      "merke": "Ny runde: forklaringer med mekanisme fra prediksjon 2 · ny vinkel: styret · governance som teori 90 %, denne vinkelen 15 %",
+      "body": "<p>Quillon Medical Inc., a widely held US-listed maker of hospital equipment, has a board of 16 chaired by the CEO. Four directors are current or former executives, three are old friends of the CEO and five others each sit on at least six other boards. A committee chaired by a friend of the CEO proposes new directors and the ballot lists only the board's candidates. Last year the board approved, after one short meeting, an acquisition that cut Quillon's market value by 15%.</p><p>Answer in 2–3 sentences each (3 points each). Explain how each feature changes what the directors do and what it means for the shareholders.</p><ol><li>Why does this mix of directors, with the CEO as chair, monitor the CEO poorly?</li><li>Why can 16 directors, many of them busy, monitor less well than a smaller board? What does a board that is too small cost?</li><li>A shareholder proposes a board with no executives, the CEO included. Give one argument against going that far.</li><li>Propose one change in how directors are nominated or elected and explain why it would make the board more independent.</li></ol>",
+      "solution": "<p><b>Model answer (2–3 sentences per question).</b></p><p><b>1. CEO as chair and a board of insiders and friends.</b> The chair sets the agenda and decides what information reaches the board, so as chair the CEO is in charge of monitoring the CEO (recording 17, 40:44 to 41:22). Executives owe their careers to the CEO and friends have personal ties, so neither group will challenge the CEO's proposals or vote to replace the CEO; such a captive board waves through decisions like the acquisition instead of testing whether they create value; the shareholders bear the 15% loss (recording 17, 32:40 to 32:58).</p><p><b>2. A large board of busy directors.</b> On a board of 16 each director's effort makes little difference and the work is shared by many, so directors free-ride on each other and nobody digs into the CEO's plans; directors who sit on six or more other boards also have little time and attention left for Quillon (recording 17, 33:50 to 34:38). A board that is too small lacks the capacity and the range of expertise to cover everything, so something around 7 to 11 directors is a reasonable middle (recording 17, 34:20 to 34:58).</p><p><b>3. Against removing every executive.</b> Executives bring firm-specific information that outside directors otherwise get only through the CEO, so a board with no insiders depends even more on the CEO's version of events and advises less well. A CEO seat on the board is not a problem in itself, since it keeps the CEO involved in the board's work; the red flag is the CEO as chair (recording 17, 40:34 to 40:55), so splitting the two roles keeps the information but removes the control.</p><p><b>4. A change in nomination.</b> Let the largest shareholders nominate directors, through a nomination committee of large owners, as in Norway and Sweden, or through proxy access in the bylaws that puts shareholders' candidates on the ballot (recording 17, 26:49 to 27:14 and 30:34 to 31:13). Directors then owe their seat to the owners rather than to the CEO, so they are more willing to challenge the CEO and to vote down value-destroying proposals like the acquisition.</p><p><b>Also accepted.</b> For 1: the CEO's influence over the directors' own pay and re-election; the acquisition as empire building that an independent board would have stopped. For 2: a larger board can work with strong committees, but then the committees need independent members with time. For 3: independent directors can lack industry knowledge; a mix of insiders and a majority of independent directors. For 4: an independent chair of the nominating committee; majority voting in director elections; a limit on the number of other boards a director may sit on; requiring directors to hold Quillon shares.</p>",
+      "criteria": [
+        "3 points per question, graded separately: 1 for the claim and 2 for the mechanism (what the feature makes the directors do or not do) and its consequence for Quillon's shareholders. A label alone («CEO duality», «captive board», «free riding», «busy directors», «more independence») earns at most 1.",
+        "Question 1: the CEO as chair controls the agenda and the information, so the CEO monitors the CEO; executives and friends depend on or are tied to the CEO and will not challenge or replace the CEO. The consequence (value-destroying decisions such as the acquisition are approved, a poor CEO stays) is needed for full marks.",
+        "Question 2: free riding on a large board or the limited time of busy directors, with the consequence, plus the cost of a board that is too small (too little capacity). Without the cost of a small board, at most 2. «A smaller board works better» alone is not accepted; about 7 to 11 directors is.",
+        "Question 3: insiders' information and advice, with why it matters (outside directors otherwise rely on the CEO for information). Saying that the problem is the CEO as chair, not the CEO as a director, gives full marks when the mechanism is explained.",
+        "Question 4: a concrete change in nomination or election (a nomination committee of large shareholders, proxy access in the bylaws, an independent nominating committee) with the mechanism: directors owe their seat to the owners, not to the CEO, so they monitor. «Appoint independent directors» without saying how earns 1.",
+        "Each answer is 2–3 sentences. Length is not rewarded."
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Cost of Capital",
+      "points": 12,
+      "topic": "Cost of capital",
+      "chapters": [
+        3,
+        4,
+        17
+      ],
+      "merke": "Ny runde: forklaringer med mekanisme fra prediksjon 2 · verdsetting som teorioppgave, fra forelesning 9 (40:30) · verdsetting 90 %",
+      "body": "<p>Fenmark Water plc is a UK-listed water utility with stable, regulated cash flows and a low equity beta. Its after-tax WACC is 5.5%. Fenmark plans to build and run data centres, whose demand moves much more with the economy than demand for water does. Listed data-centre firms have higher equity betas and more debt than Fenmark. The CFO makes two proposals:</p><ol><li>Value the data centres with Fenmark's WACC of 5.5%, “since that is the return our investors require”.</li><li>Finance the data centres entirely with a bank loan at 4.5% and discount their cash flows at 4.5%, “since that is what the money costs us”.</li></ol><p>Explain what is wrong with each proposal. Then recommend how Fenmark should set the discount rate for the data centres, with a reason for each step (4 points each; 2–3 sentences per proposal, 3–4 for the recommendation).</p>",
+      "solution": "<p><b>Model answer.</b></p><p><b>Proposal 1.</b> A discount rate is the return investors require on investments with the same risk as the cash flows being valued, not the return on the firm as a whole. Fenmark's 5.5% reflects the low systematic risk of its water assets, while the data centres are a different, riskier business (recording 09, 40:38 to 41:12), so 5.5% is too low and overstates their NPV. A firm that uses one WACC for everything accepts risky projects with a negative NPV and turns down safe ones with a positive NPV; over time its risk and cost of capital drift upwards.</p><p><b>Proposal 2.</b> The cost of capital depends on the risk of the project's cash flows, not on where the money comes from. Borrowing does not make the data centres safer: it moves the risk to the equity, whose required return rises with leverage (MM II; recording 02, 57:26 to 58:04), so the overall cost stays at the unlevered cost of capital r<sub>U</sub> in a perfect market. The 4.5% is the return on the bank's safe claim; the only gain from the loan is the interest tax shield, which belongs in r<sub>wacc</sub> or in APV, so discounting at 4.5% greatly overstates the value.</p><p><b>Recommendation.</b> Take listed data-centre firms as comparables. Their equity betas include their own leverage, which raises the equity beta without changing the risk of the assets, so unlever each with its own weights: β<sub>U</sub> = (E/V)β<sub>E</sub> + (D/V)β<sub>D</sub> and average them; then r<sub>U</sub> = r<sub>f</sub> + β<sub>U</sub>(E[R<sub>M</sub>] − r<sub>f</sub>). If Fenmark keeps a constant debt-to-value ratio for the data centres, relever at that ratio, r<sub>E</sub> = r<sub>U</sub> + (D/E)(r<sub>U</sub> − r<sub>D</sub>) and discount their free cash flows at r<sub>wacc</sub> = (E/V)r<sub>E</sub> + (D/V)r<sub>D</sub>(1 − τ<sub>c</sub>); or use APV, free cash flows at r<sub>U</sub> plus the present value of the tax shield (recording 09, 41:39 to 44:41 and 47:37 to 52:12). The WACC route needs a constant debt-to-value ratio; with a fixed loan, APV is the method.</p><p><b>Also accepted.</b> For 1: the WACC is right only for projects as risky as the firm's existing assets. For 2: the loan is also backed by Fenmark's water assets, so its 4.5% says little about the data centres; “debt is cheaper” ignores the higher cost of equity. For the recommendation: one comparable instead of several; unlevering with returns (r<sub>U</sub> = (E/V)r<sub>E</sub> + (D/V)r<sub>D</sub>) instead of betas.</p>",
+      "criteria": [
+        "4 points per part: 1 for the claim and 3 for the mechanism and its consequence. A label alone (“different risk”, “MM”, “use comparables”) earns at most 1.",
+        "Proposal 1: the rate must reflect the risk of the project's cash flows, not the firm's average risk (1); the data centres' asset risk is higher than the water business's, so 5.5% is too low and the NPV is overstated (2); consequence for decisions: risky negative-NPV projects are accepted and the firm's risk drifts up (1).",
+        "Proposal 2: the source of the money does not change the risk of the cash flows (1); more debt makes the equity riskier and raises r_E, so the overall cost is not 4.5% (MM II) (2); the only gain from debt is the tax shield, which belongs in r_wacc or APV (1).",
+        "Recommendation: comparable data-centre firms (1); unlever because their equity betas include their own leverage, which does not change asset risk (1); r_U from the CAPM, then relever at Fenmark's debt-to-value ratio for the project to r_wacc, or APV with r_U (1); the reason the WACC route needs a constant debt-to-value ratio, or which rate goes with which method (1).",
+        "Each part keeps to its sentence budget. Length is not rewarded."
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Capital Structure",
+      "points": 18,
+      "topic": "Risky debt and covenants",
+      "chapters": [
+        8,
+        9
+      ],
+      "merke": "Som eksemplet i forelesning 4 (55:53), med brannsalg som i wrap-up (opptak 18, 28:00) og en lånebetingelse · byråkostnader ved gjeld 65 %, brannsalg 40 %",
+      "body": "<p>Kilbride Cement plc has no debt. Investors are risk-neutral and the risk-free rate is 4%. At t = 1 the economy is strong (probability 55%) or weak (45%). Under the current plan Kilbride's assets will then be worth £200 million (strong) or £130 million (weak). Apart from the dividend below, nothing is paid out before t = 1.</p><p>Today Kilbride issues a one-year zero-coupon bond with face value £120 million and pays the proceeds to its shareholders as a dividend. If it cannot repay in full, it defaults: the assets are sold in a fire sale and the bondholders receive 60% of the assets' value at t = 1.</p><p>Once the bond is sold, the CEO, acting for the shareholders, can switch at no cost to a new plan with assets worth £216 million (strong) or £105 million (weak) at t = 1.</p>",
+      "parts": [
+        {
+          "label": "a",
+          "points": 3,
+          "body": "<p>If the bondholders expect the current plan, what do they pay for the bond? What is the equity worth after the dividend?</p>",
+          "solution": "<p><b>Payoffs.</b> Strong economy: the assets are worth 200, the bond is repaid 120 and the equity gets 80. Weak economy: 130 ≥ 120, so the bond is repaid again and the equity gets 10. Under the current plan the bond is risk-free.</p><p><b>Values.</b> Bond = 120/1.04 = <b>£115.3846 million</b>. Equity = (0.55 × 80 + 0.45 × 10)/1.04 = 48.5/1.04 = <b>£46.6346 million</b>.</p><p><b>Check.</b> 115.3846 + 46.6346 = 162.0192 = (0.55 × 200 + 0.45 × 130)/1.04, the value of the assets.</p>",
+          "criteria": [
+            "Bond: risk-free under the current plan, 120/1.04 = 115.3846 (1.5 points).",
+            "Equity: expected payoff 48.5 discounted at 4%, 46.6346 (1.5 points).",
+            "Not discounting (120 and 48.5) or leaving out the weak state for the equity (42.3077) is the error."
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4,
+          "body": "<p>The bond has been sold at that price. What are the bond and the equity worth if Kilbride switches? Will the CEO switch?</p>",
+          "solution": "<p><b>Payoffs after the switch.</b> Strong economy: 216 ≥ 120, the bond gets 120 and the equity 96. Weak economy: 105 &lt; 120, so Kilbride defaults; the assets are sold for 0.60 × 105 = 63.00, all to the bondholders; the equity gets 0.</p><p><b>Values.</b> Bond = (0.55 × 120 + 0.45 × 63.00)/1.04 = 94.35/1.04 = <b>£90.7212 million</b>. Equity = 0.55 × 96/1.04 = <b>£50.7692 million</b>.</p><p><b>Decision.</b> The equity rises from 46.6346 to 50.7692, so the CEO, acting for the shareholders, <b>switches</b>, although the new plan has a lower expected value of the assets (166.05 against 168.50). The shareholders gain 16 in the strong economy and lose only 10 in the weak one, because with limited liability the bondholders bear every loss below 120.</p>",
+          "criteria": [
+            "Payoffs after the switch with the fire sale in the weak state: 0.60 × 105 = 63.00 to the bondholders, 0 to the equity (1 point).",
+            "Bond 90.7212 and equity 50.7692 (1 point each).",
+            "The CEO switches because the equity is worth more (1 point).",
+            "Giving the bondholders the full 105 in the weak state (no fire sale) gives 108.8942 and loses the first point."
+          ]
+        },
+        {
+          "label": "c",
+          "points": 4,
+          "body": "<p>If Kilbride switches, how much does the bond's value change from (a)? Split it into the change in the equity value, the change in the assets' value without debt and the present value of expected fire-sale losses.</p>",
+          "solution": "<p><b>Bond.</b> 90.7212 − 115.3846 = <b>−24.6635</b> (£ million).</p><p><b>Equity.</b> 50.7692 − 46.6346 = +4.1346: a wealth transfer from the bondholders.</p><p><b>Assets without debt.</b> (166.05 − 168.50)/1.04 = <b>−2.3558</b>: the new plan is worse in expectation.</p><p><b>Fire-sale losses.</b> In the weak economy the fire sale destroys 105 − 63.00 = 42.00, so the present value is 0.45 × 42.00/1.04 = <b>£18.1731 million</b>. Under the current plan Kilbride never defaults, so this cost is zero there.</p><p><b>Check.</b> −24.6635 = −4.1346 − 2.3558 − 18.1731. The bondholders pay for the transfer and for the whole loss of value, 20.5288 = 2.3558 + 18.1731.</p>",
+          "criteria": [
+            "Change in the bond: −24.6635 (1 point).",
+            "Shareholders' gain +4.1346 as a transfer (1 point) and the change in the assets −2.3558 (1 point).",
+            "Fire-sale losses 0.45 × 42.00/1.04 = 18.1731 and the three parts add up to the change in the bond (1 point).",
+            "Using what the bondholders recover (27.2596) instead of what is lost, or not discounting (18.9000), is the error."
+          ]
+        },
+        {
+          "label": "d",
+          "points": 4,
+          "body": "<p>Suppose instead that the bondholders correctly anticipate the CEO's later choice when they buy. What is the shareholders' total value today (dividend plus equity) without a covenant and with an enforceable covenant that forbids any change of plan?</p>",
+          "solution": "<p><b>No covenant.</b> Rational bondholders expect the switch and pay only 90.7212. The shareholders get the dividend 90.7212 plus the equity 50.7692 = <b>£141.4904 million</b>, which is the value of the assets under the new plan after the fire-sale losses: 159.6635 − 18.1731.</p><p><b>Covenant.</b> The plan cannot change, the bond is risk-free and sells for 115.3846. The shareholders get 115.3846 + 46.6346 = <b>£162.0192 million</b>, the whole value of the assets under the current plan.</p><p><b>Check.</b> The difference 162.0192 − 141.4904 = 20.5288 is exactly the value the switch destroys (2.3558 + 18.1731). Once the bond is priced correctly, the shareholders bear the whole cost.</p>",
+          "criteria": [
+            "No covenant: the bond is priced at 90.7212 (the switch is expected), total 141.4904 (2 points).",
+            "Covenant: the bond is priced at 115.3846, total 162.0192 (2 points).",
+            "Adding the dividend from (a) to the equity after the switch (166.1538) assumes that the bondholders are fooled, which (d) rules out."
+          ]
+        },
+        {
+          "label": "e",
+          "points": 3,
+          "body": "<p>Why would the shareholders want the covenant, although it rules out a switch the CEO could make later? Who bears the cost of the switch and why does the fire sale raise it? Explain briefly.</p>",
+          "solution": "<p><b>Why they want the covenant.</b> Once the bond is sold, the switch moves value from the bondholders to the shareholders. But rational bondholders anticipate it and pay less for the bond, so ex ante the shareholders bear the whole loss of 20.5288 through a smaller dividend (recording 04, 1:11:48 to 1:12:55). The covenant lets them commit not to switch, so the bond sells at the risk-free price: ex post it stops a value-destroying plan, ex ante it lowers the cost of debt.</p><p><b>The fire sale.</b> The switch makes Kilbride default in the weak economy; a default destroys 40% of the assets (18.1731 of the loss against 2.3558 from the plan itself). Distress costs come on top of the inefficient plan and they too end up with the shareholders when the bond is priced correctly (recording 18, 26:35 to 28:00).</p>",
+          "criteria": [
+            "Ex post: the switch is a wealth transfer from the bondholders to the shareholders and it destroys value (1 point).",
+            "Ex ante: rational bondholders price in the switch, so the shareholders bear its cost through a lower bond price; the covenant lets them commit and raise more (1 point). The basic answer (a covenant stops bad behaviour ex post) earns the first point; full marks need the ex ante argument.",
+            "Fire sale: the switch creates a default in the weak state in which 40% of the assets are lost, the largest part of the loss (1 point).",
+            "«Shareholders are worse off» without the mechanism earns nothing."
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Security Issues",
+      "points": 18,
+      "topic": "Security issues",
+      "chapters": [
+        12,
+        13
+      ],
+      "merke": "Ny runde: begrunnelsen for alternativet fra prediksjon 2 · som PS2 E1 i opptak 10 (1:56), med et prosjekt med positiv NPV · emisjon regnet 30 %",
+      "body": "<p>Ravnsborg Biotech A/S has 20 million shares, no debt and no cash. Its managers know whether its existing assets are worth DKK 900 million (a good firm) or DKK 400 million (a bad firm). Outside investors cannot tell and believe that the firm is good with probability 35%.</p><p>A new project costs DKK 150 million today and is worth DKK 190 million in either type. It can only be financed by selling new shares to outside investors at a fair price given what they believe. The managers act for the existing shareholders, who keep their shares. Investors learn of the project only if the firm announces an issue. Ignore discounting and taxes.</p>",
+      "parts": [
+        {
+          "label": "a",
+          "points": 3,
+          "body": "<p>Before anyone knows about the project, what is the price per share?</p>",
+          "solution": "<p>Investors value the assets at their expectation: 0.35 × 900 + 0.65 × 400 = 575, so the price is 575/20 = <b>DKK 28.75</b> per share.</p>",
+          "criteria": [
+            "Expected value 575 over 20 million shares, DKK 28.75 (3 points)."
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4,
+          "body": "<p>Suppose investors believe that both types announce the issue and invest. What is the share price after the issue and how many new shares must Ravnsborg sell?</p>",
+          "solution": "<p><b>Value after the issue.</b> The existing assets are worth 575 in expectation and the project, paid for with the 150 raised, is worth 190: 575 + 190 = 765.</p><p><b>Two equations.</b> n × P<sub>1</sub> = 150 and (20 + n) × P<sub>1</sub> = 765. Subtracting gives 20 × P<sub>1</sub> = 615, so <b>P<sub>1</sub> = DKK 30.75</b> and <b>n = 150/30.75 = 4.8780 million</b> new shares.</p><p><b>Check.</b> The price rises by 2.00 = 40/20: the market credits the existing shareholders with the project's NPV.</p>",
+          "criteria": [
+            "Value after the issue 765, including the project (1 point).",
+            "P_1 = 30.75 from the two equations or from (575 + 40)/20 (1.5 points).",
+            "n = 4.8780 million (1.5 points). Dividing by the old price (5.2174) is the classic error."
+          ]
+        },
+        {
+          "label": "c",
+          "points": 4,
+          "body": "<p>At the terms in (b), by how much does issuing change the true value of the existing shareholders' stake in a good firm and in a bad firm? Is it an equilibrium that both types issue?</p>",
+          "solution": "<p><b>The existing shareholders' fraction</b> after the issue is 20/24.8780 = 0.803922.</p><p><b>Good firm.</b> True value after the issue 900 + 190 = 1,090; the existing shareholders hold 0.803922 × 1,090 = 876.2745 against 900 without the issue: <b>−23.7255</b> (DKK million).</p><p><b>Bad firm.</b> 0.803922 × 590 = 474.3137 against 400: <b>+74.3137</b>.</p><p><b>Not an equilibrium.</b> At the pooled price the good firm's shares are underpriced: it gives the new shareholders 63.7255 more than they pay, which is more than the project's NPV of 40, so its managers would not issue. Only the bad firm wants to; investors who expect both to issue are wrong.</p><p><b>Check.</b> 0.35 × (−23.7255) + 0.65 × 74.3137 = 40.0000 = NPV: on average the new shareholders break even.</p>",
+          "criteria": [
+            "Good firm −23.7255 and bad firm +74.3137, using the true values after the issue and the fraction 0.803922 (1.5 points each).",
+            "Not an equilibrium: the good firm would not issue, since the transfer to the new shareholders exceeds the NPV (1 point).",
+            "Using market values (both gain 40) misses the point of the question."
+          ]
+        },
+        {
+          "label": "d",
+          "points": 4,
+          "body": "<p>Next, consider the case where only a bad firm issues. What is the share price after the issue and by how much does the price change on the announcement compared with (a)?</p>",
+          "solution": "<p><b>Price.</b> An issue now reveals a bad firm, worth 400 + 190 = 590 after the issue. From n × P<sub>1</sub> = 150 and (20 + n) × P<sub>1</sub> = 590: P<sub>1</sub> = 440/20 = <b>DKK 22.00</b>, with n = 6.8182 million new shares.</p><p><b>Announcement.</b> 22.00/28.75 − 1 = <b>−23.48%</b>.</p><p><b>Check (bonus).</b> A good firm that issued at 22.00 would leave its existing shareholders 20/26.8182 × 1,090 = 812.88 &lt; 900, so it stays out; a bad firm gets 440 &gt; 400, so it issues. The beliefs are consistent with what the firms do.</p>",
+          "criteria": [
+            "P_1 = 22.00, valuing the issuer as a bad firm with the project (2 points).",
+            "Change on the announcement −23.48% against (a) (2 points). Measuring against (b) (−28.46%) is wrong: (b) was never the price.",
+            "Forgetting the project (20.00) or the cash paid in (29.50) is the error."
+          ]
+        },
+        {
+          "label": "e",
+          "points": 3,
+          "body": "<p>What does a good firm give up in (d)? Why could it avoid this if it could finance the project with risk-free debt or with cash of its own? Explain briefly.</p>",
+          "solution": "<p><b>What is lost.</b> The good firm passes up a project with a positive NPV of 40 million (14 million in expectation), because issuing underpriced shares would transfer more to the new shareholders than the NPV.</p><p><b>Risk-free debt.</b> A risk-free loan of 150 is worth the same whichever type the firm is, so its price does not depend on what the managers know: lenders cannot be paying too little, nothing is transferred and the good firm invests and keeps the NPV.</p><p><b>Cash.</b> Internal funds need no outside investor at all and reveal nothing. This is why firms use internal funds first, then debt, then equity (the pecking order). It is also why an equity issue is read as bad news, as the price fall in (d) shows (recording 18, 30:35 to 31:03).</p>",
+          "criteria": [
+            "The good firm forgoes a positive-NPV project because the transfer to the new shareholders exceeds the NPV (1 point).",
+            "Risk-free debt: its value does not depend on the firm's type, so its price cannot be wrong and there is no transfer (1 point).",
+            "Cash: internal funds involve no outside investor and reveal nothing (1 point).",
+            "Naming «the pecking order» or «less information sensitive» without these reasons earns at most 1 in total."
+          ]
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Credit Risk",
+      "points": 20,
+      "topic": "Credit risk and options",
+      "chapters": [
+        5,
+        22,
+        24
+      ],
+      "merke": "Ny runde: risikonøytral mot reell sannsynlighet fra prediksjon 2 · gjeld og egenkapital som opsjoner på eiendelene (opptak 18, 1:01:41) · opsjon på firmaet eller kreditt 55 %",
+      "body": "<p>Vardholm ASA, a Norwegian shipping company, has one zero-coupon bond with face value NOK 470 million due in one year (t = 1) and pays nothing to its shareholders before then. Its assets trade at NOK 620 million today and will be worth NOK 700 million at t = 1 if freight rates are high and NOK 380 million if they are low. The risk-free rate is 4%.</p><p>Analysts put the probability of low freight rates at 8%. In default the bondholders take over the assets, with no other costs.</p>",
+      "parts": [
+        {
+          "label": "a",
+          "points": 3,
+          "body": "<p>What do the bondholders and the shareholders receive at t = 1 in each state? What would the bond be worth today if it were risk-free?</p>",
+          "solution": "<p><b>High freight rates.</b> 700 ≥ 470: the bondholders get 470 and the shareholders 230.</p><p><b>Low freight rates.</b> 380 &lt; 470: Vardholm defaults, the bondholders take the assets worth 380 and the shareholders get 0.</p><p><b>Risk-free bond.</b> 470/1.04 = <b>NOK 451.9231 million</b>.</p>",
+          "criteria": [
+            "Payoffs: bond 470 and 380, equity 230 and 0 (1.5 points).",
+            "Risk-free value 451.9231 (1.5 points)."
+          ]
+        },
+        {
+          "label": "b",
+          "points": 5,
+          "body": "<p>Find the risk-neutral probability of default. What are the bond and the equity worth today?</p>",
+          "solution": "<p><b>ρ from the assets.</b> The assets are traded and pay nothing before t = 1, so 620 × 1.04 = ρ × 700 + (1 − ρ) × 380, which gives ρ = (644.8 − 380)/(700 − 380) = 264.8/320 = <b>0.8275</b> for high freight rates. Default is the low state: <b>1 − ρ = 0.1725</b> (17.25%).</p><p><b>Bond.</b> (0.8275 × 470 + 0.1725 × 380)/1.04 = 454.4750/1.04 = <b>NOK 436.9952 million</b>.</p><p><b>Equity.</b> 0.8275 × 230/1.04 = <b>NOK 183.0048 million</b>.</p><p><b>Check.</b> 436.9952 + 183.0048 = 620.0000 = 620. This is an identity once ρ comes from the assets; it catches arithmetic slips, not a wrong ρ.</p>",
+          "criteria": [
+            "ρ = 0.8275 for high freight rates from the assets with 1.04 × 620, so the default probability is 1 − ρ = 0.1725 (2 points).",
+            "Bond 436.9952 and equity 183.0048 with ρ and r_f (1.5 points each).",
+            "Using the analysts' 8% with r_f (bond 445.0000) or forgetting to grow 620 at r_f (ρ = 0.7500) is the error; so is swapping ρ and 1 − ρ."
+          ]
+        },
+        {
+          "label": "c",
+          "points": 4,
+          "body": "<p>What is a European put on Vardholm's assets with strike NOK 470 million and maturity t = 1 worth today? Use it to write the bond and the equity as positions in a risk-free bond and options on the assets.</p>",
+          "solution": "<p><b>The put.</b> It pays max(470 − V<sub>1</sub>, 0): 0 when freight rates are high and 470 − 380 = 90 when they are low. Value = 0.1725 × 90/1.04 = <b>NOK 14.9279 million</b>.</p><p><b>The bond</b> is a risk-free bond minus the put: 451.9231 − 14.9279 = 436.9952. The bondholders hold a safe claim on the face value and have in effect written a put on the assets to the shareholders, who can hand over the assets instead of paying (risk-free debt plus a written put; recording 18, 1:03:55).</p><p><b>The equity</b> is a call on the assets with strike 470: it pays max(V<sub>1</sub> − 470, 0), that is 230 or 0 and is worth 183.0048.</p><p><b>Check.</b> Put-call parity: C − P = 183.0048 − 14.9279 = 168.0769 = 620 − 451.9231 = V<sub>0</sub> − PV(F).</p>",
+          "criteria": [
+            "Put = 0.1725 × 90/1.04 = 14.9279 (2 points).",
+            "Bond = PV(F) − P = 451.9231 − 14.9279 (1 point).",
+            "Equity = a call on the assets with strike equal to the face value (1 point).",
+            "«Risk-free debt minus a written put» gets the sign wrong; D = PV(F) − P, or risk-free debt plus a written put."
+          ]
+        },
+        {
+          "label": "d",
+          "points": 4,
+          "body": "<p>What is the bond's promised yield y? Using the analysts' probability, what is the expected return r<sub>D</sub> on the bond? How large is y − r<sub>D</sub>, the part of the credit spread that compensates for expected default losses?</p>",
+          "solution": "<p><b>Promised yield.</b> y = 470/436.9952 − 1 = <b>7.5527%</b>, a credit spread of 7.5527% − 4% = 3.5527%.</p><p><b>Expected return.</b> The expected payoff is 0.92 × 470 + 0.08 × 380 = 462.8, so r<sub>D</sub> = 462.8/436.9952 − 1 = 5.9051%.</p><p><b>Expected default losses.</b> y − r<sub>D</sub> = 7.5527% − 5.9051% = <b>1.6476%</b> (= 0.08 × 90/436.9952). The rest of the spread is a risk premium: r<sub>D</sub> − r<sub>f</sub> = 5.9051% − 4% = 1.9051%. Together 3.5527%. More than half of the spread is a risk premium, not compensation for expected losses.</p>",
+          "criteria": [
+            "y = 7.5527% (1 point).",
+            "r_D = 5.9051% with the analysts' 8% (1.5 points).",
+            "y − r_D = 1.6476% (1.5 points). Noting that the remaining 1.9051% is a risk premium is a bonus.",
+            "Using the loss per unit of face value (0.08 × 90/470 = 1.5319%) is an approximation; the exact split uses the price."
+          ]
+        },
+        {
+          "label": "e",
+          "points": 4,
+          "body": "<p>Why does the risk-neutral probability of default from (b) differ from the analysts' 8%? A bank holds all the bonds and buys the put from (c): why can this position be priced with the risk-neutral probability and r<sub>f</sub>, whatever the analysts believe? Explain briefly.</p>",
+          "solution": "<p><b>Why ρ is higher.</b> The risk-neutral probability of default (17.25%) is not a forecast; the analysts' 8% is. Default happens when freight rates are low, which is a bad time for the economy and for investors, when an extra krone is worth the most. Investors pay more for payoffs in that state and demand a risk premium for losing money in it, so pricing with r<sub>f</sub> puts extra weight on the bad state. The same premium shows up as the bond's expected return of 5.9051% against r<sub>f</sub> = 4%. The risk-neutral probabilities are those under which the market prices look fair (recording 13, 40:46 to 41:52).</p><p><b>The hedged position.</b> The bonds pay 470 or 380 and the put pays 0 or 90, so together they pay 470 in both states: the position is risk-free and worth 470/1.04 = 451.9231 = 436.9952 + 14.9279. Its price follows from no arbitrage, since the same payoff can be bought as a government bond; it does not depend on anyone's beliefs or attitude to risk, just as a risky bond plus a CDS is a riskless bond (recording 13, 32:35 to 33:03). ρ is simply the probability that prices every traded claim consistently when payoffs are discounted at r<sub>f</sub>; with the analysts' probability one would need a risk-adjusted rate that is not known.</p>",
+          "criteria": [
+            "Why ρ is higher (2 points): ρ is not a forecast but contains a risk premium, because default happens in bad times, when money is worth the most, so that state gets more weight. «Investors are risk-averse» without saying why the default state weighs more earns 1. «Investors require a lower chance of default» is the wrong mechanism.",
+            "Hedged position (2 points): bonds plus put pay 470 in both states, so the position is risk-free and worth 451.9231 (1); its price follows from no arbitrage, independent of beliefs and risk preferences; ρ is the probability that prices traded claims consistently at r_f (1).",
+            "It is the bonds plus the put that are risk-free, not the put on its own."
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "title": "M&A",
+      "points": 20,
+      "topic": "Mergers and acquisitions",
+      "chapters": [
+        26
+      ],
+      "merke": "Som budkampen om bank D i forelesning 16 (1:25:55) · M&A med regning 65 %, denne typen 35 %",
+      "body": "<p>Four ferry operators compete on the same Baltic routes. Their market values before the sale was announced were EUR 400 million (Aurel), EUR 350 million (Brisk), EUR 300 million (Corsa) and EUR 120 million (Delmar). Delmar is for sale and the other three may each bid for it in cash. The table shows each bidder's synergies from buying Delmar and how much its own value would fall if a rival bought Delmar instead (whichever rival). Values are fair and there are no taxes.</p><table class=\"data\"><tr><th>Bidder</th><th>Synergies (EUR m)</th><th>Fall in own value if a rival buys Delmar (EUR m)</th></tr><tr><td>Aurel</td><td class=\"n\">40</td><td class=\"n\">10</td></tr><tr><td>Brisk</td><td class=\"n\">45</td><td class=\"n\">2</td></tr><tr><td>Corsa</td><td class=\"n\">30</td><td class=\"n\">30</td></tr></table>",
+      "parts": [
+        {
+          "label": "a",
+          "points": 3,
+          "body": "<p>Suppose that if a bidder does not buy Delmar, nobody else will. What is the highest price each bidder would pay?</p>",
+          "solution": "<p>Buying adds Delmar's value plus the synergies, so the highest price is 120 + S: Aurel 120 + 40 = <b>160</b>, Brisk 120 + 45 = <b>165</b>, Corsa 120 + 30 = <b>150</b> (EUR million).</p>",
+          "criteria": [
+            "Stand-alone value plus synergies for each bidder: 160, 165 and 150 (1 point each)."
+          ]
+        },
+        {
+          "label": "b",
+          "points": 5,
+          "body": "<p>Now each bidder knows that if it does not buy Delmar, a rival will. What is the highest price each bidder would pay?</p>",
+          "solution": "<p><b>Compare with the real alternative.</b> If bidder i wins at price P, its value is V<sub>i</sub> + 120 + S<sub>i</sub> − P. If it loses, its value is V<sub>i</sub> − L<sub>i</sub>, where L<sub>i</sub> is the fall in its own value. It is willing to pay up to P = 120 + S<sub>i</sub> + L<sub>i</sub>: the gain from winning plus the loss it avoids (recording 16, 1:25:55 to 1:27:45).</p><p><table class=\"data\"><tr><th>Bidder</th><th>Delmar + S</th><th>+ L</th><th>Highest price</th></tr><tr><td>Aurel</td><td class=\"n\">160</td><td class=\"n\">10</td><td class=\"n\"><b>170</b></td></tr><tr><td>Brisk</td><td class=\"n\">165</td><td class=\"n\">2</td><td class=\"n\"><b>167</b></td></tr><tr><td>Corsa</td><td class=\"n\">150</td><td class=\"n\">30</td><td class=\"n\"><b>180</b></td></tr></table></p><p>Corsa, with the smallest synergies, is willing to pay the most, because it has the most to lose if a rival becomes stronger.</p>",
+          "criteria": [
+            "The alternative is that a rival wins, so the highest price is Delmar's value plus the synergies plus the fall in own value that is avoided (2 points).",
+            "Aurel 170, Brisk 167, Corsa 180 (1 point each).",
+            "Subtracting the fall instead of adding it, or comparing with the value before the sale, is the error."
+          ]
+        },
+        {
+          "label": "c",
+          "points": 5,
+          "body": "<p>Delmar holds an open auction: the price rises until one bidder is left. Who wins and at about what price? How much do the values of the winner and of Delmar's shareholders change from before the announcement?</p>",
+          "solution": "<p><b>The auction.</b> Brisk drops out at 167 and Aurel at 170, so <b>Corsa wins</b> at just above Aurel's limit, about <b>EUR 170 million</b>.</p><p><b>Corsa.</b> 300 + 120 + 30 − 170 = 280, a change of <b>−20</b> against before the sale (300), but +10 against letting a rival win (270).</p><p><b>Delmar's shareholders.</b> 170 − 120 = <b>+50</b>.</p>",
+          "criteria": [
+            "Corsa wins at about 170, the second-highest limit (1 point for the winner, 1 point for the price).",
+            "Change for Corsa against before the sale −20 (1.5 points).",
+            "Change for Delmar's shareholders +50 (1.5 points).",
+            "A price equal to the winner's own limit (180) or to Brisk's (167) is wrong in an open auction."
+          ]
+        },
+        {
+          "label": "d",
+          "points": 2,
+          "body": "<p>When the winner in (c) buys Delmar, by how much does the combined value to the shareholders of all four firms change (Delmar's shareholders keep the cash)?</p>",
+          "solution": "<p>Corsa −20, Delmar +50, Aurel −10 and Brisk −2: in total <b>+18</b> (EUR million), the synergies 30 minus the rivals' losses 12. The price itself only moves value from Corsa to Delmar.</p>",
+          "criteria": [
+            "Total +18 = 30 − 10 − 2, with the rivals' losses included (2 points).",
+            "Giving only the synergies (30) is the error."
+          ]
+        },
+        {
+          "label": "e",
+          "points": 5,
+          "body": "<p>The winner's CFO says the price is too high because it exceeds Delmar's value plus the synergies. Is the CFO right? What decides who wins such a contest and who captures most of the gains? Explain briefly.</p>",
+          "solution": "<p><b>The CFO is wrong.</b> The right comparison is not the value before the sale but what happens if Corsa does not buy: then Aurel buys at about 167 and Corsa's value falls to 270. Winning at 170 leaves Corsa at 280, 10 million better. Paying more than the synergies is rational when it also avoids a loss.</p><p><b>Who wins.</b> The bidder with the highest willingness to pay, which is the synergies plus the loss avoided, not the synergies alone. Corsa is the most exposed to a stronger rival, so it outbids Brisk although Brisk's synergies (45) are the largest. Bidding depends on the alternatives (recording 16, 1:25:55).</p><p><b>Who gains.</b> Delmar's shareholders: competition pushes the price up to the second-highest bidder's limit, so they get +50, more than the total gain of +18. The winner pays away all the synergies and more; the rivals lose. Targets capture most of the gains in contested deals.</p>",
+          "criteria": [
+            "The CFO is wrong because the relevant alternative is a rival winning, not the value before the value; against that alternative Corsa gains 10 (2 points).",
+            "Who wins: the highest willingness to pay = synergies + loss avoided, so the bidder with the most to lose can win without the largest synergies (2 points).",
+            "Who gains: the target's shareholders, because bidders compete the price up to the second-highest limit (1 point).",
+            "«Value creation» or «synergies» without the alternative earns nothing."
+          ]
+        }
+      ]
+    }
+  ]
 }
 );
 /* ===================== PREDIKSJON SLUTT ===================== */

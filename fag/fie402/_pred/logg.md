@@ -44,4 +44,23 @@ E1 governance (lønn og KPI-er), E2 kursfall ved SEO, E3 gjeldsoverheng, E4 WACC
 år, E5 CDS, E6 trinnvis realopsjon.
 Mål fra fremdriften før settet: gjeldsoverheng 10 av 20 (mk-gjeldsoverheng-1, 26. november).
 
+Resultat (29. november, eksamensmodus): **90,5 av 100** etter sensorjustering (appen ga 88).
+E1 8 · E2 9 · E3 18 · E4 18 · E5 18,5 · E6 19. Alle tall riktige, ingen følgefeil.
+Sensorjustert i databasen: E1 spm. 3, E2 alternativet, E3 c tekst, E4 i («cash shield» er skrivefeil),
+E6 b (noden 0 er implisitt). Tapene er bare forklaringer: EPS-målet og myopi (E1 spm. 1), mekanismen
+bak imperiebygging og hvorfor hakkeordenen (E2), hvorfor ρ er høyere enn reell sannsynlighet (E5 e,
+risikopremie, mislighold i dårlige tider) og hvorfor en mer informativ pilot er verdt mer (E6 e).
+Synk-lærdom: svarene etter kl. 09.23 lå lokalt i over en time før de kom til databasen.
+
+## pred4 (29. november 2026)
+
+Ny runde etter prediksjon 2. 12 · 12 · 18 · 18 · 20 · 20.
+E1 governance (styret: CEO som styreleder, innsidere, travle medlemmer og nominasjon), E2 kapitalkostnad
+for et nytt prosjekt (hvorfor firmaets WACC og lånerenten er feil, sammenlignbare og r_U), E3 risikovalg
+med brannsalg og lånebetingelse, E4 emisjon når ledelsen vet mer (pooling og separering), E5 gjeld og
+egenkapital som opsjoner (Merton) med kredittspread, E6 budkamp der budgiverne taper på at en rival kjøper.
+**Nye runder:** forklaringer med mekanisme (E1 og E2: et navn alene gir høyst 1 poeng), begrunnelsen for
+hakkeordenen (E4 e) og risikonøytral mot reell sannsynlighet (E5 e: risikopremie, mislighold i dårlige tider).
+Blind kontroll: samme tall i alle felt, 9 punkter om ordlyd, lekkasjer og fortegn rettet. 1 383 ord, 44 svarfelt.
+
 Resultat: ikke tatt ennå.

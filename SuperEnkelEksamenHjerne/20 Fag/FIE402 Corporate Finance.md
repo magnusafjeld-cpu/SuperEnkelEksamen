@@ -1,6 +1,6 @@
 ---
 tags: [fag, fie402, innhold]
-oppdatert: 2026-11-28
+oppdatert: 2026-11-29
 ---
 
 # FIE402 Corporate Finance
@@ -86,6 +86,10 @@ omsatt verdipapir (verdiene ved t = 1 uten betalingen da) og FCF med avskrivning
 investeringen før skatt. Samme dag kom `pred3` med nye runder på begge (E4 og E5), pluss
 fiendtlig bud, utbetaling, IPO og aksjebytte. Bygg 234. Resultatene og hva hvert sett tar opp
 igjen står i `fag/fie402/_pred/logg.md`.
+
+Prediksjon 2 ble tatt 29. november: 90,5 av 100 etter sensorjustering (appen ga 88), alle tall riktige.
+Samme dag kom `pred4` med nye runder på forklaringer med mekanisme og risikonøytral mot reell
+sannsynlighet. Bygg 235.
 
 ## Kursets konvensjoner
 
