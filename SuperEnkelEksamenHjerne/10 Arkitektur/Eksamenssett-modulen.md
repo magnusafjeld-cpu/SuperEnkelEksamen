@@ -56,6 +56,10 @@ og får `visN` til visning. Alt som viser et oppgavenummer, bruker
 minutter (samme minutter per poeng som før) og «N oppgaver» regnes om. «Hentet fra»
 lages på nytt når den var laget av lånene. `tools/sjekk-sett.js` godtar at et kortsvarsett
 låner en oppgave en deleksamen også låner, men ikke at to kortsvarsett låner den samme.
+Unntaket er arten `dag` (fra 29. november 2026): et dagsutvalg som med vilje låner
+kortsvar som også står i andre kortsvarsett. Arten står først i `perDel.arter`, så
+utvalget vises øverst under Kortsvar. Fremdriften lagres per sett, så det som gjøres i
+utvalget, merkes ikke i settet oppgaven ellers står i.
 
 **Rettingen brukes også av Problem sets** (fra 25. november 2026). `S.views.sett.retting`
 eksporterer svarfeltene, «Rett a)», resultatet, «Rett på nytt», usikker-knappen,

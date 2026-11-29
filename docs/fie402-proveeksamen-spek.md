@@ -249,7 +249,7 @@ checks, blind review), with these updates from `docs/fie402-forelesninger-2026.m
 
 ## Signals from all lecture recordings (22 November 2026)
 
-Source: `NotebookLM-kilder/FIE402 NotebookLM source exam signals from all lecture recordings.md`
+Source: `NotebookLM-kilder/4 Forelesninger/FIE402 NotebookLM source exam signals from all lecture recordings.md`
 (checked against the Panopto captions). These rules override anything above that disagrees.
 
 - **Only the formula sheet's formulas.** "In the exam, you will only use the formulas from the

@@ -27,7 +27,7 @@ face:
   cascades. This is where points are lost.
 
 **Signals from all 2026 recordings (22 November 2026).** Source:
-`NotebookLM-kilder/FIE402 NotebookLM source exam signals from all lecture recordings.md`.
+`NotebookLM-kilder/4 Forelesninger/FIE402 NotebookLM source exam signals from all lecture recordings.md`.
 - The structure (two theory questions, four problems) is fixed, but "the topics might shift
   across the questions". Do not rely on the order of H2024 and H2025.
 - Lecture examples come back, often with new numbers. The spring 2024 paper (previous

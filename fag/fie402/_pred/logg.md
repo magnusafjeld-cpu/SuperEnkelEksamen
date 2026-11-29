@@ -35,7 +35,18 @@ Fellene fra pred1 (EBITDA(1 − τ) og verdier uten betalingen ved t = 1) faller
 Blind kontroll: samme tall i alle 49 felt, 18 punkter om ordlyd, lekkasjer og lengde rettet.
 1 365 ord, 44 svarfelt.
 
-Resultat: ikke tatt ennå.
+Delresultat (29. november, eksamensmodus, ikke levert, E5 og E6 utsatt): **50,5 av 60** på E1 til E4,
+rettet som en sensor fra databasen. E1 5 · E2 9 · E3 17,5 · E4 19.
+- **Begge nye runder fra pred1 satt i E4:** FCF 109,08 / 115,08 / 136,08 riktig, PV(TS) med r_D 3,3210 riktig,
+  og E4 e fullt (r_D ved fast plan, r_U ved konstant D/V, ingen enkelt WACC).
+- E4 b 3 av 4: r_U for Brenta 8,06 % i stedet for 8,1437 % (β_U 0,847 mot 0,8625). c (19,3180) og d (22,6390)
+  er følgefeil av linjens r_U 8,59 % og får fullt.
+- E3 b 2,5 av 4: tildeling og vekting riktig (c 17,7241 er riktig), men delt på bestilt beløp 1 200 × 19 i
+  stedet for investert 348 × 19: −1,95 % mot −6,7151 %. E3 f 2 av 3: mangler at underprisingen holder de
+  uinformerte i markedet og er en kostnad for grunnleggerne, ikke juks.
+- E1 5 av 10: spm. 2 og 3 er generelle uten Tallowoods fakta (taket er 1 hver). Argumentet om legemiddelet og
+  kursfallet sto i spm. 4 i stedet for spm. 2. Spm. 1 mangler at et nytt styre ville fjernet giftpillen.
+- E2 9 av 10: å beholde kontanter mangler kostnaden (imperiebygging), tilbakekjøp mangler hvorfor det passer.
 
 ## pred2 (28. november 2026)
 

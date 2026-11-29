@@ -6725,6 +6725,9 @@ window.EDU_DATA.perDel = {
     { del: 3, navn: "Opsjoner, M&A og governance", kapitler: [21, 22, 23, 24, 25, 26, 27] },
   ],
   arter: [
+    /* Dagens utvalg (29. november 2026): settet med art "dag" låner kortsvar som også står
+       i settene under, med vilje. tools/sjekk-sett.js godtar det for denne arten. */
+    { id: "dag", navn: "I dag · mandag 30. november", tekst: "Seks kortsvar til etter E5 og E6 i prediksjon 3. Valgt så de dekker vinklene du ikke har øvd på ennå: M&A-motiver, hvem som overvåker, kontanter eller aksjer, svakheter i styret, opsjonsvrien og interessenter. Governance-verktøyene, EPS-bonusen, forsvarstiltakene, emisjonen, utbyttet og opsjonsintuisjonen har du alt øvd på i prediksjonene. Rundt 2 timer og 10 minutter. Skriv 2 til 3 setninger per punkt med mekanismen og faktaene fra casen, og be Claude rette hver oppgave. Er du ferdig med disse, er du ferdig for dagen." },
     { id: "forventet", navn: "Mest forventet", tekst: "Samme form som oppgavene Kurbatov har gitt i H2024 og H2025, med nye tall. Dette er oppgavene du bør kunne løse uten å nøle." },
     { id: "vri", navn: "Med vri", tekst: "Samme sjanger med en vri som kan komme: en annen gjeldspolitikk, en friksjon eller et tema han ikke har gitt ennå. Merket ved hver oppgave sier hva som er nytt." },
     { id: "hint", navn: "Hintet i forelesning", tekst: "Oppgaver Kurbatov pekte ut i forelesning som mulige eksamensoppgaver." },
@@ -6891,6 +6894,15 @@ window.EDU_DATA.sets.push(
      (opsjoner eller M&A) og oppgave 2 (governance). «Mest forventet» er parene fra
      settene med samme navn i del 3. «Med vri» samler vriene fra del 2 og del 3.
      ============================================================ */
+  { id: "kort-dag1", kind: "del", del: "kort", art: "dag", label: "Kortsvar · Mandag 30. november", minutes: 130, points: 72, format: "6 oppgaver",
+    lån: [
+      { sett: "prove2", n: 1, merke: "Nytt for deg: M&A-motiver, som H2024 E1" },
+      { sett: "prove1", n: 2, merke: "Nytt for deg: hvem overvåker og med hva, som H2024 E2" },
+      { sett: "prove10", n: 1, merke: "Nytt for deg: kontanter eller aksjer i et oppkjøp" },
+      { sett: "prove5", n: 2, merke: "Nytt for deg: svakheter i styret" },
+      { sett: "prove7", n: 1, merke: "Nytt for deg: amerikanske opsjoner og gjeld som put" },
+      { sett: "prove8", n: 2, merke: "Nytt for deg: aksjonærer eller interessenter" },
+    ] },
   { id: "kort-f1", kind: "del", del: "kort", art: "forventet", label: "Kortsvar · Mest forventet 1", minutes: 45, points: 24, format: "2 oppgaver",
     lån: [
       { sett: "prove2", n: 1, merke: "Som H2024 E1: M&A-motiver, verbalt" },

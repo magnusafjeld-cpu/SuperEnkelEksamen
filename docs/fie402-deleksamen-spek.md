@@ -47,7 +47,7 @@ Poengene per deloppgave skal ligne den ekte oppgaven (H2025 E4 hadde 9 × 2 p).
 3. `docs/fie402-prediksjon.md` § 3 (rotasjonen: hvor hver ekte oppgave kom fra) og § 4
    (vanskelighetsgrad, trekk, hva som godtas, A-svar).
 4. `docs/fie402-forfatterspek.md` (notasjon og stil) og `docs/fie402-forelesninger-2026.md`.
-5. Signalfilen `../7. Semester/FIE402 Corporate Finance/NotebookLM-kilder/FIE402 NotebookLM
+5. Signalfilen `../7. Semester/FIE402 Corporate Finance/NotebookLM-kilder/4 Forelesninger/FIE402 NotebookLM
    source exam signals from all lecture recordings.md`. Den går foran de eldre kildene.
    Panopto-tekstingen ligger i `../7. Semester/FIE402 Corporate Finance/Forelesninger/Teksting
    fra Panopto/`. **NotebookLM-kildene kan regne ut tall Kurbatov aldri sa** (fallgruve 17 i

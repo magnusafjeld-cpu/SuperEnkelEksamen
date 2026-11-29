@@ -95,8 +95,10 @@ for (const fil of filer) {
       if (!ex) { si(feil, sid, `lån: fant ikke ${ref.sett} oppgave ${ref.n}`); continue; }
       const nøkkel = `${ref.sett} oppgave ${ref.n}`;
       const reg = erKort(s) ? kortLånt : lånt;
-      if (reg.has(nøkkel)) si(advarsel, sid, `${nøkkel} er også lånt av ${reg.get(nøkkel)}`);
-      reg.set(nøkkel, sid);
+      /* Dagens utvalg (art "dag") låner med vilje oppgaver som andre kortsvarsett har. */
+      if (s.art === "dag") { /* ikke registrert */ }
+      else if (reg.has(nøkkel)) si(advarsel, sid, `${nøkkel} er også lånt av ${reg.get(nøkkel)}`);
+      if (s.art !== "dag") reg.set(nøkkel, sid);
       if (ref.merke && HTML.test(ref.merke)) si(feil, sid, `merke på ${nøkkel} inneholder markup`);
       min += ((ex.points || 0) * k.minutes) / k.points;
       ut.push(Object.assign({}, ex, { n: ut.length + 1 }));

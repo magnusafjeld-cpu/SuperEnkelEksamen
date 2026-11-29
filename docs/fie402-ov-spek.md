@@ -37,7 +37,7 @@ Etter svaret ser studenten den korte fasiten (`kort`), fellen tallet traff (`fel
 5. `docs/fie402-forfatterspek.md` § 4 (notasjon) og § 9 (lærdommene).
 6. `docs/fie402-forelesninger-2026.md` (rettelsene A1–A13 og tilleggene B og D) og
    `docs/fie402-prediksjon.md`.
-7. Kurbatovs signaler fra opptakene: `../7. Semester/FIE402 Corporate Finance/NotebookLM-kilder/FIE402 NotebookLM source exam signals from all lecture recordings.md`
+7. Kurbatovs signaler fra opptakene: `../7. Semester/FIE402 Corporate Finance/NotebookLM-kilder/4 Forelesninger/FIE402 NotebookLM source exam signals from all lecture recordings.md`
    (stien er relativ til `NHH/`). Det han sa kan komme, skal være dekket.
 8. For **dine temaer**: eksamenene og prøveeksamenene i `fag/fie402/sett.js` (H2024 og H2025 er
    Kurbatovs egne; bruk `node tools/svar-deler.js fie402 h2024 h2025 prove1` for å lese dem som

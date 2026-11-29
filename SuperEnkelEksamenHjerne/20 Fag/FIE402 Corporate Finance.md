@@ -746,9 +746,10 @@ NotebookLM-kilder, med god tid.
   dypdykkfil for andre halvdel av forelesning 9 (`… lecture 9 options I after put-call
   parity.md`, 21.11.2026): binomial, replikering, ρ, Black-Scholes-intuisjon og implisitt
   volatilitet, med H2024 E6, H2025 E1 og 2022 P4. Alle tall regnet på nytt i Python. Senior og junior gjeld som calls (Google-oppgaven, PS3 E6) har egen kilde og prompt for en forklaringsvideo (24.11.2026).
+  Sortert i undermapper 29.11.2026: `1 Lytt nå` (governance-debatten og forklaringene fra prediksjon 1 til 3), `2 Prediksjonseksamener`, `3 Tema`, `4 Forelesninger` (også signalfilen og hintene), `5 Problem sets` og `Eldre versjoner` (de urettede kildene for forelesning 11 og 14). Kilde og prompt ligger i samme undermappe.
 - **Panopto-tekstingen (22.11.2026):** alle 17 opptak ligger i kursmappen under
   `Forelesninger/Teksting fra Panopto/`. Fem agenter leste dem mot NotebookLM-kildene;
-  funnene står i `NotebookLM-kilder/FIE402 NotebookLM source exam signals from all lecture
+  funnene står i `NotebookLM-kilder/4 Forelesninger/FIE402 NotebookLM source exam signals from all lecture
   recordings.md`, som går foran de eldre kildene der de er uenige. Viktigst for appen:
   bare formelarkets formler på eksamen (justert WACC ved permanent gjeld og D(1 − τ)-vektingen
   er hjemmeoppgavestoff), CDS-oppgaven fra V2024 kan komme igjen, temaene kan bytte plass,

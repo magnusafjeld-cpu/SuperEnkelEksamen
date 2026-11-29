@@ -114,5 +114,6 @@ ikke står i commit-meldingene.
 | 28. november 2026 | [[FIE402 Corporate Finance]]: prediksjon 3, den første som tar opp igjen feilene fra et tidligere sett | Magnus fikk 85 av 100 på prediksjon 1 (med følgefeil). Prediksjon 3 tar nye runder på de to feilene (ρ fra et omsatt verdipapir og fri kontantstrøm), og fellene han gikk i, faller utenfor toleransen. Skribent og blind kontrollør: ingen regnefeil. Bygg 234 |
 | 29. november 2026 | [[FIE402 Corporate Finance]]: prediksjon 4 | Magnus fikk 90,5 av 100 på prediksjon 2 (sensorjustert, alle tall riktige). Prediksjon 4 tar nye runder på forklaringer med mekanisme og risikonøytral mot reell sannsynlighet. Blind kontroll: ingen regnefeil. Bygg 235 |
 | 29. november 2026 | [[Eksamenssett-modulen]]: pause i eksamensmodus | Magnus ville kunne pause tiden midt i en prediksjonseksamen. Klokka står stille og oppgavene skjules til han fortsetter, så pausen ikke blir ekstra tid. Bygg 236 |
+| 29. november 2026 | [[FIE402 Corporate Finance]]: dagsutvalg øverst under Kortsvar | Magnus ville ha morgendagens kortsvar samlet øverst. Seks oppgaver (72 poeng, 130 min) valgt etter vinklene han ikke har øvd på ennå. Ny art `dag` som får låne kortsvar på nytt; sjekk-sett godtar det. Bygg 237 |
 
 Lest ovenfra og ned er fortellingen: *ett fag → en plattform*.

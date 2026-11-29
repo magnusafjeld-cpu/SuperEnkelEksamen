@@ -9,7 +9,7 @@ Skrevet 14.11.2026 som grunnlag for prøveeksamenene prove4–prove12 i appen. E
 **Kilder.** Forkortelsene i parentes brukes i resten av dokumentet.
 - Kurbatovs eksamener med nøkler: `FIE402_Corp_course_files/2024.pdf`, `2024 - S.pdf`, `2025.pdf`, `2025 - S.pdf` (H2024 E3 = oppgave 3). `2022.pdf` (han kalte 2022 «nær»).
 - Oppsummeringen fra opptaket: `7. Semester/FIE402 Corporate Finance/FIE402 Claude/Filer FIE402 Claude/Lecture 14 wrap-up eksamenssignaler fra opptaket.md` (tidsstempel i parentes, f.eks. (47:12)).
-- (22.11.2026) Signalfilen: `7. Semester/FIE402 Corporate Finance/NotebookLM-kilder/FIE402 NotebookLM source exam signals from all lecture recordings.md`, kontrollert mot Panopto-tekstingen i `Forelesninger/Teksting fra Panopto/`. Henvises som (opptak 13, 17:42). Tidsstempler uten opptaksnummer er fra oppsummeringen (opptak 18).
+- (22.11.2026) Signalfilen: `7. Semester/FIE402 Corporate Finance/NotebookLM-kilder/4 Forelesninger/FIE402 NotebookLM source exam signals from all lecture recordings.md`, kontrollert mot Panopto-tekstingen i `Forelesninger/Teksting fra Panopto/`. Henvises som (opptak 13, 17:42). Tidsstempler uten opptaksnummer er fra oppsummeringen (opptak 18).
 - (22.11.2026) Våreksamenen 2024 (forrige foreleser, samme foiler): `FIE402 Claude/Gammel FIE402_Corp_course_files-kopi/2024 - S.pdf` (V2024). Ikke Kurbatovs H2024.
 - Lysbildene for 2026 i samme mappe: `lecture_1.pdf`–`lecture_14.pdf` (L11 s16 = forelesning 11, lysbilde 16).
 - `Problem Set 1–3` med løsninger (PS1 E3 = PS1 oppgave 3; stjerner: * tutorial, ** forelesning). PS4 er eksemplene i L12 (i appen `ps4`: Mannesmann, kontanter eller aksjer, budkamp og coinsurance).
