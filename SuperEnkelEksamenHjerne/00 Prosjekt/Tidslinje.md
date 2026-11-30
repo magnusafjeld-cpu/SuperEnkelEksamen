@@ -1,6 +1,6 @@
 ---
 tags: [prosjekt, historikk]
-oppdatert: 2026-11-29
+oppdatert: 2026-11-30
 ---
 
 # Tidslinje
@@ -115,5 +115,6 @@ ikke står i commit-meldingene.
 | 29. november 2026 | [[FIE402 Corporate Finance]]: prediksjon 4 | Magnus fikk 90,5 av 100 på prediksjon 2 (sensorjustert, alle tall riktige). Prediksjon 4 tar nye runder på forklaringer med mekanisme og risikonøytral mot reell sannsynlighet. Blind kontroll: ingen regnefeil. Bygg 235 |
 | 29. november 2026 | [[Eksamenssett-modulen]]: pause i eksamensmodus | Magnus ville kunne pause tiden midt i en prediksjonseksamen. Klokka står stille og oppgavene skjules til han fortsetter, så pausen ikke blir ekstra tid. Bygg 236 |
 | 29. november 2026 | [[FIE402 Corporate Finance]]: dagsutvalg øverst under Kortsvar | Magnus ville ha morgendagens kortsvar samlet øverst. Seks oppgaver (72 poeng, 130 min) valgt etter vinklene han ikke har øvd på ennå. Ny art `dag` som får låne kortsvar på nytt; sjekk-sett godtar det. Bygg 237 |
+| 30. november 2026 | [[FIE402 Corporate Finance]]: prediksjon 4 bare E3 til E6 | Magnus ville ta bare regneoppgavene og så kortsvarene. Settet er nå 76 poeng og 137 minutter med nummereringen 3 til 6 beholdt. flett-pred godtar hull i n. Bygg 238 |
 
 Lest ovenfra og ned er fortellingen: *ett fag → en plattform*.
