@@ -4,59 +4,18 @@
  "fane": "pred",
  "nr": 4,
  "label": "Prediksjon 4",
- "minutes": 180,
- "points": 100,
- "format": "6 oppgaver · 100 poeng · ingen flervalg",
- "note": "Nye runder etter prediksjon 2 på forklaringer med mekanisme og på kreditt. Resten er temaer de tre første settene ikke dekket: styret, kapitalkostnad for et nytt prosjekt, brannsalg, emisjon når ledelsen vet mer og en budkamp. Ta den på tid med penn og papir.",
+ "minutes": 137,
+ "points": 76,
+ "format": "4 oppgaver · 76 poeng · ingen flervalg",
+ "note": "Bare regneoppgavene 3 til 6 (30. november): de to ordoppgavene er tatt ut fordi kortsvarene under Per del dekker dem. Ny runde på kreditt og temaer de tre første settene ikke dekket: kapitalkostnad for et nytt prosjekt, brannsalg, emisjon når ledelsen vet mer og en budkamp. Ta den på tid med penn og papir.",
  "facts": [
-  "Prediction exam in Kurbatov's format: 6 exercises, 100 points, 180 minutes, no multiple choice, calculator and one bilingual dictionary permitted.",
-  "Points per exercise: 12 · 12 · 18 · 18 · 20 · 20. Two verbal exercises with sentence budgets, then four computational exercises.",
+  "Prediction exam in Kurbatov's format, cut to the four computational exercises: 76 points, 137 minutes, no multiple choice, calculator and one bilingual dictionary permitted.",
+  "Points per exercise: 18 · 18 · 20 · 20. Exercises 1 and 2 (verbal) are left out.",
   "The formula sheet is handed out.",
   "Recommended precision: 4 decimal places. An error carried forward is not penalised again in later parts.",
   "Written for this app from the prediction of the 2026 exam. Every number in the solutions is computed in a script."
  ],
  "exercises": [
-  {
-   "n": 1,
-   "title": "Governance",
-   "points": 12,
-   "topic": "Corporate governance",
-   "chapters": [
-    27
-   ],
-   "merke": "Ny runde: forklaringer med mekanisme fra prediksjon 2 · ny vinkel: styret · governance som teori 90 %, denne vinkelen 15 %",
-   "body": "<p>Quillon Medical Inc., a widely held US-listed maker of hospital equipment, has a board of 16 chaired by the CEO. Four directors are current or former executives, three are old friends of the CEO and five others each sit on at least six other boards. A committee chaired by a friend of the CEO proposes new directors and the ballot lists only the board's candidates. Last year the board approved, after one short meeting, an acquisition that cut Quillon's market value by 15%.</p><p>Answer in 2–3 sentences each (3 points each). Explain how each feature changes what the directors do and what it means for the shareholders.</p><ol><li>Why does this mix of directors, with the CEO as chair, monitor the CEO poorly?</li><li>Why can 16 directors, many of them busy, monitor less well than a smaller board? What does a board that is too small cost?</li><li>A shareholder proposes a board with no executives, the CEO included. Give one argument against going that far.</li><li>Propose one change in how directors are nominated or elected and explain why it would make the board more independent.</li></ol>",
-   "solution": "<p><b>Model answer (2–3 sentences per question).</b></p><p><b>1. CEO as chair and a board of insiders and friends.</b> The chair sets the agenda and decides what information reaches the board, so as chair the CEO is in charge of monitoring the CEO (recording 17, 40:44 to 41:22). Executives owe their careers to the CEO and friends have personal ties, so neither group will challenge the CEO's proposals or vote to replace the CEO; such a captive board waves through decisions like the acquisition instead of testing whether they create value; the shareholders bear the 15% loss (recording 17, 32:40 to 32:58).</p><p><b>2. A large board of busy directors.</b> On a board of 16 each director's effort makes little difference and the work is shared by many, so directors free-ride on each other and nobody digs into the CEO's plans; directors who sit on six or more other boards also have little time and attention left for Quillon (recording 17, 33:50 to 34:38). A board that is too small lacks the capacity and the range of expertise to cover everything, so something around 7 to 11 directors is a reasonable middle (recording 17, 34:20 to 34:58).</p><p><b>3. Against removing every executive.</b> Executives bring firm-specific information that outside directors otherwise get only through the CEO, so a board with no insiders depends even more on the CEO's version of events and advises less well. A CEO seat on the board is not a problem in itself, since it keeps the CEO involved in the board's work; the red flag is the CEO as chair (recording 17, 40:34 to 40:55), so splitting the two roles keeps the information but removes the control.</p><p><b>4. A change in nomination.</b> Let the largest shareholders nominate directors, through a nomination committee of large owners, as in Norway and Sweden, or through proxy access in the bylaws that puts shareholders' candidates on the ballot (recording 17, 26:49 to 27:14 and 30:34 to 31:13). Directors then owe their seat to the owners rather than to the CEO, so they are more willing to challenge the CEO and to vote down value-destroying proposals like the acquisition.</p><p><b>Also accepted.</b> For 1: the CEO's influence over the directors' own pay and re-election; the acquisition as empire building that an independent board would have stopped. For 2: a larger board can work with strong committees, but then the committees need independent members with time. For 3: independent directors can lack industry knowledge; a mix of insiders and a majority of independent directors. For 4: an independent chair of the nominating committee; majority voting in director elections; a limit on the number of other boards a director may sit on; requiring directors to hold Quillon shares.</p>",
-   "criteria": [
-    "3 points per question, graded separately: 1 for the claim and 2 for the mechanism (what the feature makes the directors do or not do) and its consequence for Quillon's shareholders. A label alone («CEO duality», «captive board», «free riding», «busy directors», «more independence») earns at most 1.",
-    "Question 1: the CEO as chair controls the agenda and the information, so the CEO monitors the CEO; executives and friends depend on or are tied to the CEO and will not challenge or replace the CEO. The consequence (value-destroying decisions such as the acquisition are approved, a poor CEO stays) is needed for full marks.",
-    "Question 2: free riding on a large board or the limited time of busy directors, with the consequence, plus the cost of a board that is too small (too little capacity). Without the cost of a small board, at most 2. «A smaller board works better» alone is not accepted; about 7 to 11 directors is.",
-    "Question 3: insiders' information and advice, with why it matters (outside directors otherwise rely on the CEO for information). Saying that the problem is the CEO as chair, not the CEO as a director, gives full marks when the mechanism is explained.",
-    "Question 4: a concrete change in nomination or election (a nomination committee of large shareholders, proxy access in the bylaws, an independent nominating committee) with the mechanism: directors owe their seat to the owners, not to the CEO, so they monitor. «Appoint independent directors» without saying how earns 1.",
-    "Each answer is 2–3 sentences. Length is not rewarded."
-   ]
-  },
-  {
-   "n": 2,
-   "title": "Cost of Capital",
-   "points": 12,
-   "topic": "Cost of capital",
-   "chapters": [
-    3,
-    4,
-    17
-   ],
-   "merke": "Ny runde: forklaringer med mekanisme fra prediksjon 2 · verdsetting som teorioppgave, fra forelesning 9 (40:30) · verdsetting 90 %",
-   "body": "<p>Fenmark Water plc is a UK-listed water utility with stable, regulated cash flows and a low equity beta. Its after-tax WACC is 5.5%. Fenmark plans to build and run data centres, whose demand moves much more with the economy than demand for water does. Listed data-centre firms have higher equity betas and more debt than Fenmark. The CFO makes two proposals:</p><ol><li>Value the data centres with Fenmark's WACC of 5.5%, “since that is the return our investors require”.</li><li>Finance the data centres entirely with a bank loan at 4.5% and discount their cash flows at 4.5%, “since that is what the money costs us”.</li></ol><p>Explain what is wrong with each proposal. Then recommend how Fenmark should set the discount rate for the data centres, with a reason for each step (4 points each; 2–3 sentences per proposal, 3–4 for the recommendation).</p>",
-   "solution": "<p><b>Model answer.</b></p><p><b>Proposal 1.</b> A discount rate is the return investors require on investments with the same risk as the cash flows being valued, not the return on the firm as a whole. Fenmark's 5.5% reflects the low systematic risk of its water assets, while the data centres are a different, riskier business (recording 09, 40:38 to 41:12), so 5.5% is too low and overstates their NPV. A firm that uses one WACC for everything accepts risky projects with a negative NPV and turns down safe ones with a positive NPV; over time its risk and cost of capital drift upwards.</p><p><b>Proposal 2.</b> The cost of capital depends on the risk of the project's cash flows, not on where the money comes from. Borrowing does not make the data centres safer: it moves the risk to the equity, whose required return rises with leverage (MM II; recording 02, 57:26 to 58:04), so the overall cost stays at the unlevered cost of capital r<sub>U</sub> in a perfect market. The 4.5% is the return on the bank's safe claim; the only gain from the loan is the interest tax shield, which belongs in r<sub>wacc</sub> or in APV, so discounting at 4.5% greatly overstates the value.</p><p><b>Recommendation.</b> Take listed data-centre firms as comparables. Their equity betas include their own leverage, which raises the equity beta without changing the risk of the assets, so unlever each with its own weights: β<sub>U</sub> = (E/V)β<sub>E</sub> + (D/V)β<sub>D</sub> and average them; then r<sub>U</sub> = r<sub>f</sub> + β<sub>U</sub>(E[R<sub>M</sub>] − r<sub>f</sub>). If Fenmark keeps a constant debt-to-value ratio for the data centres, relever at that ratio, r<sub>E</sub> = r<sub>U</sub> + (D/E)(r<sub>U</sub> − r<sub>D</sub>) and discount their free cash flows at r<sub>wacc</sub> = (E/V)r<sub>E</sub> + (D/V)r<sub>D</sub>(1 − τ<sub>c</sub>); or use APV, free cash flows at r<sub>U</sub> plus the present value of the tax shield (recording 09, 41:39 to 44:41 and 47:37 to 52:12). The WACC route needs a constant debt-to-value ratio; with a fixed loan, APV is the method.</p><p><b>Also accepted.</b> For 1: the WACC is right only for projects as risky as the firm's existing assets. For 2: the loan is also backed by Fenmark's water assets, so its 4.5% says little about the data centres; “debt is cheaper” ignores the higher cost of equity. For the recommendation: one comparable instead of several; unlevering with returns (r<sub>U</sub> = (E/V)r<sub>E</sub> + (D/V)r<sub>D</sub>) instead of betas.</p>",
-   "criteria": [
-    "4 points per part: 1 for the claim and 3 for the mechanism and its consequence. A label alone (“different risk”, “MM”, “use comparables”) earns at most 1.",
-    "Proposal 1: the rate must reflect the risk of the project's cash flows, not the firm's average risk (1); the data centres' asset risk is higher than the water business's, so 5.5% is too low and the NPV is overstated (2); consequence for decisions: risky negative-NPV projects are accepted and the firm's risk drifts up (1).",
-    "Proposal 2: the source of the money does not change the risk of the cash flows (1); more debt makes the equity riskier and raises r_E, so the overall cost is not 4.5% (MM II) (2); the only gain from debt is the tax shield, which belongs in r_wacc or APV (1).",
-    "Recommendation: comparable data-centre firms (1); unlever because their equity betas include their own leverage, which does not change asset risk (1); r_U from the CAPM, then relever at Fenmark's debt-to-value ratio for the project to r_wacc, or APV with r_U (1); the reason the WACC route needs a constant debt-to-value ratio, or which rate goes with which method (1).",
-    "Each part keeps to its sentence budget. Length is not rewarded."
-   ]
-  },
   {
    "n": 3,
    "title": "Capital Structure",

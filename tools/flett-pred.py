@@ -83,8 +83,10 @@ for sid, s in sett.items():
     if s.get("nr") != int(sid[4:]):
         feil.append(f"{sid}: nr skal være {sid[4:]}")
     exs = s.get("exercises", [])
-    if [e.get("n") for e in exs] != list(range(1, len(exs) + 1)):
-        feil.append(f"{sid}: oppgavene skal ha n = 1, 2, 3 …")
+    # n er lagringsnøkkelen. Et avkortet sett kan ha hull (pred4 er bare 3 til 6).
+    ns = [e.get("n") for e in exs]
+    if not all(isinstance(n, int) and n >= 1 for n in ns) or ns != sorted(set(ns)):
+        feil.append(f"{sid}: oppgavene skal ha stigende n ≥ 1 uten like")
     tot = sum(e.get("points", 0) for e in exs)
     if tot != s.get("points"):
         feil.append(f"{sid}: oppgavene summerer til {tot}, settet sier {s.get('points')}")

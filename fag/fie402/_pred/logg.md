@@ -35,8 +35,13 @@ Fellene fra pred1 (EBITDA(1 − τ) og verdier uten betalingen ved t = 1) faller
 Blind kontroll: samme tall i alle 49 felt, 18 punkter om ordlyd, lekkasjer og lengde rettet.
 1 365 ord, 44 svarfelt.
 
-Delresultat (29. november, eksamensmodus, ikke levert, E5 og E6 utsatt): **50,5 av 60** på E1 til E4,
-rettet som en sensor fra databasen. E1 5 · E2 9 · E3 17,5 · E4 19.
+Resultat (29. og 30. november, eksamensmodus med pause, 2 t 3 min brukt): **88,5 av 100** etter
+sensorjustering, skrevet inn i databasen. E1 5 · E2 9 · E3 17,5 · E4 19 · E5 18,5 · E6 19,5.
+- **E5 ρ riktig (0,3976, 5 av 5).** Den nye runden på ρ fra et omsatt verdipapir satt. E5 d 2 av 3: opsjonens
+  verdi skrevet som NPV-en med opsjonen (4,5418 i stedet for 20,2758). E5 f 2,5 av 3: mangler at beslutningen
+  tas etter at tilstanden er kjent.
+- E6 e fullt etter Magnus' beskjed om kalkulatorfeil (−216,78 i stedet for −246,78). E6 f 3,5 av 4: bruker
+  ikke −225 og +308 til å vise hvem som betaler for mye.
 - **Begge nye runder fra pred1 satt i E4:** FCF 109,08 / 115,08 / 136,08 riktig, PV(TS) med r_D 3,3210 riktig,
   og E4 e fullt (r_D ved fast plan, r_U ved konstant D/V, ingen enkelt WACC).
 - E4 b 3 av 4: r_U for Brenta 8,06 % i stedet for 8,1437 % (β_U 0,847 mot 0,8625). c (19,3180) og d (22,6390)
@@ -64,6 +69,10 @@ risikopremie, mislighold i dårlige tider) og hvorfor en mer informativ pilot er
 Synk-lærdom: svarene etter kl. 09.23 lå lokalt i over en time før de kom til databasen.
 
 ## pred4 (29. november 2026)
+
+**Avkortet 30. november:** bare E3 til E6 (76 poeng, 137 minutter). E1 og E2 er tatt ut fordi Magnus tar
+kortsvarene under Per del i stedet. Nummereringen 3 til 6 er beholdt (n er lagringsnøkkelen), og E1 og E2
+står fortsatt i pred4_regn.py. tools/flett-pred.py godtar nå hull i n. Bygg 238.
 
 Ny runde etter prediksjon 2. 12 · 12 · 18 · 18 · 20 · 20.
 E1 governance (styret: CEO som styreleder, innsidere, travle medlemmer og nominasjon), E2 kapitalkostnad

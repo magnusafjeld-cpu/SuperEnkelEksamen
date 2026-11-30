@@ -8247,12 +8247,6 @@ window.EDU_DATA.svar = {
  "pred3:6:f": {
   "type": "tekst"
  },
- "pred4:1:": {
-  "type": "tekst"
- },
- "pred4:2:": {
-  "type": "tekst"
- },
  "pred4:3:a": {
   "type": "tall",
   "tall": [

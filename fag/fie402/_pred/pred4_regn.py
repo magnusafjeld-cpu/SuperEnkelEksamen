@@ -1110,26 +1110,28 @@ SETT = {
     "fane": "pred",
     "nr": 4,
     "label": "Prediksjon 4",
-    "minutes": 180,
-    "points": 100,
-    "format": "6 oppgaver · 100 poeng · ingen flervalg",
-    "note": ("Nye runder etter prediksjon 2 på forklaringer med mekanisme og på kreditt. Resten "
-             "er temaer de tre første settene ikke dekket: styret, kapitalkostnad for et nytt "
-             "prosjekt, brannsalg, emisjon når ledelsen vet mer og en budkamp. "
-             "Ta den på tid med penn og papir."),
+    "minutes": 137,
+    "points": 76,
+    "format": "4 oppgaver · 76 poeng · ingen flervalg",
+    "note": ("Bare regneoppgavene 3 til 6 (30. november): de to ordoppgavene er tatt ut fordi "
+             "kortsvarene under Per del dekker dem. Ny runde på kreditt og temaer de tre første "
+             "settene ikke dekket: kapitalkostnad for et nytt prosjekt, brannsalg, emisjon når "
+             "ledelsen vet mer og en budkamp. Ta den på tid med penn og papir."),
     "facts": [
-        "Prediction exam in Kurbatov's format: 6 exercises, 100 points, 180 minutes, no multiple "
-        "choice, calculator and one bilingual dictionary permitted.",
-        "Points per exercise: 12 · 12 · 18 · 18 · 20 · 20. Two verbal exercises with sentence "
-        "budgets, then four computational exercises.",
+        "Prediction exam in Kurbatov's format, cut to the four computational exercises: 76 "
+        "points, 137 minutes, no multiple choice, calculator and one bilingual dictionary permitted.",
+        "Points per exercise: 18 · 18 · 20 · 20. Exercises 1 and 2 (verbal) are left out.",
         "The formula sheet is handed out.",
         "Recommended precision: 4 decimal places. An error carried forward is not penalised again "
         "in later parts.",
         "Written for this app from the prediction of the 2026 exam. Every number in the solutions "
         "is computed in a script.",
     ],
-    "exercises": [e1, e2, e3, e4, e5, e6],
+    # 30. november: bare E3 til E6. E1 og E2 står over og kan settes inn igjen her.
+    "exercises": [e3, e4, e5, e6],
 }
+MED = {e["n"] for e in SETT["exercises"]}
+SVAR = {k: v for k, v in SVAR.items() if int(k.split(":")[1]) in MED}
 
 # kriteriene vises som ren tekst (feltet escapes): r<sub>U</sub> blir r_U
 def ren_kriterium(c):
@@ -1172,8 +1174,8 @@ def regler(hvor, t):
 
 for t in [SETT["note"], SETT["label"], *SETT["facts"]]:
     regler("sett", t)
-assert sum(e["points"] for e in SETT["exercises"]) == 100
-assert [e["points"] for e in SETT["exercises"]] == [12, 12, 18, 18, 20, 20]
+assert sum(e["points"] for e in SETT["exercises"]) == 76
+assert [e["points"] for e in SETT["exercises"]] == [18, 18, 20, 20]
 for e in SETT["exercises"]:
     hvor = f"E{e['n']}"
     for k in ("title", "body", "solution", "merke"):
