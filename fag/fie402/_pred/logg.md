@@ -96,3 +96,17 @@ Alle tall riktige, ingen følgefeil.
   verdi uansett type og derfor ikke kan feilprises. Skriver «issuing debt» der det er equity.
 - E5 c tekst 1 av 2: obligasjonen som risikofri gjeld pluss skrevet put er riktig, egenkapitalen som call mangler.
 - E3 (asset substitution, kovenant, brannsalg) og E6 (budkrig med tap ved å tape) fullt.
+
+## pred5 (1. desember 2026)
+
+Ny runde etter prediksjon 4, bestilt av Magnus etter retningen «det du tenker jeg bør gjøre nå». 10 · 10 · 20 · 20 · 20 · 20.
+E1 governance (aksjonærtiltak: aktivist, stemmerådgiver, say-on-pay, gratispassasjer), E2 belånt rekapitalisering
+verbalt (fordeler, kostnader og kursreaksjonen), E3 utbytte mot tilbakekjøp under MM med hjemmelaget utbytte og
+utbytte finansiert med emisjon, E4 tre år med konstant D/V: WACC, FTE og APV som må stemme, E5 realopsjon med exit
+mot gebyr og ρ fra en aksje med utbytte ved t = 1, E6 fusjon av to belånte firma uten synergier (coinsurance) og ny
+senior gjeld som henter verdien tilbake.
+**Nye runder:** hakkeorden med risikofri gjeld (E2), ρ mot reell sannsynlighet (E5 f) og egenkapital som call og gjeld
+som risikofri gjeld pluss skrevet put (E6 e). FTE, nedlegging og coinsurance med tall er nye temaer.
+Blind kontroll: alle 27 tallfelt like, 10 punkter rettet (Miles-Ezzell-tolkningen i E4 f godtas som alt, «only because»
+i E4 g, lekkasjer i merkene til E5 og E6, kriterier som ga poeng for noe som ikke ble spurt om). E6 d gjort om til en
+kontroll for å spare rundt 7 minutter. 1 656 ord, 52 leveranser. Bygg 240.

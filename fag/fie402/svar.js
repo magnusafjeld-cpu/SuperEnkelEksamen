@@ -8579,6 +8579,391 @@ window.EDU_DATA.svar = {
  "pred4:6:e": {
   "type": "tekst"
  },
+ "pred5:1:": {
+  "type": "tekst"
+ },
+ "pred5:2:": {
+  "type": "tekst"
+ },
+ "pred5:3:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Value of the equity",
+    "verdi": 1750.0,
+    "enhet": "$ m"
+   },
+   {
+    "navn": "Share price",
+    "verdi": 70.0,
+    "enhet": "$"
+   }
+  ]
+ },
+ "pred5:3:b": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Dividend per share",
+    "verdi": 14.0,
+    "enhet": "$"
+   },
+   {
+    "navn": "Share price right after the dividend",
+    "verdi": 56.0,
+    "enhet": "$"
+   }
+  ]
+ },
+ "pred5:3:c": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Number of shares repurchased",
+    "verdi": 5.0,
+    "enhet": "m shares",
+    "alt": [
+     5000000.0
+    ]
+   },
+   {
+    "navn": "Share price right after the repurchase",
+    "verdi": 70.0,
+    "enhet": "$"
+   }
+  ],
+  "merknad": "Fellen med ex-kursen (6.2500) faller utenfor. alt godtar antallet skrevet ut. Kursen er lik (a): det er poenget med deloppgaven."
+ },
+ "pred5:3:d": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Number of shares sold",
+    "verdi": 8000.0,
+    "enhet": "shares"
+   },
+   {
+    "navn": "Total wealth of the investor",
+    "verdi": 2800000.0,
+    "enhet": "$",
+    "alt": [
+     2.8
+    ]
+   }
+  ],
+  "merknad": "Fellen med ex-kursen (10000 aksjer) faller utenfor. alt godtar formuen i millioner."
+ },
+ "pred5:3:e": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Price of the new shares",
+    "verdi": 65.0,
+    "enhet": "$"
+   },
+   {
+    "navn": "Number of new shares",
+    "verdi": 1.9230769230769231,
+    "enhet": "m shares",
+    "alt": [
+     1923076.9230769232
+    ]
+   }
+  ],
+  "tallPoeng": 3,
+  "tekstLedd": "Are the existing shareholders better or worse off?",
+  "merknad": "Fellen med gammel kurs (1.7857) faller utenfor. alt godtar antallet skrevet ut."
+ },
+ "pred5:3:f": {
+  "type": "tekst"
+ },
+ "pred5:4:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "FCF<sub>1</sub>",
+    "verdi": 153.0,
+    "enhet": "DKK m"
+   },
+   {
+    "navn": "FCF<sub>2</sub>",
+    "verdi": 177.6,
+    "enhet": "DKK m"
+   },
+   {
+    "navn": "FCF<sub>3</sub>",
+    "verdi": 170.4,
+    "enhet": "DKK m"
+   }
+  ],
+  "merknad": "Fellene EBITDA(1 − τ) − ΔNWC ([126.6, 151.20000000000002, 144.0]) og NWC-nivået faller utenfor."
+ },
+ "pred5:4:b": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "β<sub>D</sub> of Hedegaard",
+    "verdi": 0.3,
+    "enhet": ""
+   },
+   {
+    "navn": "r<sub>U</sub>",
+    "verdi": 8.8125,
+    "enhet": "%",
+    "abs": 0.03
+   }
+  ],
+  "merknad": "Fellene β_D = 0 og D/E som vekt faller utenfor."
+ },
+ "pred5:4:c": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "r<sub>E</sub> of the line",
+    "verdi": 10.446428571428571,
+    "enhet": "%",
+    "abs": 0.03
+   },
+   {
+    "navn": "r<sub>wacc</sub> of the line",
+    "verdi": 8.482499999999998,
+    "enhet": "%",
+    "abs": 0.02
+   },
+   {
+    "navn": "V<sup>L</sup><sub>0</sub>",
+    "verdi": 425.4206218350717,
+    "enhet": "DKK m",
+    "tol": 0.004
+   },
+   {
+    "navn": "NPV",
+    "verdi": 41.4206218350717,
+    "enhet": "DKK m",
+    "tol": 0.02
+   }
+  ],
+  "merknad": "Toleransen for V^L_0 er 0,4 % og for NPV 2 % (NPV er en liten differanse). Fellene: før-skatt-WACC (V^L_0 = 422.8682), tvillingens D/E og D/V som D/E faller utenfor."
+ },
+ "pred5:4:d": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "D<sub>0</sub>",
+    "verdi": 127.62618655052151,
+    "enhet": "DKK m",
+    "tol": 0.004
+   },
+   {
+    "navn": "D<sub>1</sub>",
+    "verdi": 92.5520778246695,
+    "enhet": "DKK m",
+    "tol": 0.004
+   },
+   {
+    "navn": "D<sub>2</sub>",
+    "verdi": 47.122807826147074,
+    "enhet": "DKK m",
+    "tol": 0.004
+   }
+  ]
+ },
+ "pred5:4:e": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "FCFE<sub>1</sub>",
+    "verdi": 112.94846999867767,
+    "enhet": "DKK m",
+    "tol": 0.004
+   },
+   {
+    "navn": "FCFE<sub>2</sub>",
+    "verdi": 128.56119896631543,
+    "enhet": "DKK m",
+    "tol": 0.004
+   },
+   {
+    "navn": "FCFE<sub>3</sub>",
+    "verdi": 121.43940266863319,
+    "enhet": "DKK m",
+    "tol": 0.004
+   },
+   {
+    "navn": "E<sub>0</sub>",
+    "verdi": 297.79443528455016,
+    "enhet": "DKK m",
+    "tol": 0.004
+   }
+  ],
+  "merknad": "Toleransen er 0,4 % så renter uten skatteskjold (1,2 % unna i år 1) faller utenfor."
+ },
+ "pred5:4:f": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "V<sup>U</sup><sub>0</sub>",
+    "verdi": 422.8682498911842,
+    "enhet": "DKK m",
+    "tol": 0.002
+   },
+   {
+    "navn": "PV(TS)",
+    "verdi": 2.55237194388748,
+    "enhet": "DKK m",
+    "tol": 0.005,
+    "alt": [
+     2.645047353754823
+    ]
+   }
+  ],
+  "merknad": "V^U har toleranse 0,2 % fordi V^L (diskontert med r_wacc) bare ligger 0,6 % unna. PV(TS) med r_D (2.7082) ligger 6.1 % unna. alt godtar Miles-Ezzell (2.6450): gjelden justeres én gang i året, så skjoldet ved t er kjent ved t − 1 og siste periode kan diskonteres med r_D."
+ },
+ "pred5:4:g": {
+  "type": "tekst"
+ },
+ "pred5:5:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Value at t = 1, strong demand",
+    "verdi": 468.0,
+    "enhet": "EUR m"
+   },
+   {
+    "navn": "Value at t = 1, weak demand (negative if below zero)",
+    "verdi": -130.0,
+    "enhet": "EUR m"
+   }
+  ]
+ },
+ "pred5:5:b": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "ρ (strong demand)",
+    "verdi": 41.25490196078432,
+    "enhet": "%",
+    "abs": 0.1
+   }
+  ],
+  "merknad": "Fellene: kursene uten utbyttet (0.4800), uten 1 + r_f (0.3529) og 1 − ρ (0.5875) faller utenfor."
+ },
+ "pred5:5:c": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "NPV today without the option (negative if below zero)",
+    "verdi": -37.78431372549015,
+    "enhet": "EUR m",
+    "tol": 0.01
+   }
+  ],
+  "merknad": "Fellen med reelle sannsynligheter (98.7500) faller utenfor."
+ },
+ "pred5:5:d": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "NPV today with the option",
+    "verdi": 24.34992458521873,
+    "enhet": "EUR m",
+    "tol": 0.02
+   },
+   {
+    "navn": "Value of the option",
+    "verdi": 62.13423831070888,
+    "enhet": "EUR m"
+   }
+  ],
+  "merknad": "NPV har 2 % toleranse (liten differanse). Fellene med svak tilstand 0 og uten kontantstrømmen ved t = 1 faller utenfor."
+ },
+ "pred5:5:e": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Highest closing fee",
+    "verdi": 58.108144192256425,
+    "enhet": "EUR m"
+   }
+  ],
+  "merknad": "Fellen uten kontantstrømmen ved t = 1 (63.1081) faller utenfor."
+ },
+ "pred5:5:f": {
+  "type": "tekst"
+ },
+ "pred5:6:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Debt, Kalvøya",
+    "verdi": 120.0,
+    "enhet": "NOK m"
+   },
+   {
+    "navn": "Equity, Kalvøya",
+    "verdi": 62.857142857142854,
+    "enhet": "NOK m"
+   },
+   {
+    "navn": "Debt, Granfoss",
+    "verdi": 71.42857142857143,
+    "enhet": "NOK m"
+   },
+   {
+    "navn": "Equity, Granfoss",
+    "verdi": 38.095238095238095,
+    "enhet": "NOK m"
+   }
+  ]
+ },
+ "pred5:6:b": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Debt of the merged firm",
+    "verdi": 217.14285714285714,
+    "enhet": "NOK m"
+   },
+   {
+    "navn": "Equity of the merged firm",
+    "verdi": 75.23809523809524,
+    "enhet": "NOK m"
+   }
+  ]
+ },
+ "pred5:6:c": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Change in the value of the bonds (negative for a fall)",
+    "verdi": 25.714285714285694,
+    "enhet": "NOK m"
+   }
+  ],
+  "tallPoeng": 1,
+  "tekstLedd": "What happens to the equity and why, when the merger creates no value?",
+  "merknad": "Fortegnet teller."
+ },
+ "pred5:6:d": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Equity of the merged firm after the new bond",
+    "verdi": 34.285714285714285,
+    "enhet": "NOK m"
+   },
+   {
+    "navn": "Amount raised by the new bond",
+    "verdi": 66.66666666666666,
+    "enhet": "NOK m"
+   }
+  ],
+  "merknad": "Fellene udiskontert og egenkapitalen uendret fra (b) faller utenfor."
+ },
+ "pred5:6:e": {
+  "type": "tekst"
+ },
  "prove1:1:": {
   "type": "tekst"
  },

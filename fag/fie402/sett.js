@@ -10050,7 +10050,7 @@ window.EDU_DATA.sets.push(
   "del": 1,
   "art": "forventet",
   "label": "Egne kortsvar (del 1)",
-  "minutes": 20,
+  "minutes": 30,
   "points": 12,
   "format": "1 oppgave",
   "note": "Kilde for kortsvarene (1. desember 2026). Alle oppgavene lånes av settene under Kortsvar, så settet vises ikke selv.",
@@ -11730,6 +11730,378 @@ window.EDU_DATA.sets.push(
             "Who wins: the highest willingness to pay = synergies + loss avoided, so the bidder with the most to lose can win without the largest synergies (2 points).",
             "Who gains: the target's shareholders, because bidders compete the price up to the second-highest limit (1 point).",
             "«Value creation» or «synergies» without the alternative earns nothing."
+          ]
+        }
+      ]
+    }
+  ]
+},
+{
+  "id": "pred5",
+  "kind": "mock",
+  "fane": "pred",
+  "nr": 5,
+  "label": "Prediksjon 5",
+  "minutes": 180,
+  "points": 100,
+  "format": "6 oppgaver · 100 poeng · ingen flervalg",
+  "note": "Ny runde på tre forklaringer fra prediksjon 2 og 4, pluss temaer som ikke er gått i de fire første settene: aksjonærenes stemme, utbytte mot tilbakekjøp regnet, FTE, nedlegging med gebyr og en fusjon uten synergier. Ta den på tid med penn og papir.",
+  "facts": [
+    "Prediction exam in Kurbatov's format: 6 exercises, 100 points, 180 minutes, no multiple choice, calculator and one bilingual dictionary permitted.",
+    "Points per exercise: 10 · 10 · 20 · 20 · 20 · 20. Two verbal exercises with sentence budgets, then four computational exercises.",
+    "The formula sheet is handed out.",
+    "Recommended precision: 4 decimal places. An error carried forward is not penalised again in later parts.",
+    "Written for this app from the prediction of the 2026 exam. Every number in the solutions is computed in a script."
+  ],
+  "exercises": [
+    {
+      "n": 1,
+      "title": "Governance",
+      "points": 10,
+      "topic": "Corporate governance",
+      "chapters": [
+        27
+      ],
+      "merke": "Ny vinkel: aksjonærenes stemme på generalforsamlingen, med halen fra H2025 E6c · governance som teori 90 %, denne vinkelen 10 %",
+      "body": "<p>You manage a 2.5% stake in Quenby Home Goods Inc., a widely held US retailer, for Vestholm Pension, a Swedish pension fund. No shareholder owns more than 5%. Quenby holds $1.1 billion of cash it has no good use for, its share price has fallen 30% behind its peers over three years and the CEO, who also chairs the board, has proposed two acquisitions outside the core business.</p><p>At the coming annual meeting Pembroke Hill Capital, an activist hedge fund with 4%, asks the shareholders to (i) elect two of its nominees as independent directors and (ii) pay out $800 million as a special dividend. A leading proxy advisor recommends voting for the two directors and against the dividend, since its standard policy opposes payouts that cut cash below a fixed share of sales. The meeting also holds a say-on-pay vote on a package that raises the CEO's pay by 40%, with a bonus tied to revenue growth.</p><p>Answer in 2–3 sentences per question and use Quenby's facts.</p><ol><li>Why do most of Quenby's small shareholders not monitor the CEO and why does it pay more for Vestholm to do so? (2 points)</li><li>How would you vote on each of Pembroke Hill's two proposals? How will the market react to the vote results if most shareholders vote like you and why might the reaction be small? (4 points)</li><li>What does the proxy advisor do for investors and what is one weakness of following its advice here? (2 points)</li><li>How would you vote on the CEO's pay and what can a say-on-pay vote achieve? (2 points)</li></ol>",
+      "solution": "<p><b>Model answer (2–3 sentences per question).</b></p><p><b>1. Free riding.</b> A small shareholder bears the whole cost of studying Quenby and voting but gets only a tiny fraction of any gain, which all owners share, so it is rational to free-ride on others or to vote «by the vibe» (recording 17, 24:14 to 26:20). Vestholm's 2.5% means it captures 2.5% of every dollar of value it helps create, enough to pay an analyst to follow Quenby, but still too little to run a campaign alone; that is why it matters that an activist with 4% bears that cost.</p><p><b>2. The vote.</b> Vote <b>for both proposals</b>. Quenby holds $1.1 billion it cannot invest well and a CEO who also chairs the board is proposing acquisitions outside the core business: that is the free cash flow problem, where idle cash is spent on empire building. Two independent directors improve monitoring of the CEO and paying out $800 million takes the cash away before it is wasted. If the proposals pass, the share price should <b>rise</b>, because the market expects less of the cash to be wasted and the CEO to be watched more closely. The rise is only the surprise part: much of it is already in the price once the proxy advisor's recommendation and the activist's stake are known. If they fail, the price falls back. On the payment date the share drops by the dividend per share, which is not a loss.</p><p><b>3. The proxy advisor.</b> Firms such as ISS and Glass Lewis study the meeting agenda and recommend how to vote, which saves each investor the cost of analysing thousands of meetings; many investors follow them (recording 17, 55:52 to 56:30). The weakness is «one size fits all» (recording 17, 59:58 to 1:01:19): the advisor applies a fixed rule to every firm, so it opposes the dividend without asking whether Quenby can use the cash; investors who follow it blindly would vote against the payout that would protect them.</p><p><b>4. Say-on-pay.</b> Vote <b>against</b>: the pay rises by 40% while the shares lag the peers by 30%; a bonus tied to revenue growth rewards exactly the acquisitions that destroy value, since buying firms raises revenue. The vote is advisory, but a large vote against is a public signal that pushes the compensation committee to tie pay to long-term shareholder returns; directors who ignore it risk losing their seats next year.</p><p><b>Also accepted.</b> For 1: institutions have analyst teams and can afford monitoring. For 2: voting for the directors but against the dividend, if the answer argues that the new directors can stop the acquisitions and decide the payout; a fall in the price if the market had expected the proposals to pass; noting that the payout is irrelevant in a perfect market and helps only because of the agency problem. For 3: advisors may cater to large clients; investors outsource their judgement. For 4: a bonus on total shareholder return relative to peers or on return on capital instead of revenue.</p>",
+      "criteria": [
+        "Points per question as stated. In each question a label alone («free riding», «agency problem», «one size fits all», «say-on-pay») earns at most 1 point; the rest needs the mechanism and a link to Quenby's facts (the idle cash, the 30% lag, the CEO as chair, the acquisitions, the 40% pay rise or the revenue bonus).",
+        "Question 1 (2): small owners bear the full cost of monitoring but share the gain with everyone, so they free-ride (1); Vestholm captures 2.5% of the gain, which can cover the cost (1). That 2.5% is still small, so Vestholm relies on the activist or other institutions, is a plus, not required.",
+        "Question 2 (4): a vote on each proposal with a reason tied to the idle cash, the acquisitions or the CEO as chair (2); market reaction: the price rises if the proposals pass because less cash will be wasted and monitoring improves; it falls back if they fail (1); why it may be small: the price already reflects the expected result (the proxy advisor's advice and the activist's stake are public), or the ex-dividend drop is not a loss (1). A vote without a reason from the case earns at most 1 of the first 2.",
+        "Question 3 (2): what the advisor does and why investors use it (cheap research and recommendations) (1); one weakness with its consequence here: a fixed rule ignores Quenby's facts, investors follow blindly, or advice tilted to large clients (1).",
+        "Question 4 (2): a vote with a reason from the case, for example a revenue bonus rewards the acquisitions (1); what the vote achieves: advisory, but a public signal that pressures the board to change pay (1).",
+        "Each answer is 2–3 sentences. Length is not rewarded."
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Capital Structure",
+      "points": 10,
+      "topic": "Leverage and payout",
+      "chapters": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "merke": "Ny runde: begrunnelsen for alternativet fra prediksjon 2 og 4 · teorispørsmålet varslet i forelesning 4 (4:56 og 1:31:05) · kapitalstruktur verbalt 25 %",
+      "body": "<p>Eskdale Breweries plc is a mature UK brewer with stable cash flows, no debt, a large cash balance and few profitable investment opportunities. Its board proposes a leveraged recapitalisation: borrow an amount equal to about 40% of the firm's value and pay all of it out to the shareholders through a share repurchase.</p><ol><li>Give two benefits of the recapitalisation for Eskdale's shareholders (1–2 sentences each, 3 points).</li><li>Give two costs: the costs of financial distress, with one direct and one indirect example, plus the agency costs of debt (1–2 sentences each, 3 points).</li><li>What will probably happen to Eskdale's share price when the plan is announced and why? How would the market react if a similar firm announced an issue of new shares instead? Why do managers who need outside money prefer debt to equity? (4–5 sentences, 4 points)</li></ol>",
+      "solution": "<p><b>Model answer.</b></p><p><b>1a. Interest tax shield.</b> Interest is deductible, so the debt lowers Eskdale's taxes every year; with permanent debt D the shield is worth τ<sub>c</sub>D; in a recapitalisation that gain goes to the shareholders.</p><p><b>1b. Discipline (free cash flow).</b> A mature firm with spare cash and few good projects is tempted to spend it on empire building or negative-NPV acquisitions; interest payments are a hard commitment that takes the free cash flow out of the managers' hands (recording 04, 1:15:01 to 1:16:57 and 1:21:30 to 1:21:50).</p><p><b>2a. Costs of financial distress.</b> Direct: legal, court and adviser fees in bankruptcy, which can reach a large share of a small firm's value (recording 04, 27:14 to 27:32). Indirect: customers, suppliers and key staff leave a firm that may fail and assets may have to be sold in a fire sale below their value. Eskdale's stable cash flows keep the probability of distress low, so these costs are modest here.</p><p><b>2b. Agency costs of debt.</b> Once debt is risky, managers acting for the shareholders may pass up positive-NPV projects because most of the gain goes to the creditors (debt overhang: the firm forgoes positive-NPV projects), or take on risky projects that transfer wealth from creditors (risk shifting). Creditors foresee this and charge for it, so the shareholders bear the cost.</p><p><b>3. Announcement.</b> The price will probably <b>rise</b>: the tax shield is capitalised at once, the cash is less likely to be wasted and the plan sends a good signal, since managers commit to fixed interest payments only if they trust the future cash flows and buy back shares when they think the shares are cheap. An equity issue sends the opposite signal: managers who know more sell shares when they are overvalued, so investors cut the price on the announcement (recording 18, 47:55 to 48:29). Managers prefer debt because risk-free debt is worth the same whatever the managers know, so investors cannot be overpaying for it and its issue reveals nothing; the value of equity depends most on the private information. Hence the pecking order: internal cash first, then debt, then equity (recording 04, 1:30:08 to 1:31:46).</p><p><b>Also accepted.</b> For 1: the signal that the managers trust the future cash flows and see the shares as cheap, which lifts the price; a higher return on equity alone is not a benefit (MM); a buyback avoids dividend taxes for some shareholders. For 2: lost flexibility for future projects; covenants. For 3: in a perfect market there would be no reaction (MM), so the rise comes from the frictions; debt that is safe has little sensitivity to the managers' information.</p>",
+      "criteria": [
+        "Question 1 (3 points, 1.5 per benefit): the interest tax shield with why (interest is deductible; τ_c D for permanent debt; the gain goes to the shareholders) (1.5); discipline with the free cash flow mechanism (fixed interest takes cash away from managers who would otherwise waste it on empire building) and why it fits a mature, cash-rich firm (1.5). A label alone earns 0.5 of the 1.5.",
+        "Question 2 (3 points, 1.5 per cost): financial distress with one direct (legal and administrative fees) and one indirect example (lost customers, suppliers or staff, fire sales) (1.5); an agency cost of debt with its mechanism (debt overhang: the firm forgoes positive-NPV projects; or risk shifting) (1.5). A label alone earns 0.5.",
+        "Question 3 (4 points): the price probably rises (1); why: tax shield, less wasted free cash flow or the signal of confidence and undervaluation (1); an equity issue lowers the price because investors infer that managers sell overvalued shares (1); the reason for the pecking order: risk-free debt has the same value whatever the managers know, so it cannot be mispriced and its issue reveals nothing (1).",
+        "Naming «the pecking order» or «less information-sensitive» without the reason in the last criterion earns nothing for that point.",
+        "Each answer keeps to its sentence budget. Length is not rewarded."
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Payout Policy",
+      "points": 20,
+      "topic": "Payout policy in perfect markets",
+      "chapters": [
+        6,
+        15,
+        16
+      ],
+      "merke": "Som H2024 E3 og H2025 E3, med ny historie og et utbytte finansiert med emisjon · utbytte mot tilbakekjøp regnet 45 %",
+      "body": "<p>Merrion Instruments Inc. has 25 million shares and no debt. Its operating assets will produce a free cash flow of $91 million a year forever, the first one year from now. Their cost of capital is 6.5%. In addition, Merrion holds $350 million of excess cash that it does not need for the business. Capital markets are perfect: there are no taxes, transaction costs or other frictions and all trades happen at fair prices.</p>",
+      "parts": [
+        {
+          "label": "a",
+          "points": 3,
+          "body": "<p>What is Merrion's equity worth today and what is the share price?</p>",
+          "solution": "<p><b>Operating assets.</b> A perpetuity: 91/0.065 = 1,400.</p><p><b>Equity.</b> With no debt, equity = operating assets + cash = 1,400 + 350 = <b>$1,750 million</b>.</p><p><b>Share price.</b> 1,750/25 = <b>$70.00</b>.</p>",
+          "criteria": [
+            "Equity 1,750 = 1,400 + 350 (1.5 points). Leaving out the cash gives 1,400.",
+            "Price 70.00 (1.5 points)."
+          ]
+        },
+        {
+          "label": "b",
+          "points": 3,
+          "body": "<p>Merrion pays out all its excess cash as a special dividend right now. What is the dividend per share and what is the share price right after the dividend is paid?</p>",
+          "solution": "<p><b>Dividend.</b> 350/25 = <b>$14.00</b> per share.</p><p><b>Ex-dividend price.</b> The cash has left the firm, so the equity is worth the operating assets, 1,400: 1,400/25 = <b>$56.00</b>. The price falls from 70.00 (cum-dividend) by exactly the dividend.</p><p><b>Check.</b> A shareholder has 56.00 + 14.00 = 70.00 per share, as before: the dividend moves cash from the firm to the shareholders and creates nothing.</p>",
+          "criteria": [
+            "Dividend 14.00 per share (1 point).",
+            "Ex-dividend price 56.00 = cum-dividend price minus the dividend (2 points)."
+          ]
+        },
+        {
+          "label": "c",
+          "points": 4,
+          "body": "<p>Instead of the dividend, Merrion uses all its excess cash to repurchase shares in the market right now. How many shares does it repurchase and what is the share price right after?</p>",
+          "solution": "<p><b>Price at which it buys.</b> The repurchase is announced and done at the market price. In a perfect market it creates no value, so the price stays at 70.00.</p><p><b>Shares.</b> 350/70.00 = <b>5.0000 million shares</b>, leaving 25 − 5 = 20 million.</p><p><b>Price after.</b> The equity is now the operating assets, 1,400, over 20 million shares: 1,400/20 = <b>$70.00</b>, unchanged (recording 05, 1:13:58 to 1:14:19).</p><p><b>The trap.</b> Dividing by the ex-dividend price, 350/56.00 = 6.25 million, buys more shares than the cash can pay for at the market price. The lecture calls dividing by the wrong price «the biggest mistake that people make» (recording 05, 1:09:12).</p>",
+          "criteria": [
+            "Shares repurchased at the market price: 350/70.00 = 5 million (2 points). 6.25 million (ex-dividend price) is the error.",
+            "Price after the repurchase 70.00, unchanged, with the reason (2 points)."
+          ]
+        },
+        {
+          "label": "d",
+          "points": 3,
+          "body": "<p>An investor owns 40,000 shares of Merrion and wants the same cash as the dividend in (b) would have paid. With the repurchase in (c) and no dividend, how many shares must the investor sell? What is the investor's total wealth (cash plus shares) right after?</p>",
+          "solution": "<p><b>Cash wanted.</b> 40,000 × 14.00 = $560,000.</p><p><b>Homemade dividend.</b> Sell shares at the market price: 560,000/70.00 = <b>8,000 shares</b>.</p><p><b>Wealth.</b> 32,000 × 70.00 + 560,000 = <b>$2,800,000</b>. With the dividend the investor would have 40,000 × 56.00 + 560,000 = 2,800,000: the same. The stake is also the same, 32,000/20 million = 40,000/25 million = 0.16%.</p>",
+          "criteria": [
+            "Sells 8,000 shares at 70.00 (1.5 points). Selling at the ex-dividend price (10,000 shares) is the error.",
+            "Total wealth 2,800,000, the same as with the dividend (1.5 points)."
+          ]
+        },
+        {
+          "label": "e",
+          "points": 4,
+          "body": "<p>Suppose instead that Merrion keeps all its cash and pays a dividend of $5.00 per share right now, financed by selling new shares at a fair price right after the dividend. At what price are the new shares sold and how many are issued? Are the existing shareholders better or worse off?</p>",
+          "solution": "<p><b>Two equations.</b> The dividend costs 5.00 × 25 = 125 and the issue raises the same, so the firm still holds its 350 and is worth 1,750 after both. With n new shares at price P: n × P = 125 and (25 + n) × P = 1,750. Subtracting gives 25 × P = 1,625, so <b>P = $65.00</b> and <b>n = 125/65.00 = 1.9231 million</b> new shares.</p><p><b>Existing shareholders.</b> Each has a share worth 65.00 plus 5.00 in cash = 70.00, as before: <b>neither better nor worse off</b>. They are paid with their own money, since the new shareholders buy a claim on the firm at a fair price.</p><p><b>The trap.</b> Selling at the old price (125/70.00 = 1.7857 million) would give the new shareholders too few shares.</p>",
+          "criteria": [
+            "Issue price 65.00 (the ex-dividend price) (1.5 points).",
+            "New shares 1.9231 million (1.5 points). 1.7857 million (old price) is the error.",
+            "Neither better nor worse off: 65.00 + 5.00 = 70.00 (1 point)."
+          ]
+        },
+        {
+          "label": "f",
+          "points": 3,
+          "body": "<p>Why does it not matter to Merrion's shareholders whether the cash is paid out as a dividend, used for a repurchase or kept while a dividend is financed with new shares? Name one friction that would change this and say which policy it favours. Explain briefly.</p>",
+          "solution": "<p><b>Why it does not matter.</b> The value of the firm comes from its operating assets and its cash; no payout policy changes either, since every trade happens at a fair price. Each shareholder can also create any payout pattern alone: sell shares for cash, as in (d), or reinvest a dividend in new shares. So the firm cannot offer the shareholders anything they cannot do themselves at no cost (MM payout irrelevance; recording 05, 1:13:58 to 1:14:19).</p><p><b>A friction.</b> Taxes: if dividends are taxed more heavily than capital gains, or the gains are taxed only when the shares are sold, a repurchase is better than a dividend and a dividend financed with new shares is the worst, since the shareholders pay tax on cash that comes back to the firm (recording 05, 1:14:36 to 1:15:59). Also accepted: issue costs (the equity-financed dividend loses them), transaction costs of homemade dividends (a dividend suits investors who want cash), asymmetric information (a repurchase signals undervaluation, an issue overvaluation) or agency costs of free cash flow (paying out the idle cash stops it being wasted).</p>",
+          "criteria": [
+            "Irrelevance (1.5 points): fair prices mean no value is created or destroyed; shareholders can make their own payout by selling or reinvesting (homemade dividends). «MM says so» without the mechanism earns 0.5.",
+            "One friction with the policy it favours and why (1.5 points): taxes, issue costs, transaction costs, signalling or agency costs of free cash flow."
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Valuation",
+      "points": 20,
+      "topic": "Valuation with leverage",
+      "chapters": [
+        2,
+        3,
+        4,
+        17,
+        18,
+        19
+      ],
+      "merke": "Som H2024 E5 og H2025 E4, over tre år og med tre metoder (opptak 08, 1:19:30) · verdsetting 90 %, WACC og APV 80 %, FTE 15 %",
+      "body": "<p>Tollund Emballage A/S, a Danish packaging firm, is evaluating a new line for moulded-fibre trays. The line costs DKK 360 million today (t = 0), is depreciated straight-line to zero over three years and is worth nothing after Year 3. It needs net working capital of DKK 24 million at t = 0, 30 million at the end of Year 1 and 27 million at the end of Year 2; all of it is recovered at the end of Year 3. EBITDA is DKK 170, 190 and 150 million in Years 1, 2 and 3. The tax rate is 22%. All cash flows come at the end of each year.</p><p>The line keeps a constant debt-to-value ratio of 30% at a cost of debt of 5%. Hedegaard Fiber A/S, a listed firm with the same business risk, has an equity beta of 1.36, a debt-to-equity ratio of 0.6 and a cost of debt of 5.5%. The risk-free rate is 4% and the expected market return is 9%. The CAPM holds for debt as well as equity.</p>",
+      "parts": [
+        {
+          "label": "a",
+          "points": 3,
+          "body": "<p>What is the line's free cash flow in each of Years 1 to 3?</p>",
+          "solution": "<p>FCF = (EBITDA − Dep)(1 − τ<sub>c</sub>) + Dep − ΔNWC, with Dep = 360/3 = 120 each year:</p><p><table class=\"data\"><tr><th>DKK million</th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr><tr><td>EBITDA</td><td class=\"n\">170.0</td><td class=\"n\">190.0</td><td class=\"n\">150.0</td></tr><tr><td>− Depreciation</td><td class=\"n\">−120.0</td><td class=\"n\">−120.0</td><td class=\"n\">−120.0</td></tr><tr><td>EBIT</td><td class=\"n\">50.0</td><td class=\"n\">70.0</td><td class=\"n\">30.0</td></tr><tr><td>EBIT × (1 − 0.22)</td><td class=\"n\">39.0</td><td class=\"n\">54.6</td><td class=\"n\">23.4</td></tr><tr><td>+ Depreciation</td><td class=\"n\">120.0</td><td class=\"n\">120.0</td><td class=\"n\">120.0</td></tr><tr><td>− ΔNWC</td><td class=\"n\">−6.0</td><td class=\"n\">3.0</td><td class=\"n\">27.0</td></tr><tr><td><b>FCF</b></td><td class=\"n\"><b>153.0</b></td><td class=\"n\"><b>177.6</b></td><td class=\"n\"><b>170.4</b></td></tr></table></p><p>ΔNWC is the change in the level: 30 − 24 = 6 in Year 1, 27 − 30 = −3 in Year 2 (cash released) and 0 − 27 = −27 in Year 3 (all recovered). The outlay at t = 0 is 360 + 24 = 384.</p>",
+          "criteria": [
+            "FCF = 153.0, 177.6 and 170.4 (1 point each).",
+            "Depreciation is deducted for tax and added back. EBITDA(1 − τ) − ΔNWC (Year 1: 126.6) loses the tax saving on depreciation; using the level of NWC (Year 1: 129.0) or forgetting the recovery in Year 3 (143.4) is the error."
+          ]
+        },
+        {
+          "label": "b",
+          "points": 3,
+          "body": "<p>Find Hedegaard's debt beta and the unlevered cost of capital r<sub>U</sub>.</p>",
+          "solution": "<p><b>Debt beta from the CAPM.</b> β<sub>D</sub> = (5.5% − 4%)/(9% − 4%) = 0.015/0.05 = <b>0.30</b>.</p><p><b>Weights.</b> D/E = 0.6 gives D/V = 0.6/1.6 = 0.375 and E/V = 0.625.</p><p><b>Unlever.</b> β<sub>U</sub> = 0.625 × 1.36 + 0.375 × 0.30 = 0.8500 + 0.1125 = 0.9625, so r<sub>U</sub> = 4% + 0.9625 × 5% = <b>8.8125%</b>.</p><p>Also accepted: r<sub>E</sub> = 4% + 1.36 × 5% = 10.80%, then r<sub>U</sub> = 0.625 × 10.80% + 0.375 × 5.5% = 8.8125%.</p>",
+          "criteria": [
+            "β_D = 0.30 from the CAPM (1 point).",
+            "Weights from D/E = 0.6: D/V = 0.375 (1 point); r_U = 8.8125% (1 point).",
+            "Setting β_D = 0 (r_U = 8.25%) or using D/E as the weight (7.62%) is the error."
+          ]
+        },
+        {
+          "label": "c",
+          "points": 3,
+          "body": "<p>What are the line's cost of equity r<sub>E</sub> and its after-tax WACC? What is the line worth at t = 0 with the WACC method and what is its NPV?</p>",
+          "solution": "<p><b>Cost of equity.</b> The line's D/E = 0.30/0.70 = 0.4286: r<sub>E</sub> = 8.8125% + 0.4286 × (8.8125% − 5%) = <b>10.4464%</b>.</p><p><b>WACC.</b> 0.70 × 10.4464% + 0.30 × 5% × 0.78 = <b>8.4825%</b> (= r<sub>U</sub> − d·τ<sub>c</sub>·r<sub>D</sub> = 8.8125% − 0.3300%).</p><p><b>Value, backwards.</b> V<sup>L</sup><sub>2</sub> = 170.4/1.084825 = 157.0760; V<sup>L</sup><sub>1</sub> = (177.6 + 157.0760)/1.084825 = 308.5069; <b>V<sup>L</sup><sub>0</sub> = (153.0 + 308.5069)/1.084825 = DKK 425.4206 million</b>.</p><p><b>NPV.</b> 425.4206 − 384 = <b>DKK 41.4206 million</b>: accept. The question asks for the project's NPV, not its value.</p>",
+          "criteria": [
+            "r_E = 10.4464% with the line's D/E of 0.4286, not Hedegaard's (which gives 11.10%) and not D/V (9.96%) (0.75 points).",
+            "r_wacc = 8.4825% with the (1 − τ) on debt (0.75 points). The pre-tax 8.81% is the error.",
+            "V^L_0 = 425.4206 by discounting backwards (0.75 points) and NPV = 41.4206 after the outlay of 384 (0.75 points)."
+          ]
+        },
+        {
+          "label": "d",
+          "points": 2,
+          "body": "<p>How much debt does the line support at t = 0, 1 and 2?</p>",
+          "solution": "<p>D<sub>t</sub> = 0.30 × V<sup>L</sup><sub>t</sub>: D<sub>0</sub> = 0.30 × 425.4206 = <b>127.6262</b>, D<sub>1</sub> = 0.30 × 308.5069 = <b>92.5521</b>, D<sub>2</sub> = 0.30 × 157.0760 = <b>47.1228</b> (DKK million). D<sub>3</sub> = 0: the line is worth nothing after Year 3, so the debt is repaid.</p>",
+          "criteria": [
+            "D_t = 0.30 × V^L_t with V^L at each date: 127.6262, 92.5521 and 47.1228 (2 points). 0.30 × NPV (12.4262) is the error."
+          ]
+        },
+        {
+          "label": "e",
+          "points": 3,
+          "body": "<p>Use the flow-to-equity method: what is the free cash flow to equity in Years 1 to 3 and what is the value of the equity, E<sub>0</sub> (before the shareholders' outlay at t = 0)? Compare it with the WACC method.</p>",
+          "solution": "<p><b>Free cash flow to equity.</b> FCFE<sub>t</sub> = FCF<sub>t</sub> − (1 − τ<sub>c</sub>) × r<sub>D</sub> × D<sub>t−1</sub> + (D<sub>t</sub> − D<sub>t−1</sub>): the after-tax interest goes to the lenders and net borrowing comes to the shareholders (recording 18, 54:56 to 55:20).</p><p><table class=\"data\"><tr><th>DKK million</th><th>FCF</th><th>− after-tax interest</th><th>+ net borrowing</th><th>FCFE</th></tr><tr><td>Year 1</td><td class=\"n\">153.0000</td><td class=\"n\">−4.9774</td><td class=\"n\">−35.0741</td><td class=\"n\"><b>112.9485</b></td></tr><tr><td>Year 2</td><td class=\"n\">177.6000</td><td class=\"n\">−3.6095</td><td class=\"n\">−45.4293</td><td class=\"n\"><b>128.5612</b></td></tr><tr><td>Year 3</td><td class=\"n\">170.4000</td><td class=\"n\">−1.8378</td><td class=\"n\">−47.1228</td><td class=\"n\"><b>121.4394</b></td></tr></table></p><p>The debt is repaid as the line winds down, so net borrowing is negative every year (in Year 3 the whole 47.1228 is repaid).</p><p><b>Value of the equity.</b> Discount at r<sub>E</sub> = 10.4464%:<br>E<sub>0</sub> = 112.9485/1.104464 + 128.5612/1.104464<sup>2</sup> + 121.4394/1.104464<sup>3</sup> = 102.2654 + 105.3917 + 90.1373 = <b>DKK 297.7944 million</b>.</p><p><b>Comparison.</b> V<sup>L</sup><sub>0</sub> − D<sub>0</sub> = 425.4206 − 127.6262 = 297.7944: the same. The shareholders put in 384 − 127.6262 = 256.3738 at t = 0, so their NPV is 297.7944 − 256.3738 = 41.4206, as in (c). Since D<sub>t</sub> came from the WACC values, this check catches slips and a wrong rate, not a wrong method.</p>",
+          "criteria": [
+            "FCFE with after-tax interest on last year's debt and net borrowing: 112.9485, 128.5612 and 121.4394 (0.5 points each).",
+            "E_0 = 297.7944 discounted at r_E and equal to V^L_0 − D_0 (1.5 points).",
+            "Leaving out net borrowing (Year 1: 148.0226), interest without the tax saving (Year 1: 111.5446) or discounting FCFE at r_U (306.6407) is the error."
+          ]
+        },
+        {
+          "label": "f",
+          "points": 3,
+          "body": "<p>Use the APV method: what is the line worth at t = 0 without debt and what is the present value of its interest tax shields?</p>",
+          "solution": "<p><b>Unlevered value.</b> Discount FCF at r<sub>U</sub> = 8.8125%: V<sup>U</sup><sub>0</sub> = 153.0/1.088125 + 177.6/1.088125<sup>2</sup> + 170.4/1.088125<sup>3</sup> = <b>422.8682</b>.</p><p><b>Tax shields.</b> TS<sub>t</sub> = τ<sub>c</sub> × r<sub>D</sub> × D<sub>t−1</sub>: TS<sub>1</sub> = 0.22 × 0.05 × 127.6262 = 1.4039, TS<sub>2</sub> = 0.22 × 0.05 × 92.5521 = 1.0181, TS<sub>3</sub> = 0.22 × 0.05 × 47.1228 = 0.5184.</p><p>With a constant D/V the debt and so the shields move with the value of the line, so they are as risky as its FCF: discount at r<sub>U</sub>. PV(TS) = 1.4039/1.088125 + 1.0181/1.088125<sup>2</sup> + 0.5184/1.088125<sup>3</sup> = <b>2.5524</b>.</p><p><b>Check.</b> V<sup>L</sup><sub>0</sub> = 422.8682 + 2.5524 = 425.4206, the WACC value. The debt came from the WACC values, so this is a fixed point: it catches slips and the wrong rate on the shield, not the method itself.</p>",
+          "criteria": [
+            "V^U_0 = 422.8682 with r_U (1.5 points). Discounting at r_wacc gives the levered value 425.4206.",
+            "Shields on last year's debt, discounted at r_U: PV(TS) = 2.5524 (1.5 points). Discounting at r_D (2.7082) or using τD (28.0778) is the error."
+          ]
+        },
+        {
+          "label": "g",
+          "points": 3,
+          "body": "<p>Explain briefly why r<sub>wacc</sub> &lt; r<sub>U</sub> &lt; r<sub>E</sub> for the line and why the three methods, each with a single constant discount rate, give the same value here.</p>",
+          "solution": "<p><b>r<sub>E</sub> above r<sub>U</sub>.</b> The shareholders bear all the business risk of the line on a smaller base, since debt is paid first, so they demand more: MM II, 10.45% against 8.81%.</p><p><b>r<sub>wacc</sub> below r<sub>U</sub>.</b> Without taxes the weighted average of r<sub>E</sub> and r<sub>D</sub> is r<sub>U</sub>. The WACC puts the interest tax shield into the rate through r<sub>D</sub>(1 − τ<sub>c</sub>): «the only difference between the two is 1 minus τ» (recording 08, 1:24:02). So r<sub>wacc</sub> = r<sub>U</sub> − d·τ<sub>c</sub>·r<sub>D</sub> = 8.48%.</p><p><b>Why the methods agree.</b> Used consistently, the three methods always give the same value; what needs a constant D/V is using one fixed rate for each. With a constant D/V the weights do not change, so r<sub>E</sub> and r<sub>wacc</sub> are the same every year; the debt and its tax shields rise and fall with the value of the line, so the shields carry the risk of the FCF and are discounted at r<sub>U</sub>. If the line instead repaid a fixed loan on a set schedule, D/V would drift, r<sub>E</sub> and r<sub>wacc</sub> would change every year and no single rate would be right; the methods would still agree with year-by-year rates, but APV with the shields at r<sub>D</sub> is the easy route.</p>",
+          "criteria": [
+            "r_E above r_U: equity carries the business risk on a smaller base, MM II (1 point).",
+            "r_wacc below r_U: the tax shield enters through r_D(1 − τ); without it the average is r_U (1 point).",
+            "Agreement: the methods agree whenever they are used consistently; a single constant rate per method works because a constant D/V keeps r_E and r_wacc constant and makes the shields as risky as the FCF (discounted at r_U); with a fixed schedule D/V drifts and one rate per method fails (1 point). Saying the methods can only agree with a constant D/V is too strong but earns the point if the reason is given."
+          ]
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Real Options",
+      "points": 20,
+      "topic": "Real options, risk-neutral valuation",
+      "chapters": [
+        22,
+        25
+      ],
+      "merke": "Ny runde fra prediksjon 2 og 4 · som butikken i forelesning 14 (1:16:17), med et gebyr for å gå ut (opptak 18, 1:06:47) · realopsjon med exit, ikke gitt før · realopsjon 85 %, denne typen 30 %",
+      "body": "<p>Vireo Air AS, an Estonian airline, can open a new route between two Baltic capitals. Opening costs EUR 150 million today (t = 0). From t = 1 on, the route earns a net cash flow every year forever, the first at t = 1. Demand settles at t = 1 in one of two states for good: strong demand gives EUR 18 million a year and weak demand −EUR 5 million a year (an operating loss). The state becomes known just before the cash flow at t = 1; after that all cash flows are certain. The risk-free rate is 4% a year and does not change.</p><p>Right after the cash flow at t = 1, Vireo may close the route. Closing costs a fee of EUR 15 million paid at t = 1 and ends all later cash flows. The route cannot be closed at any other time.</p><p>Nobody knows the probabilities of the two states. Shares in Skyrova Airlines, a listed airline exposed to the same demand, trade at EUR 38.00 today, just after this year's dividend. At t = 1 Skyrova pays a dividend of EUR 2.50 per share if demand is strong and EUR 1.00 if it is weak. Right after that dividend its share will trade at EUR 52.00 (strong) or EUR 28.00 (weak).</p>",
+      "parts": [
+        {
+          "label": "a",
+          "points": 3,
+          "body": "<p>Suppose the route can never be closed. What is it worth at t = 1 in each state, including the cash flow at t = 1?</p>",
+          "solution": "<p>The cash flow at t = 1 plus a perpetuity from t = 2, valued at t = 1:</p><p><table class=\"data\"><tr><th>State</th><th>Value at t = 1 (EUR million)</th></tr><tr><td>Strong</td><td class=\"n\">18 + 18/0.04 = <b>468</b></td></tr><tr><td>Weak</td><td class=\"n\">−5 + (−5)/0.04 = <b>−130</b></td></tr></table></p><p>Once the state is known, the cash flows are certain, so r<sub>f</sub> is the right rate. Leaving out the cash flow at t = 1 gives 450 and −125.</p>",
+          "criteria": [
+            "Strong 468 and weak −130, each the t = 1 cash flow plus C/0.04 (1.5 points each).",
+            "Leaving out the cash flow at t = 1 (450 and −125) is the error."
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4,
+          "body": "<p>What is the risk-neutral probability of strong demand?</p>",
+          "solution": "<p><b>Step 1. One traded claim, three values.</b> The Skyrova share is a claim on the same two states. Its price today, S<sub>0</sub> = 38.00, buys the dividend at t = 1 and the share after it. At t = 1 the holder receives the dividend and still owns the share, so the values at t = 1 include the dividend:</p><p>S<sub>u</sub> = 2.50 + 52.00 = <b>54.50</b> and S<sub>d</sub> = 1.00 + 28.00 = <b>29.00</b></p><p><b>Step 2. The formula sheet.</b> ρ = [(1 + r<sub>f</sub>)S<sub>0</sub> − S<sub>d</sub>]/(S<sub>u</sub> − S<sub>d</sub>) = (1.04 × 38.00 − 29.00)/(54.50 − 29.00) = 10.52/25.50 = <b>0.4125</b>, so 1 − ρ = 0.5875.</p><p><b>Check.</b> ρ lies between 0 and 1. Also [0.4125 × 54.50 + 0.5875 × 29.00]/1.04 = 38.00. This check cannot fail once ρ came from the same share; the real safeguard is step 1.</p><p><b>The trap.</b> Using the prices after the dividend, 52.00 and 28.00, with (1 + r<sub>f</sub>)S<sub>0</sub> gives (39.52 − 28.00)/24.00 = 0.4800. It lies between 0 and 1, so only the rule catches it: the price today pays for the dividend at t = 1, so the values at t = 1 must include it (recording 14, 1:10:26).</p>",
+          "criteria": [
+            "S_u = 54.50 and S_d = 29.00, including the dividend at t = 1 (2 points).",
+            "ρ = (1.04 × 38.00 − 29.00)/(54.50 − 29.00) = 0.4125 (2 points).",
+            "0.4800 (prices without the dividend), 0.3529 (S_0 without 1 + r_f) and 0.5875 (1 − ρ) are wrong."
+          ]
+        },
+        {
+          "label": "c",
+          "points": 2,
+          "body": "<p>What is the NPV today of opening the route if it can never be closed?</p>",
+          "solution": "<p>NPV = −150 + [0.4125 × 468 + 0.5875 × (−130)]/1.04 = −150 + (193.0729 − 76.3686)/1.04 = −150 + 112.2157 = <b>−37.7843</b> (EUR million). Without the option Vireo would not open the route.</p>",
+          "criteria": [
+            "Risk-neutral expectation of the t = 1 values discounted at r_f: −37.7843 (2 points). Using a probability of 0.5 or another guess is the error."
+          ]
+        },
+        {
+          "label": "d",
+          "points": 4,
+          "body": "<p>What is the NPV today of opening the route with the option to close it? What is the option worth?</p>",
+          "solution": "<p><b>Decision at t = 1.</b> Strong demand: keeping the route is worth 18/0.04 = 450 from t = 2 against −15 for closing, so keep it. Weak demand: keeping it is worth −5/0.04 = −125 against −15, so close it. Closing is worth −15 rather than 0 only because of the fee; the cash flow at t = 1 is received either way. The comparison is not with the whole −130.</p><p><b>Value at t = 1, weak demand.</b> The cash flow at t = 1 and the fee: −5 − 15 = −20 instead of −130.</p><p><b>NPV with the option.</b> −150 + [0.4125 × 468 + 0.5875 × (−20)]/1.04 = −150 + 174.3499 = <b>+24.3499</b>: open the route.</p><p><b>Option.</b> +24.3499 − (−37.7843) = <b>62.1342</b> = 0.5875 × (−20 − (−130))/1.04: the losses avoided in the weak state, net of the fee.</p>",
+          "criteria": [
+            "Close only with weak demand, comparing the fee with the value of continuing (−125); keep the t = 1 cash flow: −20 (1 point).",
+            "NPV with the option +24.3499 (1.5 points); option 62.1342 (1.5 points).",
+            "Setting the weak state to 0 (35.6471) or forgetting the t = 1 cash flow (27.1742) is the error."
+          ]
+        },
+        {
+          "label": "e",
+          "points": 3,
+          "body": "<p>What is the highest closing fee at which Vireo would still open the route today?</p>",
+          "solution": "<p><b>Indifference.</b> With a fee K the weak state is worth −5 − K at t = 1 (as long as closing still beats keeping the route). Set the NPV with the option to 0:</p><p>−150 + [0.4125 × 468 + 0.5875 × (−5 − K)]/1.04 = 0 ⇒ 0.5875 × (5 + K) = 193.0729 − 156.00 = 37.0729</p><p>⇒ 5 + K = 37.0729/0.5875 = 63.1081 ⇒ <b>K = EUR 58.1081 million</b>.</p><p><b>Check.</b> At this fee closing still beats keeping the route: −58.11 &gt; −125. Above 125 Vireo would never close; the NPV would be −37.7843 from (c).</p>",
+          "criteria": [
+            "Sets the NPV with the option to 0 with the fee as the unknown and keeps the −5 at t = 1: K = 58.1081 (3 points). Leaving out the t = 1 cash flow gives 63.1081.",
+            "Checking that closing still beats keeping the route at that fee is a bonus."
+          ]
+        },
+        {
+          "label": "f",
+          "points": 4,
+          "body": "<p>Analysts put the probability of strong demand at 65%. Why does ρ differ from it? What would go wrong if Vireo valued the route with 65% and the risk-free rate? Explain briefly.</p>",
+          "solution": "<p><b>ρ is not a forecast.</b> ρ = 0.4125 is the probability under which Skyrova's price is fair when its payoffs are discounted at r<sub>f</sub>; the analysts' 65% is a forecast of what will happen.</p><p><b>Why it is lower.</b> Weak demand for air travel comes with a weak economy, in bad times when investors' other income is low and an extra euro is worth the most. Investors pay more for payoffs in that state and demand a risk premium for losing money in it, so the risk-neutral probability puts extra weight on weak demand: 1 − ρ = 58.75% against the analysts' 35%. The same premium is why Skyrova's expected return is above r<sub>f</sub> (recording 13, 40:46 to 41:52).</p><p><b>What goes wrong.</b> The real probability with r<sub>f</sub> ignores the risk premium and overvalues the route: the NPV with the option would be 135.77 instead of 24.35. Real probabilities need a risk-adjusted rate, which is not known here; ρ with r<sub>f</sub> prices the route consistently with traded prices.</p>",
+          "criteria": [
+            "ρ is not a forecast but the probability that makes traded prices fair at r_f (1 point).",
+            "Risk premium (2 points): weak demand comes in bad times, when money is worth the most, so the weak state gets more weight and ρ for strong demand is lower. «Investors are risk-averse» without saying why the weak state weighs more earns 1 of 2.",
+            "Consequence: 65% with r_f overvalues the route (135.77); real probabilities need a risk-adjusted rate (1 point)."
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "title": "M&A",
+      "points": 20,
+      "topic": "Mergers and debt",
+      "chapters": [
+        24,
+        26
+      ],
+      "merke": "Ny runde: egenkapital som opsjon fra prediksjon 4 · som eksemplet i forelesning 16 (1:28:43, «It's like a hint from me»), med uavhengige tilstander · fusjon av belånte firma 35 %",
+      "body": "<p>Kalvøya Salmon ASA and Granfoss Timber ASA are two Norwegian firms with no business ties. At t = 1 each firm's assets are worth one of two values. The two firms' outcomes are independent:</p><table class=\"data\"><tr><th>NOK million</th><th>Good state</th><th>Bad state</th><th>Probability of the good state</th><th>Face value of its zero-coupon bond due at t = 1</th></tr><tr><td>Kalvøya</td><td class=\"n\">260</td><td class=\"n\">90</td><td class=\"n\">60%</td><td class=\"n\">150</td></tr><tr><td>Granfoss</td><td class=\"n\">180</td><td class=\"n\">50</td><td class=\"n\">50%</td><td class=\"n\">100</td></tr></table><p>Investors are risk-neutral and the risk-free rate is 5%. Neither firm pays anything before t = 1. In default the bondholders take the assets, with no other costs.</p>",
+      "parts": [
+        {
+          "label": "a",
+          "points": 3,
+          "body": "<p>What are each firm's debt and equity worth today?</p>",
+          "solution": "<p><table class=\"data\"><tr><th>NOK million</th><th>Bond pays (good, bad)</th><th>Equity gets (good, bad)</th><th>Debt today</th><th>Equity today</th></tr><tr><td>Kalvøya</td><td class=\"n\">150, 90</td><td class=\"n\">110, 0</td><td class=\"n\"><b>120.0000</b></td><td class=\"n\"><b>62.8571</b></td></tr><tr><td>Granfoss</td><td class=\"n\">100, 50</td><td class=\"n\">80, 0</td><td class=\"n\"><b>71.4286</b></td><td class=\"n\"><b>38.0952</b></td></tr></table></p><p>Kalvøya: debt (0.6 × 150 + 0.4 × 90)/1.05 = 126/1.05, equity 0.6 × 110/1.05. Granfoss: debt (0.5 × 100 + 0.5 × 50)/1.05, equity 0.5 × 80/1.05. Both firms default in their bad state.</p>",
+          "criteria": [
+            "Kalvøya 120.0000 and 62.8571, Granfoss 71.4286 and 38.0952, each discounted at 5% (0.75 points each). Not discounting is the error."
+          ]
+        },
+        {
+          "label": "b",
+          "points": 6,
+          "body": "<p>The two firms merge, with no synergies and no other costs. The merged firm takes over both bonds, which rank equally. What are the merged firm's debt and equity worth today?</p>",
+          "solution": "<p><b>Four states.</b> With independent outcomes each pair has the product probability. The merged firm owes 150 + 100 = 250:</p><p><table class=\"data\"><tr><th>State at t = 1</th><th>Probability</th><th>Assets</th><th>Bonds get</th><th>Equity gets</th></tr><tr><td>Both good</td><td class=\"n\">0.30</td><td class=\"n\">440</td><td class=\"n\">250</td><td class=\"n\">190</td></tr><tr><td>Kalvøya good, Granfoss bad</td><td class=\"n\">0.30</td><td class=\"n\">310</td><td class=\"n\">250</td><td class=\"n\">60</td></tr><tr><td>Kalvøya bad, Granfoss good</td><td class=\"n\">0.20</td><td class=\"n\">270</td><td class=\"n\">250</td><td class=\"n\">20</td></tr><tr><td>Both bad</td><td class=\"n\">0.20</td><td class=\"n\">140</td><td class=\"n\">140</td><td class=\"n\">0</td></tr></table></p><p><b>Debt.</b> (0.8 × 250 + 0.2 × 140)/1.05 = 228/1.05 = <b>NOK 217.1429 million</b>.</p><p><b>Equity.</b> (0.3 × 190 + 0.3 × 60 + 0.2 × 20)/1.05 = 79/1.05 = <b>NOK 75.2381 million</b>.</p><p><b>Check.</b> 217.1429 + 75.2381 = 292.3810 = 182.8571 + 109.5238: without synergies the merger leaves total value unchanged. The merged firm defaults only when both firms do badly.</p>",
+          "criteria": [
+            "Four states with product probabilities; default only in «both bad» (2 points).",
+            "Debt 217.1429 (2 points) and equity 75.2381 (2 points).",
+            "Treating the two firms as one asset with two states (perfectly correlated) is the error."
+          ]
+        },
+        {
+          "label": "c",
+          "points": 3,
+          "body": "<p>How much does the merger change the value of the bonds and of the equity? Why, when the merger creates no value?</p>",
+          "solution": "<p><b>Bonds.</b> 217.1429 − (120.0000 + 71.4286) = <b>+25.7143</b>. <b>Equity.</b> 75.2381 − (62.8571 + 38.0952) = <b>−25.7143</b> (NOK million).</p><p><b>Why.</b> In the merged firm each firm's assets back the other firm's debt: when one firm does badly, the other's surplus pays its bond (coinsurance). The bonds become safer, but total value is unchanged, so their gain is a <b>wealth transfer</b> from the shareholders (recording 16, 1:28:10 to 1:31:43).</p>",
+          "criteria": [
+            "Bonds +25.7143 (1 point) and equity −25.7143 (1 point).",
+            "Why: coinsurance makes the debt safer; with no synergies the bondholders' gain is a wealth transfer from the shareholders (1 point)."
+          ]
+        },
+        {
+          "label": "d",
+          "points": 4,
+          "body": "<p>To win the value back, the merged firm can issue a new zero-coupon bond due at t = 1 that ranks ahead of the two old bonds (they have no covenant against it) and pay the proceeds to its shareholders right away. Show that a new bond with face value NOK 70 million, sold at a fair price, restores the shareholders' combined value (equity plus payout) from before the merger. What is the equity worth after the issue and how much does the new bond raise?</p>",
+          "solution": "<p><b>State by state.</b> The new bond is paid first, then the old bonds up to 250, then the equity:</p><p><table class=\"data\"><tr><th>State at t = 1</th><th>Assets</th><th>New bond</th><th>Old bonds</th><th>Equity</th></tr><tr><td>Both good</td><td class=\"n\">440</td><td class=\"n\">70</td><td class=\"n\">250</td><td class=\"n\">120</td></tr><tr><td>Kalvøya good, Granfoss bad</td><td class=\"n\">310</td><td class=\"n\">70</td><td class=\"n\">240</td><td class=\"n\">0</td></tr><tr><td>Kalvøya bad, Granfoss good</td><td class=\"n\">270</td><td class=\"n\">70</td><td class=\"n\">200</td><td class=\"n\">0</td></tr><tr><td>Both bad</td><td class=\"n\">140</td><td class=\"n\">70</td><td class=\"n\">70</td><td class=\"n\">0</td></tr></table></p><p>The old bonds now default in three states. The new bond gets 70 in every state (70 ≤ 140), so it is risk-free.</p><p><b>Values.</b> Equity = 0.3 × 120/1.05 = <b>NOK 34.2857 million</b>. The new bond raises 70/1.05 = <b>NOK 66.6667 million</b>.</p><p><b>Check.</b> Equity plus payout: 34.2857 + 66.6667 = 100.9524 = 62.8571 + 38.0952, the value before the merger. Equivalently, the old bonds are back at (0.3 × 250 + 0.3 × 240 + 0.2 × 200 + 0.2 × 70)/1.05 = 201/1.05 = 191.4286 = 120.0000 + 71.4286: the senior bond takes back from the old bondholders exactly what the merger gave them.</p>",
+          "criteria": [
+            "Payoffs state by state with the new bond paid first: the old bonds default in three states and the new bond is risk-free (2 points).",
+            "Equity 34.2857 (0.5 points) and proceeds 66.6667 (0.5 points), discounted at 5%.",
+            "The check: 34.2857 + 66.6667 = 100.9524, or the old bonds back at 191.4286 (1 point)."
+          ]
+        },
+        {
+          "label": "e",
+          "points": 4,
+          "body": "<p>Use the view of equity as an option on the firm's assets to explain why the shareholders lose in the merger. What happens to the debt, seen as risk-free debt plus a written put? Explain briefly.</p>",
+          "solution": "<p><b>Equity as calls.</b> Before the merger the shareholders hold two calls: one on Kalvøya's assets with strike 150 and one on Granfoss's with strike 100. After it they hold one call on the combined assets with strike 250.</p><p><b>Why the one call is worth less.</b> A portfolio of options is worth at least as much as an option on the portfolio. With two calls, a good outcome in one firm pays off even when the other firm fails; in the merged firm the loss in the bad firm is netted against the gain in the good one before the shareholders get anything. The combined assets are less volatile; a call is worth less when volatility is lower: 62.8571 + 38.0952 = 100.9524 against 75.2381.</p><p><b>Debt.</b> Each bond is risk-free debt plus a written put on its firm's assets (D = PV(F) − put): the shareholders can hand over the assets instead of paying. The two puts are worth 22.8571 + 23.8095 = 46.6667; after the merger the bondholders have written one put on the combined assets, worth 20.9524. The put the bondholders have written loses 25.7143 of value, so the debt gains exactly what the equity loses.</p>",
+          "criteria": [
+            "Equity before: two calls on each firm's assets with the face values as strikes (1 point).",
+            "Equity after: one call on the combined assets with the sum of face values as strike (1 point).",
+            "Why it is worth less: a portfolio of options is worth more than an option on the portfolio, because one firm's losses now offset the other's gains (lower volatility) (1 point).",
+            "Debt: risk-free debt plus a written put; the put on the combined assets is worth less than the two puts, so the debt gains what the equity loses (1 point). «Risk-free debt minus a written put» gets the sign wrong."
           ]
         }
       ]
