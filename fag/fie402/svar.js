@@ -549,6 +549,9 @@ window.EDU_DATA.svar = {
  "del1-f5:2:f": {
   "type": "tekst"
  },
+ "del1-k1:1:": {
+  "type": "tekst"
+ },
  "del2-f3:1:a": {
   "type": "tall",
   "tall": [
@@ -1032,6 +1035,21 @@ window.EDU_DATA.svar = {
   "tekstLedd": "Will the management sign the contract? Explain why or why not.",
   "merknad": "Med kontrakten velges A: aksjene 16 og lånet 30. Lånet er 30 også om studenten glemmer å optimere på nytt (B med kontrakt er trygg), men da blir aksjene 13."
  },
+ "del2-k1:1:": {
+  "type": "tekst"
+ },
+ "del2-k1:2:": {
+  "type": "tekst"
+ },
+ "del2-k1:3:": {
+  "type": "tekst"
+ },
+ "del2-k1:4:": {
+  "type": "tekst"
+ },
+ "del2-k1:5:": {
+  "type": "tekst"
+ },
  "del3-f4:3:a": {
   "type": "tall",
   "tall": [
@@ -1362,6 +1380,18 @@ window.EDU_DATA.svar = {
   "type": "tekst"
  },
  "del3-f6:2:": {
+  "type": "tekst"
+ },
+ "del3-k1:1:": {
+  "type": "tekst"
+ },
+ "del3-k1:2:": {
+  "type": "tekst"
+ },
+ "del3-k1:3:": {
+  "type": "tekst"
+ },
+ "del3-k1:4:": {
   "type": "tekst"
  },
  "h2024:1:": {

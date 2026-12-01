@@ -1,6 +1,6 @@
 ---
 tags: [arkitektur, moduler, eksamen]
-oppdatert: 2026-11-29
+oppdatert: 2026-12-01
 ---
 
 # Eksamenssett-modulen
@@ -50,7 +50,7 @@ tegning, så siden ikke hopper.
 **Kortsvar i «Per del»** (fra 26. november 2026). `EDU_DATA.perDel.kortsvar = { del,
 navn, tekst }` gir et eget valg før Del 1, 2, 3 med settene som har den del-verdien. En
 oppgave et kortsvarsett låner, tas ut av de andre deleksamenene i `SETS()`
-(`utenKortsvar`), så den bare står ett sted. Oppgavene som blir igjen, beholder `n` (lagringsnøkkelen)
+(`utenKortsvar`), så den bare står ett sted. Er alle oppgavene i en deleksamen lånt, skjules den helt (fra 1. desember 2026; brukt av kildesettene `del1-k1`, `del2-k1` og `del3-k1`). Oppgavene som blir igjen, beholder `n` (lagringsnøkkelen)
 og får `visN` til visning. Alt som viser et oppgavenummer, bruker
 `nrAv(ex)`: hodet, navigasjonen, usikre-lista, Claude-prompten og kopiteksten. Poeng,
 minutter (samme minutter per poeng som før) og «N oppgaver» regnes om. «Hentet fra»

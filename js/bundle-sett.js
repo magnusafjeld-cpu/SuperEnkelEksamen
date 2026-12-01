@@ -132,7 +132,9 @@ window.EDU = window.EDU || {};
     const alle = set.exercises || [];
     const igjen = alle.filter((ex) => !refs.has(`${ex.kildeId || set.id}:${ex.kildeN || ex.n}`));
     let løst = set;
-    if (igjen.length && igjen.length < alle.length) {
+    /* Er alle oppgavene lånt (et rent kildesett for kortsvar), skjules settet (1. desember 2026). */
+    if (alle.length && !igjen.length) løst = null;
+    else if (igjen.length && igjen.length < alle.length) {
       const poeng = igjen.reduce((a, ex) => a + (ex.points || 0), 0);
       const exercises = igjen.map((ex, i) => (ex.n === i + 1 ? ex : Object.assign({}, ex, { visN: i + 1 })));
       løst = Object.assign({}, set, { exercises, points: poeng,
@@ -147,7 +149,7 @@ window.EDU = window.EDU || {};
     const alle = window.EDU_DATA.sets || [];
     const løst = alle.map((s) => (s.lån ? slåOppLån(s, alle) : s));
     const refs = kortsvarRefs(alle), k = KORT();
-    return refs.size ? løst.map((s) => (s.kind === "del" && s.del !== k ? utenKortsvar(s, refs) : s)) : løst;
+    return refs.size ? løst.map((s) => (s.kind === "del" && s.del !== k ? utenKortsvar(s, refs) : s)).filter(Boolean) : løst;
   };
   /* Nummeret som vises. n er lagringsnøkkelen og kan ha hull etter utenKortsvar. */
   const nrAv = (ex) => ex.visN || ex.n;

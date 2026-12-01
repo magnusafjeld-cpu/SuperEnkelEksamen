@@ -174,5 +174,38 @@
   "points": 50,
   "format": "3 oppgaver",
   "note": "Bare oppgaver Kurbatov pekte ut i forelesning høsten 2026 som mulige eksamensoppgaver, skrevet på nytt med egne tall. Merket ved hver oppgave sier hvilken forelesning og hva som ble sagt."
+ },
+ {
+  "id": "del1-k1",
+  "kind": "del",
+  "del": 1,
+  "art": "forventet",
+  "label": "Egne kortsvar (del 1)",
+  "minutes": 20,
+  "points": 12,
+  "format": "1 oppgave",
+  "note": "Kilde for kortsvarene (1. desember 2026). Alle oppgavene lånes av settene under Kortsvar, så settet vises ikke selv."
+ },
+ {
+  "id": "del2-k1",
+  "kind": "del",
+  "del": 2,
+  "art": "forventet",
+  "label": "Egne kortsvar (del 2)",
+  "minutes": 110,
+  "points": 60,
+  "format": "5 oppgaver",
+  "note": "Kilde for kortsvarene (1. desember 2026). Alle oppgavene lånes av settene under Kortsvar, så settet vises ikke selv."
+ },
+ {
+  "id": "del3-k1",
+  "kind": "del",
+  "del": 3,
+  "art": "forventet",
+  "label": "Egne kortsvar (del 3)",
+  "minutes": 85,
+  "points": 48,
+  "format": "4 oppgaver",
+  "note": "Kilde for kortsvarene (1. desember 2026). Alle oppgavene lånes av settene under Kortsvar, så settet vises ikke selv."
  }
 ]

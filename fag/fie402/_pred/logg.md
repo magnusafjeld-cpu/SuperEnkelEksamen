@@ -84,3 +84,15 @@ hakkeordenen (E4 e) og risikonøytral mot reell sannsynlighet (E5 e: risikopremi
 Blind kontroll: samme tall i alle felt, 9 punkter om ordlyd, lekkasjer og fortegn rettet. 1 383 ord, 44 svarfelt.
 
 Resultat: ikke tatt ennå.
+
+Resultat (30. november og 1. desember, eksamensmodus med pause, 79 min brukt av 137): **72,5 av 76**
+(95 %) etter sensorjustering, skrevet inn i databasen (appen ga 71,5). E3 18 · E4 16,5 · E5 18 · E6 20.
+Alle tall riktige, ingen følgefeil.
+- Sensorjustert: E4 e 1 til 1,5 av 3 (dropper prosjektet er implisitt med), E5 e 2,5 til 3 av 4 (den sikrede
+  posisjonen er fullt forklart).
+- **Samme tap for tredje gang: hvorfor ρ er høyere enn reell sannsynlighet** (E5 e, 1 av 2). Svaret sier
+  «risk averse», men ikke at mislighold skjer i dårlige tider, når pengene er mest verdt. Samme hull i pred2 E5 e.
+- E4 e (ny runde på begrunnelsen for alternativet fra pred2) 1,5 av 3: mangler at risikofri gjeld har samme
+  verdi uansett type og derfor ikke kan feilprises. Skriver «issuing debt» der det er equity.
+- E5 c tekst 1 av 2: obligasjonen som risikofri gjeld pluss skrevet put er riktig, egenkapitalen som call mangler.
+- E3 (asset substitution, kovenant, brannsalg) og E6 (budkrig med tap ved å tape) fullt.

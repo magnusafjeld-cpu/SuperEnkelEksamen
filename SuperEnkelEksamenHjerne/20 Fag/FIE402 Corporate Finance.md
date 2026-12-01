@@ -1,6 +1,6 @@
 ---
 tags: [fag, fie402, innhold]
-oppdatert: 2026-11-29
+oppdatert: 2026-12-01
 ---
 
 # FIE402 Corporate Finance
@@ -618,6 +618,8 @@ navn i del 3. Settene låner oppgavene og motoren tar dem ut av deleksamenene, s
 lagringsnummeret og vises med løpenummer, så ingen lagret fremdrift flyttet seg. Se
 [[Eksamenssett-modulen]].
 
+**Tekstdel og kapitalstruktur (1. desember 2026).** Etter prediksjon 4 ba Magnus om en gjennomgang av kortsvarene: både eksamensformen og oppgaver som spør slik tekstdelen i en regneoppgave gjør. Gjennomgangen mot prediksjonen § 1 viste to hull: kapitalstruktur verbalt (25 % som den andre teorioppgaven) hadde én oppgave, og ingen oppgave var en case med ferdig regnede tall og «hvorfor» på slutten. Ti egne oppgaver ble skrevet i `fag/fie402/_del/k1_regn.py` (kildesettene `del1-k1`, `del2-k1`, `del3-k1`) og lånt av `kort-f7` (hakkeorden, kostnader ved gjeld) og den nye arten «Tekstdel i en regneoppgave» (`kort-t1`–`t4`: ρ mot reell sannsynlighet, Myers-Majluf, gjeld og egenkapital som opsjoner, gjeldsoverheng, venteopsjon, coinsurance, IPO-underprising, tolkning av WACC). Valgt etter tapene i prediksjonene. Motoren skjuler nå en deleksamen der alle oppgavene er lånt av Kortsvar (før ble den vist i sin helhet). Dagsutvalget er `kort-dag2`. Bygg 239.
+
 ## Må kunne i Eksamenstrening (26. november 2026)
 
 Magnus ba om de oppgavetypene han må ha full kontroll på, hentet fra forelesningene, i en egen
@@ -746,7 +748,7 @@ NotebookLM-kilder, med god tid.
   dypdykkfil for andre halvdel av forelesning 9 (`… lecture 9 options I after put-call
   parity.md`, 21.11.2026): binomial, replikering, ρ, Black-Scholes-intuisjon og implisitt
   volatilitet, med H2024 E6, H2025 E1 og 2022 P4. Alle tall regnet på nytt i Python. Senior og junior gjeld som calls (Google-oppgaven, PS3 E6) har egen kilde og prompt for en forklaringsvideo (24.11.2026).
-  Sortert i undermapper 29.11.2026: `1 Lytt nå` (governance-debatten og forklaringene fra prediksjon 1 til 3), `2 Prediksjonseksamener`, `3 Tema`, `4 Forelesninger` (også signalfilen og hintene), `5 Problem sets` og `Eldre versjoner` (de urettede kildene for forelesning 11 og 14). Kilde og prompt ligger i samme undermappe.
+  Sortert i undermapper 29.11.2026: `1 Lytt nå` (governance-debatten og forklaringene fra prediksjon 1 til 3), `2 Prediksjonseksamener`, `3 Tema`, `4 Forelesninger` (også signalfilen og hintene), `5 Problem sets` og `Eldre versjoner` (de urettede kildene for forelesning 11 og 14). Kilde og prompt ligger i samme undermappe. 30.11.2026 kom `6 Stemmemodus`: undermappen `Last opp (8 filer)` med en muntlig spørsmålsbank (A til H med fullt svar, felle og oppfølging) og kopier av sju kilder, pluss instruksjoner til en muntlig eksaminator i Claude-prosjekt eller Gemini-Gem.
 - **Panopto-tekstingen (22.11.2026):** alle 17 opptak ligger i kursmappen under
   `Forelesninger/Teksting fra Panopto/`. Fem agenter leste dem mot NotebookLM-kildene;
   funnene står i `NotebookLM-kilder/4 Forelesninger/FIE402 NotebookLM source exam signals from all lecture

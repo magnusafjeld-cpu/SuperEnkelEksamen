@@ -1,0 +1,186 @@
+{
+ "del1-k1": [
+  {
+   "n": 1,
+   "title": "Interpreting the cost of capital",
+   "points": 12,
+   "topic": "Valuation with leverage",
+   "chapters": [
+    17,
+    18,
+    19
+   ],
+   "merke": "Tekstdel: halen etter WACC og APV («interpret») · verdsetting i noen form 90 %",
+   "body": "<p>Lyngdal Vind AS values a wind farm that generates a free cash flow of NOK 85 million a year forever. It keeps debt at 40% of the project's value. The unlevered cost of capital is 9%, the cost of debt 5% and the tax rate 25%. The analyst finds r<sub>E</sub> = 11.67%, r<sub>wacc</sub> = 8.5%, V<sup>L</sup> = 1,000 with the WACC method and V<sup>U</sup> = 944.44 plus PV(tax shields) = 55.56 with APV, also 1,000.</p><p>a) Why is r<sub>wacc</sub> below r<sub>U</sub> while r<sub>E</sub> is above it? (4 points)</p><p>b) The CFO says: «The project will be financed with debt, so we should discount its cash flows at the 5% borrowing rate.» Why is that wrong? (4 points)</p><p>c) In the APV, why are the tax shields discounted at r<sub>U</sub> and not at r<sub>D</sub>? What would change if the debt were instead fixed at NOK 400 million forever? (4 points)</p><p>(No calculations are needed. 2-3 sentences per question should be enough.)</p>",
+   "solution": "<p><b>a) Only the tax shield lowers the WACC.</b> Without taxes the WACC equals r<sub>U</sub> = 9% (MM II): leverage moves risk from the firm to the equity, so r<sub>E</sub> rises to 11.67% because the shareholders bear more risk per krone. The cheaper debt exactly offsets it. With taxes the interest is deductible, so the after-tax cost of debt is 3.75% and r<sub>wacc</sub> falls to 8.5%: the gap to r<sub>U</sub> is the value of the tax shield (PV 55.56).</p><p><b>b) The discount rate reflects the risk of the cash flows, not how they are financed.</b> The wind farm's cash flows are risky whatever the financing, so they must be discounted at a rate for that risk (r<sub>U</sub>, or r<sub>wacc</sub> with the tax effect). Cheap debt raises the risk and the required return of the equity; it does not make the project safer. The financing matters only through the tax shield, which WACC and APV already include.</p><p><b>c) With constant D/V the debt moves with the project's value,</b> so the tax shields have the same risk as the assets and are discounted at r<sub>U</sub>. If the debt were fixed at 400 forever, the tax shields would be as safe as the debt payments and discounted at r<sub>D</sub>: PV = τD = 100, so V<sup>L</sup> = 1,044.44. D/V then changes with the project's value, so the formula-sheet WACC with r<sub>E</sub> from the constant-D/E formula no longer applies directly. A WACC exists only through the special permanent-debt formula, so APV is the natural method (recording 08, 1:19:40 «make sure they match and interpret»; recording 10, 51:26; recording 09, 1:11:04).</p>",
+   "criteria": [
+    "a) 4 points: leverage makes equity riskier, so r_E > r_U (MM II) (2); r_wacc < r_U only because of the interest tax shield, after-tax r_D (2). Saying «debt is cheap» without the tax effect earns 1.",
+    "b) 4 points: the discount rate depends on the risk of the cash flows, not on the financing (2); debt raises r_E, so the financing matters only through the tax shield already in WACC or APV (2).",
+    "c) 4 points: with constant D/V the debt and the tax shields move with firm value, so they have asset risk, r_U (2); with fixed debt they are as safe as the debt, discount at r_D, PV = τD = 100; the standard constant-D/V WACC no longer applies directly (2). Do not deduct for saying a special WACC exists."
+   ]
+  }
+ ],
+ "del2-k1": [
+  {
+   "n": 1,
+   "title": "Capital Structure",
+   "points": 12,
+   "topic": "Capital structure, pecking order",
+   "chapters": [
+    12,
+    13
+   ],
+   "merke": "Som den andre teorioppgaven: kapitalstruktur verbalt, hakkeorden (25 %, opptak 04, 1:31:05) · ny runde fra prediksjon 2 og 4",
+   "body": "<p>The CFO of Hammerfest Havbruk ASA, a fish farmer, explains the firm's financing policy to the board: «We pay for new projects with retained earnings first, then with bank loans. We issue new shares only as a last resort. That is simply because share issues cost more in fees to the banks.»</p><p>a) Give the main reason in the course why firms follow this order. Explain the mechanism. (4 points)</p><p>b) Why is debt less affected by this problem than equity? Why is risk-free debt not affected at all? (4 points)</p><p>c) Give two predictions of this theory that we observe in the data. (4 points)</p><p>(No calculations are needed. 2-3 sentences per question should be enough.)</p>",
+   "solution": "<p><b>a) Asymmetric information, not fees.</b> Managers know more about the firm's value than outside investors. They prefer to issue shares when the shares are overvalued, so investors read an issue as bad news and pay less (adverse selection). A firm whose shares are undervalued would then sell them too cheaply and transfer value to the new shareholders; it may even forgo positive-NPV projects. Internal funds avoid the problem entirely, so they come first (Myers and Majluf; recording 04, 1:31:05).</p><p><b>b) The value of debt depends less on the private information.</b> Debt has a fixed payoff and only loses in default, so it is less information-sensitive than equity, which bears all of the upside and downside. Risk-free debt is worth the same whatever the managers know, so it cannot be mispriced and nothing is transferred. Hence debt before equity.</p><p><b>c) Two predictions:</b> (1) the share price falls when a firm announces an equity issue, while debt issues cause a small or even positive reaction (recording 04, 1:30:24); (2) profitable firms with plenty of internal cash use less debt, the opposite of what the trade-off theory predicts from their tax shields. Also accepted: firms hold cash (financial slack) to avoid issuing; equity issues are rare and concentrated after price run-ups.</p>",
+   "criteria": [
+    "a) 4 points: asymmetric information between managers and investors (1); managers issue when shares are overvalued, so investors discount any issue (adverse selection) (2); an undervalued firm would transfer value to new shareholders or forgo good projects (1). Fees alone earn 0.",
+    "b) 4 points: debt is less information-sensitive because its payoff is fixed (2); risk-free debt is worth the same for any type, so it cannot be mispriced and nothing is transferred (2).",
+    "c) 4 points, 2 per prediction with its link to the theory: price fall on equity announcements; profitable firms have less debt; cash hoarding or financial slack; few equity issues. A prediction without the link earns 1."
+   ]
+  },
+  {
+   "n": 2,
+   "title": "The Costs of Debt",
+   "points": 12,
+   "topic": "Capital structure, costs of financial distress",
+   "chapters": [
+    8,
+    10,
+    11
+   ],
+   "merke": "Som den andre teorioppgaven: ulemper ved gjeld (opptak 04, 4:56 og 26:24) · kapitalstruktur verbalt 25 %",
+   "body": "<p>The board of Vestland Verft ASA, a shipyard that builds specialised offshore vessels, wants to raise its debt from 10% to 60% of firm value to capture the interest tax shield.</p><p>a) Name one direct and one indirect cost of financial distress. Why could the indirect costs be especially large for Vestland Verft? (4 points)</p><p>b) Explain debt overhang. Why is it a cost of debt even if the firm never goes bankrupt? (4 points)</p><p>c) Give one way in which more debt can make managers act in the shareholders' interest. Say what determines the optimal amount of debt. (4 points)</p><p>(No calculations are needed. 2-3 sentences per question should be enough.)</p>",
+   "solution": "<p><b>a) Direct:</b> legal, court and adviser fees in bankruptcy or restructuring. <b>Indirect:</b> customers, suppliers and employees act on the risk of default. A shipyard sells long contracts with warranties, so customers will not order a vessel from a yard that may not finish it or honour the warranty; suppliers demand cash up front and skilled workers leave. Its specialised assets are worth little to others, so a fire sale recovers little. Indirect costs start before any default.</p><p><b>b) With risky debt, part of the payoff from a new project goes to the creditors,</b> so shareholders who must pay for it refuse projects with a positive NPV. The key point: <b>the firm forgoes positive-NPV projects</b> (recording 04, 44:31). It is a cost even without bankruptcy, because the value of the lost projects disappears while the firm is merely in distress. Rational creditors price it in when the debt is issued, so the shareholders bear it.</p><p><b>c) Debt disciplines managers:</b> interest payments commit the firm to pay out cash, leaving less free cash flow for empire building or perks (Jensen's free cash flow theory). The optimal debt balances the tax shield and the discipline against the costs of financial distress and the agency costs of debt (debt overhang, risk-shifting): the <b>trade-off theory</b>. For a shipyard with high distress costs the optimum is likely below 60%.</p>",
+   "criteria": [
+    "a) 4 points: one direct cost (1) and one indirect cost (1); why indirect costs are large here: customers fear unfinished vessels or warranties, suppliers or workers leave, specialised assets sell cheaply (2).",
+    "b) 4 points: the key sentence that the firm forgoes positive-NPV projects (2); because shareholders pay but part of the gain goes to existing creditors (1); the value is lost while the firm is merely in distress, without bankruptcy (1). Ex-ante pricing is a plus, not required.",
+    "c) 4 points: debt commits the firm to pay out cash and reduces free cash flow for empire building (2); the optimum trades the tax shield and discipline against distress and agency costs (2)."
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Equity issue with private information",
+   "points": 12,
+   "topic": "Security issues, asymmetric information",
+   "chapters": [
+    12,
+    13
+   ],
+   "merke": "Tekstdel: hvorfor den gode firmaen dropper prosjektet og hvorfor risikofri gjeld løser det · ny runde fra prediksjon 2 og 4",
+   "body": "<p>Fjordlys Medtech ASA has 10 million shares, no debt and no cash. Its managers know whether its existing assets are worth NOK 800 million (good) or NOK 200 million (bad); outside investors think each is equally likely, so the share trades at NOK 50. A new project costs NOK 100 million and is worth NOK 130 million in either type (NPV 30). It can only be financed by selling new shares at a fair price given what investors believe. The managers act for the existing shareholders.</p><p>An analyst has worked out the numbers. If investors expect both types to issue, the shares sell at NOK 53 and the existing shareholders keep 84.13% of the firm. Their stake is then worth NOK 782.4 million in a good firm (against 800 without the issue) and NOK 277.6 million in a bad firm (against 200). If only a bad firm issues, the shares sell at NOK 23.</p><p>a) Why does a good firm pass up a project with a positive NPV of 30? (4 points)</p><p>b) Use the case to explain why a firm's share price falls when it announces an equity issue. (4 points)</p><p>c) Would the good firm invest if it could borrow NOK 100 million risk-free or had the cash itself? Why? (4 points)</p><p>(No calculations are needed. 2-3 sentences per question should be enough.)</p>",
+   "solution": "<p><b>a) The issue transfers more than the NPV to the new shareholders.</b> At NOK 53 a good firm's shares are underpriced, since the price averages in the bad firm. New shareholders pay 100 for a stake worth 147.62, a wealth transfer of 47.62 from the old shareholders, which is more than the NPV of 30. The old shareholders would end up with 782.4 instead of 800, so the managers <b>forgo a positive-NPV project</b> (underinvestment).</p><p><b>b) Only the bad firm wants to issue, so an issue reveals the bad type.</b> A bad firm gains (277.6 against 200) because its shares are overpriced. Rational investors anticipate this (adverse selection, «lemons»), so they treat an announced issue as news that the firm is bad and value it as such: the price falls from 50 to 23 (-54%). The fall is not about the project, which has a positive NPV; it is about what the decision to issue reveals.</p><p><b>c) Yes.</b> Risk-free debt is worth 100 whatever the firm's type, so its price cannot be wrong: nothing is transferred and the good firm keeps the full NPV. Cash needs no outside investor at all and reveals nothing. This is the <b>pecking order</b>: internal funds first, then (safe) debt, then equity as a last resort, because the less a security's value depends on the managers' private information, the less it can be mispriced (recording 18, 48:05; recording 04, 1:31:05).</p>",
+   "criteria": [
+    "a) 4 points: the pooled price makes a good firm's shares underpriced (2); the transfer to new shareholders exceeds the NPV, so the good firm forgoes a positive-NPV project (2). «It loses money» without why earns 1.",
+    "b) 4 points: only the bad firm wants to issue because its shares are overpriced (2); rational investors anticipate this and read the issue as a signal of the bad type, so the price falls (here 50 to 23) (2). Saying the project is bad is wrong.",
+    "c) 4 points: risk-free debt is worth the same for both types, so it cannot be mispriced and nothing is transferred (2); cash needs no outside investor and reveals nothing, so the good firm invests (1); names the pecking order (1). The name alone earns at most 1."
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Debt overhang",
+   "points": 12,
+   "topic": "Agency costs of debt",
+   "chapters": [
+    10
+   ],
+   "merke": "Tekstdel: gjeldsoverheng med nøkkelsetningen og reforhandling · navngitt kandidat i opptak 04",
+   "body": "<p>Kvitfjell Hotell AS has a bond with face value NOK 100 million due next year. Next year its hotel will be worth NOK 150 million if tourism recovers and NOK 60 million if it does not, each with probability 50%. Ignore discounting and taxes. The hotel can build a spa for NOK 16 million today, paid by the shareholders, that adds NOK 20 million to the hotel's value next year in both states (NPV +4).</p><p>The CFO has done the numbers: with the spa the equity rises from 25.0 to 35.0 and the bond from 80.0 to 90.0.</p><p>a) Will the shareholders pay for the spa? Use the numbers to explain. (4 points)</p><p>b) Would your answer change if the hotel were worth NOK 110 million in the bad state instead of 60? Why? (4 points)</p><p>c) How could the bondholders and shareholders agree to build the spa? Why would the bondholders accept? (4 points)</p><p>(No calculations are needed. 2-3 sentences per question should be enough.)</p>",
+   "solution": "<p><b>a) No.</b> The shareholders pay 16 but their equity rises by only 10.0, a loss of 6.0. In the bad state the hotel is in default, so the extra 20 goes to the bondholders, whose bond rises by 10.0. The firm <b>forgoes a positive-NPV project</b> because the existing debt captures most of the gain: debt overhang (recording 04, 44:31). Check: -6.0 + 10.0 = +4 = NPV.</p><p><b>b) Yes, they would build it.</b> At 110 the bond is paid in full in both states, so it is risk-free and gains nothing from the spa. The shareholders receive the whole 20 in both states and earn the NPV of +4. Debt overhang needs default risk: the project's payoff must partly go to the creditors.</p><p><b>c) Renegotiate the debt.</b> The bondholders can write the face value down so that the shareholders keep enough of the gain. Any face value between 80 and 88 works: the bondholders still get at least the 80.0 they have today and the shareholders at least break even. The bondholders accept because without the spa they get 80.0; sharing a positive NPV beats leaving it unused. Also accepted: new senior or secured debt for the project, a debt-for-equity swap. Renegotiation is harder with many dispersed bondholders (holdout problem).</p>",
+   "criteria": [
+    "a) 4 points: no, the shareholders pay 16 but gain only 10 (1); in the bad state the gain goes to the bondholders (+10) (1); the key sentence that the firm forgoes a positive-NPV project because existing debt captures the gain (2).",
+    "b) 4 points: yes (1); with 110 the debt is risk-free, so the bondholders gain nothing and the shareholders get the whole 20, NPV +4 (2); debt overhang requires default risk (1).",
+    "c) 4 points: renegotiate or write down the debt so the shareholders keep enough of the gain (2); the bondholders accept because a share of the positive NPV beats the status quo (2). Not required, but good: the range 80 to 88, senior or secured debt (recording 04, 45:12), a debt-for-equity swap or the holdout problem."
+   ]
+  },
+  {
+   "n": 5,
+   "title": "IPO underpricing",
+   "points": 12,
+   "topic": "Security issues, IPO",
+   "chapters": [
+    14
+   ],
+   "merke": "Tekstdel: vinnerens forbannelse og hvem som betaler underprisingen · ny runde fra prediksjon 3",
+   "body": "<p>Over the years, half of all IPOs on a small exchange have been priced at NOK 20 and closed their first day at NOK 24 (+20%); the other half closed at NOK 18 (-10%). The average first-day return is thus +5%. Informed investors know which IPOs are good and order only those, so good IPOs are oversubscribed and uninformed investors receive 40% of the shares they order. In bad IPOs they receive everything they order.</p><p>An uninformed investor who orders NOK 1,000 in every IPO earns on average -1.43% on the money actually invested.</p><p>a) Why does the uninformed investor lose money although the average IPO rises 5% on the first day? (4 points)</p><p>b) What must issuers do to keep uninformed investors buying? Why does the market need them? (4 points)</p><p>c) Who bears the cost of underpricing? Is it a sign that the underwriter is cheating the firm? (4 points)</p><p>(No calculations are needed. 2-3 sentences per question should be enough.)</p>",
+   "solution": "<p><b>a) The winner's curse.</b> The uninformed investor gets few shares when the IPO is good (it is oversubscribed by the informed) and all the shares when it is bad. The allocation is therefore weighted toward bad IPOs: NOK 400 invested at +20% against NOK 1,000 at -10%, which gives -1.43% on the money invested. The average first-day return weights each IPO equally; the uninformed investor's return weights them by what was actually allocated.</p><p><b>b) Underprice more.</b> The issue price must be low enough that uninformed investors break even after the rationing, otherwise they stop buying. The informed investors alone do not have enough capital to buy whole issues, so without the uninformed many IPOs would fail. Underpricing is the price of keeping them in the market (Rock's model).</p><p><b>c) The firm's old owners.</b> They sell shares below what the market pays a day later: money left on the table, which comes out of their wealth. It is not cheating: underpricing is a cost of the information gap between investors and is needed for the IPO to succeed. Also accepted: underpricing as the underwriter's insurance premium under a firm commitment (recording 07, 1:22:06). Kurbatov rejects conflicts of interest as the main explanation (recording 07, 1:05:12): the main reason is the winner's curse.</p>",
+   "criteria": [
+    "a) 4 points: names the winner's curse (1); the uninformed get a small allocation in good IPOs and a full one in bad IPOs, because the informed crowd them out of the good ones (2); so their return weights bad IPOs more than the simple average does (1).",
+    "b) 4 points: issuers must underprice enough that the uninformed break even after rationing (2); the informed cannot buy whole issues alone, or without the uninformed many IPOs, especially of good firms, would not happen (recording 07, 1:13:51) (2).",
+    "c) 4 points: the old owners bear it, money left on the table (2); it is a cost of asymmetric information needed to keep the uninformed in, not cheating (2). A conflict of interest with the underwriter as the main reason earns at most 1."
+   ]
+  }
+ ],
+ "del3-k1": [
+  {
+   "n": 1,
+   "title": "Risk-neutral and real probabilities",
+   "points": 12,
+   "topic": "Credit risk, risk-neutral valuation",
+   "chapters": [
+    22,
+    24
+   ],
+   "merke": "Tekstdel: hvorfor ρ er høyere enn den reelle sannsynligheten · ny runde fra prediksjon 2 og 4 (tapt begge ganger)",
+   "body": "<p>Sørvik Ferjer ASA has one zero-coupon bond with face value NOK 300 million due in one year. Its assets trade at NOK 345 million today and will be worth NOK 420 million next year if the economy grows and NOK 240 million in a recession, when the bond defaults. The risk-free rate is 5%.</p><p>From the asset price you have found a risk-neutral probability of default of 32.08%, a bond value of NOK 267.38 million and a value of NOK 18.33 million for a put on the assets with strike 300. Economists put the probability of a recession at 15%.</p><p>a) Why is the risk-neutral probability of default so much higher than 15%? (4 points)</p><p>b) A pension fund holds all the bonds and buys the put. Why is its position worth NOK 285.71 million whatever anyone believes about a recession? (4 points)</p><p>c) Suppose instead that Sørvik would default only if a ferry sank, an accident unrelated to the state of the economy. Would you then expect the risk-neutral probability of default to be far from the real one? Why? (4 points)</p><p>(No calculations are needed. 2-3 sentences per question should be enough.)</p>",
+   "solution": "<p><b>a) ρ is not a forecast; it contains a risk premium.</b> Default happens in a recession, a bad state for the whole economy when an extra krone is worth the most to investors. Investors pay more for payoffs in that state and demand compensation for losing money in it. Pricing with r<sub>f</sub> therefore puts extra weight on the bad state: 32.08% is the probability under which the market prices look fair when discounted at r<sub>f</sub>, not the economists' 15% (recording 13, 40:46 to 41:52).</p><p><b>b) The position is risk-free.</b> The bonds pay 300 or 240 and the put pays 0 or 60, so together they pay 300 in both states. The same payoff can be bought as a government bond for 300/1.05 = 285.71, so <b>no arbitrage</b> fixes the price (267.38 + 18.33 = 285.71). Beliefs and risk preferences never enter, just as a risky bond plus a CDS is a riskless bond (recording 13, 32:35 to 33:03; risky debt = risk-free debt plus a written put, recording 18, 1:03:55).</p><p><b>c) No, ρ would be close to the real probability.</b> A sinking ferry is idiosyncratic: it does not happen in bad times for the economy. Investors can diversify it away, so they demand no risk premium for it. With no premium, the risk-neutral and real probabilities coincide (approximately). The credit spread only covers expected default losses. Only systematic risk is priced, the same logic as in CAPM.</p>",
+   "criteria": [
+    "a) 4 points: bond prices contain a risk premium, so the probability that makes them fair at r_f exceeds the real one; ρ is not a forecast (2); default happens in a recession, when money is worth the most, so that state gets extra weight (2). «Investors are risk-averse» alone earns 1.",
+    "b) 4 points: bonds plus put pay 300 in both states, so the position is risk-free (2); no arbitrage gives 300/1.05 = 285.71, independent of beliefs and risk preferences (2). Saying the put alone is risk-free is wrong.",
+    "c) 4 points: ρ is close to the real probability (1); the risk is idiosyncratic and diversifiable, not linked to bad times (2); so investors demand no risk premium and only systematic risk is priced (1)."
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Debt and equity as options",
+   "points": 12,
+   "topic": "Options, capital structure",
+   "chapters": [
+    23,
+    24
+   ],
+   "merke": "Tekstdel: egenkapital som call og gjeld som put og hva mer risiko gjør · ny runde fra prediksjon 4",
+   "body": "<p>Granitt Bygg ASA has one zero-coupon bond with face value NOK 500 million due in one year and pays no dividends before then. Its assets are worth NOK 600 million today. If the assets are worth less than 500 next year, the bondholders take them over.</p><p>a) Write Granitt's equity and its bond as positions in options on the firm's assets and a risk-free bond. (4 points)</p><p>b) Management replaces some safe contracts with risky ones. The market value of the assets stays at NOK 600 million, but their volatility rises sharply. What happens to the value of the equity and of the bond? Use the option view. (4 points)</p><p>c) Why do shareholders of a firm close to default welcome risk more than shareholders of a firm with little debt? (4 points)</p><p>(No calculations are needed. 2-3 sentences per question should be enough.)</p>",
+   "solution": "<p><b>a) Equity is a call; debt is risk-free debt plus a written put.</b> At maturity the shareholders get max(V − 500, 0): a European call on the assets with strike 500. The bondholders get min(V, 500) = 500 − max(500 − V, 0): a risk-free bond with face 500 minus a put on the assets. They have in effect written the put to the shareholders, who can hand over the assets instead of paying (limited liability). Equivalently D = V − C. Put-call parity ties it together: V = C + PV(500) − P.</p><p><b>b) Equity rises and the bond falls by the same amount.</b> Higher volatility raises the value of both the call and the put. The shareholders hold the call and gain; the bondholders are short the put and lose. Since the assets are still worth 600, nothing is created: it is a <b>wealth transfer from bondholders to shareholders</b> (risk-shifting or asset substitution).</p><p><b>c) Their call is near or out of the money.</b> Near default the shareholders get the upside of a risky bet while the bondholders bear most of the downside, so more risk raises the equity's value: gambling for resurrection. With little debt the call is deep in the money, equity behaves like the assets themselves (E ≈ V − PV(F)) and the shareholders bear almost all of the downside, so extra risk adds little or nothing. This is why bondholders demand covenants that restrict risk-taking.</p>",
+   "criteria": [
+    "a) 4 points: equity is a call on the assets with strike 500 (2); debt is a risk-free bond minus a put, that is risk-free debt plus a written put (or V − C) (2). «Risk-free debt minus a written put» gets the sign wrong.",
+    "b) 4 points: higher volatility raises the call and the put (1); equity rises and the bond falls (1); with the asset value unchanged it is a wealth transfer from bondholders to shareholders, risk-shifting (2).",
+    "c) 4 points: near default the call is at or out of the money, so shareholders keep the upside and bondholders bear the downside (2); with little debt equity is like the assets and shareholders bear the downside themselves (1); names gambling for resurrection or covenants (1)."
+   ]
+  },
+  {
+   "n": 3,
+   "title": "The option to wait",
+   "points": 12,
+   "topic": "Real options",
+   "chapters": [
+    25
+   ],
+   "merke": "Tekstdel: hvor verdien av å vente kommer fra, lav σ og en konkurrent · ny runde fra prediksjon 3",
+   "body": "<p>Solberg Datasenter AS can build a data centre today. Demand will become known in one year. Using risk-neutral probabilities from a traded company with the same demand risk, the CFO finds an NPV of +12 million NOK for building today. If Solberg instead waits a year and builds only if demand turns out high, the NPV measured today is +18 million. By waiting, Solberg gives up the first year's cash flow of NOK 25 million.</p><p>a) Where does the extra value of waiting come from, given that waiting costs NOK 25 million? Should Solberg build now or wait? (4 points)</p><p>b) What would happen to the value of waiting if there were almost no uncertainty about demand? (4 points)</p><p>c) A competitor announces that it may build a data centre in the same region next year. How could that change Solberg's decision? (4 points)</p><p>(No calculations are needed. 2-3 sentences per question should be enough.)</p>",
+   "solution": "<p><b>a) From the right to decide after the uncertainty is resolved.</b> If Solberg waits, it invests only when demand is high and avoids the loss in the low state. The option gives the right but not the obligation to invest, so the bad outcome is cut off. The source of the value is the uncertainty itself: building today locks in the investment in both states. Here the value of avoiding the bad state outweighs the 25 lost, so waiting is worth 18 − 12 = 6 more: wait, even though NPV today is positive. The right test is NPV now against the value of waiting, not NPV &gt; 0.</p><p><b>b) It would shrink toward zero.</b> With little uncertainty there is little news to wait for: both states lead to the same decision, so the option has (almost) no value. Waiting then only delays the cash flows and loses the 25, so Solberg should build now if the NPV is positive (recording 14, 46:24).</p><p><b>c) It raises the cost of waiting.</b> If the competitor builds, Solberg may lose part of the high-demand market, so the payoff from waiting falls. The value of waiting can then drop below +12 and Solberg should build now to pre-empt the rival (recording 14, 8:39). Options are worth most when the firm keeps them exclusively; a shared option can be lost.</p>",
+   "criteria": [
+    "a) 4 points: the firm decides after demand is known and invests only in the high state (2); right but not obligation, so the bad state is cut off and uncertainty is the source of the value (1); compares 18 with 12 and concludes wait, not just NPV > 0 (1).",
+    "b) 4 points: the option value goes to (near) zero because both states give the same decision (2); waiting then only costs the first cash flow, so build now if NPV > 0 (2).",
+    "c) 4 points: the competitor raises the cost of waiting or lowers the payoff from waiting (2); the value of waiting can fall below 12, so build now to pre-empt (2)."
+   ]
+  },
+  {
+   "n": 4,
+   "title": "A merger without synergies",
+   "points": 12,
+   "topic": "Mergers and acquisitions, coinsurance",
+   "chapters": [
+    26
+   ],
+   "merke": "Tekstdel: coinsurance og hvem som vinner når to firma med gjeld slås sammen · hintet i opptak 16",
+   "body": "<p>Nordvik Fisk ASA and Sørvik Olje ASA each have a zero-coupon bond with face value NOK 100 million due next year. Each firm will be worth NOK 200 million or NOK 50 million next year with probability 50%, independently of the other. Ignore discounting and taxes and assume investors are risk-neutral. The two firms merge; the merged firm takes over both bonds (total face value 200). There are no synergies.</p><p>Before the merger each bond is worth 75.0 and each firm's equity 50.0. After the merger the bonds are worth 175.0 together and the equity 75.0.</p><p>a) Who gains and who loses from the merger? Why? (4 points)</p><p>b) Why might the CEOs still push for this merger? (4 points)</p><p>c) How could the shareholders of the merged firm win back what they lost? (4 points)</p><p>(No calculations are needed. 2-3 sentences per question should be enough.)</p>",
+   "solution": "<p><b>a) The bondholders gain 25.0 and the shareholders lose the same.</b> Total value is unchanged (250.0), since there are no synergies. Before, each bond defaulted whenever its own firm was worth 50. After the merger one firm's surplus covers the other's shortfall, so the bonds default only when both firms do badly: <b>coinsurance</b>. The debt becomes safer. That value comes from the shareholders: a wealth transfer (recording 16, 1:28:43 to 1:31:43).</p><p><b>b) Diversification helps the managers, not the shareholders.</b> A larger, less risky firm protects the CEOs' jobs, pay and prestige (empire building) and lowers the risk on their undiversified human capital. The shareholders can diversify by holding both stocks at no cost, so the merger gives them nothing and here costs them 25.0.</p><p><b>c) Increase the debt after the merger.</b> The merged firm is safer and can carry more debt. Issuing new debt and paying the proceeds out (dividend or buyback) makes the existing bonds riskier again and moves the value back to the shareholders. With corporate taxes the extra debt also adds tax shields. Note: covenants in the old bonds that restrict new debt would block this.</p>",
+   "criteria": [
+    "a) 4 points: bondholders gain 25 and shareholders lose 25, total value unchanged (1); explains coinsurance, the term is not required: default only when both firms do badly, so the debt is safer (2); the gain to bondholders is a transfer from shareholders, no value created (1).",
+    "b) 4 points: diversification or size benefits the managers: job security, pay, empire building, undiversified human capital (2); shareholders can diversify themselves, so they gain nothing (2).",
+    "c) 4 points: issue more debt after the merger (2); paying it out makes the old bonds riskier and transfers value back, plus tax shields with taxes (2)."
+   ]
+  }
+ ]
+}
