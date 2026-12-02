@@ -1,0 +1,374 @@
+{
+  "pred6:1:": {
+    "type": "tekst"
+  },
+  "pred6:2:": {
+    "type": "tekst"
+  },
+  "pred6:3:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Value of the equity",
+        "verdi": 600.0,
+        "enhet": "EUR m"
+      },
+      {
+        "navn": "Share price",
+        "verdi": 25.0,
+        "enhet": "EUR"
+      },
+      {
+        "navn": "r<sub>U</sub>",
+        "verdi": 8.0,
+        "enhet": "%"
+      }
+    ]
+  },
+  "pred6:3:b": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Share price right after the announcement",
+        "verdi": 25.0,
+        "enhet": "EUR"
+      },
+      {
+        "navn": "Number of shares repurchased",
+        "verdi": 4.8,
+        "enhet": "m shares",
+        "alt": [
+          4800000.0
+        ]
+      }
+    ],
+    "merknad": "Kursen er lik (a): det er MM-poenget i deloppgaven. alt godtar antallet skrevet ut."
+  },
+  "pred6:3:c": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "r<sub>E</sub> after the repurchase",
+        "verdi": 11.5,
+        "enhet": "%"
+      },
+      {
+        "navn": "Expected dividend per share",
+        "verdi": 2.8750000000000004,
+        "enhet": "EUR"
+      }
+    ]
+  },
+  "pred6:3:d": {
+    "type": "tekst"
+  },
+  "pred6:3:e": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Share price before the announcement",
+        "verdi": 28.125,
+        "enhet": "EUR"
+      },
+      {
+        "navn": "PV of the tax shield on the new debt",
+        "verdi": 30.0,
+        "enhet": "EUR m"
+      },
+      {
+        "navn": "Share price right after the announcement",
+        "verdi": 29.375,
+        "enhet": "EUR",
+        "tol": 0.005
+      },
+      {
+        "navn": "Number of shares repurchased",
+        "verdi": 4.085106382978723,
+        "enhet": "m shares",
+        "tol": 0.005,
+        "alt": [
+          4085106.382978723
+        ]
+      }
+    ],
+    "merknad": "Fellene med gammel kurs (4.2667 og 4.8) faller utenfor. alt godtar antallet skrevet ut."
+  },
+  "pred6:3:f": {
+    "type": "tekst"
+  },
+  "pred6:4:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "FCF<sub>1</sub>",
+        "verdi": 112.0,
+        "enhet": "NOK m"
+      },
+      {
+        "navn": "Total outlay at t = 0",
+        "verdi": 294.0,
+        "enhet": "NOK m",
+        "alt": [
+          -294.0
+        ]
+      }
+    ],
+    "merknad": "alt godtar utlegget skrevet med minus."
+  },
+  "pred6:4:b": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "r<sub>U</sub> of Gjesdal Lading",
+        "verdi": 8.399999999999999,
+        "enhet": "%"
+      },
+      {
+        "navn": "r<sub>U</sub> of Karmsund Energi",
+        "verdi": 9.000000000000002,
+        "enhet": "%"
+      },
+      {
+        "navn": "r<sub>U</sub> of the project",
+        "verdi": 8.7,
+        "enhet": "%"
+      }
+    ],
+    "merknad": "Fellene D/E brukt som D/V (7.536 og 7.95), gjeldsbeta 0 for Karmsund (8.40) og Haglands beta (6.60) faller utenfor."
+  },
+  "pred6:4:c": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "r<sub>E</sub> of the project",
+        "verdi": 11.219999999999999,
+        "enhet": "%"
+      },
+      {
+        "navn": "r<sub>wacc</sub> of the project",
+        "verdi": 8.2275,
+        "enhet": "%"
+      }
+    ],
+    "merknad": "Fellene D/E som vekter (6.432), τ i stedet for 1 − τ (7.485) og uten skatt (8.70) faller utenfor."
+  },
+  "pred6:4:d": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "NPV of the project (negative if below zero)",
+        "verdi": 50.62974662142591,
+        "enhet": "NOK m"
+      }
+    ],
+    "merknad": "Verdien 344.63 (ikke NPV), firmaets verdi og diskontering med r_U (47.53) faller utenfor."
+  },
+  "pred6:4:e": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "D<sub>0</sub>",
+        "verdi": 129.2361549830347,
+        "enhet": "NOK m",
+        "tol": 0.003
+      },
+      {
+        "navn": "D<sub>1</sub>",
+        "verdi": 97.8690596342639,
+        "enhet": "NOK m",
+        "tol": 0.003
+      },
+      {
+        "navn": "D<sub>2</sub>",
+        "verdi": 57.17123651567299,
+        "enhet": "NOK m",
+        "tol": 0.003
+      }
+    ]
+  },
+  "pred6:4:f": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Unlevered value of the free cash flows",
+        "verdi": 341.52717974394244,
+        "enhet": "NOK m",
+        "tol": 0.003
+      },
+      {
+        "navn": "PV of the interest tax shields",
+        "verdi": 3.1025668774836026,
+        "enhet": "NOK m",
+        "tol": 0.004
+      }
+    ],
+    "merknad": "tol 0,3 % på V^U: V^L (344.63) avvises. tol 0,4 % på PV(TS): diskontering med r_wacc (3.1256) og r_D (3.3187) avvises."
+  },
+  "pred6:4:g": {
+    "type": "tekst"
+  },
+  "pred6:5:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "ρ (high state)",
+        "verdi": 40.50000000000001,
+        "enhet": "%"
+      }
+    ],
+    "merknad": "Fellene uten sikkerhetsekvivalent (0.30), 1 − ρ (0.595) og anleggets tall i stedet for aksjens (0.2727) faller utenfor."
+  },
+  "pred6:5:b": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "NPV of building today (negative if below zero)",
+        "verdi": 58.200000000000045,
+        "enhet": "SEK m"
+      }
+    ],
+    "merknad": "Fellene uten kontantstrømmen ved t = 1 (24.95), 50/50 (100.00) og 1 − ρ (141.80) faller utenfor."
+  },
+  "pred6:5:c": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "NPV at t = 1, high state (negative if below zero)",
+        "verdi": 320.0,
+        "enhet": "SEK m"
+      },
+      {
+        "navn": "NPV at t = 1, low state (negative if below zero)",
+        "verdi": -120.0,
+        "enhet": "SEK m"
+      },
+      {
+        "navn": "Value today of the option to wait",
+        "verdi": 123.42857142857144,
+        "enhet": "SEK m"
+      }
+    ],
+    "tallPoeng": 3,
+    "tekstLedd": "Build today or wait? Briefly comment.",
+    "merknad": "Fellene lav tilstand ikke satt til 0 (55.43), udiskontert (129.6) og merverdien over NPV i dag (65.23) faller utenfor."
+  },
+  "pred6:5:d": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Δ: number of Fennmark shares (negative for a short position)",
+        "verdi": 16.0,
+        "enhet": "m shares",
+        "alt": [
+          16000000.0
+        ]
+      },
+      {
+        "navn": "Risk-free position today (negative for borrowing)",
+        "verdi": -548.5714285714286,
+        "enhet": "SEK m"
+      }
+    ],
+    "merknad": "Fellene Δ med anleggets verdier (0.6926), lånet uten diskontering (-576) og utlån i stedet for lån (+548.57) faller utenfor. alt godtar antallet skrevet ut."
+  },
+  "pred6:5:e": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "I (if it exists)",
+        "verdi": 533.813953488372,
+        "enhet": "SEK m"
+      }
+    ],
+    "merknad": "Fellene NPV i dag = 0 (698.20) og uten kontantstrømmen ved t = 1 (479.69) faller utenfor."
+  },
+  "pred6:5:f": {
+    "type": "tekst"
+  },
+  "pred6:6:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Offer value per Brunnen share",
+        "verdi": 61.2,
+        "enhet": "CHF"
+      },
+      {
+        "navn": "Offer value minus Brunnen's share price today",
+        "verdi": 3.200000000000003,
+        "enhet": "CHF"
+      }
+    ]
+  },
+  "pred6:6:b": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Value in six months if the deal is completed",
+        "verdi": 312.0599942318785,
+        "enhet": "CHF"
+      },
+      {
+        "navn": "Value in six months if the deal is blocked",
+        "verdi": 252.05999423187848,
+        "enhet": "CHF"
+      },
+      {
+        "navn": "Implied probability of completion",
+        "verdi": 72.80522926083847,
+        "enhet": "%",
+        "tol": 0.002,
+        "abs": 0.25
+      }
+    ],
+    "merknad": "tol 0,2 % på p: «plug 290» (63.23 %), helt år (72.27 %) og ingen rente (73.33 %) avvises. Enkel rente (1 + 0,04 × 0,5) skiller seg med under 0,01 prosentpoeng og godtas. Verdiene har standard 1 %: uten rente og helt år avvises."
+  },
+  "pred6:6:c": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Amount deposited today",
+        "verdi": 16.0,
+        "enhet": "CHF"
+      },
+      {
+        "navn": "Value in six months if the deal is completed (negative if below zero)",
+        "verdi": 16.316862443496913,
+        "enhet": "CHF"
+      },
+      {
+        "navn": "Value in six months if the deal is blocked (negative if below zero)",
+        "verdi": -43.683137556503084,
+        "enhet": "CHF",
+        "tol": 0.003
+      }
+    ],
+    "merknad": "tol 0,3 % på verdien ved blokkering: uten rente (-44.00) og helt år (-43.36) avvises, enkel rente godtas."
+  },
+  "pred6:6:d": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Change in Kronberg's market value (negative if it is lower)",
+        "verdi": 300.0,
+        "enhet": "CHF m",
+        "alt": [
+          300000000.0
+        ]
+      },
+      {
+        "navn": "Change in Brunnen's market value (negative if it is lower)",
+        "verdi": 360.0,
+        "enhet": "CHF m",
+        "alt": [
+          360000000.0
+        ]
+      }
+    ],
+    "tallPoeng": 2,
+    "tekstLedd": "Does the market expect value creation and who gets most of it? One reason other than synergies that fits (2–3 sentences)."
+  },
+  "pred6:6:e": {
+    "type": "tekst"
+  }
+}

@@ -121,3 +121,19 @@ E1 8,5 · E2 8 · E3 18 · E4 19,5 · E6 17,5. Alle 27 tallfelt riktige.
 - E6 e 2 av 4: lavere volatilitet gir lavere call-verdi er riktig, men ikke to calls mot én, og gjelden som put mangler.
 - E1 4 1 av 2: hva say-on-pay oppnår (rådgivende, offentlig press) mangler. E2 1: skatteskjoldet bare navngitt.
 - E4 g 2,5 av 3: hvorfor én konstant rente virker (konstant D/V) mangler.
+
+## pred6 (2. desember 2026)
+
+**Toppvalget** etter en ny gjennomgang av kildene (se «Pred6 og pred7» i speken). Ikke en ny runde: temaene er
+valgt bare etter sannsynlighet. 10 · 10 · 20 · 20 · 20 · 20.
+E1 governance (eierens tre tiltak, med en case svaret må bruke), E2 kursfall på 12 % ved emisjon og bedre alternativ,
+E3 rekapitalisering i perfekt marked fra en evigvarende kontantstrøm og så skatt med permanent gjeld, E4 prosjekt
+verdsatt med WACC og APV (firmatall som felle, to sammenlignbare, D/E 0,60), E5 bygge nå eller vente uten oppgitte
+sannsynligheter, med den replikerende porteføljen (formelarkets nye Δ-linje) og likegyldig investeringskostnad,
+E6 dealsannsynlighet over seks måneder med egne penger og selvfinansiert, og halen om ett års utsettelse.
+Blind kontroll: alle 42 tallfelt like. Rettet: E6 e (tidsverdi alene utvider ikke gapet i et aksjebud, bare lavere
+sannsynlighet gir lavere kurs), E5 f (den amerikanske retten er verdt nøyaktig det samme her), strammere toleranser
+i E3 e og E4 e så gammel kurs og gjeld regnet av V^U avvises, p i E6 b godtar 73 %, ordlyd i E5 b, E5 c og E6 a.
+1 631 ord, 51 leveranser. Bygg 242.
+
+Resultat: ikke tatt ennå.

@@ -1,0 +1,393 @@
+{
+ "id": "pred6",
+ "kind": "mock",
+ "fane": "pred",
+ "nr": 6,
+ "label": "Prediksjon 6",
+ "minutes": 180,
+ "points": 100,
+ "format": "6 oppgaver · 100 poeng · ingen flervalg",
+ "note": "Toppvalget etter en ny gjennomgang av forelesningene 2. desember: de seks temaene som hver for seg er mest sannsynlige, med ny historie og nye tall. Ta den på tid med penn og papir.",
+ "facts": [
+  "Prediction exam in Kurbatov's format: 6 exercises, 100 points, 180 minutes, no multiple choice, calculator and one bilingual dictionary permitted.",
+  "Points per exercise: 10 · 10 · 20 · 20 · 20 · 20. Two verbal exercises with sentence budgets, then four computational exercises.",
+  "The formula sheet is handed out.",
+  "Recommended precision: 4 decimal places. An error carried forward is not penalised again in later parts.",
+  "Written for this app from the prediction of the 2026 exam. Every number in the solutions is computed in a script."
+ ],
+ "exercises": [
+  {
+   "n": 1,
+   "title": "Governance",
+   "points": 10,
+   "topic": "Corporate governance",
+   "chapters": [
+    27
+   ],
+   "merke": "Formen Kurbatov skisserte i forelesning 17 (1:18:44), med en case svaret må bruke · governance som teori 90 %, denne vinkelen 40 %",
+   "body": "<p>You speak for the Ellesmere family, which owns 30% of Ellesmere Biosensors Inc., a US-listed medical technology company. Funds (the largest with 4%) and thousands of small investors own the rest. The board has just hired the first CEO from outside the family.</p><ul><li>The board has nine directors: three family members, four current or former executives and two independents.</li><li>Ellesmere spends 19% of its sales on research. A new sensor takes about seven years to develop and most projects fail.</li><li>The draft contract gives the CEO a fixed salary and a cash bonus on this year's earnings per share, with dismissal without compensation if earnings fall two years in a row.</li><li>Ellesmere reports once a year and says nothing about its research. Only 35% of the shares outside the family were voted at the last annual meeting.</li></ul><p>You want the CEO to act in the owners' interest without being scared away from the risks the research needs. Select three measures (about three sentences each: how it works, why it fits Ellesmere and its cost or limit; 3 points each). Add one sentence on how they together keep the CEO willing to take risk (1 point).</p>",
+   "solution": "<p><b>Model answer (three measures, about three sentences each).</b></p><p><b>1. A board with a majority of independent directors.</b> The family uses its 30% to replace three of the executives, so that five of the nine directors are independent and they alone sit on the pay and audit committees. Today seven of nine are family or executives: they know the business, but executives will not question a CEO who is their boss, while independent directors have no ties to protect (an independent board is «one of the first check marks», recording 17, 1:19:39). The cost is knowledge: outsiders understand sensors less well, so the family keeps its three seats and one executive on a board that stays at nine.</p><p><b>2. Long-term shares instead of the bonus on this year's earnings per share.</b> The cash bonus is replaced by Ellesmere shares that the CEO cannot sell for about seven years, the length of a sensor project. A bonus on this year's earnings pays the CEO to cut the research budget of 19% of sales, which lifts earnings now and destroys value later; shares pay only when the owners gain. The cost is that the CEO carries risk the CEO cannot control and will ask for higher pay; with options instead of shares the CEO could even be paid for gambles.</p><p><b>3. Protection against bad luck.</b> The rule that allows dismissal without compensation after two years of falling earnings is removed and the CEO gets a severance payment (a golden parachute) if dismissed for results, not for misconduct. Most projects fail and take seven years, so a CEO who can lose everything after two weak years will stop funding risky research and do only the safe minimum (recording 17, 1:16:34 to 1:17:27). The limit: the parachute also pays a CEO who is simply bad, so it is capped and the board keeps the right to dismiss.</p><p><b>Closing sentence (1 point).</b> The independent board judges the CEO's decisions instead of two years of earnings, the shares reward the long-run value and the severance removes the fear of being punished for an honest failure, so the CEO is watched closely but is still willing to bet on new sensors.</p><p><b>Also accepted.</b> More transparency: quarterly reports and a yearly update on the research projects make it harder to hide poor decisions; the cost is the work and that competitors read the same reports. Getting the other owners to vote: only with a how, for example meetings with the largest funds; thousands of small investors cannot be made to study the company and vote, since each bears the whole cost and gets a tiny share of the gain (recording 17, 1:20:33 to 1:21:51). A chair who is not the CEO, a clawback, proxy access in the bylaws. Keeping one share class: it limits entrenchment, but two classes let a family raise capital and keep control. As in Kurbatov's H2025 key, any reasonable measure with an explanation earns points.</p>",
+   "criteria": [
+    "Three distinct measures, about three sentences each, 3 points each: 1 for how the measure makes the CEO act for the owners (the mechanism), 1 for the link to Ellesmere's facts and 1 for the cost or limit of the measure.",
+    "A label alone («independent board», «stock options», «more monitoring») earns at most 1 of the 3 points for that measure.",
+    "Facts that count as a link: seven of nine directors are family or executives, the family's 30%, research at 19% of sales with a seven-year cycle and many failures, the bonus on this year's earnings per share, dismissal after two years of falling earnings, one report a year, 35% turnout.",
+    "An independent board is the first check mark (recording 17, 1:19:39), but full points need why insiders monitor this CEO poorly. An argument for 7 to 11 directors is accepted; «a smaller board works better» alone is not.",
+    "Measures with two sides need both sides for the third point: long-term shares or options (tie pay to value, but load risk on the CEO or reward gambles), a golden parachute (protects risk-taking, but also pays for failure), one share class (limits entrenchment, but two classes let founders raise capital and keep control).",
+    "«Make the shareholders vote» earns points only with a how (meetings and direct contact with the largest funds); small investors cannot be forced to do research and vote (recording 17, 1:20:33 to 1:21:51).",
+    "Closing sentence (1 point): monitoring or pay that punishes every failure makes the CEO do only the safe minimum; the answer says how its own measures avoid this.",
+    "Two versions of the same tool with the same argument count once. Any reasonable measure with an explanation is accepted, as in Kurbatov's H2025 key. Length is not rewarded."
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Security Issues",
+   "points": 10,
+   "topic": "Equity issues",
+   "chapters": [
+    11,
+    13,
+    14
+   ],
+   "merke": "Teorispørsmålet Kurbatov skisserte i oppsummeringen (opptak 18, 48:05), med ny bedrift · navngitt som mulig teorioppgave · emisjon som teori 40 %",
+   "body": "<p>Falkirk Cold Storage plc owns refrigerated warehouses that it lets to supermarket chains on ten-year contracts. It has £140 million in cash, debt of 10% of its firm value and a share price that has risen 60% in a year. Falkirk announces a seasoned equity offering (SEO) of £300 million to build four new warehouses. On the announcement the share price falls by 12%.</p><p>What are the potential reasons for the fall? Explain the negative signal that the issue sends (4 points) and give one other possible reason (2 points). What would have been a better way to raise the £300 million and why (4 points)? Five to six sentences in total are enough. Use Falkirk's facts.</p>",
+   "solution": "<p><b>Model answer (six sentences).</b></p><p><b>The signal.</b> (1) Falkirk's managers know more about the true value of the warehouses and the contracts than outside investors do. (2) Managers who act for the existing shareholders sell new shares when they think the price is too high, because the new investors then overpay, so investors read the SEO as news that the shares are overvalued and cut the price at once. (3) The signal is strong here: the price is up 60% in a year and Falkirk had £140 million in cash and almost no debt, yet it chose equity.</p><p><b>One other reason.</b> (4) £300 million on top of £140 million in cash puts more money in the managers' hands than four warehouses may need, so investors fear that part of it is spent on empire building or on warehouses with a negative NPV (the free cash flow problem).</p><p><b>A better way.</b> (5) Follow the pecking order: first use the £140 million of cash, since internal money is not sold to anyone and reveals nothing about what the managers think the shares are worth. (6) Then borrow the remaining £160 million: with ten-year contracts with supermarket chains and debt of only 10% of firm value the new debt is close to risk-free and a risk-free claim is worth the same whether the managers hold good or bad news, so investors cannot overpay for it and the issue sends no signal; equity comes last (recording 18, 37:50 to 38:40 and 47:55 to 48:38).</p><p><b>Also accepted.</b> As the other reason: the need for outside money shows that the cash flows from the warehouses are weaker than investors thought; the market doubts the four new warehouses; with so little debt the market had expected a loan, so equity gives up the expected tax shields; price pressure, since demand for the shares slopes downwards. <b>Not accepted on its own:</b> «dilution». New shares sold at a fair price do not lower the value of the old shares, so the fall must come from what the issue tells investors. Issue costs are far too small to explain 12% of the value of all the shares.</p>",
+   "criteria": [
+    "The signal (4 points): managers know more than investors (1); they prefer to issue shares when the shares are overvalued, because new investors then overpay to the benefit of the old shareholders (1); investors understand this, read the issue as bad news and cut the price at the announcement (1); a link to Falkirk: the 60% rise, or that it had £140 million in cash and little debt and still chose equity (1).",
+    "A label alone («asymmetric information», «adverse selection», «Myers-Majluf», «negative signal») earns at most 1 of the 4 points.",
+    "One other reason (2 points): 1 for a distinct reason and 1 for its mechanism. Typical: free cash flow (more cash for managers to spend on empire building or negative-NPV projects). Also accepted with a mechanism: internal cash flows are weaker than expected, the market doubts the warehouses, lost expected tax shields, price pressure. A second version of overvaluation does not count. «Dilution» alone earns nothing.",
+    "A better way (4 points): the order cash first, then debt, equity last (1); why cash: no securities are sold, so nothing is revealed (1); why debt: the value of safe debt does not depend on what the managers know, so it cannot be mispriced and issuing it sends no signal (1); a link to Falkirk: £140 million covers almost half or the ten-year contracts and the low debt make new debt close to risk-free (1).",
+    "Naming «the pecking order» or «debt is less information-sensitive» without the reason (the value does not depend on the managers' information) earns nothing for that point.",
+    "Five to six sentences in total. Length is not rewarded."
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Capital Structure",
+   "points": 20,
+   "topic": "Recapitalisation",
+   "chapters": [
+    6,
+    7,
+    15
+   ],
+   "merke": "«Assume perfect capital markets» (opptak 18, 21:07), som H2025 E3 fra en evigvarende kontantstrøm, med en ny forutsetning midt i oppgaven · rekapitalisering 70 %",
+   "body": "<p>Assume perfect capital markets: no taxes, no transaction costs and all trades at fair prices. Lindau Wasserwerke AG, a water utility, produces a free cash flow of EUR 72 million a year forever, the first one year from now. It has 24 million shares and EUR 300 million of risk-free, permanent debt at the risk-free rate of 4%. Each year Lindau pays the interest and pays out the rest as a dividend. Its equity cost of capital is 10%.</p>",
+   "parts": [
+    {
+     "label": "a",
+     "points": 3,
+     "body": "<p>What is Lindau's equity worth, what is the share price and what is the unlevered cost of capital (r<sub>U</sub>)?</p>",
+     "solution": "<p><b>Cash flow to the shareholders.</b> Dividend = FCF − r<sub>D</sub> × D = 72 − 0.04 × 300 = 60 a year.</p><p><b>Equity.</b> E = dividend/r<sub>E</sub> = 60/0.10 = <b>EUR 600 million</b>.</p><p><b>Share price.</b> P = E/N = 600/24 = <b>EUR 25.00</b>.</p><p><b>Unlevered cost of capital.</b> V = E + D = 600 + 300 = 900. r<sub>U</sub> = (E/V) × r<sub>E</sub> + (D/V) × r<sub>D</sub> = (600/900) × 10% + (300/900) × 4% = <b>8.00%</b>.</p><p><b>Check.</b> FCF/V = 72/900 = 8.00%.</p>",
+     "criteria": [
+      "Equity 600: the dividend 60 (free cash flow minus interest) discounted at r_E (1 point). 720 discounts the whole free cash flow at r_E.",
+      "Share price 25.00 (1 point).",
+      "r_U = 8.00%, from the weighted average or from FCF/V (1 point). The weights are E/V and D/V, not D/E."
+     ]
+    },
+    {
+     "label": "b",
+     "points": 4,
+     "body": "<p>Lindau announces that it will borrow EUR 120 million more (also risk-free and permanent at 4%) and use all of it to repurchase shares.</p><p>What is the share price right after the announcement? How many shares are repurchased?</p>",
+     "solution": "<p><b>No value is created.</b> In a perfect market the mix of debt and equity does not change the value of the firm: V stays at 900.</p><p><b>Two equations.</b> Let P be the price at which the shares are bought and n the number repurchased (million).</p><p>n × P = 120 (the new debt pays for the repurchase)</p><p>(24 − n) × P = V − D<sub>new</sub> = 900 − 420 = 480 (the equity that remains)</p><p><b>Sum.</b> 24 × P = 600, so P = <b>EUR 25.00</b>: the price does not move at the announcement.</p><p><b>Shares.</b> n = 120/25.00 = <b>4.8 million shares</b>; 19.2 million remain.</p>",
+     "criteria": [
+      "Price right after the announcement 25.00, unchanged, with the reason: the firm value does not depend on the financing in a perfect market (2 points).",
+      "Shares repurchased 4.8 million, from the two equations or directly as 120/25.00 (2 points).",
+      "A price of 20.00 subtracts the new debt from the equity before the repurchase: the cash raised is still in the firm at that moment."
+     ]
+    },
+    {
+     "label": "c",
+     "points": 3,
+     "body": "<p>What is the equity cost of capital after the repurchase? What dividend per share do the remaining shareholders expect each year?</p>",
+     "solution": "<p><b>Equity cost of capital.</b> r<sub>E</sub> = r<sub>U</sub> + (D/E) × (r<sub>U</sub> − r<sub>D</sub>), with D = 420 and E = 480.</p><p>r<sub>E</sub> = 8% + (420/480) × (8% − 4%) = <b>11.50%</b>.</p><p><b>Dividend per share.</b> (FCF − r<sub>D</sub> × D)/shares = (72 − 0.04 × 420)/19.2 = 55.2/19.2 = <b>EUR 2.8750</b> (before: 60/24 = 2.50).</p><p><b>Check.</b> 2.8750/0.115 = 25.00: the share is still worth the same.</p>",
+     "criteria": [
+      "r_E = 11.50% with D/E = 420/480 (1.5 points). 9.87% uses D/V; 10.80% uses the equity before the repurchase.",
+      "Dividend per share 2.8750: the higher interest and the lower number of shares (1.5 points). 2.30 divides by 24 million shares."
+     ]
+    },
+    {
+     "label": "d",
+     "points": 3,
+     "body": "<p>Compare a shareholder who sells in the repurchase with one who keeps the shares. Is either better off than before the announcement? Explain briefly.</p>",
+     "solution": "<p><b>The seller</b> receives EUR 25.00 in cash per share, exactly what the share was worth before the announcement.</p><p><b>The one who stays</b> expects a higher dividend, 2.8750 instead of 2.50, but the equity is riskier with more debt ahead of it, so the required return rises from 10% to 11.5%. The share is worth 2.8750/0.115 = 25.00, as before.</p><p><b>Conclusion.</b> Neither is better or worse off. In a perfect market the repurchase is a zero-NPV trade at a fair price: it only changes how the same free cash flow is split between lenders and shareholders (MM). A shareholder who dislikes the higher risk can sell some shares and lend the money.</p>",
+     "criteria": [
+      "The seller gets 25.00 per share, the value before the announcement (1 point).",
+      "The one who stays: a higher expected dividend is offset by higher risk and a higher r_E, so the share is still worth 25.00 (1 point).",
+      "Conclusion with the reason: neither is better or worse off, because in a perfect market the financing does not change the firm value and the shares are bought at a fair price (1 point). «MM holds» without the reason earns half."
+     ]
+    },
+    {
+     "label": "e",
+     "points": 4,
+     "body": "<p>Now assume instead that Lindau pays 25% corporate tax. The free cash flow of EUR 72 million is after tax (computed as if Lindau had no debt) and r<sub>U</sub> is as in (a). Ignore the equity cost of capital of 10%.</p><p>What is the share price before any announcement? Lindau then announces, as a surprise, the EUR 120 million of new permanent debt and the repurchase. What is the present value of the tax shield on the new debt, the share price right after the announcement and the number of shares repurchased?</p>",
+     "solution": "<p><b>Unlevered value.</b> V<sup>U</sup> = FCF/r<sub>U</sub> = 72/0.08 = 900.</p><p><b>Levered value before the announcement.</b> V<sup>L</sup> = V<sup>U</sup> + τ<sub>c</sub> × D = 900 + 0.25 × 300 = 975.</p><p><b>Share price before.</b> E = V<sup>L</sup> − D = 975 − 300 = 675; P = 675/24 = <b>EUR 28.1250</b>.</p><p><b>Tax shield on the new debt.</b> PV(TS) = τ<sub>c</sub> × D<sub>new</sub> = 0.25 × 120 = <b>EUR 30 million</b> (permanent debt).</p><p><b>Share price right after the announcement.</b> The market adds the tax shield at once: E = 675 + 30 = 705; P = 705/24 = <b>EUR 29.3750</b>.</p><p><b>Shares repurchased.</b> At the new price: 120/29.3750 = <b>4.0851 million shares</b>.</p><p><b>Check.</b> After the repurchase E = 900 + 0.25 × 420 − 420 = 585 and 585/(24 − 4.0851) = 29.3750.</p><p><b>The trap.</b> Dividing by the price before the announcement, 120/28.1250 = 4.2667 million, is «the biggest mistake that people make» (recording 03, 1:00:59): the price jumps as soon as the debt is announced, so nobody sells at the old price.</p>",
+     "criteria": [
+      "Share price before the announcement 28.1250: V^L = V^U + τ_c D = 975 and E = 675 (1 point).",
+      "PV(TS) on the new debt = τ_c × D_new = 30 (1 point).",
+      "Share price right after the announcement 29.3750: the whole tax shield is in the price before any share is bought (1 point).",
+      "Shares repurchased 4.0851 million, at the new price (1 point). 4.2667 million (the price before the announcement) and 4.8 million (the price without taxes) are the classic error."
+     ]
+    },
+    {
+     "label": "f",
+     "points": 3,
+     "body": "<p>Who captures the value of the new tax shield: the shareholders who sell, those who stay or the lenders? In this model more debt always adds value. Give two reasons why real firms stay far below 100% debt (one sentence each).</p>",
+     "solution": "<p><b>Who captures it.</b> All the shareholders, in equal measure. The price rises by 30/24 = EUR 1.25 per share at the announcement, before anyone sells: the sellers are paid 29.3750 and those who stay hold shares worth 29.3750. The lenders buy risk-free debt at a fair price and gain nothing; the loser is the tax authority.</p><p><b>Reason 1: costs of financial distress.</b> More debt makes default more likely and default is costly: legal fees, lost customers and suppliers, assets sold in a fire sale below their value.</p><p><b>Reason 2: agency costs of debt.</b> When the debt is risky, managers who act for the shareholders may pass up positive-NPV projects whose gain goes to the lenders (debt overhang) or take excessive risk at the lenders' expense; lenders price this in, so the shareholders bear the cost.</p><p><b>In this model</b> the only friction is the tax, so 100% debt would be optimal (recording 03, 1:18:26). <b>Also accepted</b> as a reason: the tax shield is worth nothing in years without taxable profit; lost flexibility to finance future projects.</p>",
+     "criteria": [
+      "All the shareholders share the gain equally, because the price rises at the announcement before the shares are bought back; the lenders get nothing (1 point).",
+      "First reason with its mechanism, for example costs of financial distress (direct costs, lost customers or fire sales) (1 point).",
+      "Second, distinct reason with its mechanism, for example agency costs of debt (the firm forgoes positive-NPV projects, or risk shifting) (1 point).",
+      "A label alone («bankruptcy costs», «agency costs») earns half of that point. Two versions of the same cost count once."
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Valuation",
+   "points": 20,
+   "topic": "WACC and APV",
+   "chapters": [
+    2,
+    3,
+    4,
+    17,
+    18
+   ],
+   "merke": "Som H2024 E5 og H2025 E4, for et prosjekt over tre år med to sammenlignbare firmaer (opptak 09, 44:22) · verdsetting 90 %, WACC og APV 80 %",
+   "body": "<p>Hagland Dagligvare ASA is a Norwegian grocery wholesaler (NOK million):</p><table class=\"data\"><tr><th></th><th>Hagland today</th></tr><tr><td>EBIT a year</td><td class=\"n\">900</td></tr><tr><td>Depreciation a year</td><td class=\"n\">260</td></tr><tr><td>Market value of equity</td><td class=\"n\">7,200</td></tr><tr><td>Debt</td><td class=\"n\">1,800</td></tr><tr><td>Equity beta</td><td class=\"n\">0.60</td></tr></table><p>Hagland is evaluating a project in a business that is new to it: fast chargers for electric lorries, run for three years and then closed. The project does not affect Hagland's other cash flows.</p><ul><li>At t = 0 the chargers cost NOK 270 million. Net working capital is NOK 24 million from t = 0 and NOK 36 million from t = 1.</li><li>In Year 1 the project has an EBIT of NOK 75 million, depreciation of NOK 90 million and capital expenditure of NOK 20 million.</li><li>The free cash flows in Years 2 and 3 are NOK 130 million and NOK 165 million.</li><li>The tax rate is 28%. The project keeps a constant debt-to-equity ratio of 0.60 at a cost of debt of 4.5%.</li></ul><p>Two listed charging companies have the same business risk as the project:</p><table class=\"data\"><tr><th></th><th>Gjesdal Lading</th><th>Karmsund Energi</th></tr><tr><td>Equity beta</td><td class=\"n\">1.26</td><td class=\"n\">1.35</td></tr><tr><td>Debt-to-equity ratio</td><td class=\"n\">0.40</td><td class=\"n\">0.50</td></tr><tr><td>Debt</td><td class=\"n\">debt beta 0</td><td class=\"n\">cost of debt 4.8%</td></tr></table><p>The risk-free rate is 3% and the expected return on the market is 9%.</p>",
+   "parts": [
+    {
+     "label": "a",
+     "points": 3,
+     "body": "<p>What is the project's free cash flow in Year 1 and the total outlay at t = 0?</p>",
+     "solution": "<p><b>Formula sheet.</b> FCF = EBIT × (1 − τ<sub>c</sub>) + Depreciation − CapEx − ΔNWC.</p><p><b>Change in net working capital.</b> ΔNWC = 36 − 24 = 12.</p><p><b>Year 1.</b> FCF<sub>1</sub> = 75 × 0.72 + 90 − 20 − 12 = 54 + 90 − 20 − 12 = <b>NOK 112 million</b>.</p><p><b>Outlay at t = 0.</b> Chargers + net working capital = 270 + 24 = <b>NOK 294 million</b>.</p><p><b>Not used.</b> Hagland's own EBIT and depreciation: only the project's incremental cash flows count.</p>",
+     "criteria": [
+      "FCF_1 = 112: tax on EBIT, depreciation of 90 added back, capital expenditure and the change in net working capital of 12 subtracted (1.5 points).",
+      "88 subtracts the level of net working capital instead of the change («forgetting the delta»); 22 does not add back the depreciation.",
+      "Outlay 294, including the net working capital at t = 0 (1.5 points).",
+      "Hagland's own figures are not used: only the project's cash flows count."
+     ]
+    },
+    {
+     "label": "b",
+     "points": 3,
+     "body": "<p>Find the unlevered cost of capital of each comparable firm. Use the average as the project's r<sub>U</sub>.</p>",
+     "solution": "<p><b>From D/E to D/V.</b> D/V = (D/E)/(1 + D/E). Gjesdal: 0.40/1.40 = 0.2857. Karmsund: 0.50/1.50 = 0.3333.</p><p><b>Formula sheet.</b> β<sub>U</sub> = (E/V) × β<sub>E</sub> + (D/V) × β<sub>D</sub> and r = r<sub>f</sub> + β × (E[R<sub>Mkt</sub>] − r<sub>f</sub>), with a market risk premium of 9% − 3% = 6%.</p><p><b>Gjesdal.</b> β<sub>U</sub> = 0.7143 × 1.26 + 0.2857 × 0 = 0.9000; r<sub>U</sub> = 3% + 0.9000 × 6% = <b>8.40%</b>.</p><p><b>Karmsund, debt beta.</b> β<sub>D</sub> = (4.8% − 3%)/6% = 0.30.</p><p><b>Karmsund.</b> β<sub>U</sub> = 0.6667 × 1.35 + 0.3333 × 0.30 = 1.0000; r<sub>U</sub> = 3% + 1.0000 × 6% = <b>9.00%</b>.</p><p><b>The project.</b> r<sub>U</sub> = (8.40% + 9.00%)/2 = <b>8.70%</b>.</p><p><b>Not used.</b> Hagland's equity beta of 0.60 belongs to the grocery business, which has a different risk.</p>",
+     "criteria": [
+      "Gjesdal: r_U = 8.40%, with D/V = 0.2857 as the weight (1 point). 7.536% uses D/E as if it were D/V.",
+      "Karmsund: debt beta 0.30 from the CAPM and r_U = 9.00% (1 point). A debt beta of 0 gives 8.40%. The same answer through returns (r_E from the CAPM, then the weighted average with r_D) is accepted.",
+      "The project: the average, 8.70% (1 point). Hagland's own beta is not used."
+     ]
+    },
+    {
+     "label": "c",
+     "points": 3,
+     "body": "<p>Find the project's equity cost of capital and its after-tax WACC (r<sub>wacc</sub>).</p>",
+     "solution": "<p><b>Equity cost of capital.</b> r<sub>E</sub> = r<sub>U</sub> + (D/E) × (r<sub>U</sub> − r<sub>D</sub>) = 8.70% + 0.60 × (8.70% − 4.5%) = <b>11.22%</b>.</p><p><b>From D/E to D/V.</b> D/V = 0.60/1.60 = 0.375 and E/V = 0.625.</p><p><b>After-tax WACC.</b> r<sub>wacc</sub> = (E/V) × r<sub>E</sub> + (D/V) × r<sub>D</sub> × (1 − τ<sub>c</sub>) = 0.625 × 11.22% + 0.375 × 4.5% × 0.72 = 7.0125% + 1.2150% = <b>8.2275%</b>.</p><p><b>Check.</b> r<sub>U</sub> − (D/V) × τ<sub>c</sub> × r<sub>D</sub> = 8.70% − 0.375 × 0.28 × 4.5% = 8.2275%.</p>",
+     "criteria": [
+      "r_E = 11.22%, with D/E = 0.60 in the formula (1.5 points). 10.275% uses D/V.",
+      "r_wacc = 8.2275%, with the weights E/V = 0.625 and D/V = 0.375 and the factor (1 − τ_c) on the debt (1.5 points).",
+      "6.432% uses 0.40 and 0.60 as weights (D/E used as D/V); 7.485% multiplies by τ_c instead of (1 − τ_c). The lecture warns about both (recording 09, 51:10)."
+     ]
+    },
+    {
+     "label": "d",
+     "points": 2,
+     "body": "<p>What is the NPV of the project with the WACC method?</p>",
+     "solution": "<p><b>Value of the free cash flows.</b> V<sup>L</sup><sub>0</sub> = Σ FCF<sub>t</sub>/(1 + r<sub>wacc</sub>)<sup>t</sup>.</p><p>V<sup>L</sup><sub>0</sub> = 112/1.082275 + 130/1.082275<sup>2</sup> + 165/1.082275<sup>3</sup> = 103.4857 + 110.9860 + 130.1581 = 344.6297.</p><p><b>NPV.</b> V<sup>L</sup><sub>0</sub> − outlay = 344.6297 − 294 = <b>NOK 50.6297 million</b>. Positive: accept.</p>",
+     "criteria": [
+      "The three free cash flows discounted at r_wacc: 344.6297 (1 point).",
+      "NPV = 50.6297 after subtracting the outlay of 294 (1 point). Stopping at 344.63 answers a different question: the task asks for the NPV of the project (recording 18, 6:41).",
+      "Discounting at r_U gives 47.53: that leaves out the tax shield."
+     ]
+    },
+    {
+     "label": "e",
+     "points": 3,
+     "body": "<p>How much debt does the project support at t = 0, t = 1 and t = 2?</p>",
+     "solution": "<p><b>Rule.</b> D<sub>t</sub> = (D/V) × V<sup>L</sup><sub>t</sub>, where V<sup>L</sup><sub>t</sub> is the value of the remaining free cash flows at r<sub>wacc</sub>.</p><p><b>Values.</b> V<sup>L</sup><sub>2</sub> = 165/1.082275 = 152.4566; V<sup>L</sup><sub>1</sub> = (130 + 152.4566)/1.082275 = 260.9842; V<sup>L</sup><sub>0</sub> = 344.6297.</p><p><b>Debt.</b> D<sub>0</sub> = 0.375 × 344.6297 = <b>129.2362</b>; D<sub>1</sub> = 0.375 × 260.9842 = <b>97.8691</b>; D<sub>2</sub> = 0.375 × 152.4566 = <b>57.1712</b> (NOK million).</p><p>The debt is repaid as the project runs down, so that it stays at 37.5% of the value.</p>",
+     "criteria": [
+      "D_0 = 129.2362, D_1 = 97.8691, D_2 = 57.1712 (1 point each): 37.5% of the value of the remaining free cash flows.",
+      "The base is the value V^L, not the NPV and not the outlay; the ratio is D/V = 0.375, not D/E = 0.60 (206.78 at t = 0)."
+     ]
+    },
+    {
+     "label": "f",
+     "points": 3,
+     "body": "<p>Use this debt to value the project with the APV method: find the unlevered value of the free cash flows and the present value of the interest tax shields.</p>",
+     "solution": "<p><b>Unlevered value.</b> V<sup>U</sup> = Σ FCF<sub>t</sub>/(1 + r<sub>U</sub>)<sup>t</sup> = 112/1.087 + 130/1.087<sup>2</sup> + 165/1.087<sup>3</sup> = <b>341.5272</b>.</p><p><b>Tax shields.</b> TS<sub>t</sub> = τ<sub>c</sub> × r<sub>D</sub> × D<sub>t−1</sub>: 0.28 × 0.045 × 129.2362 = 1.6284; 0.28 × 0.045 × 97.8691 = 1.2332; 0.28 × 0.045 × 57.1712 = 0.7204.</p><p><b>Present value.</b> With a constant debt-to-value ratio the shields are as risky as the project and are discounted at r<sub>U</sub>: PV(TS) = 1.6284/1.087 + 1.2332/1.087<sup>2</sup> + 0.7204/1.087<sup>3</sup> = <b>3.1026</b>.</p><p><b>APV.</b> V<sup>L</sup> = V<sup>U</sup> + PV(TS) = 341.5272 + 3.1026 = 344.6297, the same as in (d). NPV = 344.6297 − 294 = 50.6297.</p>",
+     "criteria": [
+      "V^U = 341.5272: the free cash flows discounted at r_U (1.5 points).",
+      "PV(TS) = 3.1026: the three shields 1.6284, 1.2332 and 0.7204, discounted at r_U (1.5 points). Discounting at r_D gives 3.3187; τ_c × D_0 = 36.19 is for permanent debt.",
+      "The sum 344.6297 equals the WACC value and the NPV is the same. A small rounding difference is fine."
+     ]
+    },
+    {
+     "label": "g",
+     "points": 3,
+     "body": "<p>Is r<sub>wacc</sub> higher or lower than r<sub>U</sub> and what does the difference capture? Why do the two methods give the same value here? Explain briefly.</p>",
+     "solution": "<p><b>Lower.</b> r<sub>wacc</sub> = 8.2275% against r<sub>U</sub> = 8.70%. The difference is (D/V) × τ<sub>c</sub> × r<sub>D</sub> = 0.375 × 0.28 × 4.5% = 0.4725 percentage points: interest is deducted before tax, so debt is cheaper after tax. The only difference between the two rates is the factor (1 − τ<sub>c</sub>) on the cost of debt (recording 08, 1:24:02).</p><p><b>Same value.</b> Both methods value the same free cash flows and the same tax shields. The WACC method puts the shield into a lower discount rate; the APV method discounts at r<sub>U</sub> and adds the shields as a separate present value.</p><p><b>The condition.</b> They agree because the debt is kept at a constant share of the project's value: the shields then rise and fall with the value, are as risky as the project and are discounted at r<sub>U</sub>. With that policy one constant r<sub>wacc</sub> works for every year.</p>",
+     "criteria": [
+      "r_wacc is lower than r_U, because interest is tax deductible: the difference is τ_c × r_D × D/V, or «the only difference is 1 − τ_c» (1 point).",
+      "The two methods count the same tax shield once each: in the rate (WACC) or as a separate PV(TS) (APV) (1 point).",
+      "The condition: a constant debt-to-value ratio, so the shields have the risk of the project and are discounted at r_U (1 point).",
+      "«WACC includes taxes» without saying what the tax effect is earns half of the first point."
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Real Options",
+   "points": 20,
+   "topic": "Real options, risk-neutral valuation",
+   "chapters": [
+    22,
+    25
+   ],
+   "merke": "Som H2024 E6, uten oppgitte sannsynligheter (opptak 14, 1:07:34) og med et ledd på formelarkets nye linje · realopsjon 85 %",
+   "body": "<p>Holmsund Biogas AB can build a biogas plant for SEK 640 million. The plant produces a cash flow every year forever, the first one year after it is built (built at t = 0: from t = 1; built at t = 1: from t = 2).</p><p>At t = 1 the government decides for good whether fuel suppliers must blend in biogas. With the rule (high state) a plant earns SEK 48 million a year from t = 1 on, without it (low state) SEK 26 million a year. Once the decision is known, the cash flows are certain. The risk-free rate is 5% a year.</p><p>The probabilities of the two states are unknown, but shares in Fennmark Energi AB, a listed biogas producer, trade at SEK 42.00 today. At t = 1 a share will be worth SEK 56.00 in the high state and SEK 36.00 in the low state. Fennmark pays no dividend before t = 1.</p><p>Holmsund can build today or wait and decide at t = 1, at the same cost.</p>",
+   "parts": [
+    {
+     "label": "a",
+     "points": 3,
+     "body": "<p>What is the risk-neutral probability of the high state?</p>",
+     "solution": "<p><b>Formula sheet.</b> ρ = [(1 + r<sub>f</sub>) × S<sub>0</sub> − S<sub>d</sub>]/(S<sub>u</sub> − S<sub>d</sub>), with all three prices taken from the same traded asset: the Fennmark share.</p><p>ρ = (1.05 × 42.00 − 36.00)/(56.00 − 36.00) = (44.10 − 36.00)/20.00 = <b>0.4050</b>.</p><p><b>Check.</b> (0.405 × 56 + 0.595 × 36)/1.05 = 42.00, today's price.</p><p><b>The traps.</b> Today's price must be moved one year forward (44.10, not 42.00). The plant is not traded, so its values and its cost cannot stand in for S<sub>0</sub>, S<sub>u</sub> and S<sub>d</sub>.</p>",
+     "criteria": [
+      "ρ = 0.4050 from the three Fennmark prices (3 points; 1.5 for the formula with the right three prices and a slip in the arithmetic).",
+      "0.30 leaves out (1 + r_f) on today's price. 0.595 is the probability of the low state.",
+      "0.2727 uses the plant's cost and values: the three numbers in the formula must belong to the same traded asset."
+     ]
+    },
+    {
+     "label": "b",
+     "points": 3,
+     "body": "<p>What is the NPV of building the plant today?</p>",
+     "solution": "<p><b>Value at t = 1 of a plant built today.</b> The cash flow at t = 1 plus the perpetuity of the later ones: V<sub>1</sub> = C + C/r<sub>f</sub>.</p><p>High: 48 + 48/0.05 = 1,008. Low: 26 + 26/0.05 = 546.</p><p><b>NPV today.</b> NPV<sub>0</sub> = −I + [ρ × V<sub>1,high</sub> + (1 − ρ) × V<sub>1,low</sub>]/(1 + r<sub>f</sub>).</p><p>NPV<sub>0</sub> = −640 + (0.405 × 1,008 + 0.595 × 546)/1.05 = −640 + 733.11/1.05 = −640 + 698.20 = <b>SEK 58.20 million</b>.</p>",
+     "criteria": [
+      "Values at t = 1 including the cash flow at t = 1: 1,008 and 546 (1.5 points).",
+      "NPV today 58.20: the risk-neutral probabilities, one year of discounting at r_f and the cost subtracted (1.5 points).",
+      "24.95 leaves out the cash flow at t = 1. 100.00 uses 50/50: the true probabilities are unknown and are not needed."
+     ]
+    },
+    {
+     "label": "c",
+     "points": 4,
+     "body": "<p>Suppose Holmsund waits. What is the NPV at t = 1 of building then, in each state? What is the right to build at t = 1 (the option to wait) worth today? Build today or wait? Briefly comment.</p>",
+     "solution": "<p><b>NPV at t = 1.</b> Built at t = 1, the first cash flow comes at t = 2: NPV<sub>1</sub> = −I + C/r<sub>f</sub>.</p><p>High: −640 + 48/0.05 = <b>320</b>. Low: −640 + 26/0.05 = <b>−120</b>.</p><p><b>The option.</b> Holmsund is not forced to build, so the low state counts as 0, not as −120.</p><p>Value today = [ρ × max(NPV<sub>1,high</sub>, 0) + (1 − ρ) × max(NPV<sub>1,low</sub>, 0)]/(1 + r<sub>f</sub>) = (0.405 × 320 + 0.595 × 0)/1.05 = 129.60/1.05 = <b>SEK 123.4286 million</b>.</p><p><b>Decision.</b> Wait: 123.43 is more than 58.20. By waiting Holmsund gives up the cash flow at t = 1 and gains the right to stay out if the rule is not adopted, where the plant would lose 120. Here the protection is worth more than the lost year.</p>",
+     "criteria": [
+      "NPV at t = 1: 320 in the high state and −120 in the low state (1 point each). The cash flow starts one year after the plant is built.",
+      "The option to wait is worth 123.4286 today: the low state is replaced by 0 and the high state is weighted by ρ and discounted one year (1 point). 55.43 keeps the negative NPV in the low state.",
+      "Decision (1 point): wait, with the comparison to the NPV of building today and one reason (waiting avoids the loss in the low state; the cost is the cash flow of the first year)."
+     ]
+    },
+    {
+     "label": "d",
+     "points": 3,
+     "body": "<p>Which portfolio of Fennmark shares and risk-free borrowing or lending gives the same payoff at t = 1 as the option to wait? State the number of shares and the amount borrowed or lent today and compare the cost with (c).</p>",
+     "solution": "<p><b>Payoffs to match.</b> C<sub>u</sub> = 320 in the high state and C<sub>d</sub> = 0 in the low state (SEK million).</p><p><b>Formula sheet.</b> Δ = (C<sub>u</sub> − C<sub>d</sub>)/(S<sub>u</sub> − S<sub>d</sub>) = (320 − 0)/(56.00 − 36.00) = <b>16 million shares</b> (bought).</p><p><b>Risk-free position.</b> B = (C<sub>d</sub> − S<sub>d</sub> × Δ)/(1 + r<sub>f</sub>) = (0 − 36.00 × 16)/1.05 = −576/1.05 = <b>−548.5714</b>: borrow SEK 548.57 million.</p><p><b>Cost.</b> Δ × S<sub>0</sub> + B = 16 × 42.00 − 548.5714 = 672 − 548.5714 = 123.4286, the same as in (c).</p><p><b>Check.</b> High: 16 × 56 − 576 = 320. Low: 16 × 36 − 576 = 0.</p>",
+     "criteria": [
+      "Δ = 16 million Fennmark shares bought, from the option's payoffs 320 and 0 over the difference in the share price (1.5 points).",
+      "Borrowing of 548.57 today, so that the loan repays 576 at t = 1 (1.5 points, of which 0.5 for seeing that the portfolio costs 123.43, the value of the option in (c)).",
+      "Δ = 0.6926 divides by the plant's values instead of the share prices: the hedge is built with the traded share."
+     ]
+    },
+    {
+     "label": "e",
+     "points": 4,
+     "body": "<p>Let I be the cost of the plant (the same today and at t = 1), all else unchanged. For which I is Holmsund indifferent between building today and waiting?</p>",
+     "solution": "<p><b>Building today.</b> NPV<sub>0</sub> = −I + 698.20 (the present value from (b)).</p><p><b>Waiting.</b> Suppose Holmsund still builds only in the high state: value = ρ × (48/0.05 − I)/(1 + r<sub>f</sub>) = 0.405 × (960 − I)/1.05.</p><p><b>Indifference.</b> −I + 698.20 = 0.385714 × (960 − I).</p><p>698.20 − 370.2857 = (1 − 0.385714) × I, so I = 327.9143/0.614286 = <b>SEK 533.81 million</b>.</p><p><b>Check of the assumption.</b> 533.81 is above 520, the value at t = 1 of the plant in the low state, so Holmsund would indeed stay out in the low state. At this cost both choices are worth 164.39. Below it Holmsund builds today; above it Holmsund waits.</p>",
+     "criteria": [
+      "The indifference equation: the NPV of building today equals the value of waiting, with the low state at 0 (2 points).",
+      "I = 533.81 (2 points).",
+      "The check that the low state is still rejected at this cost (I above 520) is good practice and carries no points of its own.",
+      "698.20 sets the NPV of building today to zero: that is a break-even cost, not indifference between the two choices."
+     ]
+    },
+    {
+     "label": "f",
+     "points": 3,
+     "body": "<p>Suppose Holmsund could build at any time up to t = 1 (an American instead of a European option), with the government's decision still at t = 1. Is the right to build worth more, less or the same? Explain briefly.</p>",
+     "solution": "<p><b>At least as much, never less.</b> An American option gives everything the European one gives (Holmsund can still wait until t = 1) plus the choice to exercise earlier. An extra choice cannot have a negative value, so the price goes up or stays the same.</p><p><b>When early exercise is worth something.</b> A plant that is built starts to pay cash flows, which the holder of the option does not get, like the dividend on a share. Building early wins when the cash flow lost by waiting is large compared with the loss that waiting avoids in the low state.</p><p><b>Here</b> the extra right adds nothing: building at once is worth 58.20 against 123.43 for waiting, because nothing is learned before t = 1 and the loss in the low state is large. Holmsund would never build early, so the American right is worth exactly the same as the European one.</p><p><b>Kurbatov's version of the question:</b> «what if the option was American? Do you expect the price would go up and down?» (recording 18, 58:09). Only the direction is asked for.</p>",
+     "criteria": [
+      "Direction: never less. In general more or the same (1 point).",
+      "Reason: the American option contains the European one plus the right to exercise early (1 point).",
+      "A link to the case: early building is attractive only if the cash flow lost by waiting outweighs the protection against the low state; here it does not, so the two rights are worth the same (1 point).",
+      "No calculation is required."
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "M&A",
+   "points": 20,
+   "topic": "Mergers and acquisitions",
+   "chapters": [
+    26
+   ],
+   "merke": "Som H2025 E6 og eksemplet i forelesning 16, med seks måneder og varianten Kurbatov viste i 2026 (1:14:18) · M&A med regning 65 %",
+   "body": "<p>Kronberg Labor AG, the largest chain of medical laboratories in Switzerland, has announced a share offer for Brunnen Diagnostik AG, the second largest: if the deal is completed, Brunnen's shareholders receive 2 Kronberg shares for every 5 Brunnen shares. The news came as a surprise. The competition authority will approve or block the deal in exactly six months (T = 0.5 years). If the deal is blocked, both share prices return to their levels before the announcement.</p><table class=\"data\"><tr><th></th><th>Kronberg</th><th>Brunnen</th></tr><tr><td>Share price before the announcement (CHF)</td><td class=\"n\">150.00</td><td class=\"n\">48.00</td></tr><tr><td>Share price today (CHF)</td><td class=\"n\">153.00</td><td class=\"n\">58.00</td></tr><tr><td>Shares outstanding (million)</td><td class=\"n\">100</td><td class=\"n\">36</td></tr></table><p>The risk-free rate is 4% a year (annual compounding). Neither firm pays a dividend before T and short selling is allowed.</p>",
+   "parts": [
+    {
+     "label": "a",
+     "points": 3,
+     "body": "<p>What is the offer worth per Brunnen share at today's prices? How many CHF higher is that than Brunnen's share price today?</p>",
+     "solution": "<p><b>Exchange ratio.</b> 2/5 = 0.4 Kronberg share per Brunnen share.</p><p><b>Offer value.</b> 0.4 × 153.00 = <b>CHF 61.20</b>.</p><p><b>Gap.</b> 61.20 − 58.00 = <b>CHF 3.20</b>. Brunnen trades below the offer because the deal may be blocked and the payment comes in six months.</p>",
+     "criteria": [
+      "Offer value 61.20 at Kronberg's price today (1.5 points). 60.00 uses Kronberg's price before the announcement.",
+      "Gap to Brunnen's price today 3.20 (1.5 points)."
+     ]
+    },
+    {
+     "label": "b",
+     "points": 6,
+     "body": "<p>You buy 5 Brunnen shares with your own money, short-sell the Kronberg shares they would be exchanged for and deposit the short-sale proceeds at the risk-free rate. What is the position worth in six months if the deal is completed and if it is blocked? What probability of completion do today's prices imply?</p>",
+     "solution": "<p><b>Today.</b> Buy 5 Brunnen shares: 5 × 58.00 = 290 of your own money. Short-sell 2 Kronberg shares: 2 × 153.00 = 306, deposited.</p><p><b>Six months of interest.</b> (1 + r<sub>f</sub>)<sup>T</sup> = 1.04<sup>0.5</sup> = 1.019804. The deposit grows to 306 × 1.019804 = 312.0600.</p><p><b>Completed.</b> The 5 Brunnen shares become 2 Kronberg shares, which close the short position. Left: the deposit, <b>CHF 312.0600</b>.</p><p><b>Blocked.</b> Prices go back: sell 5 Brunnen shares at 48.00 and buy back 2 Kronberg shares at 150.00. Value = 312.0600 + 240 − 300 = <b>CHF 252.0600</b>.</p><p><b>Certainty equivalent.</b> The 290 paid today must be compared at T: 290 × 1.019804 = 295.7431, not 290.</p><p><b>Probability.</b> p × V<sub>completed</sub> + (1 − p) × V<sub>blocked</sub> = outlay × (1 + r<sub>f</sub>)<sup>T</sup>: p × 312.0600 + (1 − p) × 252.0600 = 295.7431.</p><p>p = (295.7431 − 252.0600)/(312.0600 − 252.0600) = 43.6831/60 = <b>0.7281</b>, about 72.8%.</p>",
+     "criteria": [
+      "Value if completed 312.0600 (2 points): 5 Brunnen shares bought for 290, 2 Kronberg shares sold short for 306; the shares cancel and the deposit with six months of interest is left.",
+      "Value if blocked 252.0600 (2 points): the same deposit, with both prices back at the old levels.",
+      "The outlay moved to T (290 × 1.04^0.5 = 295.7431) and p = 72.81% (2 points). Plugging in 290 gives 63.23%: «very important to not just plug» the outlay (Kurbatov's H2025 key).",
+      "A full year of interest gives 72.27% and no interest 73.33%. Simple interest for half a year (1.02) is accepted. Other correct long-short positions that give the same probability earn full points."
+     ]
+    },
+    {
+     "label": "c",
+     "points": 3,
+     "body": "<p>Now pay for the 5 Brunnen shares with the short-sale proceeds and deposit only the rest. How much do you deposit? What is the position worth in six months in each case? Check that the probability is the same.</p>",
+     "solution": "<p><b>Today.</b> Short sale 306 − purchase 290 = <b>CHF 16</b> deposited. You pay nothing out of your own pocket.</p><p><b>Completed.</b> The shares cancel; left: 16 × 1.019804 = <b>CHF 16.3169</b>.</p><p><b>Blocked.</b> 16.3169 + 240 − 300 = <b>CHF −43.6831</b>.</p><p><b>Probability.</b> The position costs nothing today, so its certainty equivalent is 0: p × 16.3169 + (1 − p) × (−43.6831) = 0.</p><p>p = 43.6831/(16.3169 + 43.6831) = 43.6831/60 = 0.7281, the same as in (b). This is the variant from the lecture (recording 16, 1:14:18).</p>",
+     "criteria": [
+      "Deposit today 16, with no money of your own (1 point).",
+      "Value if completed 16.3169 (1 point) and if blocked −43.6831 (1 point).",
+      "The check gives 72.81% again, because a position that costs nothing today has a certainty equivalent of zero. It confirms the numbers and carries no points of its own."
+     ]
+    },
+    {
+     "label": "d",
+     "points": 5,
+     "body": "<p>By how much has the market value of each firm changed since before the announcement? Does the market expect the deal to create value and who gets most of it? Give one reason for the deal, other than synergies, that fits these price reactions (2–3 sentences).</p>",
+     "solution": "<p><b>Kronberg.</b> (153.00 − 150.00) × 100 million = <b>+300</b> (CHF million).</p><p><b>Brunnen.</b> (58.00 − 48.00) × 36 million = <b>+360</b> (CHF million).</p><p><b>Value creation.</b> Both values rose, 660 in total, so the market expects the deal to create value. Brunnen's shareholders get more than half of it (360 of 660), although Brunnen was worth only 1,728 against Kronberg's 15,000: the offer is 27.5% above the old price of 48.00, because the target's shareholders must be paid to accept.</p><p><b>A reason other than synergies.</b> Market power: the largest laboratory chain buys the second largest, so hospitals and insurers have fewer suppliers to choose between and the merged firm can charge more. That raises the profit of both firms' owners without any saving in costs, which fits a higher price for both shares. It also explains why the competition authority may block the deal.</p><p><b>Also accepted</b> (as in Kurbatov's H2024 key): better management of Brunnen (the market for corporate control replaces an inefficient management), access to larger markets, supply chain reasons. <b>Does not fit:</b> empire building, since Kronberg's own price rose. Tax losses are not a motive: they are erased on a change of owner (recording 17, 1:14:01).</p>",
+     "criteria": [
+      "Change in market value: Kronberg +300 and Brunnen +360 (1 point each).",
+      "The market expects value creation (both values rose) and Brunnen's shareholders get most of it (360 of 660, through the premium) (1 point).",
+      "One reason other than synergies with its mechanism, for example market power or better management of the target (1 point). «Value creation» or a label alone earns half.",
+      "Why the reason fits the price reactions: both prices rise, the target's more (1 point). A reason that needs a fall in Kronberg's price, such as empire building, does not earn this point."
+     ]
+    },
+    {
+     "label": "e",
+     "points": 3,
+     "body": "<p>The authority now says its review will take one year longer: the outcome comes in 18 months. How would you change the calculation in (b)? Would you expect Brunnen's share price to be higher or lower after this news? Explain briefly.</p>",
+     "solution": "<p><b>The calculation.</b> Set T = 1.5: both the deposit and the outlay are moved forward with 1.04<sup>1.5</sup> = 1.0606 instead of 1.04<sup>0.5</sup>. Everything else in (b) is unchanged.</p><p><b>Brunnen's price.</b> Lower. A longer review gives more time for the deal to fail and is itself a sign of doubt, so the probability of completion falls and the price moves towards the stand-alone 48.00.</p><p><b>What the wait alone does.</b> With unchanged prices and T = 1.5 the implied probability is 71.72% instead of 72.81%: the same prices now say the deal is less likely. Time value alone does not widen the gap in a share offer, because the short-sale proceeds earn interest for the extra year too.</p>",
+     "criteria": [
+      "T = 1.5 in the interest factor for both the deposit and the certainty equivalent of the outlay (1 point).",
+      "Lower price, because more time and more doubt mean a lower probability of completion, which pulls the price towards the level before the announcement (1 point).",
+      "What the wait does in the calculation: with unchanged prices the implied probability is lower, or the interest on the short-sale proceeds offsets the longer wait so time value alone does not move the price (1 point).",
+      "No number is required."
+     ]
+    }
+   ]
+  }
+ ]
+}

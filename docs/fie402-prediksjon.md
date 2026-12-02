@@ -4,6 +4,9 @@ Skrevet 14.11.2026 som grunnlag for prøveeksamenene prove4–prove12 i appen. E
 
 **Oppdatert 22.11.2026** med eksamenssignalene fra alle 17 opptak (signalfilen, se kildene). Endrede tall og nye punkter er merket (22.11.2026). Der signalfilen og oppsummeringen fra 14.11. er uenige, gjelder signalfilen.
 
+
+**Oppdatert 2.12.2026.** Formelarket ble endret i november 2026: linjen Δ = (C<sub>u</sub> − C<sub>d</sub>)/(S<sub>u</sub> − S<sub>d</sub>) er ny (arket fra august har den ikke). Det er den eneste endringen og taler for minst ett ledd med replikerende portefølje (C1 opp fra 35 til rundt 45 %). Den endelige rangeringen står i `docs/fie402-prediksjon-spek.md` under «Pred6 og pred7».
+
 ## 0. Kilder, metode og hovedfunn
 
 **Kilder.** Forkortelsene i parentes brukes i resten av dokumentet.

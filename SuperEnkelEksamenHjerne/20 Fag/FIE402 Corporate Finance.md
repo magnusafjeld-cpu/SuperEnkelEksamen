@@ -81,6 +81,15 @@ ferdig gir prediksjon 3, prediksjon 2 ferdig gir prediksjon 4 og så videre. Opp
 [[Eksamenssett-modulen]]. Begge ble løst blindt: ingen regnefeil, men reserveverdiene lekket svar
 og ble fjernet, og toleransene ble strammet så kjente feller avvises.
 
+**Den endelige prediksjonen (2. desember 2026).** Magnus ba om de to mest pålitelige prediksjonene uten
+overlapp. Prediksjon 6 er toppvalget: eierens tre tiltak, kursfallet på 12 % ved emisjon, rekapitalisering
+i perfekt marked og så skatt, et prosjekt med WACC og APV, bygge nå eller vente uten oppgitte
+sannsynligheter og dealsannsynlighet over seks måneder. Prediksjon 7 tar det som ikke fikk plass:
+lederkontrakten, fire måter å bruke fri kontantstrøm, brannsalg og gjeldsoverheng, CDS, utgang mot gebyr
+og fusjon av belånte firmaer med aksjebytte. Disse to er ikke nye runder: temaene er valgt bare etter
+sannsynlighet. Nytt funn: formelarket fikk linjen for Δ i november 2026, så pred6 E5 ber om den
+replikerende porteføljen. Oppskriften står under «Pred6 og pred7» i speken.
+
 Prediksjon 1 ble tatt 28. november: 85 av 100 med følgefeil (72 uten). Feilene var ρ fra et
 omsatt verdipapir (verdiene ved t = 1 uten betalingen da) og FCF med avskrivningen strøket mot
 investeringen før skatt. Samme dag kom `pred3` med nye runder på begge (E4 og E5), pluss
