@@ -1032,6 +1032,8 @@ window.EDU = window.EDU || {};
       /* Mens innføringen er åpen, skal A–D ikke svare på spørsmålet bak den. */
       if (modal) { if (e.key === "Escape") { e.preventDefault(); lukkIntro(); } return; }
       if (!/^#\/trening/.test(location.hash || "")) return;
+      /* Tastene gjelder spørsmålsbanken bare når den fanen vises. */
+      if ((MK() || (S.views.forstaelse && S.views.forstaelse.finnes())) && mkValg().fane !== "bank") return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const mål = e.target;
       if (mål && (mål.tagName === "INPUT" || mål.tagName === "TEXTAREA" || mål.isContentEditable)) return;
@@ -1081,10 +1083,11 @@ window.EDU = window.EDU || {};
   }
 
   function faner(aktiv) {
-    if (!MK()) return null;
+    const fs = S.views.forstaelse && S.views.forstaelse.finnes();
+    if (!MK() && !fs) return null;
     const seg = el(".seg", { style: { marginBottom: "16px", flexWrap: "wrap" } });
     const n = mkTyper().length;
-    [["mk", `Må kunne (${n} typer)`], ["bank", "Spørsmålsbank"]].forEach(([f, l]) =>
+    [MK() ? ["mk", `Må kunne (${n} typer)`] : null, fs ? ["fs", "Forståelse"] : null, ["bank", "Spørsmålsbank"]].filter(Boolean).forEach(([f, l]) =>
       seg.appendChild(el("button" + (aktiv === f ? ".on" : ""), { onclick: () => { if (aktiv !== f) settMk({ fane: f }); } }, l)));
     return el("div", seg);
   }
@@ -1183,7 +1186,9 @@ window.EDU = window.EDU || {};
   }
 
   function render() {
-    if (MK() && S.views.sett && mkValg().fane === "mk") return renderMk();
+    const fane = mkValg().fane;
+    if (S.views.forstaelse) { if (fane === "fs" && S.views.forstaelse.finnes()) return S.views.forstaelse.render(faner("fs")); S.views.forstaelse.forlat(); }
+    if (MK() && S.views.sett && fane === "mk") return renderMk();
     if (!T()) {
       sikreData();
       if (lastefeil) return sh().empty("⚠️", "Fant ikke spørsmålene", String(lastefeil.message || lastefeil));

@@ -1,0 +1,1154 @@
+{
+ "nye_misforstaelser": {
+  "b-netto-gjeld": {
+   "navn": "Net leverage ignored",
+   "fiks": "Cash is negative debt. Borrowing and holding the cash leaves net leverage unchanged, so it neither changes risk nor sends the signal of a leverage increase."
+  },
+  "b-bare-mislighold": {
+   "navn": "Distress costs thought to arise only at default",
+   "fiks": "Expected distress costs are positive whenever default is possible. Indirect costs such as lost customers and suppliers start as soon as distress is feared, long before any default."
+  },
+  "b-dodvekt": {
+   "navn": "Transfer and deadweight loss mixed up",
+   "fiks": "The cost to the firm is value nobody receives: a fire-sale discount, a skipped project's NPV, value destroyed by a gamble. What one claimant loses and another gains is a transfer and nets to zero."
+  },
+  "b-ex-ante": {
+   "navn": "Ex post loser taken as the one who pays",
+   "fiks": "Creditors foresee distress and agency costs and pay less for the debt. Ex post the losses land on them; ex ante the shareholders bear the expected cost through the price of the debt."
+  },
+  "b-mm-friksjon": {
+   "navn": "MM irrelevance applied despite frictions",
+   "fiks": "MM needs perfect markets. With distress costs or asymmetric information, financing choices change value or reveal information, so \"fairly priced, so nothing happens\" no longer holds."
+  },
+  "b-bare-skatt": {
+   "navn": "Only the tax shield considered",
+   "fiks": "The tax shield is one side. Distress costs, agency costs, the discipline of debt and information effects also decide how much to borrow and in which order."
+  },
+  "b-marginal": {
+   "navn": "Totals compared instead of the marginal step",
+   "fiks": "Optimal debt is where the next step adds as much tax shield as expected distress cost. Compare the change from one level to the next, not total shield with total cost."
+  },
+  "b-ytm": {
+   "navn": "Promised yield taken as expected return",
+   "fiks": "YTM = F/D − 1 assumes full payment. The expected return uses the expected payoff and is lower; with only diversifiable default risk it equals r_f."
+  },
+  "b-overheng-vs-risiko": {
+   "navn": "Debt overhang and risk shifting mixed up",
+   "fiks": "Overhang is underinvestment: owners reject safe positive-NPV projects because creditors capture the gain. Risk shifting is overinvestment in risk: owners take negative-NPV gambles because they keep the upside."
+  },
+  "b-junior": {
+   "navn": "New junior debt thought to cure overhang",
+   "fiks": "Junior money is paid after the old debt, so it faces the same loss as new equity. Only senior new money or renegotiating the old debt moves the gain away from existing creditors."
+  },
+  "b-utvanning": {
+   "navn": "Dilution fallacy",
+   "fiks": "Shares sold at a fair price bring in cash worth exactly the stake given away, so old owners lose nothing. A loss arises only when outsiders buy below true value; a price fall at an issue is information, not dilution."
+  },
+  "b-covenant-gratis": {
+   "navn": "Covenants thought to be free",
+   "fiks": "A covenant pays for itself through better debt terms only if it does not block efficient actions. A ban on senior debt can also block the financing that would cure overhang."
+  },
+  "b-fcf-disiplin": {
+   "navn": "Disciplining role of debt missed",
+   "fiks": "Debt commits managers to pay out cash (Jensen): a missed coupon costs far more than a cut dividend. This helps most in mature, cash-rich firms with few good projects."
+  },
+  "b-trade-off-vs-hakk": {
+   "navn": "Pecking order mixed up with the trade-off",
+   "fiks": "The trade-off weighs the tax shield against distress costs and gives a target leverage. The pecking order has no target: internal funds, then debt, then equity, so leverage reflects past funding needs."
+  },
+  "b-irrasjonell": {
+   "navn": "Information effects blamed on irrational markets",
+   "fiks": "The SEO price fall, the pecking order and the winner's curse all work with rational investors who know less than insiders. Only the behavioural versions need mispricing."
+  },
+  "b-signal-billig": {
+   "navn": "Cheap talk taken as a credible signal",
+   "fiks": "A signal is credible only if it is too costly for a bad firm to copy. Statements are free, so they move nothing; debt, buybacks and certification can."
+  },
+  "b-npv-alltid": {
+   "navn": "Positive NPV thought to guarantee investment",
+   "fiks": "Owners compare their own payoff with and without the project. When new investors (or old creditors) capture part of the value, owners can reject a positive-NPV project."
+  },
+  "b-ipo-kostnad": {
+   "navn": "IPO cost seen as the fee only",
+   "fiks": "The cost to the pre-IPO owners is the spread plus the underpricing on the shares sold. Underpricing is paid in shares rather than cash and is usually the larger part."
+  },
+  "b-ipo-bank": {
+   "navn": "Bank conflicts taken as the main reason for underpricing",
+   "fiks": "Kurbatov leads with asymmetric information (the winner's curse) and doubts the bank-conflict story. Insurance for the underwriter under a firm commitment is accepted as intuition."
+  },
+  "b-allokering": {
+   "navn": "Allocations ignored in the winner's curse",
+   "fiks": "Your return is weighted by what you are allocated: rationed in good issues, filled in bad ones. The same offer price does not give everyone the same return."
+  },
+  "b-borsnotering": {
+   "navn": "Costs and benefits of being public mixed up",
+   "fiks": "Benefits: liquidity, diversification, price feedback and access to capital. Costs: disclosure and governance rules, short-termism, loss of control, free-riding owners, fees and underpricing. Control and secrecy are benefits of staying private."
+  }
+ },
+ "sporsmal": [
+  {
+   "id": "fs-nod-01",
+   "tema": "nod",
+   "q": "Kurbatov asks which costs of financial distress really limit how much firms borrow. Which answer fits the evidence best?",
+   "options": [
+    "Legal, court and adviser fees in a formal bankruptcy, up to a quarter of firm value",
+    "Indirect costs such as fire sales and lost customers, even before any default",
+    "The amount creditors fail to recover when the firm defaults on its face value",
+    "Default itself, since handing the firm to creditors destroys value on its own"
+   ],
+   "answer": 1,
+   "why": "Direct costs (legal and court fees) are a few percent of value times a default probability below 1 % a year, so they are tiny in expectation. Indirect costs such as fire sales, lost customers and suppliers and management distraction are far larger and start as soon as distress is feared.",
+   "feil": [
+    {
+     "m": "nod-direkte",
+     "tekst": "Fees of 20–25 % sound large, but they apply to small firms and only in bankruptcy, which hits under 1 % of firms a year. Weighted by that probability they are far too small to explain low leverage."
+    },
+    null,
+    {
+     "m": "b-dodvekt",
+     "tekst": "The creditors' shortfall is shifted to them by limited liability and priced into the debt from the start. A distress cost is value that no claimant receives."
+    },
+    {
+     "m": "mm-verdi",
+     "tekst": "With costless bankruptcy, default only moves ownership of the same cash flows to creditors and firm value is unchanged. Value is lost only through real frictions such as fire sales."
+    }
+   ]
+  },
+  {
+   "id": "fs-nod-02",
+   "tema": "nod",
+   "q": "A firm has chosen its debt level exactly as the trade-off theory recommends. What is true at that debt level?",
+   "options": [
+    "The total tax shield is exactly as large as the total expected distress costs",
+    "Expected distress costs are zero, since a firm at its optimum never defaults",
+    "One more step of debt adds as much tax shield as expected distress cost",
+    "Taxable income is zero, so the firm has used every krone of tax shield"
+   ],
+   "answer": 2,
+   "why": "The tax shield grows roughly linearly with debt while expected distress costs accelerate, so value peaks where the marginal shield equals the marginal distress cost. Below that point the next step adds value; above it the next step destroys value.",
+   "feil": [
+    {
+     "m": "b-marginal",
+     "tekst": "Equal totals would mean the debt adds nothing overall, which is not the peak. At the optimum the total shield usually still exceeds the total distress costs; it is the last step that breaks even."
+    },
+    {
+     "m": "b-bare-mislighold",
+     "tekst": "Distress costs are expected costs: they are positive whenever default is possible and indirect costs start before any default. At the optimum they are positive and rising fast."
+    },
+    null,
+    {
+     "m": "b-bare-skatt",
+     "tekst": "Looking only at the tax side pushes debt until the shield runs out. The trade-off stops earlier, because distress costs rise with every step."
+    }
+   ]
+  },
+  {
+   "id": "fs-nod-03",
+   "tema": "nod",
+   "q": "In a world with no taxes and costless bankruptcy, a firm defaults and its assets pass to the creditors. What happens to total firm value?",
+   "options": [
+    "Nothing: the same cash flows simply move from shareholders to creditors",
+    "It falls, since a default is a costly event that destroys value in itself",
+    "It falls by the part of face value that the creditors fail to recover",
+    "It falls by the value of equity, which is wiped out in the default"
+   ],
+   "answer": 0,
+   "why": "In a perfect market default is a transfer of ownership, not a loss: the assets and their cash flows are unchanged. Leverage lowers firm value only when distress brings real deadweight costs.",
+   "feil": [
+    null,
+    {
+     "m": "mm-verdi",
+     "tekst": "Default feels like destruction, but with no frictions nothing real is lost. MM holds: slicing the claims differently cannot change their total."
+    },
+    {
+     "m": "b-dodvekt",
+     "tekst": "The shortfall is what creditors lose relative to their promise and they priced it in when they lent. It is a transfer between claimants, not value destroyed."
+    },
+    {
+     "m": "formuesoverforing",
+     "tekst": "Equity is worthless, but the assets did not vanish: they now belong to the creditors. Ask who gains and who loses before calling something a loss."
+    }
+   ]
+  },
+  {
+   "id": "fs-nod-04",
+   "tema": "nod",
+   "q": "Debt has face value 30. In the bad state the assets are worth 15, but a forced bankruptcy sale fetches only 7.5, which goes to the creditors. Which amount is the cost of financial distress in that state?",
+   "options": [
+    "22.5, the gap between what creditors are owed and what they receive",
+    "15, the full value of the assets that pass to the creditors",
+    "Zero for shareholders, since they get nothing in the bad state anyway",
+    "7.5, the value lost in the forced sale that no claimant receives"
+   ],
+   "answer": 3,
+   "why": "Without the fire sale the creditors would get assets worth 15; with it they get 7.5. The 7.5 that disappears goes to nobody, which makes it a deadweight cost of distress. Kurbatov wants fire sales stressed.",
+   "feil": [
+    {
+     "m": "b-dodvekt",
+     "tekst": "The gap from 30 mixes two things: the 15 shortfall that limited liability shifts to creditors and the 7.5 really lost. Only the part nobody receives is a distress cost."
+    },
+    {
+     "m": "b-dodvekt",
+     "tekst": "Passing the assets to creditors is a costless transfer in itself. Only the loss caused by selling them below their value counts."
+    },
+    {
+     "m": "b-ex-ante",
+     "tekst": "Ex post shareholders lose nothing more, but creditors foresee the fire sale and pay less for the debt. Shareholders bear the expected cost up front."
+    },
+    null
+   ]
+  },
+  {
+   "id": "fs-nod-05",
+   "tema": "nod",
+   "q": "A firm's bonds trade far below par, but it has not missed a single payment. Which cost of financial distress may it already be paying?",
+   "options": [
+    "None yet, since distress costs begin only once a bankruptcy court is involved",
+    "Key customers switch to rivals that seem more likely to honour warranties",
+    "The drop in the bond price, which is a loss for the bondholders",
+    "None, since risky debt is fairly priced and fair pricing costs nothing"
+   ],
+   "answer": 1,
+   "why": "Indirect distress costs need no default: customers, suppliers and staff react to the risk of one. They leave, demand cash on delivery or ask for higher pay, so value is lost before any court is involved.",
+   "feil": [
+    {
+     "m": "nod-direkte",
+     "tekst": "Thinking of distress as legal fees ties it to the courtroom. The large costs are indirect and start as soon as default looks likely."
+    },
+    null,
+    {
+     "m": "b-dodvekt",
+     "tekst": "The bond price falls because default is more likely, but that is a change in who gets what, not value destroyed. A distress cost is value no claimant receives."
+    },
+    {
+     "m": "b-mm-friksjon",
+     "tekst": "Fair pricing means creditors are compensated, not that frictions vanish. Lost customers are a real cost and the shareholders bear it."
+    }
+   ]
+  },
+  {
+   "id": "fs-nod-06",
+   "tema": "nod",
+   "q": "A profitable firm pays a lot of corporate tax. According to the trade-off theory, why does it still not finance itself with 100 % debt?",
+   "options": [
+    "Expected distress costs rise with debt and eventually outweigh the extra shield",
+    "Direct bankruptcy fees grow so large that they swamp the tax shield",
+    "Past some point more debt raises r<sub>E</sub> faster than it saves on cheap debt",
+    "More debt makes earnings per share more volatile, which lowers the share price"
+   ],
+   "answer": 0,
+   "why": "The trade-off theory sets V<sup>L</sup> = V<sup>U</sup> + PV(TS) − PV(distress costs). The shield rewards debt, but the probability and cost of distress grow with leverage, so value peaks at an interior debt level.",
+   "feil": [
+    null,
+    {
+     "m": "nod-direkte",
+     "tekst": "Direct fees are small once weighted by the probability of bankruptcy. The counterweight in the trade-off is mainly indirect costs such as fire sales and lost customers."
+    },
+    {
+     "m": "mm-billig-gjeld",
+     "tekst": "That is MM reasoning: the rise in r<sub>E</sub> exactly offsets the cheap debt, so on its own it limits nothing. The limit comes from distress costs."
+    },
+    {
+     "m": "eps",
+     "tekst": "Leverage does make EPS riskier, but in a perfect market the higher expected return compensates and the price is unchanged. Volatile EPS is not a cost on its own."
+    }
+   ]
+  },
+  {
+   "id": "fs-nod-07",
+   "tema": "nod",
+   "q": "Two firms face the same tax rate. Firm X owns office buildings with stable rents. Firm Y is a software start-up whose value lies in its staff and future projects. Which should carry more debt under the trade-off theory?",
+   "options": [
+    "Y, since its strong growth means it can easily repay the debt later",
+    "Equal leverage, since both get the same tax shield per krone of debt",
+    "Y, since its riskier assets let shareholders gain more from leverage",
+    "X, since tangible assets with stable cash flows lose little in distress"
+   ],
+   "answer": 3,
+   "why": "Distress costs are lower when default is unlikely and when assets keep their value in a sale. Buildings with stable rents qualify; staff, code and growth options are lost in distress and are exposed to underinvestment.",
+   "feil": [
+    {
+     "m": "overheng",
+     "tekst": "Growth firms are where debt hurts most: risky debt makes owners pass up positive-NPV projects whose gains would go to creditors. Their value lies in exactly those projects."
+    },
+    {
+     "m": "b-bare-skatt",
+     "tekst": "The shield per krone is the same, but the expected distress cost per krone is not. The trade-off weighs both sides."
+    },
+    {
+     "m": "risikoskifting",
+     "tekst": "Risky assets do let shareholders gain at creditors' expense, but creditors foresee it and charge for it. That agency cost is a reason for less debt, not more."
+    },
+    null
+   ]
+  },
+  {
+   "id": "fs-nod-08",
+   "tema": "nod",
+   "q": "A firm's bonds promise a yield to maturity of 27 %. Their default risk is purely firm-specific and r<sub>f</sub> = 5 %. At what rate should the bonds' expected payoff be discounted?",
+   "options": [
+    "27 %, the yield the bonds promise if they are held to maturity",
+    "Above 5 %, since bonds with a high chance of default are risky assets",
+    "5 %: firm-specific default risk is diversifiable and earns no premium",
+    "The firm's WACC, since the bonds are a claim on the firm's whole asset base"
+   ],
+   "answer": 2,
+   "why": "The yield is the promised return if the firm pays in full; the expected return uses the expected payoff and is lower. With only diversifiable risk investors require r<sub>f</sub>, so the high yield just compensates for expected default losses.",
+   "feil": [
+    {
+     "m": "b-ytm",
+     "tekst": "The yield to maturity belongs to the promised payment. Discounting the expected payoff at it counts the default risk twice."
+    },
+    {
+     "m": "diversifisering",
+     "tekst": "A high default risk is not the same as priced risk. If defaults are firm-specific they can be diversified away and earn no premium."
+    },
+    null,
+    {
+     "m": "rente-risiko",
+     "tekst": "Each claim is discounted at a rate that matches its own risk. The WACC belongs to the firm's free cash flow, not to the payoff of one security."
+    }
+   ]
+  },
+  {
+   "id": "fs-nod-09",
+   "tema": "nod",
+   "q": "With no taxes, an all-equity firm announces that it will issue risky debt and buy back shares. In default, fire sales will destroy part of the assets. What happens to the share price at the announcement?",
+   "options": [
+    "It stays the same, since MM says capital structure does not affect value",
+    "It falls by the present value of expected distress costs per share",
+    "It rises, since cheap debt replaces more expensive equity",
+    "It stays the same until a default actually happens and assets are sold"
+   ],
+   "answer": 1,
+   "why": "Creditors foresee the fire sales and pay only what the debt is worth, so the expected loss is not theirs. With no tax shield to offset it, firm value falls by PV(distress costs) and the old shareholders bear it at once.",
+   "feil": [
+    {
+     "m": "b-mm-friksjon",
+     "tekst": "MM needs perfect markets. Fire sales are a friction that destroys value, so here leverage lowers firm value."
+    },
+    null,
+    {
+     "m": "mm-billig-gjeld",
+     "tekst": "Without taxes cheap debt is offset by riskier equity and adds nothing. Here there is only a cost, so the price falls."
+    },
+    {
+     "m": "b-ex-ante",
+     "tekst": "Prices reflect expected future costs as soon as they are foreseeable. Creditors price the fire sale into the debt today, so the loss reaches the share price at the announcement."
+    }
+   ]
+  },
+  {
+   "id": "fs-nod-10",
+   "tema": "nod",
+   "q": "Direct bankruptcy costs are about 3–4 % of value for large firms. How much do they limit how much firms borrow and why?",
+   "options": [
+    "Bankruptcy hits under 1 % of firms a year, so the expected cost is tiny",
+    "They fall on creditors, not shareholders, so firms can ignore them",
+    "They are sunk once the firm has borrowed, so they cannot affect the choice",
+    "They are not too small: at 3–4 % they alone explain the limit on debt"
+   ],
+   "answer": 0,
+   "why": "What matters for the debt decision is the expected cost: a few percent times a small default probability is a fraction of a percent. To explain low leverage you need the larger indirect costs.",
+   "feil": [
+    null,
+    {
+     "m": "b-ex-ante",
+     "tekst": "Ex post creditors pay them, but they anticipate this and pay less for the debt. Shareholders bear the cost ex ante, so they cannot ignore it."
+    },
+    {
+     "m": "sunk",
+     "tekst": "Nothing is spent when the debt is chosen: the costs lie in the future and depend on how much the firm borrows. They are exactly the incremental cost the decision should include."
+    },
+    {
+     "m": "nod-direkte",
+     "tekst": "3–4 % is the cost if bankruptcy happens, not the expected cost. Weighted by the probability, direct costs are a rounding error."
+    }
+   ]
+  },
+  {
+   "id": "fs-agent-01",
+   "tema": "agent",
+   "q": "A firm's debt is risky. A safe positive-NPV project must be funded by the shareholders. In the bad state most of its payoff goes to the creditors. What is the likely outcome?",
+   "options": [
+    "Shareholders take it, since any positive-NPV project raises equity value",
+    "Shareholders take it and add risk, since limited liability caps their loss",
+    "They reject it: the firm forgoes a positive-NPV project",
+    "Shareholders reject it, but no value is lost since creditors get the gain"
+   ],
+   "answer": 2,
+   "why": "Shareholders pay the whole outlay but share the payoff with the existing creditors, whose claim becomes safer. If the creditors' gain exceeds the NPV, the owners lose by investing and the project dies. Kurbatov's key phrase: the firm forgoes positive-NPV projects.",
+   "feil": [
+    {
+     "m": "overheng",
+     "tekst": "With risky debt the NPV is split and creditors capture part of it. Shareholders compare their own gain with what they pay, not the project's NPV."
+    },
+    {
+     "m": "b-overheng-vs-risiko",
+     "tekst": "That is risk shifting, a different problem: overinvesting in risk. Here the project is safe and the issue is underinvestment."
+    },
+    null,
+    {
+     "m": "b-dodvekt",
+     "tekst": "If the project is skipped, its whole NPV is lost to everyone. That lost NPV is the agency cost of overhang."
+    }
+   ]
+  },
+  {
+   "id": "fs-agent-02",
+   "tema": "agent",
+   "q": "Kurbatov tells you to check who wants a project. In a debt-overhang case, which party gains most if the shareholders fund the project?",
+   "options": [
+    "The creditors, whose claim becomes safer at no cost to them",
+    "The shareholders, since the project raises the value of the firm they own",
+    "Nobody, since the creditors' gain is exactly the shareholders' loss",
+    "Both equally, since the project raises the value of both claims"
+   ],
+   "answer": 0,
+   "why": "The project adds cash in the bad state, where creditors are paid first, so the value of the existing debt rises. Creditors gain without paying anything, while the shareholders pay the full outlay and keep only what is left.",
+   "feil": [
+    null,
+    {
+     "m": "overheng",
+     "tekst": "Firm value rises by the NPV, but the shareholders' wealth rises by the NPV minus the creditors' gain. With overhang that is negative."
+    },
+    {
+     "m": "b-dodvekt",
+     "tekst": "The gains sum to the NPV, not to zero: creditors gain more than shareholders lose. The transfer explains who refuses, not whether value is created."
+    },
+    {
+     "m": "formuesoverforing",
+     "tekst": "The creditors' gain comes partly from the shareholders, who pay the outlay. Track each claim before and after to see who wins and who loses."
+    }
+   ]
+  },
+  {
+   "id": "fs-agent-03",
+   "tema": "agent",
+   "q": "In a debt-overhang case the owners propose selling new shares to outside investors at a fair price, so they do not pay for the project themselves. Does this solve the problem?",
+   "options": [
+    "Yes: outsiders pay the outlay, so the owners keep the project's gain for free",
+    "Yes, provided the new money is raised as junior debt instead of shares",
+    "No, because issuing new shares always dilutes and hurts the existing owners",
+    "No: outsiders demand a stake worth the outlay, so owners still bear the cost"
+   ],
+   "answer": 3,
+   "why": "New investors break even, so the stake they take is worth exactly the investment. The old owners end up as if they had paid it themselves and the creditors still capture their windfall.",
+   "feil": [
+    {
+     "m": "overheng",
+     "tekst": "The new investors are not a gift: a fairly priced stake makes them break even. The owners give up a slice of equity worth the outlay."
+    },
+    {
+     "m": "b-junior",
+     "tekst": "Junior debt is paid after the old debt, so in the bad state it gets little and faces the same problem as new equity. Only senior money or renegotiation moves the gain away from the old creditors."
+    },
+    {
+     "m": "b-utvanning",
+     "tekst": "Selling shares at a fair price is not a loss in itself. The problem is that the creditors capture part of the payoff, not the issue."
+    },
+    null
+   ]
+  },
+  {
+   "id": "fs-agent-04",
+   "tema": "agent",
+   "q": "In a debt-overhang case the creditors offer to cut the face value of their debt if the owners fund the project. How can both sides end up better off?",
+   "options": [
+    "They cannot: what the creditors give up the owners gain, so one side loses",
+    "The project creates value and the new face value splits it between them",
+    "Only the owners gain, since a lower face value makes the debt worth less",
+    "Both gain because cheaper debt lowers the firm's cost of capital"
+   ],
+   "answer": 1,
+   "why": "Renegotiation only divides the project's NPV: the creditors' gain plus the owners' gain equals the NPV. Any face value at which the debt is worth at least its old value and the owners gain is acceptable to both.",
+   "feil": [
+    {
+     "m": "b-dodvekt",
+     "tekst": "That holds only if total value is fixed. Here the project adds NPV, so the pie grows and both can gain."
+    },
+    null,
+    {
+     "m": "formuesoverforing",
+     "tekst": "With the project the debt is safer, so a lower face value can be worth more than the old claim without the project. Compare the claim's value, not its face value."
+    },
+    {
+     "m": "mm-billig-gjeld",
+     "tekst": "The gain comes from the project's NPV, not from a cheaper financing mix. Changing the face value only changes how the value is split."
+    }
+   ]
+  },
+  {
+   "id": "fs-agent-05",
+   "tema": "agent",
+   "q": "A bond covenant forbids the firm from moving assets into riskier activities. Years later it stops the owners from a gamble that would have paid off for them. Why might the owners still have wanted the covenant when they issued the bond?",
+   "options": [
+    "Protected lenders pay more for the bonds, so owners borrow more cheaply",
+    "They would not: a covenant only takes options away from the owners",
+    "It lets owners keep the gamble's upside while creditors bear more risk",
+    "Covenants cost nothing, since they never bind on a value-creating action"
+   ],
+   "answer": 0,
+   "why": "Creditors anticipate risk shifting and charge for it. A covenant that rules it out raises the price of the debt up front, so the owners capture the saving ex ante even though it binds ex post. Kurbatov calls covenants a necessary evil.",
+   "feil": [
+    null,
+    {
+     "m": "covenant",
+     "tekst": "Ex post it does, but ex ante the owners pay for every option they keep through a lower bond price. Committing can be worth more than the option."
+    },
+    {
+     "m": "formuesoverforing",
+     "tekst": "The covenant does the opposite: it stops owners from shifting risk onto creditors. The owners' gain comes from the better price of the debt."
+    },
+    {
+     "m": "b-covenant-gratis",
+     "tekst": "Covenants can bind where the forbidden action is efficient, for example by blocking senior debt that would cure overhang. They pay for themselves only when the protection is worth more than that."
+    }
+   ]
+  },
+  {
+   "id": "fs-agent-06",
+   "tema": "agent",
+   "q": "A firm owes 1 000 and its assets are worth 900. A costless strategy makes the assets worth 1 300 or 300 with equal chance, 800 in expectation. Why may the shareholders still back it?",
+   "options": [
+    "The strategy raises firm value, since the good state is far above today's 900",
+    "They will not: a negative-NPV strategy always lowers the value of equity",
+    "Limited liability: they keep the upside and creditors bear the downside",
+    "More risk raises the beta and expected return, so the shares are worth more"
+   ],
+   "answer": 2,
+   "why": "Without the gamble equity is worthless; with it, equity is worth something in the good state. The downside falls on creditors, whose claim drops by more than equity gains, so 100 of value is destroyed: gambling for resurrection.",
+   "feil": [
+    {
+     "m": "formuesoverforing",
+     "tekst": "Firm value falls from 900 to 800. Shareholders gain only because creditors lose more: a wealth transfer, not value creation."
+    },
+    {
+     "m": "risikoskifting",
+     "tekst": "With risky debt equity is like a call on the assets, so more risk can raise its value even when total value falls."
+    },
+    null,
+    {
+     "m": "beta-volatilitet",
+     "tekst": "The gamble raises total volatility rather than beta. A higher required return does not raise value either; equity gains through its option-like payoff."
+    }
+   ]
+  },
+  {
+   "id": "fs-agent-07",
+   "tema": "agent",
+   "q": "A private equity owner plans to borrow heavily. The bank suspects the owner will later swap the firm's safe assets for risky ones. Who bears the expected cost of this risk shifting?",
+   "options": [
+    "The bank, since it takes the losses when the risky bet fails",
+    "The owner, through a lower price for the debt when it is issued",
+    "Nobody, since risk shifting only moves value from the bank to the owner",
+    "The bank and the owner equally, since both claims fall in value"
+   ],
+   "answer": 1,
+   "why": "A rational bank prices the expected risk shifting into the loan, so it earns a fair return anyway. The owner raises less money for the same promise, so the agency cost lands on the owner ex ante.",
+   "feil": [
+    {
+     "m": "b-ex-ante",
+     "tekst": "That describes who pays ex post. A bank that foresees it lends less up front, so the owner bears the expected cost."
+    },
+    null,
+    {
+     "m": "b-dodvekt",
+     "tekst": "Risk shifting also destroys value when the gamble has negative NPV. That deadweight loss is the agency cost."
+    },
+    {
+     "m": "formuesoverforing",
+     "tekst": "Ex post the owner gains from the shift while the bank loses. Ex ante the owner bears it all through the loan terms."
+    }
+   ]
+  },
+  {
+   "id": "fs-agent-08",
+   "tema": "agent",
+   "q": "A firm with risky debt considers a currency hedge that lowers risk without changing expected cash flow (zero NPV). Ignore distress costs. Which party gains from the hedge?",
+   "options": [
+    "Everyone, since lower risk raises total firm value",
+    "The shareholders, since lower risk lowers r<sub>E</sub> and raises the share price",
+    "Nobody, since a zero-NPV hedge leaves every claim's value unchanged",
+    "The creditors: default becomes less likely, which moves value from equity to debt"
+   ],
+   "answer": 3,
+   "why": "With risky debt, equity is a call on the assets and loses value when risk falls, while debt gains. Total value is unchanged, so the creditors' gain is the shareholders' loss and owners acting for themselves refuse the hedge.",
+   "feil": [
+    {
+     "m": "mm-verdi",
+     "tekst": "A zero-NPV hedge leaves total value unchanged in a perfect market. It only redistributes value among the claimants."
+    },
+    {
+     "m": "volatilitet",
+     "tekst": "Equity is a call on the assets with strike equal to the face value. Lower volatility lowers a call's value, so the shareholders lose."
+    },
+    {
+     "m": "formuesoverforing",
+     "tekst": "Total value is unchanged, but the split is not. Ask who gains and who loses: the creditors gain exactly what the shareholders lose."
+    },
+    null
+   ]
+  },
+  {
+   "id": "fs-agent-09",
+   "tema": "agent",
+   "q": "A conglomerate with one bond issue moves its stable utility business into a new company owned by the same shareholders. The bonds stay with the volatile mining business and some synergies are lost. Why might the shareholders favour this?",
+   "options": [
+    "The bonds become riskier, moving more value to owners than the synergies cost",
+    "Owners can now hold the two parts separately, which diversifies their risk",
+    "They would not: a split that lowers firm value always lowers equity value",
+    "Bondholders lose nothing, since the mining business earns a higher return"
+   ],
+   "answer": 0,
+   "why": "Leaving the debt on the risky part raises its default risk, so the bonds lose value. If that transfer exceeds the lost synergies, owners gain even though the firm is worth less, as in Kurbatov's Marriott example.",
+   "feil": [
+    null,
+    {
+     "m": "coinsurance",
+     "tekst": "Owners can diversify on their own, so splitting adds nothing there. The split reverses the coinsurance of a merger: it makes the debt riskier and moves value to owners."
+    },
+    {
+     "m": "formuesoverforing",
+     "tekst": "Firm value and equity value can move in opposite directions. Ask who wins and who loses: the creditors lose more than the firm does."
+    },
+    {
+     "m": "risikoskifting",
+     "tekst": "Bondholders hold a fixed claim, so they bear more default risk without sharing the upside. That is exactly why shifting risk pays for owners."
+    }
+   ]
+  },
+  {
+   "id": "fs-agent-10",
+   "tema": "agent",
+   "q": "A mature, cash-rich firm with few good projects keeps buying unrelated businesses. Why might more debt help its shareholders?",
+   "options": [
+    "Debt lets the firm fund even more acquisitions at a low interest rate",
+    "Interest must be paid, so cash leaves instead of funding empire building",
+    "Higher leverage raises earnings per share, which shows the deals pay off",
+    "Debt helps only through the tax shield; it does not change what managers do"
+   ],
+   "answer": 1,
+   "why": "Jensen's free cash flow theory: a skipped dividend costs managers little, a missed coupon hands control to creditors. Debt commits the cash to investors, which matters most in mature firms with large cash flows and few positive-NPV projects.",
+   "feil": [
+    {
+     "m": "mm-billig-gjeld",
+     "tekst": "Cheap-looking debt does not make bad acquisitions good; riskier equity offsets the low rate anyway. The point is to take cash away from managers."
+    },
+    null,
+    {
+     "m": "eps",
+     "tekst": "EPS can rise with leverage while value falls. EPS says nothing about whether the acquisitions create value."
+    },
+    {
+     "m": "b-fcf-disiplin",
+     "tekst": "Debt also disciplines managers. Kurbatov sees its incentive benefits as possibly more important than its tax benefits."
+    }
+   ]
+  },
+  {
+   "id": "fs-info-01",
+   "tema": "info",
+   "q": "On average the share price falls when a firm announces a seasoned equity offering. What does the market infer from the announcement?",
+   "options": [
+    "Managers expect strong growth and need capital, which is good news",
+    "Nothing: a fairly priced issue cannot change what the shares are worth",
+    "Old owners will be diluted by the new shares, so each share is worth less",
+    "Managers likely see the shares as overpriced, so investors revise down"
+   ],
+   "answer": 3,
+   "why": "Managers know more than investors and prefer to sell shares when they are overvalued. Investors understand this, so the issue itself is bad news and the price falls.",
+   "feil": [
+    {
+     "m": "signal-retning",
+     "tekst": "Confident managers avoid selling shares cheaply and prefer internal funds or debt. Choosing equity points the other way."
+    },
+    {
+     "m": "b-mm-friksjon",
+     "tekst": "With asymmetric information the choice to issue reveals what managers know. The fall is the market revising its estimate of the assets."
+    },
+    {
+     "m": "b-utvanning",
+     "tekst": "Shares sold at a fair price bring in cash worth what they give away, so there is no dilution loss. The fall comes from information, not from more shares."
+    },
+    null
+   ]
+  },
+  {
+   "id": "fs-info-02",
+   "tema": "info",
+   "q": "A firm needs money for a new project. In which order does the pecking order say it should use the sources?",
+   "options": [
+    "New equity first, then debt, then retained earnings",
+    "Retained earnings first, then debt, then new equity",
+    "Debt first for its tax shield, then retained earnings, then equity",
+    "Whatever mix keeps the firm at its target debt-to-value ratio"
+   ],
+   "answer": 1,
+   "why": "The order follows how sensitive each source is to managers' private information. Internal funds need no outside investor, safe debt barely depends on the hidden value and equity depends on all of it, so equity is the last resort.",
+   "feil": [
+    {
+     "m": "hakkeorden",
+     "tekst": "Equity carries no fixed payment, but it is the claim most exposed to what managers know, so issuing it sends the worst signal. It comes last."
+    },
+    null,
+    {
+     "m": "b-bare-skatt",
+     "tekst": "The pecking order is not about taxes. It rests on asymmetric information, which puts internal funds ahead of any outside money."
+    },
+    {
+     "m": "b-trade-off-vs-hakk",
+     "tekst": "A target ratio comes from the trade-off theory. In the pecking order there is no target; leverage is the result of past funding needs."
+    }
+   ]
+  },
+  {
+   "id": "fs-info-03",
+   "tema": "info",
+   "q": "The most profitable firms in an industry often have the least debt. Which theory explains this most naturally?",
+   "options": [
+    "The pecking order: profits supply internal funds, so they rarely borrow",
+    "The trade-off theory: profitable firms gain little from the tax shield",
+    "MM: in perfect markets profitable firms have no reason to borrow",
+    "Signalling: profitable firms avoid debt to show investors they are safe"
+   ],
+   "answer": 0,
+   "why": "Profitable firms generate internal funds, the first source in the pecking order, so they rarely need to issue debt. The trade-off theory predicts the opposite: more taxable profit means more value from the tax shield.",
+   "feil": [
+    null,
+    {
+     "m": "b-trade-off-vs-hakk",
+     "tekst": "Profitable firms have the most taxable income to shield and low distress risk, so the trade-off says they should borrow more. This pattern is a puzzle for it."
+    },
+    {
+     "m": "b-mm-friksjon",
+     "tekst": "MM says leverage is irrelevant, so it predicts no pattern at all. A systematic link to profitability needs a friction such as asymmetric information."
+    },
+    {
+     "m": "signal-retning",
+     "tekst": "Debt signals confidence, not weakness: a firm that expects strong cash flow can promise fixed payments. Avoiding debt would not signal quality."
+    }
+   ]
+  },
+  {
+   "id": "fs-info-04",
+   "tema": "info",
+   "q": "Why does asymmetric information favour debt over equity when a firm must raise outside money?",
+   "options": [
+    "Debt is cheaper than equity because r<sub>D</sub> is below r<sub>E</sub>",
+    "Under asymmetric information debt wins mainly because interest is deductible",
+    "Debt depends less on private information, so mispricing it costs less",
+    "It does not: equity is preferred because it adds no risk of default"
+   ],
+   "answer": 2,
+   "why": "Safe debt is worth the same to managers and investors because it is paid in full in almost every state. Equity's value moves with every krone of hidden value, so an undervalued firm gives away most by selling equity.",
+   "feil": [
+    {
+     "m": "mm-billig-gjeld",
+     "tekst": "A lower rate on debt is offset by riskier equity and is not the reason here. The argument is about how much each security depends on private information."
+    },
+    {
+     "m": "b-bare-skatt",
+     "tekst": "Deductible interest is the trade-off argument, not the information argument. Asymmetric information favours debt even without taxes."
+    },
+    null,
+    {
+     "m": "hakkeorden",
+     "tekst": "Avoiding fixed payments matters in the trade-off, not under asymmetric information. Equity is the most information-sensitive claim and comes last."
+    }
+   ]
+  },
+  {
+   "id": "fs-info-05",
+   "tema": "info",
+   "q": "Managers know their shares are undervalued. A positive-NPV project can only be funded by issuing new shares at the market price. What may they do?",
+   "options": [
+    "Take it, since a positive-NPV project always raises the old owners' wealth",
+    "Issue anyway, since the shares are priced fairly on average",
+    "Announce that the shares are cheap, then issue at a higher price",
+    "Skip the project if underpriced new shares cost more than the NPV"
+   ],
+   "answer": 3,
+   "why": "Selling undervalued shares hands new investors part of the true value. If that dilution exceeds the project's NPV, the old shareholders are better off without the project: Myers-Majluf underinvestment.",
+   "feil": [
+    {
+     "m": "b-npv-alltid",
+     "tekst": "The NPV is created, but new investors capture part of the old owners' hidden value. The owners compare their own payoff, not the NPV."
+    },
+    {
+     "m": "b-mm-friksjon",
+     "tekst": "Fair on average means fair for the average firm. An undervalued firm is not average and loses on every share it sells."
+    },
+    {
+     "m": "b-signal-billig",
+     "tekst": "Saying it costs nothing and an overvalued firm would say the same, so investors ignore it. A credible signal must be too costly for the bad type to copy."
+    },
+    null
+   ]
+  },
+  {
+   "id": "fs-info-06",
+   "tema": "info",
+   "q": "In the Myers-Majluf model, suppose only low-value firms issue equity (a separating equilibrium). Where is value lost?",
+   "options": [
+    "High-value firms skip their positive-NPV projects",
+    "New investors overpay for the shares of the low-value firms",
+    "Nowhere: investors' beliefs are correct, so the outcome is efficient",
+    "Low-value firms lose, since their shares are sold at a discount"
+   ],
+   "answer": 0,
+   "why": "In separating, an issue reveals the low type, so its shares are priced fairly and nobody is cheated. The loss is underinvestment: high-value firms abstain and their projects' NPV disappears.",
+   "feil": [
+    null,
+    {
+     "m": "b-dodvekt",
+     "tekst": "Once only low types issue, investors price them at the low value and break even. Even where a transfer exists, it is not a deadweight loss."
+    },
+    {
+     "m": "b-mm-friksjon",
+     "tekst": "Rational beliefs do not guarantee efficiency. The information friction still stops good firms from investing."
+    },
+    {
+     "m": "formuesoverforing",
+     "tekst": "Revealed low types sell at their true value and gain the full NPV. Check who wins and who loses before naming a loser."
+    }
+   ]
+  },
+  {
+   "id": "fs-info-07",
+   "tema": "info",
+   "q": "Managers of a high-value firm state publicly that their shares are undervalued. Why does the price barely move?",
+   "options": [
+    "Investors treat it as bad news, since only weak firms talk up their shares",
+    "Saying it costs nothing, so low-value firms would say the same",
+    "Markets are slow, so the price adjusts only when results come in",
+    "Managers know no more about the firm than outside investors do"
+   ],
+   "answer": 1,
+   "why": "A signal is credible only if it is too costly for the bad type to copy. Words are free, so the statement cannot separate good firms from bad ones.",
+   "feil": [
+    {
+     "m": "signal-retning",
+     "tekst": "The statement is uninformative rather than negative: both types would make it. Costly actions such as taking on debt or buying back shares carry the signal."
+    },
+    null,
+    {
+     "m": "b-irrasjonell",
+     "tekst": "Prices react fast to credible news. The price does not move because the statement contains none."
+    },
+    {
+     "m": "b-mm-friksjon",
+     "tekst": "Asymmetric information is the premise of the whole topic: managers usually do know more. The problem is that they cannot prove it with words."
+    }
+   ]
+  },
+  {
+   "id": "fs-info-08",
+   "tema": "info",
+   "q": "Firm A swaps equity for new debt, raising its leverage. Firm B issues debt and keeps the cash, so its net leverage is unchanged. Which price reactions are typical?",
+   "options": [
+    "Both rise, since any debt issue signals confident managers",
+    "Both fall, since more debt raises the risk of distress",
+    "A rises, since swapping equity for debt signals confidence; B barely moves, since net debt is unchanged",
+    "A falls and B rises, since the cash makes B safer"
+   ],
+   "answer": 2,
+   "why": "Event studies show positive reactions to leverage increases: the tax shield, discipline and a signal that the shares are not overvalued. A pure debt issue that leaves net leverage unchanged is about neutral.",
+   "feil": [
+    {
+     "m": "signal-retning",
+     "tekst": "The signal comes from replacing equity, which an overvalued firm would avoid. Borrowing and holding the cash does not change leverage or say much."
+    },
+    {
+     "m": "signal-retning",
+     "tekst": "Debt replacing equity signals confidence: an overvalued firm would rather issue equity. Together with the tax shield and discipline this lifts A's price; distress costs dominate only at high leverage."
+    },
+    null,
+    {
+     "m": "b-netto-gjeld",
+     "tekst": "B's cash offsets its new debt, so its net debt is unchanged. Cash is negative debt, not a reason for a price rise."
+    }
+   ]
+  },
+  {
+   "id": "fs-info-09",
+   "tema": "info",
+   "q": "Firms tend to issue equity after their share price has risen strongly. Which explanation needs no market inefficiency?",
+   "options": [
+    "Managers know more and issue when they think the shares are overpriced",
+    "Investors are overoptimistic and managers exploit the mispricing",
+    "A high share price makes equity cheaper than debt",
+    "A high price means fewer new shares are needed, so dilution is avoided"
+   ],
+   "answer": 0,
+   "why": "The information version of market timing is Myers-Majluf: prices are fair given public information, but managers sell when their private view is below the price. Only the behavioural version needs mispricing.",
+   "feil": [
+    null,
+    {
+     "m": "b-irrasjonell",
+     "tekst": "That is market timing too, but it assumes prices are wrong. The question asks for the version that holds in an efficient market."
+    },
+    {
+     "m": "mm-billig-gjeld",
+     "tekst": "A high price does not lower the cost of equity; it reflects the value of the firm. The cost of capital depends on risk, not on the price level."
+    },
+    {
+     "m": "b-utvanning",
+     "tekst": "A fairly priced issue causes no dilution loss at any price level. The share count says nothing about value."
+    }
+   ]
+  },
+  {
+   "id": "fs-emisjon-01",
+   "tema": "emisjon",
+   "q": "You are an investor without inside information and you order the same amount in every IPO. Why do you end up holding more of the IPOs that do badly?",
+   "options": [
+    "Informed investors flood the good issues, so you are rationed there",
+    "Underwriters steer weak issues to small investors on purpose",
+    "Uninformed investors are irrational and chase the weak issues",
+    "You do not: the same order in every issue gives equal amounts of each"
+   ],
+   "answer": 0,
+   "why": "Informed investors bid only for good issues, which become oversubscribed, so your order is cut. In bad issues they stay away and you get your full order. This winner's curse is why issuers must underprice to keep you in.",
+   "feil": [
+    null,
+    {
+     "m": "b-ipo-bank",
+     "tekst": "Bank conflicts are one of four theories and Kurbatov doubts them. The winner's curse needs no bad intent: it follows from asymmetric information."
+    },
+    {
+     "m": "b-irrasjonell",
+     "tekst": "You order the same amount everywhere, so nothing is chased. The tilt comes from rationing, with fully rational investors."
+    },
+    {
+     "m": "b-allokering",
+     "tekst": "Placing equal orders does not mean equal allocations. Good issues are oversubscribed and rationed, bad ones fill your order."
+    }
+   ]
+  },
+  {
+   "id": "fs-emisjon-02",
+   "tema": "emisjon",
+   "q": "Assume IPOs are priced so that uninformed investors just break even. What do the uninformed earn on average, compared with informed investors?",
+   "options": [
+    "The average first-day return, since IPOs are underpriced on average",
+    "More than informed investors, since buying every issue diversifies risk",
+    "About zero, while informed investors earn a high return on good issues",
+    "The same as informed investors, since everyone pays the same offer price"
+   ],
+   "answer": 2,
+   "why": "Underpricing is set so the uninformed break even: big allocations in bad issues offset small ones in good issues. Informed investors buy only good issues and capture the underpricing.",
+   "feil": [
+    {
+     "m": "underprising",
+     "tekst": "The average first-day return weights all issues equally, but the uninformed hold mostly bad ones. Weighted by their allocations they earn about zero."
+    },
+    {
+     "m": "diversifisering",
+     "tekst": "Diversifying across issues does not change who gets which allocations. Informed investors avoid the bad issues and earn more."
+    },
+    null,
+    {
+     "m": "b-allokering",
+     "tekst": "The return depends on how many shares you get, not only the price. Uninformed investors hold more of the bad issues."
+    }
+   ]
+  },
+  {
+   "id": "fs-emisjon-03",
+   "tema": "emisjon",
+   "q": "A founder's company raises the money it asked for in an IPO. The shares then jump 30 % on day one and the founder says the jump cost the old owners nothing. What is wrong?",
+   "options": [
+    "Nothing: an IPO costs the bank's fee and the company got its money",
+    "The cost falls on the underwriter, which bought the shares at the offer price",
+    "Nothing: the jump also lifts the founder's own shares, so the owners gain",
+    "The owners sold a bigger stake than needed, so the underpricing is their cost"
+   ],
+   "answer": 3,
+   "why": "At a fair offer price fewer new shares would have raised the same money. The value left on the table goes to the new investors and comes from the pre-IPO owners, not from the company's cash.",
+   "feil": [
+    {
+     "m": "b-ipo-kostnad",
+     "tekst": "The fee is visible, but underpricing is usually much larger. It does not show in the accounts because it is paid in shares."
+    },
+    {
+     "m": "formuesoverforing",
+     "tekst": "Under a firm commitment the underwriter buys at the offer price less its fee and resells at the offer price, so it does not lose. The new investors gain and the old owners lose."
+    },
+    {
+     "m": "underprising",
+     "tekst": "The founder's remaining shares would be worth the same at a fair offer price. Compared with that, the owners gave part of the firm away."
+    },
+    null
+   ]
+  },
+  {
+   "id": "fs-emisjon-04",
+   "tema": "emisjon",
+   "q": "Which is usually the largest cost of an IPO for the original owners?",
+   "options": [
+    "The underwriter's spread of about 7 % of the gross proceeds",
+    "The underpricing of the shares sold, often far above the fee",
+    "The dilution from selling new shares at a fair price",
+    "None: the owners win back any underpricing when the price jumps"
+   ],
+   "answer": 1,
+   "why": "In Kurbatov's PS2 example the spread was 7 and the underpricing 150 of a total cost of 157. The fee is about 7 % of proceeds; money left on the table is often several times that.",
+   "feil": [
+    {
+     "m": "b-ipo-kostnad",
+     "tekst": "The spread is the visible cost and easy to measure. Underpricing is paid in shares and is usually much larger."
+    },
+    null,
+    {
+     "m": "b-utvanning",
+     "tekst": "A fairly priced issue brings in cash worth exactly what the new owners get, so it costs the old owners nothing."
+    },
+    {
+     "m": "underprising",
+     "tekst": "The jump benefits the buyers of the new shares. The old owners' shares are worth the same as without underpricing, but they sold more of them."
+    }
+   ]
+  },
+  {
+   "id": "fs-emisjon-05",
+   "tema": "emisjon",
+   "q": "A founder asks for one benefit and one cost of going public. Which pair is right?",
+   "options": [
+    "Benefit: liquidity and price feedback. Cost: disclosure and short-termism",
+    "Benefit: founders gain more control. Cost: less access to large pools of capital",
+    "Benefit: an underpriced IPO gives cheap capital. Cost: none once the shares trade",
+    "Benefit: dispersed owners monitor managers closely. Cost: the one-off bank fee"
+   ],
+   "answer": 0,
+   "why": "Kurbatov stresses trading over raising capital: owners can sell and diversify and the share price tells managers what investors think. The costs are regulation and disclosure, market pressure towards short-term results, loss of control and free-riding dispersed owners.",
+   "feil": [
+    null,
+    {
+     "m": "b-borsnotering",
+     "tekst": "That reverses both: listing dilutes control and opens access to capital. Control and less disclosure are benefits of staying private."
+    },
+    {
+     "m": "underprising",
+     "tekst": "Underpricing makes capital more expensive, since the owners give away value. Listed firms also face ongoing costs such as disclosure and market pressure."
+    },
+    {
+     "m": "b-borsnotering",
+     "tekst": "Dispersed small owners free-ride on monitoring, which is a cost of being public. Each owner gains too little from monitoring to bother."
+    }
+   ]
+  },
+  {
+   "id": "fs-emisjon-06",
+   "tema": "emisjon",
+   "q": "A firm sells new shares to its existing owners pro rata through a rights issue at a deep discount to the market price. Why are owners who take up or sell their rights not harmed?",
+   "options": [
+    "They are harmed: selling below the market price always dilutes old owners",
+    "The underwriter covers the discount, since it guarantees the issue",
+    "The discount signals that the shares are undervalued, so the price rises",
+    "The discount goes to the owners themselves, in new shares or sold rights"
+   ],
+   "answer": 3,
+   "why": "In a rights issue the new shares go to existing owners in proportion to their holdings, so any discount stays with them. Only owners who let their rights lapse lose.",
+   "feil": [
+    {
+     "m": "b-utvanning",
+     "tekst": "Dilution hurts only if outsiders get the discount. Here the owners get it, so the lower price per share is offset by the value of the rights."
+    },
+    {
+     "m": "formuesoverforing",
+     "tekst": "A guarantee covers unsold shares, not the discount. Ask who gets the cheap shares: the existing owners."
+    },
+    {
+     "m": "signal-retning",
+     "tekst": "The discount is cosmetic: it changes the price per share, not the value of the firm. It says nothing about what managers know."
+    },
+    null
+   ]
+  },
+  {
+   "id": "fs-emisjon-07",
+   "tema": "emisjon",
+   "q": "A firm needs 500 for a project and the board considers an SEO, knowing that equity issues usually meet a price fall. Which route would most likely avoid much of the fall?",
+   "options": [
+    "Issue the shares and announce that management sees them as undervalued",
+    "Wait for a higher share price, so fewer new shares are needed",
+    "Fund the project with retained earnings or debt instead of new shares",
+    "Raise the dividend at the same time to make up for the dilution"
+   ],
+   "answer": 2,
+   "why": "The fall reflects what an equity issue signals: managers sell shares they think are overpriced. Internal funds and debt are less sensitive to private information, so they reveal little, as the pecking order says.",
+   "feil": [
+    {
+     "m": "b-signal-billig",
+     "tekst": "Free statements do not convince investors, since an overvalued firm would say the same. Only costly actions signal."
+    },
+    {
+     "m": "b-utvanning",
+     "tekst": "The number of shares does not matter at a fair price. Whenever equity is chosen it signals overvaluation, so the fall comes with the issue."
+    },
+    null,
+    {
+     "m": "utbytte-formue",
+     "tekst": "A dividend does not make shareholders richer, since the price falls by the payout. Nor does it change what the issue signals."
+    }
+   ]
+  },
+  {
+   "id": "fs-emisjon-08",
+   "tema": "emisjon",
+   "q": "Managers know the firm is worth less than the market thinks. Investors who cannot tell price new shares at the market's average estimate. Who loses if the firm issues?",
+   "options": [
+    "The old shareholders, whose stake is diluted by the new shares",
+    "New investors, who pay more for the shares than they are worth",
+    "Nobody: the price is fair given what investors know",
+    "The creditors, since new equity makes the firm riskier for them"
+   ],
+   "answer": 1,
+   "why": "Shares priced at the average are overpriced for a low-value firm, so new investors pay more than they get and the old shareholders gain. Knowing this, investors read any issue as bad news and cut the price.",
+   "feil": [
+    {
+     "m": "b-utvanning",
+     "tekst": "Selling overpriced shares raises more cash than the stake given away, so the old owners gain. Dilution is not a loss when the price is too high."
+    },
+    null,
+    {
+     "m": "b-mm-friksjon",
+     "tekst": "Fair given public information is not fair given the truth. The managers' private information moves value from new to old owners."
+    },
+    {
+     "m": "formuesoverforing",
+     "tekst": "New equity adds cash and makes the debt safer if anything. The transfer here runs from new investors to old shareholders."
+    }
+   ]
+  },
+  {
+   "id": "fs-emisjon-09",
+   "tema": "emisjon",
+   "q": "A fund buys a basket of last year's IPOs at their early market prices and holds them for three years. It tends to trail similar listed firms. What explanation does Kurbatov give?",
+   "options": [
+    "Day-one underpricing has used up the shares' future return in advance",
+    "Insiders sell after the lock-up, which dilutes the remaining owners",
+    "The winner's curse: uninformed buyers keep losing for years",
+    "Pessimists cannot short early on, so optimists set the price too high"
+   ],
+   "answer": 3,
+   "why": "Early on only optimists trade the shares, since short selling is restricted. As information spreads and short selling begins, the price falls towards fundamental value, so later returns are low.",
+   "feil": [
+    {
+     "m": "underprising",
+     "tekst": "Underpricing runs from the offer price to the first close. The fund buys at market prices, which should already be fair if the market works."
+    },
+    {
+     "m": "b-utvanning",
+     "tekst": "Insiders selling existing shares create no new shares and no dilution. Any price effect would come from information, not from dilution."
+    },
+    {
+     "m": "b-allokering",
+     "tekst": "The winner's curse is about allocations at the offer price and underpricing offsets it. It says nothing about returns years later."
+    },
+    null
+   ]
+  }
+ ]
+}

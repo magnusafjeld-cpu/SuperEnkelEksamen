@@ -563,6 +563,15 @@ lagres i `exams["trening:mk"]`. Fanen «Må kunne» tegnes uten å vente på sp�
 som lastes først når du bytter fane. Se [[Eksamenssett-modulen]] og
 [[FIE402 Corporate Finance]].
 
+**Forståelse** (2. desember 2026). Tredje fane i Eksamenstrening for fag med
+`lazy["/forstaelse"]` (`js/bundle-forstaelse.js`, data i `fag/<fag>/forstaelse.js`, bygd av
+`tools/flett-fs.py` fra `fag/<fag>/_fs/`). Flervalg uten regning, ett trykk per svar (taster
+1–4, A–D, V for «vet ikke», Enter for neste). Hvert galt alternativ peker på en navngitt
+misforståelse med en «husk»-tekst. Rapporten og kortet øverst i oppsettet samler
+misforståelsene (fra siste svar per spørsmål), med «Øv på denne» som starter en runde med alle
+spørsmålene som tester den. Lagring: `fs:<id>`, `forstaelse:okt`, `forstaelse:valg`.
+Tastene i spørsmålsbanken er slått av når en annen fane vises.
+
 **Korte sjekker** (fra 22. november 2026). Et fag kan sette `SJEKKER` i
 `_trening/temaer.py`. Det gir et kort øverst i oppsettet med én knapp per sjekk og
 «Sist: X av N riktig». En sjekk er et fast utvalg i fast rekkefølge, uten trekning.

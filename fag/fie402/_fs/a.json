@@ -1,0 +1,1350 @@
+{
+  "nye_misforstaelser": {
+    "a-regnskap": {
+      "navn": "Accounting numbers used instead of cash flows",
+      "fiks": "FCF counts cash when it moves: capex and working capital when paid, depreciation only through its tax saving τ × Dep. Book profit, book value and historical cost are not cash flows."
+    },
+    "a-nwc": {
+      "navn": "Working capital level used instead of its change",
+      "fiks": "FCF subtracts ΔNWC. Building working capital is an outflow once; releasing it at the end is an inflow."
+    },
+    "a-tidspunkt": {
+      "navn": "Amounts at different dates added or compared directly",
+      "fiks": "Bring every amount to the same date before adding or comparing. A project that starts in year 2 is discounted back to year 0."
+    },
+    "a-sideeffekt": {
+      "navn": "Side effects on the rest of the firm ignored",
+      "fiks": "Incremental cash flow is the firm with the project minus the firm without it. Cannibalised sales and opportunity costs count."
+    },
+    "a-portefolje": {
+      "navn": "Diversification thought to lower beta",
+      "fiks": "A portfolio's beta is the value-weighted average of its betas. Diversification removes firm-specific risk, not market risk."
+    },
+    "a-negbeta": {
+      "navn": "Every risky asset thought to need a return above r_f",
+      "fiks": "An asset with a negative beta pays off when the market falls. It is a hedge, so its required return is below r_f."
+    },
+    "a-sml": {
+      "navn": "Position relative to the SML read backwards",
+      "fiks": "Above the SML the expected return exceeds the required one: the asset is underpriced. Below it, overpriced."
+    },
+    "a-mrp": {
+      "navn": "Market risk premium applied wrongly",
+      "fiks": "Required return = r_f + β(E[R_m] − r_f). Only the premium is scaled by beta; r_f is the same for every asset."
+    },
+    "a-beta-def": {
+      "navn": "Beta read as correlation alone",
+      "fiks": "β = Cov(r_i, r_m)/Var(r_m) = ρσ_i/σ_m. Both the correlation and the stock's own volatility matter."
+    },
+    "a-re-tap": {
+      "navn": "A change in r_E read as a gain or loss",
+      "fiks": "r_E is a required return that follows risk. When leverage changes, r_E and the risk move together and wealth is unchanged in a perfect market."
+    },
+    "a-re-konstant": {
+      "navn": "Leverage thought to leave r_E unchanged",
+      "fiks": "MM I keeps V and r_U constant, not r_E. With more debt, equity carries the same business risk on a smaller base: r_E = r_U + (D/E)(r_U − r_D)."
+    },
+    "a-hjemmelaget": {
+      "navn": "Homemade leverage overlooked",
+      "fiks": "Investors can borrow and lend on the same terms as firms, so they can copy or undo any capital structure. Nobody pays a firm for leverage they can make themselves."
+    },
+    "a-utvanning": {
+      "navn": "Share count changes taken as value changes",
+      "fiks": "When shares are issued or bought back at a fair price, cash moves in or out in proportion. Value per share is unchanged."
+    },
+    "a-payout-verdi": {
+      "navn": "Payout policy thought to change value in a perfect market",
+      "fiks": "With investment fixed, dividends, buybacks and retained cash are worth the same. Investors can undo any payout with homemade dividends. Only frictions (taxes, signals, agency) make payout matter."
+    },
+    "a-ex-dag": {
+      "navn": "Cash paid out read as value lost",
+      "fiks": "The cash goes to the shareholders. Ex-dividend price plus dividend, or remaining shares plus cash from selling, equals the old wealth."
+    },
+    "a-tender-premie": {
+      "navn": "Buyback premium seen as a gain for everyone",
+      "fiks": "The premium is paid with the shareholders' own cash. With no news it moves value from those who stay to those who sell."
+    },
+    "a-skatt-payout": {
+      "navn": "Tax effect of payout misread",
+      "fiks": "With equal tax rates on dividends and capital gains the buyback's edge is deferral: only sellers are taxed and only on the gain."
+    },
+    "a-klientell": {
+      "navn": "Clientele effect thought to remove the tax cost",
+      "fiks": "Clienteles sort investors by tax rate, but a taxable holder still pays the tax. Serving a clientele that is already served creates no value."
+    },
+    "a-skjold-hovedstol": {
+      "navn": "Tax shield computed on the principal",
+      "fiks": "Only interest is deductible. The shield each year is τ × interest; repaying principal saves no tax."
+    },
+    "a-totalt": {
+      "navn": "Optimal debt found by comparing totals",
+      "fiks": "Borrow while the next step adds more tax shield than expected distress cost. Compare marginal changes, not totals."
+    },
+    "a-irrelevans": {
+      "navn": "Perfect-market irrelevance applied where frictions exist",
+      "fiks": "MM holds only without taxes, information gaps or mispricing. A dividend cut or a premium tender carries news, and a price above value moves wealth between holders."
+    }
+  },
+  "sporsmal": [
+    {
+      "id": "fs-npv-fcf-01",
+      "tema": "npv-fcf",
+      "q": "Last year a firm spent 2 million on a market study for a new product line. Today the line has a positive NPV if the study is left out and a negative NPV if it is included. What should the firm do?",
+      "options": [
+        "Launch it: the study is paid whatever the firm decides, so it is not incremental",
+        "Drop it: the line has to earn back everything spent on it, the study included",
+        "Launch it, as long as the PV of the line's future cash flows is positive",
+        "Drop it: booking the study cost pushes this year's accounting profit below target"
+      ],
+      "answer": 0,
+      "why": "Only cash flows that change with the decision count. The study money is gone whether the line is launched or not, so it is a sunk cost and the decision rests on the NPV without it.",
+      "feil": [
+        null,
+        {
+          "m": "sunk",
+          "tekst": "It feels as if the project should repay its full cost. But the 2 million cannot be recovered by dropping the line, so counting it turns a value-creating project into a rejected one."
+        },
+        {
+          "m": "pv-npv",
+          "tekst": "The conclusion is right but the rule is wrong. A positive PV of inflows says nothing until the investment is subtracted: accept when NPV > 0."
+        },
+        {
+          "m": "a-regnskap",
+          "tekst": "Accounting profit includes costs that have already been paid. Value depends on future incremental cash flows, not on how this year's books look."
+        }
+      ]
+    },
+    {
+      "id": "fs-npv-fcf-02",
+      "tema": "npv-fcf",
+      "q": "A project will be financed partly with a bank loan. How does the interest on that loan enter the project's free cash flow?",
+      "options": [
+        "It is subtracted after tax, since interest is a real cash payment",
+        "It is left out: financing enters through the discount rate or the tax shield",
+        "It is left out and FCF is discounted at the rate the bank charges",
+        "Its tax saving is added to FCF, which is then discounted at the after-tax WACC"
+      ],
+      "answer": 1,
+      "why": "FCF is unlevered: tax is charged on EBIT as if there were no debt. The cost of debt sits in the discount rate and the interest deduction is counted once, either in the lower WACC or as PV(TS) in APV.",
+      "feil": [
+        {
+          "m": "rente-i-fcf",
+          "tekst": "Interest is paid in cash, which makes subtracting it feel natural. But the discount rate already charges for debt, so subtracting interest as well counts the cost of debt twice."
+        },
+        null,
+        {
+          "m": "rente-risiko",
+          "tekst": "Linking the loan to the project makes the bank's rate feel right. The rate must match the risk of the project's cash flows, which is far higher than the bank's risk on the loan."
+        },
+        {
+          "m": "wacc-vs-ru",
+          "tekst": "Each step is valid on its own. Together they count the tax shield twice: the after-tax WACC already contains it, so adding PV(TS) belongs with r<sub>U</sub>, not r<sub>wacc</sub>."
+        }
+      ]
+    },
+    {
+      "id": "fs-npv-fcf-03",
+      "tema": "npv-fcf",
+      "q": "A five-year project needs inventory worth 10 at the start. The inventory is kept until year 5, when it is sold off. How does it enter free cash flow?",
+      "options": [
+        "It does not: inventory is not an expense in the income statement",
+        "As an outflow of 10 in each year the inventory is held",
+        "As an outflow of 10 at the start and an inflow when released in year 5",
+        "As an outflow of 10 at the start; once spent, that money is gone"
+      ],
+      "answer": 2,
+      "why": "FCF subtracts the change in net working capital. Building inventory ties up cash at the start (ΔNWC > 0) and selling it off at the end releases that cash (ΔNWC < 0), which is an inflow.",
+      "feil": [
+        {
+          "m": "a-regnskap",
+          "tekst": "The income statement ignores inventory until it is sold, so it is easy to leave out. But cash is paid when the inventory is bought, which is what FCF tracks."
+        },
+        {
+          "m": "a-nwc",
+          "tekst": "The money is tied up every year, which suggests a yearly cost. FCF uses the change in NWC, not its level: once the stock is built, holding it takes no new cash."
+        },
+        null,
+        {
+          "m": "a-nwc",
+          "tekst": "Spending the cash makes it feel gone for good. Working capital comes back when the project ends and that release is an inflow the NPV must include."
+        }
+      ]
+    },
+    {
+      "id": "fs-npv-fcf-04",
+      "tema": "npv-fcf",
+      "q": "A firm switches a new machine to faster tax depreciation. Total depreciation over the machine's life is unchanged. What happens to the project's NPV?",
+      "options": [
+        "Nothing: depreciation is not a cash flow, so its timing cannot matter",
+        "Nothing: the total tax saved over the machine's life is the same",
+        "It falls: a faster write-down makes the project riskier to investors",
+        "It rises: the tax savings from depreciation arrive earlier"
+      ],
+      "answer": 3,
+      "why": "Depreciation is not cash, but it cuts taxable income, so each year's tax saving is τ<sub>c</sub> × depreciation. Faster depreciation moves those savings forward and earlier cash is worth more.",
+      "feil": [
+        {
+          "m": "a-regnskap",
+          "tekst": "Depreciation itself is not paid in cash. It still lowers the tax bill, so FCF = EBITDA(1 − τ<sub>c</sub>) + τ<sub>c</sub> × Dep − CapEx − ΔNWC changes with its timing."
+        },
+        {
+          "m": "a-tidspunkt",
+          "tekst": "The sum of the tax savings is indeed the same. Amounts at different dates cannot be added before discounting and the earlier pattern has a higher PV."
+        },
+        {
+          "m": "rente-risiko",
+          "tekst": "The depreciation schedule is a tax rule, not a change in the business. The risk of the project's cash flows and so its discount rate are unchanged."
+        },
+        null
+      ]
+    },
+    {
+      "id": "fs-npv-fcf-05",
+      "tema": "npv-fcf",
+      "q": "A low-risk utility evaluates a project in a risky software business. Which discount rate should it use?",
+      "options": [
+        "The cost of capital of software firms, which matches the project's risk",
+        "The utility's own WACC, since it is the utility's money that is invested",
+        "The risk-free rate, since the utility can borrow almost risk-free",
+        "The utility's WACC or lower, since the project diversifies the utility"
+      ],
+      "answer": 0,
+      "why": "The discount rate is the return investors require for the risk of these cash flows. That risk is the software business's, so use a rate from comparable software firms, not the utility's own cost of capital.",
+      "feil": [
+        null,
+        {
+          "m": "firma-prosjekt",
+          "tekst": "The money comes from the utility, so its WACC feels like the price of funds. But the WACC prices the utility's average risk; using it for a riskier project overvalues the project."
+        },
+        {
+          "m": "rente-risiko",
+          "tekst": "Cheap borrowing makes funds look cheap. The rate at which the firm borrows reflects the lender's risk, not the risk of the software cash flows."
+        },
+        {
+          "m": "diversifisering",
+          "tekst": "Adding a different business lowers the utility's total volatility. That is firm-specific risk shareholders can diversify themselves, so it earns no lower rate."
+        }
+      ]
+    },
+    {
+      "id": "fs-npv-fcf-06",
+      "tema": "npv-fcf",
+      "q": "A project will use a warehouse the firm already owns. If the project is rejected, the warehouse can be rented out. How should the warehouse enter the project's cash flows?",
+      "options": [
+        "Not at all: it was paid for years ago, so the cost is sunk",
+        "As a cost equal to the rent the firm gives up by using it",
+        "As an outflow equal to what the firm originally paid for it",
+        "As the project's share of the firm's total property costs"
+      ],
+      "answer": 1,
+      "why": "The relevant cost is the opportunity cost: the rent the firm loses by taking the project. That cash flow exists only because of the decision, so it is incremental.",
+      "feil": [
+        {
+          "m": "sunk",
+          "tekst": "The purchase price is indeed sunk. But using the warehouse costs the firm the rent it could otherwise earn and that cost is incremental."
+        },
+        null,
+        {
+          "m": "a-regnskap",
+          "tekst": "The historical price is an accounting number. It was paid long ago and says nothing about what the firm gives up today."
+        },
+        {
+          "m": "firma-prosjekt",
+          "tekst": "Allocated overhead looks like a fair share of costs. If the firm's total property costs do not change with the project, the allocation is not incremental."
+        }
+      ]
+    },
+    {
+      "id": "fs-npv-fcf-07",
+      "tema": "npv-fcf",
+      "q": "A new phone model is expected to take some sales from the firm's existing model. How should those lost sales enter the new model's free cash flow?",
+      "options": [
+        "They are ignored, since they belong to another product line",
+        "Only while the old model is still being depreciated in the books",
+        "The cash flow lost on the old model is subtracted as a cost",
+        "They are subtracted, but at r<sub>f</sub>, since they are already known"
+      ],
+      "answer": 2,
+      "why": "Incremental cash flow is the firm's cash flow with the project minus without it. The cannibalised sales vanish only because of the new model, so the cash flow lost on them counts against it.",
+      "feil": [
+        {
+          "m": "a-sideeffekt",
+          "tekst": "Product lines are reported separately, which makes the loss look like someone else's problem. The decision changes the firm's total cash flow, so effects on other products count."
+        },
+        {
+          "m": "a-regnskap",
+          "tekst": "Depreciation is a book entry with no bearing on whether the lost sales are real. The lost cash margin counts whatever the old model's book value is."
+        },
+        null,
+        {
+          "m": "rente-risiko",
+          "tekst": "The lost sales are an estimate with the same risk as the rest of the phone business. Their rate must match that risk, not the risk-free rate."
+        }
+      ]
+    },
+    {
+      "id": "fs-npv-fcf-08",
+      "tema": "npv-fcf",
+      "q": "An exam question asks: “By how much does the project increase the value of the firm?” What should you report?",
+      "options": [
+        "The PV of the project's future free cash flows",
+        "The value of the whole firm once the project is taken",
+        "Its FCF at the WACC, plus PV(TS), minus the investment",
+        "The PV of its future free cash flows minus the investment"
+      ],
+      "answer": 3,
+      "why": "The increase in firm value is the project's NPV: what it brings in minus what it costs. Read what is asked: PV or NPV, the project or the firm.",
+      "feil": [
+        {
+          "m": "pv-npv",
+          "tekst": "The PV is what the project is worth once built. The firm must pay the investment to get it, so the value added is PV minus the investment."
+        },
+        {
+          "m": "firma-prosjekt",
+          "tekst": "The firm total includes everything the firm already had. The question is about the change, which belongs to the project alone."
+        },
+        {
+          "m": "wacc-vs-ru",
+          "tekst": "Both terms belong to valid methods, but not together. The WACC already contains the tax shield, so adding PV(TS) counts it twice."
+        },
+        null
+      ]
+    },
+    {
+      "id": "fs-npv-fcf-09",
+      "tema": "npv-fcf",
+      "q": "Project X can start today. Project Y, a mutually exclusive alternative, starts in two years. You have Y's NPV measured at year 2. How do you compare them?",
+      "options": [
+        "Compare Y's year-2 NPV directly with X's NPV today",
+        "Discount Y's year-2 NPV back to today and compare with X",
+        "Compare only the PVs of their inflows, since both cost the same",
+        "Discount Y at a higher rate, since later cash flows are riskier"
+      ],
+      "answer": 1,
+      "why": "Values are comparable only at the same date. Bring Y's NPV back to year 0 at the project's rate and choose the higher NPV today.",
+      "feil": [
+        {
+          "m": "a-tidspunkt",
+          "tekst": "Both numbers are NPVs, so they look comparable. One is measured two years later, so comparing it directly overstates Y against X."
+        },
+        null,
+        {
+          "m": "pv-npv",
+          "tekst": "Equal costs seem to cancel. Y's investment is paid two years later, so in today's money the costs differ and NPV, not the PV of inflows, decides."
+        },
+        {
+          "m": "rente-risiko",
+          "tekst": "Later cash flows are discounted more because of time, not because of extra risk. The rate follows the risk of the cash flows, which is the same if the projects are alike."
+        }
+      ]
+    },
+    {
+      "id": "fs-capm-01",
+      "tema": "capm",
+      "q": "Two stocks have the same beta. Stock A is far more volatile than stock B because of frequent firm-specific news. Under the CAPM, A's expected return is",
+      "options": [
+        "higher, since investors must be paid for the extra volatility",
+        "higher, since A's managers cannot hedge the firm-specific news",
+        "the same as B's, since only the risk captured by beta is priced",
+        "lower, since diversifying away A's swings also lowers its market risk"
+      ],
+      "answer": 2,
+      "why": "The CAPM prices only systematic risk, which beta measures. Firm-specific news washes out in a diversified portfolio, so it adds nothing to the required return.",
+      "feil": [
+        {
+          "m": "beta-volatilitet",
+          "tekst": "Volatility feels like risk. But much of A's volatility is unrelated to the market and beta, the same for both stocks, is what sets the return."
+        },
+        {
+          "m": "diversifisering",
+          "tekst": "The firm cannot hedge the news, but its investors do not need to: in a portfolio of many stocks firm-specific surprises cancel out, so no premium is paid for them."
+        },
+        null,
+        {
+          "m": "a-portefolje",
+          "tekst": "Diversification removes firm-specific risk, not market risk. A's beta is the same as B's, so its required return is too."
+        }
+      ]
+    },
+    {
+      "id": "fs-capm-02",
+      "tema": "capm",
+      "q": "A gold-mining stock is very volatile, but it tends to rise when the stock market falls. What does the CAPM say about it?",
+      "options": [
+        "Its beta is high because it is volatile, so its required return is high",
+        "Its beta is low, but its firm-specific risk raises the required return",
+        "Its beta is negative, yet as a risky stock it must earn more than r<sub>f</sub>",
+        "Its beta is negative, so its required return can lie below r<sub>f</sub>"
+      ],
+      "answer": 3,
+      "why": "Beta measures co-movement with the market. An asset that pays off when the market falls is a hedge, so investors accept a return below r<sub>f</sub> for holding it.",
+      "feil": [
+        {
+          "m": "beta-volatilitet",
+          "tekst": "Large swings look like high risk. Beta measures how the stock moves with the market and this one moves against it."
+        },
+        {
+          "m": "diversifisering",
+          "tekst": "Firm-specific risk is real, but diversified investors do not bear it. Only the stock's market risk enters the required return."
+        },
+        {
+          "m": "a-negbeta",
+          "tekst": "On its own the stock is risky, so a return above r<sub>f</sub> feels necessary. In a portfolio it reduces risk, which investors pay for by accepting less than r<sub>f</sub>."
+        },
+        null
+      ]
+    },
+    {
+      "id": "fs-capm-03",
+      "tema": "capm",
+      "q": "An investor holds 30 stocks, each with a beta around 1.2. The investor adds 30 more with similar betas. What happens?",
+      "options": [
+        "Total volatility falls, while the portfolio beta stays near 1.2",
+        "Both total volatility and the portfolio beta fall",
+        "Volatility is unchanged, since all the stocks have the same beta",
+        "The required return falls, since less total risk is borne"
+      ],
+      "answer": 0,
+      "why": "A portfolio's beta is the value-weighted average of its stocks' betas, so it stays near 1.2. More stocks diversify away firm-specific risk, which lowers total volatility but not market risk.",
+      "feil": [
+        null,
+        {
+          "m": "a-portefolje",
+          "tekst": "Diversification feels as if it should cut all risk. It removes only firm-specific risk; beta is an average, so adding stocks with similar betas leaves it in place."
+        },
+        {
+          "m": "beta-volatilitet",
+          "tekst": "Equal betas mean equal market risk, not equal total risk. Each stock also has its own firm-specific swings, which partly cancel as more stocks are added."
+        },
+        {
+          "m": "diversifisering",
+          "tekst": "Less total risk is borne, but the part removed was never paid for. The required return follows beta, which has not changed."
+        }
+      ]
+    },
+    {
+      "id": "fs-capm-04",
+      "tema": "capm",
+      "q": "A conglomerate with an equity beta of 1.0 evaluates a project in a division whose pure-play peers have asset betas around 1.6. Which beta should set the project's rate?",
+      "options": [
+        "The conglomerate's beta, since its shareholders bear the risk",
+        "An asset beta near 1.6, taken from the pure-play peers",
+        "A beta below 1.0, as the other divisions diversify the project",
+        "A beta set from the volatility of the division's own sales"
+      ],
+      "answer": 1,
+      "why": "The rate must match the project's market risk, which is best measured by firms that do only that business. The conglomerate's beta is an average over all its divisions.",
+      "feil": [
+        {
+          "m": "firma-prosjekt",
+          "tekst": "The conglomerate's shareholders do bear the risk, but they price each project by its own market risk. An average beta overvalues risky projects and undervalues safe ones."
+        },
+        null,
+        {
+          "m": "diversifisering",
+          "tekst": "The other divisions reduce the conglomerate's total risk, but that is firm-specific risk investors can diversify themselves. The project's market risk is unchanged."
+        },
+        {
+          "m": "beta-volatilitet",
+          "tekst": "Volatile sales feel risky, but beta is about co-movement with the market. Sales that swing for firm-specific reasons add nothing to beta."
+        }
+      ]
+    },
+    {
+      "id": "fs-capm-05",
+      "tema": "capm",
+      "q": "Analysts' forecasts give stock X an expected return above the return the CAPM requires for its beta. What does that suggest?",
+      "options": [
+        "X is overpriced: investors pay too much for a return that high",
+        "X has firm-specific risk and the extra return is fair pay for it",
+        "X is underpriced: it lies above the SML, so its price should rise",
+        "X is fairly priced: the high expected return reflects its volatility"
+      ],
+      "answer": 2,
+      "why": "The SML gives the return investors require for each beta. An expected return above it means the price is too low for the risk, so buying pushes the price up until X lies on the line.",
+      "feil": [
+        {
+          "m": "a-sml",
+          "tekst": "A high return sounds like an expensive asset. It is the reverse: a low price relative to future cash flows gives a high expected return, so the stock is cheap."
+        },
+        {
+          "m": "diversifisering",
+          "tekst": "Firm-specific risk carries no premium in the CAPM. A return above the SML for X's beta is not compensation; it is a mispricing."
+        },
+        null,
+        {
+          "m": "beta-volatilitet",
+          "tekst": "If volatility set the return, X could be fairly priced. In the CAPM only beta does and X earns more than its beta requires."
+        }
+      ]
+    },
+    {
+      "id": "fs-capm-06",
+      "tema": "capm",
+      "q": "Investors become more risk averse: the market risk premium rises while r<sub>f</sub> is unchanged. What happens to required returns?",
+      "options": [
+        "They rise for positive-beta assets, most for the highest betas",
+        "They rise by the same amount for every stock, as the premium is market-wide",
+        "They rise most for the most volatile stocks, whatever their beta",
+        "They rise only for stocks with large firm-specific risk"
+      ],
+      "answer": 0,
+      "why": "The required return is r<sub>f</sub> + β(E[R<sub>m</sub>] − r<sub>f</sub>). The premium is scaled by beta, so a rise in it moves high-beta assets most, leaves β = 0 at r<sub>f</sub> and lowers the return on negative-beta assets.",
+      "feil": [
+        null,
+        {
+          "m": "a-mrp",
+          "tekst": "The premium is market-wide, but each asset gets it in proportion to its beta. A stock with beta 0.5 gets half the change, one with beta 2 gets twice."
+        },
+        {
+          "m": "beta-volatilitet",
+          "tekst": "Volatile stocks feel most exposed. Only the part of their risk that moves with the market is priced, which is what beta measures."
+        },
+        {
+          "m": "diversifisering",
+          "tekst": "Firm-specific risk is diversified away and carries no premium, so a change in the premium cannot reach it."
+        }
+      ]
+    },
+    {
+      "id": "fs-capm-07",
+      "tema": "capm",
+      "q": "A firm signs a contract under which a government agency pays it fixed, certain amounts for five years. At what rate should those payments be discounted?",
+      "options": [
+        "The firm's WACC, since the firm is the one taking on the contract",
+        "The expected market return, since every investment competes with the market",
+        "A rate above r<sub>f</sub>, since a single contract is undiversified",
+        "The risk-free rate, since the payments carry no risk"
+      ],
+      "answer": 3,
+      "why": "The rate follows the risk of the cash flows, not of the firm receiving them. Certain payments have a beta of zero and are discounted at r<sub>f</sub>.",
+      "feil": [
+        {
+          "m": "firma-prosjekt",
+          "tekst": "The firm's WACC prices its average business risk. These payments are certain, so discounting them at the WACC undervalues the contract."
+        },
+        {
+          "m": "rente-risiko",
+          "tekst": "The market return is the opportunity cost for an investment with average market risk. Certain payments have no market risk, so their opportunity cost is r<sub>f</sub>."
+        },
+        {
+          "m": "diversifisering",
+          "tekst": "One contract on its own is undiversified, but investors hold it inside a portfolio. With no market risk it earns no premium."
+        },
+        null
+      ]
+    },
+    {
+      "id": "fs-capm-08",
+      "tema": "capm",
+      "q": "Stocks A and B have the same correlation with the market, but A's return volatility is twice B's. How do their betas compare?",
+      "options": [
+        "They are equal, since beta measures only correlation with the market",
+        "A's is twice B's, since β = ρ<sub>i,m</sub>σ<sub>i</sub>/σ<sub>m</sub>",
+        "A's is twice B's, so A's required return is twice B's too",
+        "They are equal, since A's extra volatility is diversified away"
+      ],
+      "answer": 1,
+      "why": "β = Cov(r<sub>i</sub>, r<sub>m</sub>)/Var(r<sub>m</sub>) = ρ<sub>i,m</sub>σ<sub>i</sub>/σ<sub>m</sub>. With the same correlation, doubling σ<sub>i</sub> doubles the part of A's risk that moves with the market.",
+      "feil": [
+        {
+          "m": "a-beta-def",
+          "tekst": "Correlation tells how tightly a stock moves with the market, not how far. Beta also scales with the stock's own volatility."
+        },
+        null,
+        {
+          "m": "a-mrp",
+          "tekst": "Beta does double, but the required return is r<sub>f</sub> + β × premium. Only the premium part doubles; r<sub>f</sub> does not."
+        },
+        {
+          "m": "diversifisering",
+          "tekst": "Extra volatility would be firm-specific if the correlation fell. With the same correlation, the systematic part grows in step with σ<sub>i</sub>."
+        }
+      ]
+    },
+    {
+      "id": "fs-capm-09",
+      "tema": "capm",
+      "q": "A CEO argues that buying an unrelated business will make the firm less risky, lower its cost of capital and so create value for shareholders. Is the argument right?",
+      "options": [
+        "No: shareholders can diversify on their own, so this is not rewarded",
+        "Yes: lower total risk means shareholders require a lower return",
+        "Yes: a safer combined firm protects the shareholders' stake",
+        "Yes: the combined firm is less volatile, so its beta is lower"
+      ],
+      "answer": 0,
+      "why": "The combined firm's beta is the value-weighted average of the two betas, so its cost of capital is just a blend of the two. The drop in total volatility is firm-specific risk shareholders could remove by holding both stocks.",
+      "feil": [
+        null,
+        {
+          "m": "diversifisering",
+          "tekst": "Lower total risk sounds like a lower required return. Only market risk is priced and the merger does not change the market risk of either business."
+        },
+        {
+          "m": "coinsurance",
+          "tekst": "A safer combined firm mainly makes its debt safer. That coinsurance moves value from shareholders to creditors, the opposite of what the CEO claims."
+        },
+        {
+          "m": "beta-volatilitet",
+          "tekst": "Less volatile is not the same as lower beta. Beta is a weighted average of the two businesses' betas, whatever happens to total volatility."
+        }
+      ]
+    },
+    {
+      "id": "fs-mm-01",
+      "tema": "mm",
+      "q": "In a perfect capital market, an all-equity firm issues debt and uses it to buy back half its shares. What happens to firm value?",
+      "options": [
+        "It rises, since debt is cheaper than equity",
+        "It falls, since shareholders bear more risk and demand more",
+        "It rises, since fewer shares share the same earnings",
+        "It is unchanged, since the assets' cash flows are the same"
+      ],
+      "answer": 3,
+      "why": "MM I: financing divides the assets' cash flows between claimants without enlarging them, so V<sup>L</sup> = V<sup>U</sup>. Investors can create or undo leverage on their own, so they pay nothing for it.",
+      "feil": [
+        {
+          "m": "mm-billig-gjeld",
+          "tekst": "Debt does have a lower rate, which makes it look cheap. Borrowing raises r<sub>E</sub> exactly enough to offset this, so the WACC stays at r<sub>U</sub>."
+        },
+        {
+          "m": "a-re-tap",
+          "tekst": "Shareholders do demand more, but they also expect more per krone invested. The higher r<sub>E</sub> is fair pay for higher risk, not a loss of value."
+        },
+        {
+          "m": "eps",
+          "tekst": "Expected EPS can rise, but so does its risk. The higher r<sub>E</sub> lowers the P/E and leaves the price unchanged."
+        },
+        null
+      ]
+    },
+    {
+      "id": "fs-mm-02",
+      "tema": "mm",
+      "q": "In a perfect market a firm raises its leverage. Debt has a lower rate than equity. Why does the WACC stay equal to r<sub>U</sub>?",
+      "options": [
+        "r<sub>E</sub> rises just enough to offset the larger weight on cheaper debt",
+        "It does not: more weight on cheaper debt lowers the WACC",
+        "r<sub>E</sub> stays the same and the share count adjusts instead",
+        "r<sub>wacc</sub> equals r<sub>U</sub> in every setting, with taxes or without"
+      ],
+      "answer": 0,
+      "why": "MM II: r<sub>E</sub> = r<sub>U</sub> + (D/E)(r<sub>U</sub> − r<sub>D</sub>). Debt is paid first, so the swings in asset value land on a smaller equity base and r<sub>E</sub> rises exactly enough to keep the average at r<sub>U</sub>.",
+      "feil": [
+        null,
+        {
+          "m": "mm-billig-gjeld",
+          "tekst": "The weight on the cheap source does rise. But equity becomes riskier at the same time and its rate rises just enough to cancel the gain."
+        },
+        {
+          "m": "a-re-konstant",
+          "tekst": "MM I says firm value and r<sub>U</sub> are unchanged, not r<sub>E</sub>. Equity now carries the same business risk on a smaller base, so its required return must rise."
+        },
+        {
+          "m": "wacc-vs-ru",
+          "tekst": "In a perfect market the WACC equals r<sub>U</sub>. With taxes the after-tax WACC is r<sub>U</sub> − (D/V)τ<sub>c</sub>r<sub>D</sub>, below r<sub>U</sub>, because the interest deduction sits in the rate."
+        }
+      ]
+    },
+    {
+      "id": "fs-mm-03",
+      "tema": "mm",
+      "q": "A firm keeps its debt at D/V = 0.5. Which ratio goes into MM II, r<sub>E</sub> = r<sub>U</sub> + (ratio)(r<sub>U</sub> − r<sub>D</sub>)?",
+      "options": [
+        "0.5, the target ratio as the firm states it",
+        "1, since D/V = 0.5 means debt equals equity",
+        "1 × (1 − τ<sub>c</sub>), since interest is tax-deductible",
+        "0, since leverage leaves r<sub>E</sub> at r<sub>U</sub> in a perfect market"
+      ],
+      "answer": 1,
+      "why": "MM II multiplies by D/E. With D/V = 0.5, debt and equity are equal, so D/E = 1. Convert with D/E = (D/V)/(1 − D/V) before plugging in.",
+      "feil": [
+        {
+          "m": "de-dv",
+          "tekst": "The target is stated as D/V, so plugging it in directly is tempting. MM II needs D/E and using D/V understates r<sub>E</sub>."
+        },
+        null,
+        {
+          "m": "unlever-skatt",
+          "tekst": "The tax factor belongs to the fixed-debt version of the formula. A firm that keeps D/V constant uses the formula-sheet version with no tax factor."
+        },
+        {
+          "m": "a-re-konstant",
+          "tekst": "MM keeps firm value and r<sub>U</sub> constant, not r<sub>E</sub>. With half the firm financed by debt, equity carries far more risk per krone."
+        }
+      ]
+    },
+    {
+      "id": "fs-mm-04",
+      "tema": "mm",
+      "q": "Firms L and U have identical assets in a perfect market. L is levered and U is all-equity. L's total value is higher than U's. What can an investor do?",
+      "options": [
+        "Nothing: leverage creates value, so L's higher value is deserved",
+        "Buy L, since investors cannot borrow on the same terms as firms",
+        "Buy U and borrow personally to copy L's equity at a lower cost",
+        "Sell U, since an all-equity firm wastes its access to cheap debt"
+      ],
+      "answer": 2,
+      "why": "Homemade leverage: buying U's shares and borrowing in the same proportion gives the same payoff as L's equity. If that copy costs less, investors sell L and buy U until the values are equal.",
+      "feil": [
+        {
+          "m": "mm-verdi",
+          "tekst": "If leverage created value, firms would be rewarded for something investors can do on their own. In a perfect market nobody pays a premium for that."
+        },
+        {
+          "m": "a-hjemmelaget",
+          "tekst": "Equal borrowing terms are one of the perfect-market assumptions. With them, investors can copy any capital structure on their own account."
+        },
+        null,
+        {
+          "m": "mm-billig-gjeld",
+          "tekst": "Cheap-looking debt raises r<sub>E</sub> by just enough to cancel its advantage. U wastes nothing: its owners can borrow themselves."
+        }
+      ]
+    },
+    {
+      "id": "fs-mm-05",
+      "tema": "mm",
+      "q": "In a perfect market, a firm borrows to buy back shares. Its expected EPS rises. What happens to the share price?",
+      "options": [
+        "It rises in line with EPS, since the P/E ratio stays the same",
+        "It falls, since shareholders now face more risk",
+        "It rises, since fewer shares remain to share the firm",
+        "It stays the same, since the higher EPS is also riskier"
+      ],
+      "answer": 3,
+      "why": "Leverage raises expected EPS but also its risk, so r<sub>E</sub> rises and the P/E falls. The price per share is unchanged, as MM I says.",
+      "feil": [
+        {
+          "m": "eps",
+          "tekst": "A constant P/E would carry higher EPS into a higher price. But riskier earnings are discounted at a higher r<sub>E</sub>, so the P/E falls."
+        },
+        {
+          "m": "a-re-tap",
+          "tekst": "More risk is matched by a higher expected return per share. Shareholders are compensated, so the price does not fall."
+        },
+        {
+          "m": "a-utvanning",
+          "tekst": "Fewer shares remain, but the cash paid for the others left the firm too. Value per share is unchanged when shares are bought at a fair price."
+        },
+        null
+      ]
+    },
+    {
+      "id": "fs-mm-06",
+      "tema": "mm",
+      "q": "In a perfect market, a firm issues new shares at the market price to fund a zero-NPV project. How are the existing shareholders affected?",
+      "options": [
+        "Not at all: the new investors pay full value for their shares",
+        "They lose, since their ownership stake is diluted",
+        "They gain, since the larger equity base lowers r<sub>E</sub>",
+        "They lose, since equity is the most expensive source of funds"
+      ],
+      "answer": 0,
+      "why": "New shareholders pay a fair price for their claim, so the cash coming in matches the value they get. The project has zero NPV, so the old shareholders' wealth is unchanged.",
+      "feil": [
+        null,
+        {
+          "m": "a-utvanning",
+          "tekst": "A smaller ownership share sounds like a loss. They own a smaller slice of a bigger firm and the new cash pays exactly for the new slice."
+        },
+        {
+          "m": "a-re-tap",
+          "tekst": "A lower r<sub>E</sub> means less risk, not more wealth. The required return falls in line with the risk, so value is unchanged."
+        },
+        {
+          "m": "mm-billig-gjeld",
+          "tekst": "Equity has the highest required return because it carries the most risk. That rate is fair pay for risk, not a cost that destroys value."
+        }
+      ]
+    },
+    {
+      "id": "fs-mm-07",
+      "tema": "mm",
+      "q": "After a recapitalisation in a perfect market, r<sub>E</sub> rises from 9 % to 12 %. Are the shareholders worse off?",
+      "options": [
+        "Yes: the firm now pays more for its equity, which lowers its value",
+        "No: they expect more per krone because they bear more risk",
+        "No: they gain, since higher expected returns raise the price",
+        "Yes: the higher r<sub>E</sub> raises the WACC and lowers firm value"
+      ],
+      "answer": 1,
+      "why": "Leverage puts the same business risk on a smaller equity base. The higher r<sub>E</sub> is compensation for that risk, so the price per share and shareholder wealth are unchanged.",
+      "feil": [
+        {
+          "m": "a-re-tap",
+          "tekst": "r<sub>E</sub> is a required return, not a bill the firm pays. It rises because the risk rises, so it does not lower the value of the shares."
+        },
+        null,
+        {
+          "m": "a-re-tap",
+          "tekst": "A higher expected return or EPS only compensates for higher risk. Discounted at the new r<sub>E</sub>, the higher expected payoff gives the same price."
+        },
+        {
+          "m": "mm-verdi",
+          "tekst": "The weight on cheaper debt rises at the same time, so the WACC stays at r<sub>U</sub> and firm value is unchanged."
+        }
+      ]
+    },
+    {
+      "id": "fs-mm-08",
+      "tema": "mm",
+      "q": "In a perfect market, a firm can fund a project with convertible bonds or with new shares. How does the choice affect firm value?",
+      "options": [
+        "Convertibles add value, since their coupon is below straight debt's",
+        "Shares destroy value, since they dilute the existing owners",
+        "It has no effect: it only changes how the cash flows are split",
+        "Convertibles add value, since issuing shares lowers EPS"
+      ],
+      "answer": 2,
+      "why": "MM applies to every financing choice, not just debt versus equity. In a perfect market each security is fairly priced, so the mix changes who gets what but not the total.",
+      "feil": [
+        {
+          "m": "mm-billig-gjeld",
+          "tekst": "The low coupon is paid for with the conversion option given to bondholders. The total cost is fair, so nothing is gained."
+        },
+        {
+          "m": "a-utvanning",
+          "tekst": "New owners pay a fair price for their stake. The existing owners hold a smaller share of a firm that has received exactly that much cash."
+        },
+        null,
+        {
+          "m": "eps",
+          "tekst": "EPS changes with the share count, but value does not. A lower EPS from more shares comes with lower risk per share."
+        }
+      ]
+    },
+    {
+      "id": "fs-mm-09",
+      "tema": "mm",
+      "q": "An entrepreneur has a positive-NPV project and sells claims on it to outside investors to fund it. In a perfect market, how much value does the entrepreneur keep?",
+      "options": [
+        "More with debt, since lenders accept a lower return",
+        "The NPV, whatever mix of debt and equity is sold",
+        "More with debt, since it raises the expected return on the shares kept",
+        "More with equity, since it avoids default, which lowers the value"
+      ],
+      "answer": 1,
+      "why": "Outside investors pay a fair price for whatever claim they buy, so they break even. The entrepreneur keeps the whole NPV however the claims are sliced.",
+      "feil": [
+        {
+          "m": "mm-billig-gjeld",
+          "tekst": "Lenders accept less because their claim is safer. The entrepreneur's remaining claim then becomes riskier, which cancels the gain."
+        },
+        null,
+        {
+          "m": "a-re-tap",
+          "tekst": "A higher expected return on the kept shares comes with more risk. In value terms the entrepreneur ends up with the same NPV."
+        },
+        {
+          "m": "mm-verdi",
+          "tekst": "In a perfect market default has no deadweight cost: the assets just pass to the lenders, who priced that in. Without distress costs, debt does not lower value."
+        }
+      ]
+    },
+    {
+      "id": "fs-utbetaling-01",
+      "tema": "utbetaling",
+      "q": "In a perfect market, a firm pays a cash dividend of 5 per share. Right after the payment, how has a shareholder's wealth changed?",
+      "options": [
+        "It is 5 higher per share, since the dividend is extra income",
+        "It is unchanged: the price falls by 5 and the 5 is held as cash",
+        "It is 5 lower per share, since the price drops when the stock goes ex-dividend",
+        "It is higher, since the dividend signals stronger future earnings"
+      ],
+      "answer": 1,
+      "why": "The dividend is cash that leaves the firm and goes to the shareholder. The share price falls by the same amount, so wealth only changes form, from shares to cash.",
+      "feil": [
+        {
+          "m": "utbytte-formue",
+          "tekst": "Cash in hand feels like a gain. It comes out of the firm the shareholder owns, so the share price falls by the same amount."
+        },
+        null,
+        {
+          "m": "a-ex-dag",
+          "tekst": "The price drop is real, but the shareholder now holds the 5 in cash. Price plus dividend equals the old price, so nothing is lost."
+        },
+        {
+          "m": "a-payout-verdi",
+          "tekst": "A signal needs someone who knows more than the market. In a perfect market everyone has the same information, so the dividend carries no news."
+        }
+      ]
+    },
+    {
+      "id": "fs-utbetaling-02",
+      "tema": "utbetaling",
+      "q": "In a perfect market, a firm with excess cash announces an open-market buyback at the market price. How does the share price react to the announcement?",
+      "options": [
+        "It rises, since fewer shares will be left to share the firm's value",
+        "It rises, since EPS will be higher after the buyback",
+        "It does not move: paying out cash at a fair price creates nothing",
+        "It falls, since the firm gives up cash it could have used"
+      ],
+      "answer": 2,
+      "why": "The firm swaps cash for shares at a fair price. The value of the firm falls by the cash paid out and the share count falls in proportion, so the price per share is unchanged.",
+      "feil": [
+        {
+          "m": "a-utvanning",
+          "tekst": "Fewer shares remain, but the cash used to buy them has left the firm. Value and share count fall in proportion."
+        },
+        {
+          "m": "eps",
+          "tekst": "EPS can rise when shares are retired, but the remaining equity is riskier without the cash buffer. Higher, riskier EPS gives the same price."
+        },
+        null,
+        {
+          "m": "a-ex-dag",
+          "tekst": "The cash is not lost: it goes to the selling shareholders at a fair price. The firm is smaller, but each remaining share is worth the same."
+        }
+      ]
+    },
+    {
+      "id": "fs-utbetaling-03",
+      "tema": "utbetaling",
+      "q": "In a perfect market, a firm pays out its excess cash either as a special dividend or as a buyback. What happens to the share price right after each payout?",
+      "options": [
+        "Unchanged in both cases, since value is unchanged in a perfect market",
+        "It falls in both cases, since the same cash leaves the firm either way",
+        "Unchanged after the dividend and higher after the buyback",
+        "Lower by the dividend after the dividend, unchanged after the buyback"
+      ],
+      "answer": 3,
+      "why": "With a dividend every shareholder gets cash and the price falls by the dividend. With a buyback the cash goes to the sellers and the share count falls in proportion, so the price holds. Wealth is the same either way.",
+      "feil": [
+        {
+          "m": "utbytte-formue",
+          "tekst": "Wealth is unchanged, not the price. If the price held after a dividend, every holder would be richer by the cash, which a perfect market rules out."
+        },
+        {
+          "m": "a-utvanning",
+          "tekst": "With a buyback the share count falls along with the cash. Value per share is unchanged, so the price holds."
+        },
+        {
+          "m": "eps",
+          "tekst": "Fewer shares lift EPS after a buyback, but the earnings are riskier. The price holds after a buyback and falls after a dividend."
+        },
+        null
+      ]
+    },
+    {
+      "id": "fs-utbetaling-04",
+      "tema": "utbetaling",
+      "q": "An investor relies on dividends for spending money. In a perfect market, the firm replaces its dividend with buybacks of the same size. How is the investor affected?",
+      "options": [
+        "Not at all: selling a few shares gives the same cash and wealth",
+        "Worse off, since buybacks pay cash only to those who sell",
+        "Better off, since a buyback is made at a premium",
+        "Worse off, since selling shares shrinks the investor's stake in the firm"
+      ],
+      "answer": 0,
+      "why": "The investor can make a homemade dividend by selling shares at the fair price. Because the buyback keeps the price up, the cash plus the remaining shares are worth what the dividend route would give.",
+      "feil": [
+        null,
+        {
+          "m": "a-payout-verdi",
+          "tekst": "Only sellers get cash from the firm, but anyone can sell. In a perfect market payout policy changes the form of wealth, not its level."
+        },
+        {
+          "m": "a-tender-premie",
+          "tekst": "An open-market buyback is made at the market price. Even a premium in a tender would be paid by the holders who stay, not by the firm."
+        },
+        {
+          "m": "a-utvanning",
+          "tekst": "The investor holds fewer shares, but each one is worth more than after a dividend. The remaining stake plus the cash equals the wealth under the dividend."
+        }
+      ]
+    },
+    {
+      "id": "fs-utbetaling-05",
+      "tema": "utbetaling",
+      "q": "In Norway dividends and capital gains are now taxed at the same rate. Does a buyback still have a tax advantage over a dividend for a taxable shareholder?",
+      "options": [
+        "No: with equal rates the two routes are taxed the same",
+        "No: tax-exempt investors hold the high payers, so taxes cancel out",
+        "Yes: only sellers are taxed, on their gain alone, so holders defer it",
+        "Yes: a buyback raises EPS, which lifts the share price"
+      ],
+      "answer": 2,
+      "why": "A dividend is taxed in full for every holder when it is paid. A buyback taxes only those who sell and only on their gain, so shareholders who keep their shares postpone the tax, which is worth something in PV.",
+      "feil": [
+        {
+          "m": "a-skatt-payout",
+          "tekst": "Equal rates remove the rate difference, not the timing difference. Holders who do not sell in a buyback pay no tax until they sell."
+        },
+        {
+          "m": "a-klientell",
+          "tekst": "Clienteles sort investors by tax rate, but they do not make the tax disappear for a taxable holder. The question is what that holder pays."
+        },
+        null,
+        {
+          "m": "eps",
+          "tekst": "EPS mechanics do not create value. The tax edge comes from deferral, not from the number of shares."
+        }
+      ]
+    },
+    {
+      "id": "fs-utbetaling-06",
+      "tema": "utbetaling",
+      "q": "A firm known for steady dividends cuts its dividend for the first time in twenty years. How does the share price usually react?",
+      "options": [
+        "It rises: keeping cash shows the firm has profitable projects",
+        "It is unchanged: payout policy does not affect firm value",
+        "It rises: lower dividends mean lower taxes for shareholders",
+        "It falls: smoothed dividends are cut only when trouble lasts"
+      ],
+      "answer": 3,
+      "why": "Managers smooth dividends and cut them only under pressure, so a cut reveals bad news they know about. The market reads it as a lasting drop in earnings and the price falls.",
+      "feil": [
+        {
+          "m": "signal-retning",
+          "tekst": "Keeping cash for good projects is possible, but firms with good projects rarely need to break a long record. The market reads the cut as bad news."
+        },
+        {
+          "m": "a-irrelevans",
+          "tekst": "Irrelevance holds only in a perfect market. With asymmetric information a change in payout carries news and moves the price."
+        },
+        {
+          "m": "a-skatt-payout",
+          "tekst": "With dividends and capital gains taxed alike, the tax saving is small. It cannot outweigh the bad news the cut reveals."
+        },
+        null
+      ]
+    },
+    {
+      "id": "fs-utbetaling-07",
+      "tema": "utbetaling",
+      "q": "A firm announces that it will buy back 15 % of its shares in a fixed-price tender above the market price. How does the share price typically react?",
+      "options": [
+        "It rises: paying a premium signals that managers see the shares as cheap",
+        "It falls: like an equity issue, it signals that the shares are overpriced",
+        "It does not move: a buyback only swaps cash for shares",
+        "It rises by the full premium, which every holder gains"
+      ],
+      "answer": 0,
+      "why": "Managers know more than outsiders. Committing to buy at a premium is costly if the shares are not undervalued, so the offer signals confidence and the price rises.",
+      "feil": [
+        null,
+        {
+          "m": "signal-retning",
+          "tekst": "An equity issue signals overvaluation because the firm sells shares. A buyback is the opposite trade: the firm buys, which signals the shares are cheap."
+        },
+        {
+          "m": "a-irrelevans",
+          "tekst": "That is the perfect-market answer. With asymmetric information the buyback reveals managers' view and the price moves."
+        },
+        {
+          "m": "a-tender-premie",
+          "tekst": "The premium is paid with the firm's own cash, which belongs to all holders. Without news it moves value from those who stay to those who sell."
+        }
+      ]
+    },
+    {
+      "id": "fs-utbetaling-08",
+      "tema": "utbetaling",
+      "q": "A fixed-price tender offers to buy shares at a premium that reflects no new information. Only some shareholders tender. Who gains?",
+      "options": [
+        "All shareholders, since the firm pays the premium",
+        "Those who sell, at the expense of those who stay",
+        "Nobody, since a buyback never changes anyone's wealth",
+        "Those who stay, since EPS rises once the shares are retired"
+      ],
+      "answer": 1,
+      "why": "The premium is paid with cash that belongs to all shareholders. Sellers get more than their shares are worth, so the shares left behind are worth less.",
+      "feil": [
+        {
+          "m": "a-tender-premie",
+          "tekst": "The firm's cash is the shareholders' cash. Paying some of them above value is a transfer within the group, not a gift from outside."
+        },
+        null,
+        {
+          "m": "a-irrelevans",
+          "tekst": "A buyback at the fair price leaves wealth unchanged. A price above value moves wealth from those who stay to those who sell."
+        },
+        {
+          "m": "eps",
+          "tekst": "Retiring shares lifts EPS, but the firm paid too much for them. The remaining shares are worth less, whatever EPS shows."
+        }
+      ]
+    },
+    {
+      "id": "fs-utbetaling-09",
+      "tema": "utbetaling",
+      "q": "A mature firm has few positive-NPV projects and a large cash pile. Outside a perfect market, why can a higher payout raise its value?",
+      "options": [
+        "Shareholders become richer by the cash they receive",
+        "Fewer shares or larger dividends raise EPS, which the market rewards",
+        "Cash paid out cannot be spent on negative-NPV empire building",
+        "Cash earns only r<sub>f</sub>, below r<sub>E</sub>, so holding it destroys value"
+      ],
+      "answer": 2,
+      "why": "Free cash flow left in a firm with poor projects tempts managers to overinvest or build empires. Paying it out removes that option and the market prices the better use of the cash.",
+      "feil": [
+        {
+          "m": "utbytte-formue",
+          "tekst": "The cash received is matched by a lower share price. The gain comes from stopping waste, not from the payout itself."
+        },
+        {
+          "m": "eps",
+          "tekst": "EPS changes from payout are mechanical and come with more risk. Value rises only if the payout changes what the firm does with its cash."
+        },
+        null,
+        {
+          "m": "firma-prosjekt",
+          "tekst": "Cash earning r<sub>f</sub> is fairly paid for its risk; comparing it with r<sub>E</sub> is the error. Its real costs are the tax on its interest and how managers may spend it."
+        }
+      ]
+    },
+    {
+      "id": "fs-skatt-01",
+      "tema": "skatt",
+      "q": "An all-equity firm that pays corporate tax announces permanent debt to fund a buyback. The tax shield adds value. Who captures that gain?",
+      "options": [
+        "All existing shareholders at the announcement, sellers and stayers alike",
+        "The lenders, since they receive the interest payments that create the shield",
+        "Only the holders who keep their shares after the buyback",
+        "Nobody, since leverage cannot create value in an efficient market"
+      ],
+      "answer": 0,
+      "why": "The market prices PV(TS) as soon as the plan is credible, so the price jumps by PV(TS)/N<sub>0</sub> before any share is bought. Sellers tender at the new price, so every existing shareholder gets the same gain.",
+      "feil": [
+        null,
+        {
+          "m": "skjold-hvem",
+          "tekst": "Lenders receive the interest, but they pay a fair price for the bonds and earn only a fair return. The tax saved accrues to the firm's owners."
+        },
+        {
+          "m": "tilbakekjop-kurs",
+          "tekst": "That would be true if the shares were bought at the old price. The price rises at the announcement and the buyback executes at the new price."
+        },
+        {
+          "m": "a-irrelevans",
+          "tekst": "MM irrelevance needs a world without taxes. With corporate taxes the government is a third claimant whose slice shrinks with debt, so V<sup>L</sup> = V<sup>U</sup> + PV(TS)."
+        }
+      ]
+    },
+    {
+      "id": "fs-skatt-02",
+      "tema": "skatt",
+      "q": "A firm keeps its debt at a constant fraction of firm value, rebalancing every year. At what rate should its interest tax shields be discounted?",
+      "options": [
+        "r<sub>D</sub>, since the shield comes from the interest the firm pays on debt",
+        "r<sub>U</sub>, since the debt and so the shield move with firm value",
+        "r<sub>f</sub>, since the tax rate is known in advance",
+        "r<sub>wacc</sub>, the same rate used for the free cash flow"
+      ],
+      "answer": 1,
+      "why": "With a constant D/V, next year's debt is a fixed share of next year's firm value, which is as uncertain as the business. The shield carries the assets' risk and is discounted at r<sub>U</sub>.",
+      "feil": [
+        {
+          "m": "skjold-rente",
+          "tekst": "r<sub>D</sub> is right when the debt amounts are fixed in advance. Here the amounts depend on future firm value, so the shield is as risky as the assets."
+        },
+        null,
+        {
+          "m": "rente-risiko",
+          "tekst": "The tax rate is known, but the debt it applies to is not. A known rate times an uncertain amount is still uncertain."
+        },
+        {
+          "m": "wacc-vs-ru",
+          "tekst": "r<sub>wacc</sub> already contains the tax shield. Discounting the shield itself at r<sub>wacc</sub> mixes the WACC method with APV."
+        }
+      ]
+    },
+    {
+      "id": "fs-skatt-03",
+      "tema": "skatt",
+      "q": "A firm takes on a fixed amount of debt that it will keep forever and never change. Which expression gives the value of its tax shield?",
+      "options": [
+        "τ<sub>c</sub>r<sub>D</sub>D/r<sub>U</sub>, since the shield carries the firm's risk",
+        "τ<sub>c</sub> times the PV of all interest and principal payments",
+        "τ<sub>c</sub>D: τ<sub>c</sub>r<sub>D</sub>D a year, discounted at r<sub>D</sub>",
+        "Zero, since the WACC already includes the tax saving"
+      ],
+      "answer": 2,
+      "why": "A fixed, permanent loan gives a level shield τ<sub>c</sub>r<sub>D</sub>D each year that is as safe as the interest itself. Discounted at r<sub>D</sub>, the r<sub>D</sub> cancels and PV(TS) = τ<sub>c</sub>D.",
+      "feil": [
+        {
+          "m": "skjold-rente",
+          "tekst": "r<sub>U</sub> is right when debt moves with firm value. Fixed debt gives fixed interest, so the shield is as safe as the debt."
+        },
+        {
+          "m": "a-skjold-hovedstol",
+          "tekst": "Only interest is deductible. Repaying principal reduces no tax, so it creates no shield."
+        },
+        null,
+        {
+          "m": "wacc-vs-ru",
+          "tekst": "The WACC method puts the shield in the rate, while APV values it on its own. The shield is worth τ<sub>c</sub>D either way; it just appears in a different place."
+        }
+      ]
+    },
+    {
+      "id": "fs-skatt-04",
+      "tema": "skatt",
+      "q": "A firm takes a bullet loan: it pays interest every year and repays the full principal at maturity. What is the tax shield in a given year?",
+      "options": [
+        "τ<sub>c</sub> times that year's interest plus any principal repaid",
+        "τ<sub>c</sub> times the loan amount, all counted when the loan is raised",
+        "Zero, since interest is already subtracted when computing FCF",
+        "τ<sub>c</sub> times the interest paid in that year only"
+      ],
+      "answer": 3,
+      "why": "Interest is deductible, principal is not. Each year's shield is τ<sub>c</sub> times that year's interest. The PV of the shield is the PV of those amounts only.",
+      "feil": [
+        {
+          "m": "a-skjold-hovedstol",
+          "tekst": "Repaying principal is a cash outflow, which makes it feel deductible. It is not an expense, so it saves no tax."
+        },
+        {
+          "m": "skjold-rente",
+          "tekst": "τ<sub>c</sub>D holds only for debt kept forever. A loan that is repaid gives a limited number of interest deductions, each counted in its own year."
+        },
+        {
+          "m": "rente-i-fcf",
+          "tekst": "FCF is unlevered: interest is never subtracted in it. That is exactly why the shield must be added in APV or captured in the WACC."
+        },
+        null
+      ]
+    },
+    {
+      "id": "fs-skatt-05",
+      "tema": "skatt",
+      "q": "Why is r<sub>wacc</sub> below r<sub>U</sub> for a levered firm that pays corporate tax?",
+      "options": [
+        "The interest deduction is built into the rate, which pulls it down",
+        "Debt is cheaper than equity, which lowers the average even without tax",
+        "The shield is added to FCF as in APV, so the rate must be lower",
+        "It is not: MM shows the cost of capital does not depend on leverage"
+      ],
+      "answer": 0,
+      "why": "r<sub>wacc</sub> = r<sub>U</sub> − (D/V)τ<sub>c</sub>r<sub>D</sub>: the after-tax cost of debt carries the tax saving. Without taxes the WACC would equal r<sub>U</sub>.",
+      "feil": [
+        null,
+        {
+          "m": "mm-billig-gjeld",
+          "tekst": "Without taxes the rise in r<sub>E</sub> exactly offsets the cheaper debt. The whole gap between r<sub>wacc</sub> and r<sub>U</sub> comes from taxes."
+        },
+        {
+          "m": "wacc-vs-ru",
+          "tekst": "The WACC method does not add the shield to FCF; it puts it in the rate. APV adds it and discounts FCF at r<sub>U</sub>, never both."
+        },
+        {
+          "m": "a-irrelevans",
+          "tekst": "That is MM without taxes. With taxes the deduction lowers the after-tax cost of capital as leverage rises."
+        }
+      ]
+    },
+    {
+      "id": "fs-skatt-06",
+      "tema": "skatt",
+      "q": "A firm with moderate debt considers borrowing more. Each extra krone still adds tax shield, but distress becomes more likely. When should it stop?",
+      "options": [
+        "When total distress costs exceed the total tax shield",
+        "When the next krone adds less shield than expected distress cost",
+        "Never: distress costs are small, as legal fees are a few percent",
+        "Now: more debt mainly benefits the lenders who receive the interest"
+      ],
+      "answer": 1,
+      "why": "Trade-off theory: V<sup>L</sup> = V<sup>U</sup> + PV(TS) − PV(distress costs). The shield grows linearly while distress costs accelerate, so value peaks where the marginal shield equals the marginal distress cost.",
+      "feil": [
+        {
+          "m": "a-totalt",
+          "tekst": "Comparing totals finds where borrowing stops paying at all, not where value peaks. Value starts falling as soon as the next step costs more than it adds."
+        },
+        null,
+        {
+          "m": "nod-direkte",
+          "tekst": "Direct costs are small in expectation. Indirect costs, such as lost customers and fire sales, are large and grow with leverage."
+        },
+        {
+          "m": "skjold-hvem",
+          "tekst": "Lenders pay a fair price and earn only a fair return. The shield goes to the shareholders, which is why borrowing pays at all."
+        }
+      ]
+    },
+    {
+      "id": "fs-skatt-07",
+      "tema": "skatt",
+      "q": "With corporate taxes, how can leverage raise the total value of a firm when the assets' cash flows do not change?",
+      "options": [
+        "Debt is cheaper than equity, so the average cost of capital falls",
+        "Interest deductions raise the firm's free cash flow from operations",
+        "Debt shrinks the government's slice, leaving more for investors",
+        "Leverage raises EPS, which the market rewards with a higher price"
+      ],
+      "answer": 2,
+      "why": "Taxes add a third claimant. Interest is paid before tax, so debt reduces what the government takes and more of the same pre-tax cash flow reaches debt and equity holders.",
+      "feil": [
+        {
+          "m": "mm-billig-gjeld",
+          "tekst": "Cheap debt alone does not create value: in a perfect market r<sub>E</sub> rises to offset it. The gain with taxes comes from the deduction, not from the lower rate."
+        },
+        {
+          "m": "rente-i-fcf",
+          "tekst": "FCF is unlevered and does not change with financing. The deduction shows up as a separate shield or in a lower WACC."
+        },
+        null,
+        {
+          "m": "eps",
+          "tekst": "EPS can rise with leverage without any value being created. The gain comes from lower taxes, which EPS does not measure."
+        }
+      ]
+    },
+    {
+      "id": "fs-skatt-08",
+      "tema": "skatt",
+      "q": "A firm borrows to fund a project and will repay the loan on a fixed schedule, so D/V falls over time. Which valuation approach fits best?",
+      "options": [
+        "WACC at today's D/V, since the rate already captures the tax shield",
+        "APV, with each year's shield discounted at r<sub>U</sub>",
+        "FCF minus after-tax interest, discounted at the WACC",
+        "APV, with each year's shield discounted at r<sub>D</sub>"
+      ],
+      "answer": 3,
+      "why": "A fixed debt schedule makes each year's shield a known amount as safe as the debt, so it is discounted at r<sub>D</sub>. Leverage is not constant, so a single WACC does not apply.",
+      "feil": [
+        {
+          "m": "wacc-konstant",
+          "tekst": "The WACC formula assumes a constant D/V. With the debt being repaid, leverage changes every year and one rate misprices the shield."
+        },
+        {
+          "m": "skjold-rente",
+          "tekst": "r<sub>U</sub> is for shields that move with firm value. Here the amounts are set in advance, so they are as safe as the debt."
+        },
+        {
+          "m": "rente-i-fcf",
+          "tekst": "FCF is unlevered. Subtracting interest and then using the WACC counts the cost of debt twice."
+        },
+        null
+      ]
+    },
+    {
+      "id": "fs-skatt-09",
+      "tema": "skatt",
+      "q": "With corporate taxes, a firm's share price jumps when it announces a debt-financed buyback. At what price does the buyback execute and why?",
+      "options": [
+        "At the old price, since the plan was set before the price jumped",
+        "At the old price, with the gain passed on to the lenders",
+        "At the new price, since no holder sells for less than the share is now worth",
+        "At the new price, but the price rises again once the shares are retired"
+      ],
+      "answer": 2,
+      "why": "Once the plan is known, each share is worth the new price, which includes its part of PV(TS). No holder sells for less, so the firm pays the new price and sellers and stayers share the gain equally.",
+      "feil": [
+        {
+          "m": "tilbakekjop-kurs",
+          "tekst": "The plan is set before the jump, but the trades happen after it. At the old price nobody would sell; anyone who did would hand their gain to the stayers."
+        },
+        {
+          "m": "skjold-hvem",
+          "tekst": "Lenders buy the bonds at a fair price and get a fair return. They have no claim on the shield, so it cannot be passed on to them."
+        },
+        null,
+        {
+          "m": "a-utvanning",
+          "tekst": "Retiring shares at a fair price leaves the price unchanged. The jump happens once, at the announcement."
+        }
+      ]
+    }
+  ]
+}

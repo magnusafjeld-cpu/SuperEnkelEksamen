@@ -1,0 +1,1306 @@
+{
+ "nye_misforstaelser": {
+  "c-betad-null": {
+   "navn": "Risky debt given a zero beta",
+   "fiks": "β<sub>D</sub> = 0 only if the debt is risk-free. If the expected return on debt exceeds r<sub>f</sub>, β<sub>D</sub> = (r<sub>D</sub> − r<sub>f</sub>)/MRP is positive. Setting it to zero understates β<sub>U</sub> and r<sub>U</sub> and overvalues the firm."
+  },
+  "c-feil-vekter": {
+   "navn": "Wrong firm's leverage in unlevering or relevering",
+   "fiks": "Unlever with the twin's own market weights, relever with your own target D/E and your own r<sub>D</sub>. The twin's leverage never enters your r<sub>E</sub> or WACC."
+  },
+  "c-bokverdi": {
+   "navn": "Book values used in the weights",
+   "fiks": "Required returns are earned on market values, so E/V, D/V and D/E use market values. Book values only stand in for debt when nothing else is given."
+  },
+  "c-metode-rente": {
+   "navn": "Cash flow paired with the wrong rate",
+   "fiks": "FCF at r<sub>wacc</sub> (WACC), FCF at r<sub>U</sub> plus PV(TS) (APV), FCFE at r<sub>E</sub> (FTE). FTE gives the equity value: add D before comparing with the other two."
+  },
+  "c-gjeldskapasitet": {
+   "navn": "Debt capacity tied to cost instead of value",
+   "fiks": "Under a target ratio the debt a project supports is D<sub>t</sub> = d·V<sup>L</sup><sub>t</sub>, the ratio times the project's levered value at each date, not times its cost or its NPV."
+  },
+  "c-mislighold": {
+   "navn": "Default ignored: the promised payment treated as the actual one",
+   "fiks": "In every state debt pays min(V, F). Replicate and price debt with what is actually paid in default. The promised yield exceeds the expected return r<sub>D</sub>, which is what enters β<sub>D</sub> and the WACC."
+  },
+  "c-tid": {
+   "navn": "More time assumed always to raise a European option's value",
+   "fiks": "More time raises an American option's value and a European call on a non-dividend share. For a European put the extra spread helps but a later strike is worth less today, so the effect is ambiguous."
+  },
+  "c-bs-input": {
+   "navn": "Effect of an input on option value reversed",
+   "fiks": "Ask what the input does to the payoff or to PV(K): a higher S helps the call, a higher K helps the put, a higher r<sub>f</sub> shrinks PV(K) (call up, put down) and dividends lower S (call down, put up)."
+  },
+  "c-skatt-vekt": {
+   "navn": "Tax factor misplaced in the weights",
+   "fiks": "Under a constant D/V the weights are plain market values and τ appears only on r<sub>D</sub> in the WACC. Only fixed permanent debt puts D(1 − τ) in the unlevering weights. Name the debt policy before you put τ in a weight."
+  },
+  "c-kjop-salg": {
+   "navn": "Bought and written positions mixed up",
+   "fiks": "The writer's payoff is minus the holder's: a written put pays −max(K − S<sub>T</sub>, 0). The premium is received today and belongs in the profit, not in the payoff."
+  }
+ },
+ "sporsmal": [
+  {
+   "id": "fs-wacc-apv-01",
+   "tema": "wacc-apv",
+   "q": "A firm will repay a fixed loan on a set schedule over five years while its free cash flow grows. Why can you not value it with one constant r<sub>wacc</sub>?",
+   "options": [
+    "D/V changes every year, but one r<sub>wacc</sub> assumes D/V stays constant",
+    "Interest must then be deducted from FCF, so the WACC would count it twice",
+    "r<sub>wacc</sub> reflects business risk only, so the debt path cannot affect it",
+    "Fixed debt makes the tax shield as risky as the assets, so the rate must exceed r<sub>U</sub>"
+   ],
+   "answer": 0,
+   "why": "The WACC formula weights r<sub>E</sub> and r<sub>D</sub>(1 − τ) with D/V and E/V. One rate for all years requires a constant D/V. With a fixed repayment schedule in a growing firm D/V drifts, so you use APV instead.",
+   "feil": [
+    null,
+    {
+     "m": "rente-i-fcf",
+     "tekst": "Interest never enters FCF under any debt policy. The problem is not the cash flow but the weights in the rate, which drift as the loan is repaid."
+    },
+    {
+     "m": "wacc-vs-ru",
+     "tekst": "That describes r<sub>U</sub>, not r<sub>wacc</sub>. The WACC uses D/V as a weight, so a changing D/V means a different rate every year."
+    },
+    {
+     "m": "skjold-rente",
+     "tekst": "It is the other way round: a fixed debt schedule makes the shield about as safe as the debt itself. The real issue is that D/V is not constant."
+    }
+   ]
+  },
+  {
+   "id": "fs-wacc-apv-02",
+   "tema": "wacc-apv",
+   "q": "With corporate taxes, a firm that keeps D/V constant has r<sub>wacc</sub> below r<sub>U</sub>. What is the reason?",
+   "options": [
+    "Debt is cheaper than equity, so more of it pulls the average down",
+    "Leverage lowers the risk of the firm's operating assets",
+    "Interest is tax deductible, so the tax saving is built into the rate",
+    "r<sub>U</sub> is the cost of equity, the riskiest claim, so it tops any average"
+   ],
+   "answer": 2,
+   "why": "r<sub>wacc</sub> = r<sub>U</sub> − (D/V)τr<sub>D</sub>. Without taxes the two coincide. The interest deduction is a cash saving that the WACC method captures by lowering the rate instead of adding PV(TS).",
+   "feil": [
+    {
+     "m": "mm-billig-gjeld",
+     "tekst": "Cheap debt alone does nothing: more debt raises r<sub>E</sub> exactly enough to keep the pre-tax average at r<sub>U</sub>. Only the tax deduction pushes r<sub>wacc</sub> below it."
+    },
+    {
+     "m": "mm-verdi",
+     "tekst": "Debt changes who bears the asset risk, not how much there is. The operating assets are just as risky; the gap comes from taxes alone."
+    },
+    null,
+    {
+     "m": "wacc-vs-ru",
+     "tekst": "r<sub>U</sub> is the return on the unlevered assets, not on levered equity. r<sub>E</sub> lies above r<sub>U</sub>; r<sub>wacc</sub> lies below it because of the tax deduction."
+    }
+   ]
+  },
+  {
+   "id": "fs-wacc-apv-03",
+   "tema": "wacc-apv",
+   "q": "Which of these is a correct APV valuation of a levered firm?",
+   "options": [
+    "FCF at r<sub>wacc</sub>, then add PV(TS) at r<sub>U</sub>",
+    "FCFE at r<sub>wacc</sub>, then subtract the debt to get equity",
+    "FCF minus after-tax interest at r<sub>U</sub>, plus PV(TS)",
+    "FCF at r<sub>U</sub>, then add PV(TS)"
+   ],
+   "answer": 3,
+   "why": "APV splits value into the unlevered firm and the financing side effect: V<sup>L</sup> = V<sup>U</sup> + PV(TS). V<sup>U</sup> uses r<sub>U</sub>; the shield is discounted at r<sub>U</sub> under a constant D/V and at r<sub>D</sub> under fixed debt. FCF is never discounted at r<sub>wacc</sub> in APV.",
+   "feil": [
+    {
+     "m": "wacc-vs-ru",
+     "tekst": "Discounting at r<sub>wacc</sub> already gives the shield its value through the lower rate. Adding PV(TS) on top counts the shield twice."
+    },
+    {
+     "m": "c-metode-rente",
+     "tekst": "FCFE is the shareholders' cash flow and belongs with r<sub>E</sub> in FTE. Mixing it with r<sub>wacc</sub> pairs a cash flow with someone else's rate."
+    },
+    {
+     "m": "rente-i-fcf",
+     "tekst": "APV starts from the unlevered FCF. Subtracting interest charges the cost of debt in the cash flow, which no valuation method does."
+    },
+    null
+   ]
+  },
+  {
+   "id": "fs-wacc-apv-04",
+   "tema": "wacc-apv",
+   "q": "An analyst values a firm by FTE and gets 600. By WACC the firm is worth 900 with debt of 300. What should the analyst conclude?",
+   "options": [
+    "FTE has left out the tax shield, which explains the gap of 300",
+    "The methods agree: FTE values equity, so 600 + 300 = 900",
+    "FCFE should be discounted at r<sub>wacc</sub>, which would close the gap",
+    "WACC should use FCF after interest, which would also give 600"
+   ],
+   "answer": 1,
+   "why": "FTE discounts FCFE at r<sub>E</sub> and returns the value of equity. WACC and APV return the value of the whole firm. Add D to the FTE result before comparing.",
+   "feil": [
+    {
+     "m": "wacc-vs-ru",
+     "tekst": "FCFE subtracts interest after tax, so the shield arrives as cash inside FCFE. Nothing is missing; the gap is simply the debt."
+    },
+    null,
+    {
+     "m": "c-metode-rente",
+     "tekst": "FCFE is the equity holders' cash flow and is discounted at r<sub>E</sub>. Using r<sub>wacc</sub> mismatches cash flow and rate and gives a meaningless number."
+    },
+    {
+     "m": "rente-i-fcf",
+     "tekst": "The WACC method discounts unlevered FCF. Subtracting interest there charges the cost of debt twice, once in the cash flow and once in the rate."
+    }
+   ]
+  },
+  {
+   "id": "fs-wacc-apv-05",
+   "tema": "wacc-apv",
+   "q": "A firm borrows a fixed 100 and keeps exactly that amount forever, whatever happens to firm value. At what rate is its tax shield discounted?",
+   "options": [
+    "r<sub>U</sub>, since the shield belongs to the firm and shares its business risk",
+    "r<sub>D</sub>, since the shield is as certain as the interest payments",
+    "r<sub>wacc</sub>, since that is the firm's cost of capital",
+    "r<sub>E</sub>, since the tax saving ends up with the shareholders"
+   ],
+   "answer": 1,
+   "why": "With fixed permanent debt the shield each year is τ·r<sub>D</sub>·D, a contract amount as risky as the debt. Discounting a perpetuity of τr<sub>D</sub>D at r<sub>D</sub> gives PV(TS) = τD.",
+   "feil": [
+    {
+     "m": "skjold-rente",
+     "tekst": "That holds when debt is rebalanced to a constant D/V, so the shield moves with firm value. Fixed debt gives a fixed shield τr<sub>D</sub>·100 each year, as safe as the debt itself."
+    },
+    null,
+    {
+     "m": "wacc-vs-ru",
+     "tekst": "r<sub>wacc</sub> already contains the tax shield. Using it to value the shield itself mixes the two methods."
+    },
+    {
+     "m": "c-metode-rente",
+     "tekst": "Who receives the cash does not set its rate; its risk does. The shield's risk is that of the interest payments, so r<sub>D</sub> applies."
+    }
+   ]
+  },
+  {
+   "id": "fs-wacc-apv-06",
+   "tema": "wacc-apv",
+   "q": "A firm rebalances its debt every year to keep D/V at 30 %. An analyst discounts its tax shield at r<sub>D</sub> instead of r<sub>U</sub>. The APV value comes out…",
+   "options": [
+    "too high, since the shield moves with firm value and r<sub>D</sub> understates its risk",
+    "too low, since r<sub>D</sub> is for safe flows and r<sub>U</sub> was the cautious choice",
+    "unchanged, since WACC and APV must agree whatever rate the shield gets",
+    "too high, since the shield should have been deducted inside FCF"
+   ],
+   "answer": 0,
+   "why": "With a constant D/V the debt and therefore the shield are a fixed share of firm value, so they have the same risk as the assets and belong at r<sub>U</sub>. Discounting at the lower r<sub>D</sub> inflates PV(TS).",
+   "feil": [
+    null,
+    {
+     "m": "skjold-rente",
+     "tekst": "Under a target ratio next year's debt is 30 % of next year's value, so the shield carries asset risk. A lower rate than r<sub>U</sub> overstates its value, not understates it."
+    },
+    {
+     "m": "wacc-vs-ru",
+     "tekst": "They agree only when the shield's rate matches the debt policy. The agreement is a check that this choice catches, not a law that makes the rate irrelevant."
+    },
+    {
+     "m": "rente-i-fcf",
+     "tekst": "The shield never goes into FCF in APV; it is a separate term. The value is too high for a different reason: the rate is too low for the shield's risk."
+    }
+   ]
+  },
+  {
+   "id": "fs-wacc-apv-07",
+   "tema": "wacc-apv",
+   "q": "A firm keeps a target D/V of d. How much debt does a new project support at date t (its debt capacity)?",
+   "options": [
+    "d times the investment cost, since the debt finances the purchase",
+    "d times the project's NPV, since only the value it creates carries debt",
+    "d times the project's levered value at that date, d·V<sup>L</sup><sub>t</sub>",
+    "D/E times V<sup>L</sup><sub>t</sub>, since the target ratio links debt to equity"
+   ],
+   "answer": 2,
+   "why": "Debt capacity is the target ratio times the levered value at each date, D<sub>t</sub> = d·V<sup>L</sup><sub>t</sub>. That is why you find the value path first (by WACC) and read the debt off afterwards.",
+   "feil": [
+    {
+     "m": "c-gjeldskapasitet",
+     "tekst": "The target ratio is set on market values. A project worth far more than it costs supports more debt than d times its cost."
+    },
+    {
+     "m": "pv-npv",
+     "tekst": "The ratio applies to the whole levered value V<sup>L</sup>, not to the NPV. NPV subtracts the cost, which has nothing to do with how much debt the value can carry."
+    },
+    null,
+    {
+     "m": "de-dv",
+     "tekst": "Debt capacity is a share of firm value, so it uses D/V. Multiplying V<sup>L</sup> by D/E overstates the debt."
+    }
+   ]
+  },
+  {
+   "id": "fs-wacc-apv-08",
+   "tema": "wacc-apv",
+   "q": "A firm targets D/E = 0.5. In the WACC formula, the weight on r<sub>D</sub>(1 − τ) is…",
+   "options": [
+    "0.5, the target ratio as given",
+    "D/V times (1 − τ), since debt is deductible",
+    "Book debt over book assets, from the balance sheet",
+    "D/V, debt as a share of firm value"
+   ],
+   "answer": 3,
+   "why": "r<sub>wacc</sub> = (E/V)r<sub>E</sub> + (D/V)r<sub>D</sub>(1 − τ). Convert a D/E target first: D/V = (D/E)/(1 + D/E).",
+   "feil": [
+    {
+     "m": "de-dv",
+     "tekst": "The WACC weights are shares of firm value. A D/E of 0.5 means debt is one third of V, so plugging in 0.5 overweights debt."
+    },
+    {
+     "m": "c-skatt-vekt",
+     "tekst": "The tax factor is already on r<sub>D</sub>. Putting it in the weight as well applies the deduction twice and the weights no longer add to one."
+    },
+    {
+     "m": "c-bokverdi",
+     "tekst": "Required returns apply to market values, so the weights must be market weights. Book values describe history, not what investors hold today."
+    },
+    null
+   ]
+  },
+  {
+   "id": "fs-wacc-apv-09",
+   "tema": "wacc-apv",
+   "q": "An analyst subtracts after-tax interest from FCF and then discounts at r<sub>wacc</sub>. Compared with the correct WACC value, the result is…",
+   "options": [
+    "too low, since the cost of debt is charged in the cash flow and in the rate",
+    "right, since interest is a cash outflow the firm really pays",
+    "right, provided the tax shield is then added at r<sub>U</sub> as in APV",
+    "right, as long as the result is read as equity rather than firm value"
+   ],
+   "answer": 0,
+   "why": "FCF is unlevered: tax on full EBIT, no interest. Financing enters once, through the lower r<sub>wacc</sub>. Subtracting interest as well double-counts the cost of debt and undervalues the firm.",
+   "feil": [
+    null,
+    {
+     "m": "rente-i-fcf",
+     "tekst": "Interest is paid, but the WACC method already charges it through r<sub>D</sub> in the rate. Taking it out of FCF as well charges it twice."
+    },
+    {
+     "m": "wacc-vs-ru",
+     "tekst": "APV pairs unlevered FCF with r<sub>U</sub>. Adding a shield to a WACC-discounted value counts the deduction twice and the interest problem remains."
+    },
+    {
+     "m": "c-metode-rente",
+     "tekst": "Equity value comes from FCFE (which also adds net borrowing) at r<sub>E</sub>. FCF minus interest at r<sub>wacc</sub> is neither the FTE nor the WACC method."
+    }
+   ]
+  },
+  {
+   "id": "fs-tvilling-01",
+   "tema": "tvilling",
+   "q": "You relever β<sub>U</sub> to your firm's target, given as D/V = 0.4. Into β<sub>E</sub> = β<sub>U</sub> + (D/E)(β<sub>U</sub> − β<sub>D</sub>) you put…",
+   "options": [
+    "0.4, since that is how the target is given",
+    "0.4/0.6, converting D/V to D/E first",
+    "0.4 × (1 − τ), adjusting the ratio for taxes",
+    "the twin's D/E, since β<sub>U</sub> came from the twin"
+   ],
+   "answer": 1,
+   "why": "MM II in betas multiplies the gap β<sub>U</sub> − β<sub>D</sub> by D/E. A D/V of 0.4 means D/E = 0.4/0.6, so convert before you plug in.",
+   "feil": [
+    {
+     "m": "de-dv",
+     "tekst": "The relevering formula is MM II and multiplies by D/E. Using D/V understates the leverage and gives too low a β<sub>E</sub>."
+    },
+    null,
+    {
+     "m": "unlever-skatt",
+     "tekst": "With a constant target ratio the course relevers without a tax factor. The (1 − τ) version is for fixed permanent debt, which is not the case here."
+    },
+    {
+     "m": "c-feil-vekter",
+     "tekst": "The twin's leverage is used once, to unlever. Your equity bears your own leverage, so you relever with your own D/E."
+    }
+   ]
+  },
+  {
+   "id": "fs-tvilling-02",
+   "tema": "tvilling",
+   "q": "Why does this course unlever and relever betas without a (1 − τ) factor?",
+   "options": [
+    "Taxes enter only through r<sub>wacc</sub>, never through any beta",
+    "The (1 − τ) factor belongs in relevering, so it is left out when unlevering",
+    "Constant D/V makes the tax shield as risky as the assets",
+    "The tax shield is risk-free, so it adds nothing to the asset beta"
+   ],
+   "answer": 2,
+   "why": "With a target D/V the shield moves with firm value and is priced at r<sub>U</sub>, so β<sub>U</sub> = (E/V)β<sub>E</sub> + (D/V)β<sub>D</sub> with value weights. The tax-adjusted weights belong to fixed debt.",
+   "feil": [
+    {
+     "m": "c-skatt-vekt",
+     "tekst": "Taxes can enter the betas: with fixed permanent debt the weights become D(1 − τ). They drop out here because of the debt policy, not as a general rule."
+    },
+    {
+     "m": "unlever-skatt",
+     "tekst": "Unlevering and relevering are the same identity solved two ways. Whatever weights you use must be the same in both directions."
+    },
+    null,
+    {
+     "m": "skjold-rente",
+     "tekst": "A risk-free shield is the fixed-debt case; that is exactly when the tax factor appears. Under a constant D/V the shield is as risky as the assets."
+    }
+   ]
+  },
+  {
+   "id": "fs-tvilling-03",
+   "tema": "tvilling",
+   "q": "A twin has debt of 300 and excess cash of 100. When you unlever its equity beta, the debt in the weights is…",
+   "options": [
+    "net debt of 200, since excess cash works as negative debt",
+    "400, adding the cash to the debt since both are financial items",
+    "300, the gross debt, since cash is an asset and not a claim",
+    "300, plugged in as D/E rather than D/V"
+   ],
+   "answer": 0,
+   "why": "Shareholders of a firm with excess cash own a slice of riskless cash, which pulls β<sub>E</sub> down. Netting the cash against the debt removes that slice before you unlever.",
+   "feil": [
+    null,
+    {
+     "m": "kontanter-beta",
+     "tekst": "Cash is the opposite of debt: it is a riskless asset owned by shareholders. Adding it puts more weight on the low β<sub>D</sub> and less on β<sub>E</sub>, so β<sub>U</sub> comes out too low."
+    },
+    {
+     "m": "kontanter-beta",
+     "tekst": "The cash is an asset, but a riskless one that shareholders own. Leaving it out keeps that riskless slice inside β<sub>E</sub>, so β<sub>U</sub> understates the risk of the operations."
+    },
+    {
+     "m": "de-dv",
+     "tekst": "Unlevering uses value weights, D/V and E/V. D/E belongs in MM II when relevering; mixing them misweights the betas."
+    }
+   ]
+  },
+  {
+   "id": "fs-tvilling-04",
+   "tema": "tvilling",
+   "q": "A twin's bonds have an expected return above r<sub>f</sub>, yet a colleague sets β<sub>D</sub> = 0 when unlevering. The estimated r<sub>U</sub> is…",
+   "options": [
+    "too high, since all the risk is then loaded onto equity",
+    "unchanged, since bond prices barely move compared with shares",
+    "unchanged, since default risk is firm-specific and carries no premium",
+    "too low, since debt's systematic risk drops out of β<sub>U</sub>"
+   ],
+   "answer": 3,
+   "why": "β<sub>U</sub> = (E/V)β<sub>E</sub> + (D/V)β<sub>D</sub>. A positive β<sub>D</sub> adds to asset risk; setting it to zero understates β<sub>U</sub> and r<sub>U</sub> and overvalues the project.",
+   "feil": [
+    {
+     "m": "c-betad-null",
+     "tekst": "The twin's β<sub>E</sub> is observed, so it does not change. Setting β<sub>D</sub> = 0 only removes the positive term (D/V)β<sub>D</sub>, which lowers β<sub>U</sub>."
+    },
+    {
+     "m": "beta-volatilitet",
+     "tekst": "Beta measures co-movement with the market, not how much a price moves. An expected return above r<sub>f</sub> reveals a positive beta, however calm the bond."
+    },
+    {
+     "m": "diversifisering",
+     "tekst": "Defaults cluster in recessions, so part of credit risk is systematic. That is why the expected return on the debt exceeds r<sub>f</sub>."
+    },
+    null
+   ]
+  },
+  {
+   "id": "fs-tvilling-05",
+   "tema": "tvilling",
+   "q": "In the twin-firm routine, whose leverage goes where?",
+   "options": [
+    "The twin's market D/V to unlever, your own D/E to relever",
+    "The twin's book D/V to unlever, your own target D/E to relever",
+    "Your own target D/V to unlever, the twin's D/E to relever",
+    "The twin's D/V both ways, since the business risk is the same"
+   ],
+   "answer": 0,
+   "why": "The twin tells you the business risk β<sub>U</sub> once its own leverage is stripped out. You then add your own leverage back in to get your β<sub>E</sub>.",
+   "feil": [
+    null,
+    {
+     "m": "c-bokverdi",
+     "tekst": "Required returns are earned on market values, so book weights give the wrong β<sub>U</sub>. The structure is right, the values are not."
+    },
+    {
+     "m": "c-feil-vekter",
+     "tekst": "This swaps the firms. The twin's observed β<sub>E</sub> reflects the twin's leverage, so only its own weights strip that leverage out; your β<sub>E</sub> needs your own D/E."
+    },
+    {
+     "m": "c-feil-vekter",
+     "tekst": "The business risk is shared, but the leverage is not. Your equity holders bear your debt, so relever with your own target."
+    }
+   ]
+  },
+  {
+   "id": "fs-tvilling-06",
+   "tema": "tvilling",
+   "q": "Two twins are in the same business. One has D/V = 0.1, the other D/V = 0.6. Ignoring estimation noise, their unlevered costs of capital are…",
+   "options": [
+    "lower for the D/V = 0.6 firm, which uses more cheap debt",
+    "higher for the D/V = 0.6 firm, whose whole business is riskier",
+    "equal, since leverage moves risk between claims without changing it",
+    "lower for the D/V = 0.6 firm, whose larger tax shield lowers r<sub>U</sub>"
+   ],
+   "answer": 2,
+   "why": "r<sub>U</sub> is the required return on the operating assets. Firms in the same business share it whatever their debt, which is why a twin can lend you its r<sub>U</sub>.",
+   "feil": [
+    {
+     "m": "mm-billig-gjeld",
+     "tekst": "More debt raises r<sub>E</sub> exactly enough to keep the average at r<sub>U</sub>. Cheap debt does not lower the cost of the assets."
+    },
+    {
+     "m": "mm-verdi",
+     "tekst": "Debt makes the equity riskier, not the business. The assets' cash flows and their risk are the same in both firms."
+    },
+    null,
+    {
+     "m": "wacc-vs-ru",
+     "tekst": "Taxes lower r<sub>wacc</sub>, not r<sub>U</sub>. r<sub>U</sub> is the return on the operating assets and does not depend on financing."
+    }
+   ]
+  },
+  {
+   "id": "fs-tvilling-07",
+   "tema": "tvilling",
+   "q": "Your firm will be far more levered than the twin. When you relever, which β<sub>D</sub> do you use?",
+   "options": [
+    "The twin's β<sub>D</sub>, since debt beta comes from the business",
+    "Your own, from the expected r<sub>D</sub> at the new leverage",
+    "Zero, since lenders at high leverage protect themselves with covenants",
+    "The one implied by the promised yield on your new debt"
+   ],
+   "answer": 1,
+   "why": "Relevering needs your own β<sub>D</sub>. More leverage shifts more asset risk onto the debt, so reprice r<sub>D</sub> and β<sub>D</sub> for the new structure.",
+   "feil": [
+    {
+     "m": "c-feil-vekter",
+     "tekst": "Debt beta depends on how much debt there is. At higher leverage your debt bears more of the asset risk, so the twin's figure is too low."
+    },
+    null,
+    {
+     "m": "c-betad-null",
+     "tekst": "Covenants reduce some risks but do not make heavily levered debt safe. If its expected return exceeds r<sub>f</sub>, β<sub>D</sub> is positive."
+    },
+    {
+     "m": "c-mislighold",
+     "tekst": "The promised yield includes expected default losses, which are not a risk premium. Beta comes from the expected return, which lies below the yield."
+    }
+   ]
+  },
+  {
+   "id": "fs-tvilling-08",
+   "tema": "tvilling",
+   "q": "A shipping firm with r<sub>wacc</sub> of 8 % considers a software project. Which discount rate is right for the project?",
+   "options": [
+    "The firm's own 8 %, since the firm pays for the project",
+    "A rate above the software twins', since the project adds firm-specific risk",
+    "The software twins' r<sub>E</sub>, since it is observed in the market",
+    "Software twins' r<sub>U</sub>, relevered to the project's financing"
+   ],
+   "answer": 3,
+   "why": "A project is valued with its own risk. Twins in the project's line of business give β<sub>U</sub> after their leverage is removed; the project's own financing is then added back.",
+   "feil": [
+    {
+     "m": "firma-prosjekt",
+     "tekst": "The rate must match the project's risk, not the firm's. Software risk differs from shipping risk, so the firm's WACC misprices it."
+    },
+    {
+     "m": "diversifisering",
+     "tekst": "Diversified investors do not need a premium for firm-specific risk. Only the project's systematic risk, which the twins reveal, sets the rate."
+    },
+    {
+     "m": "c-feil-vekter",
+     "tekst": "The twins' r<sub>E</sub> contains their own leverage. Strip it out to get r<sub>U</sub>, then add the project's financing back in."
+    },
+    null
+   ]
+  },
+  {
+   "id": "fs-tvilling-09",
+   "tema": "tvilling",
+   "q": "A twin reports D/E = 1. In β<sub>U</sub> = (E/V)β<sub>E</sub> + (D/V)β<sub>D</sub>, the weight on β<sub>E</sub> is…",
+   "options": [
+    "0, since E/V = 1 − D/E",
+    "0.5, since D/E = 1 means debt and equity are equal",
+    "1/(1 + (1 − τ)), adjusting the debt for taxes",
+    "The book equity ratio from the twin's balance sheet"
+   ],
+   "answer": 1,
+   "why": "Unlevering is a value-weighted average. Convert D/E to D/V first: D/V = (D/E)/(1 + D/E), so D/E = 1 gives D/V = E/V = 0.5.",
+   "feil": [
+    {
+     "m": "de-dv",
+     "tekst": "E/V = 1 − D/V, not 1 − D/E. Debt equal to equity means each is half of V."
+    },
+    null,
+    {
+     "m": "unlever-skatt",
+     "tekst": "Under a constant target ratio the course unlevers with plain value weights. The tax factor belongs to fixed permanent debt."
+    },
+    {
+     "m": "c-bokverdi",
+     "tekst": "The weights must be market values, the values on which investors earn r<sub>E</sub> and r<sub>D</sub>. Book equity is usually far from market equity."
+    }
+   ]
+  },
+  {
+   "id": "fs-opsjoner-01",
+   "tema": "opsjoner",
+   "q": "You hold a European put with strike 100. At expiry the share trades at 130. Your payoff is…",
+   "options": [
+    "30, the share's gain over the strike",
+    "0, since you leave the put unexercised",
+    "−30, the loss from selling at 100 a share worth 130",
+    "minus the premium you paid for the put"
+   ],
+   "answer": 1,
+   "why": "A put pays max(K − S<sub>T</sub>, 0). With the share above the strike, the right to sell at 100 is worthless, so the payoff is 0.",
+   "feil": [
+    {
+     "m": "call-put",
+     "tekst": "S − K is the call's payoff. A put pays K − S only when the share is below the strike; here selling at 100 something worth 130 makes no sense."
+    },
+    null,
+    {
+     "m": "vente-null",
+     "tekst": "An option is a right, not a duty. You exercise only when it pays, so the payoff floors at 0."
+    },
+    {
+     "m": "call-put",
+     "tekst": "The premium enters profit, not payoff. The payoff at expiry is max(K − S, 0) = 0; profit is that minus the premium paid earlier."
+    }
+   ]
+  },
+  {
+   "id": "fs-opsjoner-02",
+   "tema": "opsjoner",
+   "q": "Why must S + P = C + PV(K) hold for European options with the same strike and expiry?",
+   "options": [
+    "Both pay max(S<sub>T</sub>, K) at expiry, so they cost the same",
+    "Call and put are equally likely to finish in the money at expiry",
+    "The put pays K − S and the call S − K, so the two cancel",
+    "Both sides are discounted at the share's expected return"
+   ],
+   "answer": 0,
+   "why": "A share plus a put pays S<sub>T</sub> above K and K below it. A call plus a bond paying K does the same. Identical payoffs in every state means identical prices, or there is an arbitrage.",
+   "feil": [
+    null,
+    {
+     "m": "rho-reell",
+     "tekst": "Parity uses no probabilities at all. It holds state by state, whatever anyone believes about the share."
+    },
+    {
+     "m": "call-put",
+     "tekst": "The payoffs are max(K − S, 0) and max(S − K, 0), not linear in S. Only one pays in any state, which is why S + P and C + bond match."
+    },
+    {
+     "m": "rente-risiko",
+     "tekst": "No expected return enters parity. It is an arbitrage relation: identical payoffs must have identical prices today."
+    }
+   ]
+  },
+  {
+   "id": "fs-opsjoner-03",
+   "tema": "opsjoner",
+   "q": "European options expire in 18 months and r<sub>f</sub> is quoted per year. In put-call parity, PV(K) is…",
+   "options": [
+    "K/(1 + r<sub>f</sub>), since the rate is quoted per year",
+    "K/(1 + r<sub>E</sub>)<sup>1.5</sup>, since the share is risky",
+    "K undiscounted, since an American holder could exercise today",
+    "K/(1 + r<sub>f</sub>)<sup>1.5</sup>, over the option's whole life"
+   ],
+   "answer": 3,
+   "why": "The bond in the parity portfolio pays K at expiry, so it costs K discounted over the option's full life: K/(1 + r<sub>f</sub>)<sup>T</sup> with T = 1.5.",
+   "feil": [
+    {
+     "m": "paritet",
+     "tekst": "The rate is quoted per year, but the strike is paid in 1.5 years. Discounting one year only overstates PV(K)."
+    },
+    {
+     "m": "rente-risiko",
+     "tekst": "The strike is a fixed amount paid for sure if you exercise. Its present value uses r<sub>f</sub>, not the share's required return."
+    },
+    {
+     "m": "amerikansk",
+     "tekst": "Parity is for European options, which can only be exercised at expiry. The strike is paid then, so it is discounted."
+    },
+    null
+   ]
+  },
+  {
+   "id": "fs-opsjoner-04",
+   "tema": "opsjoner",
+   "q": "In the binomial model a call is priced as [ρC<sub>u</sub> + (1 − ρ)C<sub>d</sub>]/(1 + r<sub>f</sub>). Why discount at r<sub>f</sub>?",
+   "options": [
+    "An option's downside is capped, so it carries no market risk",
+    "ρ is the true probability and r<sub>f</sub> covers only the time value",
+    "ρ already holds the risk adjustment, so no premium is needed",
+    "The payoff depends only on this share, not on the market"
+   ],
+   "answer": 2,
+   "why": "ρ is set so that the share's expected payoff under ρ, discounted at r<sub>f</sub>, equals its price. The same weights then price any payoff on the share without a risk premium in the rate.",
+   "feil": [
+    {
+     "m": "rente-risiko",
+     "tekst": "Options are very exposed to market risk: a call has a higher beta than its share. The risk sits in ρ, not in an absence of risk."
+    },
+    {
+     "m": "rho-reell",
+     "tekst": "With true probabilities you would need a risk-adjusted rate. ρ is a pricing weight chosen so that the share itself earns r<sub>f</sub>."
+    },
+    null,
+    {
+     "m": "diversifisering",
+     "tekst": "The share moves with the market, so its option does too. The model avoids estimating that risk by pricing it into ρ."
+    }
+   ]
+  },
+  {
+   "id": "fs-opsjoner-05",
+   "tema": "opsjoner",
+   "q": "What does ρ in the binomial model tell you?",
+   "options": [
+    "The probability that the share goes up over the period",
+    "A pricing weight that makes the share earn r<sub>f</sub>",
+    "The probability that the call ends out of the money",
+    "The share's expected return over the period in excess of r<sub>f</sub>"
+   ],
+   "answer": 1,
+   "why": "ρ = [(1 + r<sub>f</sub>)S<sub>0</sub> − S<sub>d</sub>]/(S<sub>u</sub> − S<sub>d</sub>) makes the share earn r<sub>f</sub> under ρ. It is a pricing weight, not a forecast.",
+   "feil": [
+    {
+     "m": "rho-reell",
+     "tekst": "ρ comes from prices and contains the market's risk premium. The real up probability is usually higher and never enters the price."
+    },
+    null,
+    {
+     "m": "rho-snudd",
+     "tekst": "On the formula sheet ρ is the up-state weight, where the call pays. Putting it on the down branch swaps ρ and 1 − ρ."
+    },
+    {
+     "m": "rente-risiko",
+     "tekst": "ρ is a weight between 0 and 1, not a return. It is built precisely so that no excess return appears."
+    }
+   ]
+  },
+  {
+   "id": "fs-opsjoner-06",
+   "tema": "opsjoner",
+   "q": "Compared with otherwise identical European options on a share that pays no dividends, which is true?",
+   "options": [
+    "The American call is worth the same; the American put can be worth more",
+    "Both American options are worth more, since early exercise always has value",
+    "The American call is worth more; the American put is worth the same",
+    "Both are worth the same, since parity ties them to the European prices"
+   ],
+   "answer": 0,
+   "why": "An American option has every right a European one has plus early exercise, so it is worth at least as much. For a call on a non-dividend share that extra right is worthless; for a put it can have value.",
+   "feil": [
+    null,
+    {
+     "m": "amerikansk",
+     "tekst": "Early exercise of a call on a non-dividend share gives up the time value of K and the insurance, so it is never optimal and adds nothing."
+    },
+    {
+     "m": "call-put",
+     "tekst": "This reverses the two. Early exercise can pay for a deep in-the-money put, since receiving K early earns interest. It never pays for the call."
+    },
+    {
+     "m": "paritet",
+     "tekst": "Put-call parity holds for European options only. American options can be exercised early, so parity does not pin their prices."
+    }
+   ]
+  },
+  {
+   "id": "fs-opsjoner-07",
+   "tema": "opsjoner",
+   "q": "Quoted prices give C + PV(K) > S + P for European options with the same strike and expiry. An arbitrageur…",
+   "options": [
+    "buys the call and the bond, sells the share and the put",
+    "does nothing, since the gap means the share is expected to rise",
+    "sells the call and the bond, buys the share and the put",
+    "does nothing, since the gap is a risk premium for holding options"
+   ],
+   "answer": 2,
+   "why": "Both portfolios pay max(S<sub>T</sub>, K). Sell the dear one (call plus bond) and buy the cheap one (share plus put): the payoffs cancel at expiry and you keep the gap today.",
+   "feil": [
+    {
+     "m": "paritet",
+     "tekst": "That buys the expensive side and sells the cheap one, locking in a loss. You sell what is overpriced: here C + PV(K)."
+    },
+    {
+     "m": "rho-reell",
+     "tekst": "Beliefs about direction do not enter parity. Two portfolios with the same payoff in every state must cost the same, whatever the forecast."
+    },
+    null,
+    {
+     "m": "rente-risiko",
+     "tekst": "The two sides have identical payoffs, so neither bears more risk than the other. A price gap between them is a free profit, not a reward for risk."
+    }
+   ]
+  },
+  {
+   "id": "fs-opsjoner-08",
+   "tema": "opsjoner",
+   "q": "You write (sell) a European put with strike K. Your payoff at expiry is…",
+   "options": [
+    "max(K − S<sub>T</sub>, 0), the put's payoff",
+    "K − S<sub>T</sub> whatever happens, since the writer must buy at K",
+    "−max(S<sub>T</sub> − K, 0), since writers lose when the share rises",
+    "−max(K − S<sub>T</sub>, 0): you pay when the share ends below K"
+   ],
+   "answer": 3,
+   "why": "The writer's payoff is minus the holder's: −max(K − S<sub>T</sub>, 0). It is zero above the strike and negative below it; the premium was received at the start.",
+   "feil": [
+    {
+     "m": "c-kjop-salg",
+     "tekst": "That is the holder's payoff. The writer is on the other side and pays exactly what the holder receives."
+    },
+    {
+     "m": "vente-null",
+     "tekst": "The writer must buy only if the holder exercises. The holder exercises only when S<sub>T</sub> < K, so above K the payoff is 0."
+    },
+    {
+     "m": "call-put",
+     "tekst": "That is the payoff of a written call. A written put loses when the share falls below the strike."
+    },
+    null
+   ]
+  },
+  {
+   "id": "fs-opsjoner-09",
+   "tema": "opsjoner",
+   "q": "You bought a call with strike 100 for a premium of 8. At expiry the share is at 104. Should you exercise?",
+   "options": [
+    "No: the payoff of 4 is below the premium, so exercising locks in a loss",
+    "Yes: exercising pays 4; the 8 is spent whatever you do",
+    "No: wait for the share to rise further before exercising",
+    "Yes: the payoff is 104, the value of the share you receive"
+   ],
+   "answer": 1,
+   "why": "The exercise decision compares S<sub>T</sub> with K only. Profit subtracts the premium, but the premium is the same whether or not you exercise.",
+   "feil": [
+    {
+     "m": "sunk",
+     "tekst": "The premium is sunk. Exercising gives 4 and not exercising gives 0, so exercising cuts the loss from 8 to 4."
+    },
+    null,
+    {
+     "m": "vente-alltid",
+     "tekst": "At expiry there is nothing left to wait for. The option dies today, so you take the 4 or lose it."
+    },
+    {
+     "m": "call-put",
+     "tekst": "Exercising a call means paying K for the share. The payoff is S − K = 4, not the share price."
+    }
+   ]
+  },
+  {
+   "id": "fs-bs-01",
+   "tema": "bs",
+   "q": "The volatility of a share rises and nothing else changes. What happens to European call and put values?",
+   "options": [
+    "Both rise, since the downside is capped at zero",
+    "The call rises and the put falls, since they are opposite bets",
+    "Both fall, since riskier shares are worth less to investors",
+    "Neither changes, since σ does not appear in put-call parity"
+   ],
+   "answer": 0,
+   "why": "An option's payoff is zero below (call) or above (put) the strike. More spread adds extreme good outcomes while the extra bad outcomes cost nothing, so both values rise.",
+   "feil": [
+    null,
+    {
+     "m": "volatilitet",
+     "tekst": "Call and put are opposite bets on direction, not on spread. Both have a truncated downside, so wider spread helps both."
+    },
+    {
+     "m": "rente-risiko",
+     "tekst": "The share price is held fixed. Given S, more spread only adds upside to the option payoffs."
+    },
+    {
+     "m": "paritet",
+     "tekst": "σ cancels in C − P, so both move by the same amount. It does not mean they stay put."
+    }
+   ]
+  },
+  {
+   "id": "fs-bs-02",
+   "tema": "bs",
+   "q": "Investors dislike risk. Why, then, does more volatility make an option more valuable?",
+   "options": [
+    "Option holders are paid a premium for bearing the extra risk",
+    "The payoff is truncated: bad outcomes stop at zero while good ones grow",
+    "More volatility raises the chance the option ends in the money",
+    "More volatility raises the share's expected return, which flows to the option"
+   ],
+   "answer": 1,
+   "why": "An option is convex: its downside is cut off at zero. Spreading out the share price adds to the upside without adding to the downside, so expected payoff under the pricing weights rises.",
+   "feil": [
+    {
+     "m": "beta-volatilitet",
+     "tekst": "The gain is not a reward for risk. Black-Scholes prices options without any risk premium; the value comes from the shape of the payoff."
+    },
+    null,
+    {
+     "m": "volatilitet",
+     "tekst": "For a deep in-the-money option more spread lowers that chance, yet its value still rises. What matters is how far it can end in the money."
+    },
+    {
+     "m": "rho-reell",
+     "tekst": "The share's expected return does not enter the option price at all. Only S, K, T, r<sub>f</sub>, σ and dividends do."
+    }
+   ]
+  },
+  {
+   "id": "fs-bs-03",
+   "tema": "bs",
+   "q": "A European put on a share with no dividends gets longer to expiry, all else equal. Its value…",
+   "options": [
+    "always rises, since more time gives more chances to end in the money",
+    "always falls, since the strike is received later",
+    "is unchanged, since only American options value time",
+    "can rise or fall, since a later strike is worth less today"
+   ],
+   "answer": 3,
+   "why": "More time adds uncertainty, which helps the put, but it also delays the strike payment, which hurts it. The net effect for a European put is ambiguous.",
+   "feil": [
+    {
+     "m": "c-tid",
+     "tekst": "That holds for an American put. A European put receives K only at expiry, so a longer life also shrinks PV(K)."
+    },
+    {
+     "m": "volatilitet",
+     "tekst": "That ignores the spread effect: more time means more uncertainty about S<sub>T</sub>, which raises the put's value."
+    },
+    {
+     "m": "amerikansk",
+     "tekst": "European options value time through two channels, more spread and a smaller PV(K). They just cannot be exercised early."
+    },
+    null
+   ]
+  },
+  {
+   "id": "fs-bs-04",
+   "tema": "bs",
+   "q": "Why is an American call on a share that pays no dividends never exercised early?",
+   "options": [
+    "American options may only be exercised at expiry, like European ones",
+    "The share is expected to keep rising, so waiting is always better",
+    "Alive it is worth at least S − PV(K), above S − K",
+    "Exercising early would throw away the premium already paid"
+   ],
+   "answer": 2,
+   "why": "Exercising now pays K today instead of at expiry and gives up the protection against a fall. A live call is worth at least S − PV(K) > S − K, so selling it beats exercising it. That is why the American call is worth the same as the European.",
+   "feil": [
+    {
+     "m": "amerikansk",
+     "tekst": "An American call can be exercised on any day. The point is that doing so is never optimal without dividends, not that it is forbidden."
+    },
+    {
+     "m": "vente-alltid",
+     "tekst": "The reason is not a forecast: even with no expected rise, exercising gives up the time value of K and the insurance. For a put, early exercise can pay."
+    },
+    null,
+    {
+     "m": "sunk",
+     "tekst": "The premium is sunk whatever you do. The comparison is between exercising now and keeping or selling the call, not with the premium."
+    }
+   ]
+  },
+  {
+   "id": "fs-bs-05",
+   "tema": "bs",
+   "q": "The risk-free rate rises while the share price and everything else stay the same. Call and put values…",
+   "options": [
+    "call rises and put falls, since PV(K) shrinks",
+    "both fall, since future payoffs are discounted harder",
+    "call falls and put rises, since a higher rate makes the strike dearer",
+    "both rise, since a higher r<sub>f</sub> raises the share's expected return"
+   ],
+   "answer": 0,
+   "why": "With S fixed, a higher r<sub>f</sub> lowers PV(K). The call holder pays K and gains; the put holder receives K and loses.",
+   "feil": [
+    null,
+    {
+     "m": "c-bs-input",
+     "tekst": "Discounting hits the strike: a call pays K, so a smaller PV(K) helps it. The put receives K, so it loses."
+    },
+    {
+     "m": "call-put",
+     "tekst": "This mirrors the right answer. The call holder pays K at expiry, so a higher rate lowers the present cost of exercise."
+    },
+    {
+     "m": "rente-risiko",
+     "tekst": "With S held fixed, the expected return does not enter. Only the effect on PV(K) matters."
+    }
+   ]
+  },
+  {
+   "id": "fs-bs-06",
+   "tema": "bs",
+   "q": "Shares A and B have the same price, volatility and dividends, but A has a higher beta and expected return. Calls on them with the same strike and expiry…",
+   "options": [
+    "differ: A's call is worth more, since A is expected to end higher",
+    "differ: A's call is worth less, since its payoffs carry a higher discount rate",
+    "differ: A's call is worth more, since a high beta means high volatility",
+    "cost the same, since S already reflects the expected return"
+   ],
+   "answer": 3,
+   "why": "Black-Scholes uses S, K, T, r<sub>f</sub> and σ only. The share's expected return and beta are already inside its price, so they do not change the option value.",
+   "feil": [
+    {
+     "m": "rho-reell",
+     "tekst": "The pricing weights come from S and r<sub>f</sub>, not from forecasts. A higher expected return is offset by a higher discount rate in S."
+    },
+    {
+     "m": "rente-risiko",
+     "tekst": "Option prices are found by replication or ρ at r<sub>f</sub>. The share's discount rate never enters."
+    },
+    {
+     "m": "beta-volatilitet",
+     "tekst": "The question fixes volatility. Beta is co-movement with the market and is not a Black-Scholes input."
+    },
+    null
+   ]
+  },
+  {
+   "id": "fs-bs-07",
+   "tema": "bs",
+   "q": "A share will pay a large dividend before the option expires. Compared with no dividend, the European call is worth…",
+   "options": [
+    "more, since dividends make shareholders richer",
+    "less, since the share drops ex-dividend and the call gets no cash",
+    "the same, since dividends do not change firm value",
+    "more, since the holder exercises just before the dividend"
+   ],
+   "answer": 1,
+   "why": "A dividend paid before expiry lowers S on the ex-date while the call holder receives none of it. The call loses value and the put gains.",
+   "feil": [
+    {
+     "m": "utbytte-formue",
+     "tekst": "The share price falls by the dividend. The shareholder gets the cash, but the call holder only gets the lower price."
+    },
+    null,
+    {
+     "m": "c-bs-input",
+     "tekst": "Firm value may be unchanged, but the share price that the call is written on falls by the dividend."
+    },
+    {
+     "m": "amerikansk",
+     "tekst": "A European call cannot be exercised early. Only an American call can capture the dividend that way."
+    }
+   ]
+  },
+  {
+   "id": "fs-bs-08",
+   "tema": "bs",
+   "q": "A call's market price implies a volatility of 40 %. You believe the true volatility is 25 %. The call is…",
+   "options": [
+    "overpriced, so writing it is a bet on lower volatility",
+    "underpriced, since lower volatility makes the call safer",
+    "fairly priced, since implied volatility is the market's forecast",
+    "impossible to judge, since the value depends on the share's expected return"
+   ],
+   "answer": 0,
+   "why": "Call value rises with σ. If the true σ is below the implied σ, the call is worth less than its price. Writing it and hedging is a bet on volatility, not an arbitrage.",
+   "feil": [
+    null,
+    {
+     "m": "volatilitet",
+     "tekst": "Option value rises with volatility. A lower true σ means a lower true value than the market price."
+    },
+    {
+     "m": "rho-reell",
+     "tekst": "Implied volatility is the σ that makes the model match the price, a risk-neutral output. It is not a measurement that overrides your view."
+    },
+    {
+     "m": "rente-risiko",
+     "tekst": "Expected return does not enter Black-Scholes. Comparing your σ with the implied σ is enough to say which way the price is off."
+    }
+   ]
+  },
+  {
+   "id": "fs-bs-09",
+   "tema": "bs",
+   "q": "Which change raises a European call's value but lowers the put's?",
+   "options": [
+    "A higher strike",
+    "Higher volatility",
+    "A higher share price",
+    "Longer time to expiry"
+   ],
+   "answer": 2,
+   "why": "The call pays S − K and the put K − S at expiry. A higher S raises the first and lowers the second.",
+   "feil": [
+    {
+     "m": "c-bs-input",
+     "tekst": "A higher strike means the call holder pays more on exercise and the put holder receives more. The call falls and the put rises."
+    },
+    {
+     "m": "volatilitet",
+     "tekst": "Volatility raises both, since both have a truncated downside."
+    },
+    null,
+    {
+     "m": "c-tid",
+     "tekst": "More time raises the call but has an ambiguous effect on a European put. It does not reliably lower it."
+    }
+   ]
+  },
+  {
+   "id": "fs-gjeld-opsjon-01",
+   "tema": "gjeld-opsjon",
+   "q": "A firm's only debt is a zero-coupon bond with face value F. At maturity the shareholders receive…",
+   "options": [
+    "max(V − F, 0), a call on the assets with strike F",
+    "min(V, F), since they are capped at the face value",
+    "V − F in every state, since they own the residual",
+    "max(F − V, 0), since they can default when V < F"
+   ],
+   "answer": 0,
+   "why": "Limited liability means equity pays V − F when the assets cover the debt and 0 otherwise. That is exactly a call on the firm's assets struck at F.",
+   "feil": [
+    null,
+    {
+     "m": "gjeld-put",
+     "tekst": "min(V, F) is the creditors' payoff. Shareholders get what is left after F, with no cap above."
+    },
+    {
+     "m": "vente-null",
+     "tekst": "Limited liability lets shareholders walk away when V < F, so their payoff stops at 0 instead of going negative."
+    },
+    {
+     "m": "call-put",
+     "tekst": "That is the put's payoff, the value of the right to default. Equity itself pays when V is above F."
+    }
+   ]
+  },
+  {
+   "id": "fs-gjeld-opsjon-02",
+   "tema": "gjeld-opsjon",
+   "q": "In option terms, risky debt equals…",
+   "options": [
+    "PV(F) plus a put on the assets, protecting creditors in default",
+    "V minus a put on the assets",
+    "A call on the assets with strike F",
+    "PV(F) minus a put on the assets that shareholders hold"
+   ],
+   "answer": 3,
+   "why": "Creditors are promised F, worth PV(F) if it were safe. Shareholders can hand over the assets instead of paying F, a put that shareholders hold and creditors have sold. So D = PV(F) − P: risk-free debt plus a written put.",
+   "feil": [
+    {
+     "m": "gjeld-put",
+     "tekst": "Creditors do not own protection; they have sold it. Shareholders hold the right to hand over the assets instead of paying F, so the put lowers the debt's value."
+    },
+    {
+     "m": "paritet",
+     "tekst": "Debt is V minus the call (equity), or PV(F) minus the put. Mixing the two forms puts the wrong option against V."
+    },
+    {
+     "m": "call-put",
+     "tekst": "A call struck at F is the equity. Debt pays the face value capped by V, which a call does not describe."
+    },
+    null
+   ]
+  },
+  {
+   "id": "fs-gjeld-opsjon-03",
+   "tema": "gjeld-opsjon",
+   "q": "In a one-period tree the firm's assets end at 130 or 70. Its only debt promises 100. When you replicate the bond, its payoff in the down state is…",
+   "options": [
+    "100, the face value the firm promised",
+    "30, the shortfall F − V",
+    "70, since creditors take the assets when V < F",
+    "0, since a bond in default pays nothing"
+   ],
+   "answer": 2,
+   "why": "Debt pays min(V, F) in each state. In the down state that is 70, not 100. Replicating with 100 ignores default and overprices the bond.",
+   "feil": [
+    {
+     "m": "c-mislighold",
+     "tekst": "The promise holds only if the assets cover it. At V = 70 the firm defaults and creditors get what is there."
+    },
+    {
+     "m": "gjeld-put",
+     "tekst": "30 is the payoff of the put creditors wrote, the amount they lose. The bond itself pays the 70 that remains."
+    },
+    null,
+    {
+     "m": "senior-junior",
+     "tekst": "Creditors are paid before equity. In default they take over the assets, so equity gets 0 and the debt gets 70."
+    }
+   ]
+  },
+  {
+   "id": "fs-gjeld-opsjon-04",
+   "tema": "gjeld-opsjon",
+   "q": "A CDS spread implies a risk-neutral default probability ρ of 8 %, while firms like this one default about 3 % of the time. Why the gap?",
+   "options": [
+    "Defaults cluster in recessions, so ρ includes a risk premium",
+    "The CDS is mispriced, so buying protection is an arbitrage",
+    "ρ is the probability of no default, so compare it with 97 %",
+    "Default risk is firm-specific, so the gap must be liquidity"
+   ],
+   "answer": 0,
+   "why": "ρ is backed out of prices, so it weights bad states by how costly they are to investors, not only by how likely. Default hits in bad times, so ρ exceeds the real default probability.",
+   "feil": [
+    null,
+    {
+     "m": "rho-reell",
+     "tekst": "ρ is not a forecast to be compared with history. It contains the price of risk, so a ρ above the real probability is expected."
+    },
+    {
+     "m": "rho-snudd",
+     "tekst": "In the CDS ρ is defined as the default probability. Putting it on the survival branch swaps ρ and 1 − ρ."
+    },
+    {
+     "m": "diversifisering",
+     "tekst": "Defaults rise when the economy turns down, which is systematic risk. That risk is priced, which is what lifts ρ."
+    }
+   ]
+  },
+  {
+   "id": "fs-gjeld-opsjon-05",
+   "tema": "gjeld-opsjon",
+   "q": "In a one-period tree the firm defaults in the down state. Default risk is systematic and ρ is the risk-neutral default probability. A CDS on the bond is worth…",
+   "options": [
+    "(1 − ρ) times the loss in default, discounted at r<sub>f</sub>",
+    "ρ times the loss in default, discounted at r<sub>f</sub>",
+    "ρ times the loss in default, discounted at r<sub>D</sub>",
+    "the real default probability times the loss, discounted at r<sub>f</sub>"
+   ],
+   "answer": 1,
+   "why": "The CDS pays the loss only in default. With ρ the risk-neutral default probability, its value is ρ times that loss discounted at r<sub>f</sub>. Define ρ once and keep it on the default branch.",
+   "feil": [
+    {
+     "m": "rho-snudd",
+     "tekst": "Here ρ is defined as the default probability, so 1 − ρ belongs to the no-default state, where the CDS pays nothing. Using it swaps the branches."
+    },
+    null,
+    {
+     "m": "rente-risiko",
+     "tekst": "Risk-neutral weights already carry the risk adjustment. Discounting at a risky rate as well counts the risk twice."
+    },
+    {
+     "m": "rho-reell",
+     "tekst": "Default risk is systematic, so a real probability paired with r<sub>f</sub> leaves out the risk premium and underprices the protection."
+    }
+   ]
+  },
+  {
+   "id": "fs-gjeld-opsjon-06",
+   "tema": "gjeld-opsjon",
+   "q": "A firm has senior debt with face value F<sub>S</sub> and junior debt with face value F<sub>J</sub>. Writing C(K) for a call on the assets, the junior debt is worth…",
+   "options": [
+    "C(F<sub>J</sub>), a call struck at its own face value",
+    "PV(F<sub>J</sub>) minus a put struck at F<sub>J</sub>",
+    "C(F<sub>S</sub>) − C(F<sub>S</sub> + F<sub>J</sub>)",
+    "C(F<sub>S</sub> + F<sub>J</sub>) − C(F<sub>S</sub>)"
+   ],
+   "answer": 2,
+   "why": "Equity is C(F<sub>S</sub> + F<sub>J</sub>). Senior and junior together are V − C(F<sub>S</sub> + F<sub>J</sub>); senior alone is V − C(F<sub>S</sub>). The junior slice is the call spread between the two strikes.",
+   "feil": [
+    {
+     "m": "senior-junior",
+     "tekst": "Junior creditors are paid only after the senior debt. Their payoff starts at F<sub>S</sub>, not at zero."
+    },
+    {
+     "m": "gjeld-put",
+     "tekst": "That would be junior debt standing alone. With senior debt ahead, junior bears losses first, so its value is lower."
+    },
+    null,
+    {
+     "m": "paritet",
+     "tekst": "The wider strike gives the cheaper call, so this difference is negative. The sign is reversed."
+    }
+   ]
+  },
+  {
+   "id": "fs-gjeld-opsjon-07",
+   "tema": "gjeld-opsjon",
+   "q": "A firm close to default switches to assets with the same total value but much more risk. In option terms…",
+   "options": [
+    "both fall, since riskier assets are worth less",
+    "debt rises, since creditors now earn a higher yield",
+    "neither changes, since V is unchanged",
+    "equity rises and debt falls by the same amount"
+   ],
+   "answer": 3,
+   "why": "Equity is a call and debt is PV(F) minus a put. More volatility raises both option values, so equity gains and debt loses exactly the same amount when V is fixed.",
+   "feil": [
+    {
+     "m": "risikoskifting",
+     "tekst": "Total value is held fixed. More risk raises the equity call and lowers the debt, the classic risk-shifting transfer."
+    },
+    {
+     "m": "c-mislighold",
+     "tekst": "A higher promised yield on new debt reflects more expected default. The existing bond's face value is fixed, so its value falls."
+    },
+    {
+     "m": "formuesoverforing",
+     "tekst": "V is unchanged, but its split is not. The call gains what the written put loses."
+    },
+    null
+   ]
+  },
+  {
+   "id": "fs-gjeld-opsjon-08",
+   "tema": "gjeld-opsjon",
+   "q": "An investor holds a risky zero-coupon bond and buys a CDS on its full face value. The combination…",
+   "options": [
+    "pays F in every state, so it earns r<sub>f</sub>",
+    "earns the bond's yield, now without default risk",
+    "is the same as a call on the assets struck at F",
+    "earns r<sub>f</sub> only if ρ equals the real default probability"
+   ],
+   "answer": 0,
+   "why": "Risky debt is PV(F) − P and a CDS pays like that put. Adding them gives PV(F): a risk-free bond that must earn r<sub>f</sub>.",
+   "feil": [
+    null,
+    {
+     "m": "rente-risiko",
+     "tekst": "The CDS costs money. Paying for the protection removes exactly the spread over r<sub>f</sub>, or there would be an arbitrage."
+    },
+    {
+     "m": "gjeld-put",
+     "tekst": "The call struck at F is the equity. The bond plus CDS is the safe bond: the CDS buys back the put creditors wrote."
+    },
+    {
+     "m": "rho-reell",
+     "tekst": "The combination pays F in every state whatever the probabilities. No assumption about ρ is needed."
+    }
+   ]
+  },
+  {
+   "id": "fs-gjeld-opsjon-09",
+   "tema": "gjeld-opsjon",
+   "q": "A bond's promised yield is 9 % and r<sub>f</sub> is 4 %. Its expected return r<sub>D</sub>…",
+   "options": [
+    "is 9 %, since the yield is what the bond returns",
+    "lies between 4 % and 9 %, since the yield includes expected losses",
+    "is 4 %, since what is left after expected losses is safe",
+    "is above 9 %, since investors need a risk premium on top of the yield"
+   ],
+   "answer": 1,
+   "why": "The yield is promised; the expected return subtracts expected default losses. Only r<sub>D</sub> − r<sub>f</sub> is a risk premium, so r<sub>f</sub> < r<sub>D</sub> < y.",
+   "feil": [
+    {
+     "m": "c-mislighold",
+     "tekst": "The yield is earned only if every payment arrives. With a chance of default the expected payment is lower."
+    },
+    null,
+    {
+     "m": "diversifisering",
+     "tekst": "Default clusters in bad times, so part of credit risk is systematic. The part of the spread that is not expected loss is a risk premium."
+    },
+    {
+     "m": "rente-risiko",
+     "tekst": "The promised yield already contains both the expected loss and the risk premium. Expected return cannot exceed the promised one."
+    }
+   ]
+  }
+ ]
+}

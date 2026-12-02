@@ -1,0 +1,950 @@
+{
+  "nye_misforstaelser": {
+    "d-starter-na": {
+      "navn": "'Starting now' cash flow forgotten",
+      "fiks": "If production starts now, the first cash flow is at t = 0: the stream is worth C + C/r, not C/r. That first cash flow is also what you give up by waiting."
+    },
+    "d-maks-snitt": {
+      "navn": "Max taken after averaging",
+      "fiks": "Option value is E[max(NPV, 0)], taken state by state before weighting. max(E[NPV], 0) is the committed decision. That is why the spread of outcomes matters, not only the mean."
+    },
+    "d-statisk": {
+      "navn": "Static NPV rule applied to a flexible project",
+      "fiks": "With flexibility, today's NPV is not the whole story: invest now only if NPV is clearly high, and a negative-NPV right still has value if it can turn positive (none if it never can). Decide each stage with what you know at that stage."
+    },
+    "d-grunnlag": {
+      "navn": "Option value measured against the wrong baseline",
+      "fiks": "Option value = best strategy with the flexibility minus best strategy without it. If you would not invest without the option, the baseline is 0, not a negative NPV."
+    },
+    "d-tvilling": {
+      "navn": "Wrong twin security",
+      "fiks": "The twin must be driven by the same state variable as the payoff, and S_0, S_u and S_d must be prices of one and the same security. With known probabilities and β = 0 no twin is needed."
+    },
+    "d-deal-tid": {
+      "navn": "Time to completion handled wrongly",
+      "fiks": "T is in years: six months is (1 + r_f)^0.5. Interest explains only a small part of a spread. At the same prices a longer T lowers the implied probability."
+    },
+    "d-budgrense": {
+      "navn": "Reservation price measured against doing nothing",
+      "fiks": "When the target will be sold anyway, the most you pay is your value if you win minus your value if a rival wins, not minus your stand-alone value."
+    },
+    "d-ensidig": {
+      "navn": "Governance device judged one-sidedly",
+      "fiks": "Takeover defences, dual-class shares and golden parachutes each have a value-raising reading and an entrenchment reading. Name both, then say what tells them apart."
+    },
+    "d-friryter": {
+      "navn": "Who has the incentive to monitor misjudged",
+      "fiks": "A holder acts only if stake × value gain beats the full cost. Small holders free ride, index funds hold the stock only to track an index, large active blockholders monitor best. In a big board directors free ride on each other."
+    },
+    "d-stemme": {
+      "navn": "Voting thought to work on its own",
+      "fiks": "Most shareholder proposals are advisory and fail. A protest vote alone rarely changes management. It works through visibility, coalitions, board nominations and proxy contests."
+    },
+    "d-mer-kontroll": {
+      "navn": "More monitoring or incentive pay thought always better",
+      "fiks": "Every tool has a cost: tight control makes the manager passive, more equity loads undiversifiable risk, options invite excess risk and targets invite gaming."
+    },
+    "d-risiko-retning": {
+      "navn": "Direction of the risk incentive reversed",
+      "fiks": "A capped downside such as a parachute pushes toward risk. A personal penalty for losses pushes toward passivity."
+    }
+  },
+  "sporsmal": [
+    {
+      "id": "fs-realopsjon-01",
+      "tema": "realopsjon",
+      "q": "A store loses money every month in the bad state. The lease lets you leave at no cost after two years. At the two-year point in the bad state, what do you compare staying with?",
+      "options": [
+        "The negative value of staying forever, since that loss is what the store earns",
+        "Zero, since leaving ends the losses and you leave only when staying is worse",
+        "The static NPV of the store, since the clause leaves the expected inflow unchanged",
+        "The set-up cost you paid, since leaving should at least recover what you put in"
+      ],
+      "answer": 1,
+      "why": "The exit clause is a put on the project. In the bad state you compare staying (a negative stream) with leaving (0) and take the larger, so the bad branch becomes a two-year loss instead of a perpetual one.",
+      "feil": [
+        {
+          "m": "vente-null",
+          "tekst": "It tempts because the bad state really does lose money every month. But nobody keeps a loss they can walk away from: leaving is worth 0, so the bad branch stops at month 24."
+        },
+        null,
+        {
+          "m": "d-statisk",
+          "tekst": "The expected monthly inflow is indeed unchanged. But the clause changes the decision in the bad state. That reaction is exactly what the static NPV leaves out."
+        },
+        {
+          "m": "sunk",
+          "tekst": "Wanting your money back feels natural. At the exit date the set-up cost is sunk and the same whatever you decide, so it is not the alternative to staying."
+        }
+      ]
+    },
+    {
+      "id": "fs-realopsjon-02",
+      "tema": "realopsjon",
+      "q": "A machine produces one unit a year forever, starting now. The price today is 200. Next year the price is 100 or 300 with equal probability. The risk is not systematic. A student values the cash flows from investing today as 200/r. What has the student missed?",
+      "options": [
+        "Today's unit: the first cash flow is at t = 0, so the value is 200 + 200/r",
+        "Nothing: a perpetuity of 200 is worth 200/r whenever its first payment comes",
+        "The machine's cost, since the value of the cash flows must be net of it",
+        "The price risk: the price may fall to 100, so the value is below 200/r"
+      ],
+      "answer": 0,
+      "why": "<i>Starting now</i> means the first cash flow arrives at t = 0, so the stream is worth 200 + 200/r. That first sale is also what you give up if you wait a year.",
+      "feil": [
+        null,
+        {
+          "m": "d-starter-na",
+          "tekst": "200/r is the textbook perpetuity, so it looks complete. That formula puts the first payment one year from now; with production starting now the t = 0 sale comes on top."
+        },
+        {
+          "m": "pv-npv",
+          "tekst": "The cost does enter the NPV. The question asks for the value of the cash flows, which is a PV, so subtracting the cost mixes PV and NPV."
+        },
+        {
+          "m": "diversifisering",
+          "tekst": "Risk feels like it must lower value. The expected price is still 200 and the risk is not systematic, so the expected cash flows keep their value at r<sub>f</sub>."
+        }
+      ]
+    },
+    {
+      "id": "fs-realopsjon-03",
+      "tema": "realopsjon",
+      "q": "Which project has the most valuable option to wait one year before investing?",
+      "options": [
+        "High uncertainty about demand and large cash flows lost while you wait",
+        "Low uncertainty about demand and very small cash flows lost while you wait",
+        "High uncertainty about demand and only small cash flows lost while you wait",
+        "High uncertainty, but negative NPV in every possible future state"
+      ],
+      "answer": 2,
+      "why": "Waiting lets you skip the bad state, which is worth more when outcomes are spread out. It costs the cash flows you forgo, so it pays when uncertainty is high and the cost of waiting is low.",
+      "feil": [
+        {
+          "m": "vente-alltid",
+          "tekst": "High uncertainty does help waiting. But the lost cash flows work like dividends on a stock: when they are large they push you to invest now."
+        },
+        {
+          "m": "volatilitet",
+          "tekst": "Cheap waiting sounds attractive. With little uncertainty there is little to learn, so waiting adds almost nothing: volatility is what gives the option its value."
+        },
+        null,
+        {
+          "m": "d-statisk",
+          "tekst": "It tempts because uncertainty usually raises option value. An option that can never end in the money is worth nothing, whatever the volatility."
+        }
+      ]
+    },
+    {
+      "id": "fs-realopsjon-04",
+      "tema": "realopsjon",
+      "q": "You have valued the right to open a restaurant now or in one year. What if the volatility of its cash flows is very, very low?",
+      "options": [
+        "Waiting gains value, since low risk makes the delayed cash flows safer",
+        "Still wait, since a year of waiting always brings useful information",
+        "Nothing changes, since only the expected cash flow drives the decision",
+        "Decide as today: little will change, so waiting mostly costs a year"
+      ],
+      "answer": 3,
+      "why": "With σ close to 0 next year's cash flow is close to today's, so there is nothing to learn. Waiting then only gives up the first year's cash flow, so you take the same decision as today.",
+      "feil": [
+        {
+          "m": "volatilitet",
+          "tekst": "Low risk sounds good for any plan. But the option to wait lives on volatility: with almost none, there is no bad state to avoid and no upside to capture by waiting."
+        },
+        {
+          "m": "vente-alltid",
+          "tekst": "Information is usually valuable. With very low volatility there is almost nothing to learn, while waiting still costs the first year's cash flow."
+        },
+        {
+          "m": "d-maks-snitt",
+          "tekst": "The expected cash flow does drive the static NPV. The option value comes from taking the max state by state, so the spread of outcomes matters too."
+        },
+        null
+      ]
+    },
+    {
+      "id": "fs-realopsjon-05",
+      "tema": "realopsjon",
+      "q": "A real option pays off depending on the oil price. You do not know the real probabilities of the up and down states, but oil is traded. How do you value the option?",
+      "options": [
+        "Back out ρ from the oil price tree and discount ρ-weighted payoffs at r<sub>f</sub>",
+        "Back out ρ from the oil price tree and discount at the oil producers' cost of capital",
+        "Back out ρ from a stock index tree, since any traded asset gives the market's ρ",
+        "Use how often oil rose in the past and discount the expected payoff at r<sub>f</sub>"
+      ],
+      "answer": 0,
+      "why": "Unknown probabilities are the signal to use a traded twin. ρ from the oil tree already prices the risk, so the ρ-weighted payoffs are discounted at the risk-free rate.",
+      "feil": [
+        null,
+        {
+          "m": "rho-reell",
+          "tekst": "Oil is risky, so a risky rate feels right. But ρ already contains the risk premium; discounting ρ-weighted payoffs at a risky rate counts the risk twice."
+        },
+        {
+          "m": "d-tvilling",
+          "tekst": "An index is the classic traded security. But the twin must move with the same state variable as the payoff, here the oil price, or its ρ says nothing about your states."
+        },
+        {
+          "m": "rente-risiko",
+          "tekst": "Past frequencies look like real probabilities. Real probabilities of priced risk need a risk-adjusted rate, so discounting them at r<sub>f</sub> gives too high a value."
+        }
+      ]
+    },
+    {
+      "id": "fs-realopsjon-06",
+      "tema": "realopsjon",
+      "q": "Demand for a project is high or low with a known probability of 0.5. Demand is unrelated to the market. Which rate discounts the expected payoffs of the option to wait?",
+      "options": [
+        "A rate well above r<sub>f</sub>, since demand is very uncertain and risk must be paid",
+        "The risk-free rate, since the risk is not systematic and β is therefore zero",
+        "The firm's WACC, since the firm is the one that undertakes the project",
+        "r<sub>f</sub>, but with ρ from the firm's own share price in place of the 0.5"
+      ],
+      "answer": 1,
+      "why": "With known probabilities and risk that is not systematic, CAPM gives a cost of capital equal to r<sub>f</sub>. State the assumption on the exam: β = 0.",
+      "feil": [
+        {
+          "m": "diversifisering",
+          "tekst": "Big swings in demand feel risky. Risk unrelated to the market can be diversified away, so it carries no premium."
+        },
+        null,
+        {
+          "m": "firma-prosjekt",
+          "tekst": "The firm pays for the project, so its WACC is the default. The rate must match the project's risk. This project has no systematic risk."
+        },
+        {
+          "m": "d-tvilling",
+          "tekst": "ρ with r<sub>f</sub> sounds like the safe recipe. The firm's share price is not driven by this project's demand, so it is no twin; with known probabilities and β = 0 you use 0.5 at r<sub>f</sub>."
+        }
+      ]
+    },
+    {
+      "id": "fs-realopsjon-07",
+      "tema": "realopsjon",
+      "q": "A student values an option to wait by first averaging the NPV across the two states and then taking max(average NPV, 0). What is wrong?",
+      "options": [
+        "Nothing: averaging first and then taking the max gives the same number",
+        "The max should use the negative NPV, not 0, since the loss is real",
+        "The max must be taken in each state first, so the bad state gets cut off",
+        "The max should compare the PV of the cash flows with 0, before the cost"
+      ],
+      "answer": 2,
+      "why": "An option pays max(NPV, 0) in each state. Averaging those gives E[max]. max(E[NPV], 0) is just the committed decision and misses the value of skipping the bad state.",
+      "feil": [
+        {
+          "m": "d-maks-snitt",
+          "tekst": "It looks like a harmless change of order. But max is not linear: averaging first lets the bad state's loss offset the good state, which removes the option."
+        },
+        {
+          "m": "vente-null",
+          "tekst": "Losses feel real. But you do not invest in the bad state, so that branch is worth 0; using the negative value values the project without the option."
+        },
+        null,
+        {
+          "m": "pv-npv",
+          "tekst": "PV is positive here, so that comparison would always say invest. The decision in each state compares NPV, after the investment cost, with 0."
+        }
+      ]
+    },
+    {
+      "id": "fs-realopsjon-08",
+      "tema": "realopsjon",
+      "q": "A drug patent has NPV −0.9 million if developed today. Next year rates may fall enough to make development profitable. What is the patent worth today?",
+      "options": [
+        "Zero, since a project with negative NPV today should be rejected",
+        "−0.9 million, since that is what developing the patent is worth",
+        "The PV of the patent's cash flows, since the cost is paid only if you develop",
+        "A positive amount: an out-of-the-money option that may come into the money"
+      ],
+      "answer": 3,
+      "why": "The patent is a call on development. It pays only in the state where development is profitable and 0 otherwise, so it is worth something positive although today's NPV is negative.",
+      "feil": [
+        {
+          "m": "d-statisk",
+          "tekst": "The NPV rule says do not develop today. The patent is a right, not an obligation, so it keeps the chance that development turns profitable."
+        },
+        {
+          "m": "vente-null",
+          "tekst": "That is the value of developing now. Nobody is forced to develop at a loss, so the patent is never worth less than 0."
+        },
+        {
+          "m": "pv-npv",
+          "tekst": "The cost is indeed paid only on exercise. But then it is paid, so the payoff is the NPV in the good state, not the PV of the cash flows."
+        },
+        null
+      ]
+    },
+    {
+      "id": "fs-realopsjon-09",
+      "tema": "realopsjon",
+      "q": "A start-up spent 10 on stage 1, which succeeded. Stage 2 costs 90. How should you decide whether to fund stage 2?",
+      "options": [
+        "Compare stage 2's expected payoff minus the 90 with 0, ignoring the 10",
+        "Include the 10 already spent, since the venture must cover all its costs",
+        "Use the overall success chance from the start, as in the original plan",
+        "Fund it if stage 2's expected payoff is positive, before the 90"
+      ],
+      "answer": 0,
+      "why": "At each stage only future cash flows matter. Money spent on earlier stages is sunk, so the stage-2 decision compares the NPV of continuing with 0.",
+      "feil": [
+        null,
+        {
+          "m": "sunk",
+          "tekst": "Covering all costs sounds prudent. The 10 is spent whether you continue or not, so it cannot change which choice is better."
+        },
+        {
+          "m": "d-statisk",
+          "tekst": "The original plan is the number you know. Stage 1 has succeeded, so the decision uses the chance of success from here on, not the date-0 chance."
+        },
+        {
+          "m": "pv-npv",
+          "tekst": "A positive payoff sounds like a reason to go on. The decision compares payoff minus the 90 with stopping at 0, which is an NPV, not a PV."
+        }
+      ]
+    },
+    {
+      "id": "fs-realopsjon-10",
+      "tema": "realopsjon",
+      "q": "If you invest now and the bad state occurs, you can sell the plant back for its full cost after one year. What does this do to the value of waiting?",
+      "options": [
+        "Raises it, since waiting keeps both the investment and the resale right open to you",
+        "Lowers it: investing now is already protected, so waiting mostly costs a year",
+        "No effect, since a resale at cost only returns your money and adds no value",
+        "Raises it, since the plant's cash flows are just as uncertain as before"
+      ],
+      "answer": 1,
+      "why": "The value of waiting is measured against investing now. A resale right cuts off the bad state for the investor who goes now, so waiting protects from nothing and only costs the forgone cash flow.",
+      "feil": [
+        {
+          "m": "vente-alltid",
+          "tekst": "Keeping options open sounds always good. Here investing now already carries the protection, so waiting adds little but still costs the first year's cash flow."
+        },
+        null,
+        {
+          "m": "d-grunnlag",
+          "tekst": "Getting back exactly the cost looks like a zero gain. It replaces a bad-state loss with 0, which raises the value of investing now, the baseline that waiting is measured against."
+        },
+        {
+          "m": "volatilitet",
+          "tekst": "Uncertainty does raise option value. But investing now already carries its own put on the bad state, so the uncertainty no longer favours waiting."
+        }
+      ]
+    },
+    {
+      "id": "fs-realopsjon-11",
+      "tema": "realopsjon",
+      "q": "Without an exit clause a store has negative NPV and you would not open it. With a free exit after two years the NPV of opening is positive. What is the exit clause worth?",
+      "options": [
+        "Zero, since you exit only in the bad state and leaving pays nothing",
+        "The NPV with the clause minus the negative NPV of opening the store without it",
+        "The whole NPV of opening with it, since without it you would stay out",
+        "Nothing extra, since the static NPV already includes the bad state"
+      ],
+      "answer": 2,
+      "why": "Option value is the best strategy with the clause minus the best strategy without it. Without it you would stay out (worth 0), so the clause is worth the full NPV of opening with it.",
+      "feil": [
+        {
+          "m": "vente-null",
+          "tekst": "The exit branch is indeed worth 0. That 0 replaces a large negative stream, which is where the clause gets its value."
+        },
+        {
+          "m": "d-grunnlag",
+          "tekst": "Subtracting the static NPV looks like with minus without. But without the clause you would not open, so the baseline is 0, not a negative NPV you would never accept."
+        },
+        null,
+        {
+          "m": "d-statisk",
+          "tekst": "The static NPV does include the bad state, but as a loss that runs forever. It assumes you never react, so it leaves out exactly the flexibility the clause adds."
+        }
+      ]
+    },
+    {
+      "id": "fs-ma-01",
+      "tema": "ma",
+      "q": "After a stock-swap bid, the target trades well below the value of the offer. What does this gap (the deal spread) mainly reflect?",
+      "options": [
+        "A riskless profit for anyone who buys the target and shorts the acquirer",
+        "The synergies that the acquirer expects to keep for its own shareholders",
+        "Only the interest earned between today and the closing date",
+        "The chance the deal fails and the target drops back to its old price"
+      ],
+      "answer": 3,
+      "why": "Target holders get the offer only if the deal closes. If it fails, prices return toward pre-bid levels, so the target trades below the offer and the spread prices that risk.",
+      "feil": [
+        {
+          "m": "deal-spread",
+          "tekst": "The long-short position does lock in the success payoff. If the deal fails, prices fall back and the position loses, so the spread is pay for bearing that risk."
+        },
+        {
+          "m": "maal-vinner",
+          "tekst": "Synergies are part of the story. But they are in the offer value; the gap to the target's price is about whether the deal happens at all."
+        },
+        {
+          "m": "d-deal-tid",
+          "tekst": "Time value is a small part of the spread. A gap far larger than a few months of interest says the market doubts the deal."
+        },
+        null
+      ]
+    },
+    {
+      "id": "fs-ma-02",
+      "tema": "ma",
+      "q": "From share prices and r<sub>f</sub> you back out a 59 % probability that a deal completes. How should you read the number?",
+      "options": [
+        "As a risk-neutral probability that also contains a premium for failure risk",
+        "As the real chance that the deal closes, exactly as the market forecasts it",
+        "As the probability that the deal fails, since the spread measures failure",
+        "As the share of the synergies that the market expects the target to get"
+      ],
+      "answer": 0,
+      "why": "The payoffs are weighted by p and discounted at the risk-free rate, so p is a risk-neutral probability. It is not the real chance: it contains a premium for the risk that the deal fails.",
+      "feil": [
+        null,
+        {
+          "m": "rho-reell",
+          "tekst": "It comes from market prices, so it feels like the market's forecast. Because we discount at r<sub>f</sub>, the risk premium is folded into the probability, so it is risk-neutral."
+        },
+        {
+          "m": "rho-snudd",
+          "tekst": "The spread is about failure, which makes the swap tempting. In the pricing equation p sits on the success payoff, so 59 % is the chance of success."
+        },
+        {
+          "m": "deal-spread",
+          "tekst": "How synergies are split is a common M&A question. This number only weights the success and failure payoffs; it says nothing about how S is divided."
+        }
+      ]
+    },
+    {
+      "id": "fs-ma-03",
+      "tema": "ma",
+      "q": "A deal is decided in six months and r<sub>f</sub> is 4 % a year. Which factor grows today's cost of the arbitrage position to the decision date?",
+      "options": [
+        "1.04, since r<sub>f</sub> is quoted as a rate per year",
+        "1.04<sup>0.5</sup>, since the position is held for half a year",
+        "None, since the short proceeds in the bank already earn interest",
+        "1 plus half the acquirer's cost of equity, since its shares are risky"
+      ],
+      "answer": 1,
+      "why": "The pricing equation is cost × (1 + r<sub>f</sub>)<sup>T</sup> = p × success + (1 − p) × failure, with T in years. Six months gives T = 0.5.",
+      "feil": [
+        {
+          "m": "d-deal-tid",
+          "tekst": "The rate is annual, so 1.04 feels natural. The position is held for half a year, so T = 0.5 and the factor is 1.04<sup>0.5</sup>."
+        },
+        null,
+        {
+          "m": "d-deal-tid",
+          "tekst": "The deposit does earn interest in the payoffs. The cost today must still be grown at r<sub>f</sub> (or the payoffs discounted); leaving it out gives too low a probability."
+        },
+        {
+          "m": "rho-reell",
+          "tekst": "The acquirer is risky, so its rate looks relevant. A risky rate treats p as a real probability; the risk-neutral equation uses r<sub>f</sub>."
+        }
+      ]
+    },
+    {
+      "id": "fs-ma-04",
+      "tema": "ma",
+      "q": "On average, whose shareholders earn the largest abnormal return when a merger is announced?",
+      "options": [
+        "The acquirer's, since it chooses the deal and keeps the synergies",
+        "The target's, since rival bidders and its right to say no push the price up",
+        "Neither: the gain goes to creditors, since the merged firm is safer",
+        "The acquirer's, since paying with its own stock lets it buy the target cheaply"
+      ],
+      "answer": 1,
+      "why": "Targets earn about 15 % abnormal return on average, acquirers about 1 % and often negative. Rival bidders and the target's power to refuse push the price toward the full synergies.",
+      "feil": [
+        {
+          "m": "maal-vinner",
+          "tekst": "The acquirer runs the deal, so it seems to hold the cards. Competition and the target's bargaining power push the price toward the full synergies, so the target gains most."
+        },
+        null,
+        {
+          "m": "coinsurance",
+          "tekst": "Coinsurance does move value to creditors. That is a transfer between claims, not the main source of announcement returns, which go to the target."
+        },
+        {
+          "m": "kontant-aksje",
+          "tekst": "Overvalued stock is a cheap currency for the acquirer. But the market reads a stock offer as a sign of overvaluation, so the acquirer's price tends to fall."
+        }
+      ]
+    },
+    {
+      "id": "fs-ma-05",
+      "tema": "ma",
+      "q": "An exam asks for one reason, other than synergies, that an acquisition can benefit the acquirer's shareholders. Which answer earns credit?",
+      "options": [
+        "Using the target's tax losses to lower the acquirer's future tax bill",
+        "Making the combined firm less risky, since its cash flows are diversified",
+        "Replacing the target's weak managers and running its assets better",
+        "Raising EPS by buying a firm with a lower P/E ratio for stock"
+      ],
+      "answer": 2,
+      "why": "A change of control lets the acquirer replace poor management and run the target's assets better. It is a concrete mechanism that does not rely on synergies.",
+      "feil": [
+        {
+          "m": "synergi-motiv",
+          "tekst": "Tax-loss carryforwards look like free value. In this course they are erased on a change of ownership, so they are not a motive."
+        },
+        {
+          "m": "diversifisering",
+          "tekst": "Lower risk sounds like a benefit. Shareholders can diversify on their own at low cost and only systematic risk is priced, so it creates no value for them."
+        },
+        null,
+        {
+          "m": "eps",
+          "tekst": "EPS does rise mechanically. Nothing is created and the market should see through it, so the share price does not rise."
+        }
+      ]
+    },
+    {
+      "id": "fs-ma-06",
+      "tema": "ma",
+      "q": "An acquirer announces that it will pay for the target with its own shares rather than cash. How does the acquirer's share price typically react?",
+      "options": [
+        "It falls: paying with stock suggests the shares are overvalued",
+        "It rises: paying with stock keeps cash in the firm for new projects",
+        "It falls: issuing new shares dilutes EPS, so each share is worth less",
+        "It rises: sharing the synergy risk with the target signals confidence"
+      ],
+      "answer": 0,
+      "why": "Managers who think their shares are overvalued prefer to pay with stock, those who think they are undervalued pay cash. The market knows this, so a stock offer pushes the acquirer's price down, as with an equity issue.",
+      "feil": [
+        null,
+        {
+          "m": "signal-retning",
+          "tekst": "Saving cash sounds prudent. The market reads the choice of currency: like an equity issue, a stock offer signals overpricing, so the price falls."
+        },
+        {
+          "m": "eps",
+          "tekst": "EPS dilution is a common worry. A change in EPS is not a change in value; the fall comes from the information in choosing stock."
+        },
+        {
+          "m": "kontant-aksje",
+          "tekst": "Stock does make the target share the synergy risk. But an acquirer confident in its own value would pay cash; choosing stock signals doubt, not confidence."
+        }
+      ]
+    },
+    {
+      "id": "fs-ma-07",
+      "tema": "ma",
+      "q": "An acquirer paid cash, with a premium over the target's stand-alone value. Afterwards the synergies turn out to be zero. Who bears the loss?",
+      "options": [
+        "The target's former owners, since the premium was based on the synergies",
+        "Nobody: with zero synergies the merged firm is simply worth A + T",
+        "The acquirer's creditors, since the merged firm is now riskier",
+        "The acquirer's shareholders, since they paid the premium and hold the risk"
+      ],
+      "answer": 3,
+      "why": "With cash the target's owners receive a fixed P and leave. The acquirer's NPV is S − (P − T), so when S disappoints the premium is a pure loss for the acquirer's shareholders.",
+      "feil": [
+        {
+          "m": "kontant-aksje",
+          "tekst": "The premium was paid because of expected synergies. With cash the target's owners have their money and no stake in the outcome; with stock they would have shared the loss."
+        },
+        {
+          "m": "formuesoverforing",
+          "tekst": "Firm value is indeed A + T. But the acquirer paid more than T, so the premium is a transfer from its shareholders to the target's former owners: its NPV is S − (P − T) < 0."
+        },
+        {
+          "m": "formuesoverforing",
+          "tekst": "Asking about creditors is a good habit. Here nothing makes the debt riskier; the loss is the premium, which falls on the acquirer's owners."
+        },
+        null
+      ]
+    },
+    {
+      "id": "fs-ma-08",
+      "tema": "ma",
+      "q": "Two levered firms whose cash flows are not perfectly correlated merge. There are no synergies. Assume no taxes, no distress costs and no re-levering. What happens to debt and equity?",
+      "options": [
+        "Equity gains, since the combined firm is less risky and defaults less",
+        "Both gain, since lower default risk creates value for the firm as a whole",
+        "Debt gains and equity loses the same amount, so firm value is unchanged",
+        "Nothing changes for either claim, since there are no synergies"
+      ],
+      "answer": 2,
+      "why": "Each firm's cash flows now back all the debt, so default is less likely (coinsurance). The debt was priced before the merger, so its value rises and equity falls by the same amount: a wealth transfer to creditors.",
+      "feil": [
+        {
+          "m": "coinsurance",
+          "tekst": "Less risk sounds good for everyone. Equity is a call on the assets: lower asset risk makes the call worth less, while the safer debt gains."
+        },
+        {
+          "m": "mm-verdi",
+          "tekst": "Fewer defaults feel like value created. Without synergies or distress costs total value is unchanged; moving risk between claims does not change the sum."
+        },
+        null,
+        {
+          "m": "formuesoverforing",
+          "tekst": "No synergies means no change in total value. The split still changes: the old debt was priced as risky and becomes safer, so value moves from shareholders to creditors."
+        }
+      ]
+    },
+    {
+      "id": "fs-ma-09",
+      "tema": "ma",
+      "q": "Several banks want to buy bank D, which will be sold to one of them in any case. What sets the most a bidder is willing to pay?",
+      "options": [
+        "Its value if it wins minus its value if a rival wins",
+        "Its value if it wins minus its stand-alone value today",
+        "D's stand-alone value, so that the bidder keeps all the synergies",
+        "Its value if it wins minus what it has spent on due diligence"
+      ],
+      "answer": 0,
+      "why": "When D will be sold anyway, the alternative to winning is a rival winning. The reservation price is the gap between those two outcomes, so the bidder that would suffer most from a rival bids highest.",
+      "feil": [
+        null,
+        {
+          "m": "d-budgrense",
+          "tekst": "Gain against doing nothing is the usual NPV logic. But doing nothing is not on the table: if you lose, a rival wins and you may be worse off, which raises what you will pay."
+        },
+        {
+          "m": "maal-vinner",
+          "tekst": "Keeping the synergies is every bidder's wish. With rivals bidding, a price at D's stand-alone value loses the auction; competition hands most of the gain to D."
+        },
+        {
+          "m": "sunk",
+          "tekst": "Money already spent feels like it should be recovered. It is sunk and the same whatever happens in the auction, so it does not move the reservation price."
+        }
+      ]
+    },
+    {
+      "id": "fs-ma-10",
+      "tema": "ma",
+      "q": "A target's board adopts a poison pill without a shareholder vote. How should shareholders judge it?",
+      "options": [
+        "Good: it forces the bidder to negotiate and pay a higher premium",
+        "Harmless: pills are almost never triggered, so they change nothing",
+        "Mixed: it can raise the premium, but it blunts the takeover threat",
+        "Bad: the market reacts negatively, so a pill cannot help shareholders"
+      ],
+      "answer": 2,
+      "why": "A defence can strengthen the board's bargaining for a higher premium or entrench managers by removing the takeover threat. Adopting it without a vote points toward entrenchment.",
+      "feil": [
+        {
+          "m": "d-ensidig",
+          "tekst": "Bargaining power is a real benefit. But the same pill shields the managers a bidder would replace; leaving out that reading is one-sided."
+        },
+        {
+          "m": "styring-verktoy",
+          "tekst": "Pills are indeed almost never triggered. They work through the threat: a raider who crosses the threshold is diluted, so the pill blocks bids without ever firing."
+        },
+        null,
+        {
+          "m": "d-ensidig",
+          "tekst": "The market reaction to adoption is indeed very negative. A firm with a clear long-term plan and stable owners can still gain from protection, so the reaction alone does not settle it."
+        }
+      ]
+    },
+    {
+      "id": "fs-ma-11",
+      "tema": "ma",
+      "q": "What changes if a merger can be delayed by one year?",
+      "options": [
+        "Delay: more information about the synergies can only help",
+        "An option to wait: worth it if uncertainty is high and no rival is near",
+        "Do not delay: a deal with positive NPV today should close now",
+        "The implied deal probability rises, since there is more time to complete"
+      ],
+      "answer": 1,
+      "why": "Delay is a real option to wait. It is worth more when uncertainty about synergies will be resolved, but it costs a year of synergies and gives rivals time to bid.",
+      "feil": [
+        {
+          "m": "vente-alltid",
+          "tekst": "Information is valuable when uncertainty is high. Delay also costs a year of synergies and gives a rival time to bid, so waiting is not free."
+        },
+        null,
+        {
+          "m": "d-statisk",
+          "tekst": "Positive NPV usually means go. With an option to wait you go now only if NPV is clearly high, since waiting can resolve uncertainty about the synergies."
+        },
+        {
+          "m": "d-deal-tid",
+          "tekst": "More time sounds like more chances to close. At the same prices the spread must be grown at r<sub>f</sub> for longer, so a longer T lowers the implied probability."
+        }
+      ]
+    },
+    {
+      "id": "fs-governance-01",
+      "tema": "governance",
+      "q": "An exam asks for two <i>distinct</i> ways of monitoring a CEO. Which pair qualifies?",
+      "options": [
+        "Large shareholders voting at the meeting and activists voting at the meeting",
+        "Index funds and retail investors, who together own most of the shares",
+        "The independent board (firing, pay) and a hostile bidder (replacing managers)",
+        "The CFO and the CEO as board chair, since both know the business best"
+      ],
+      "answer": 2,
+      "why": "Distinct methods use different monitors with different tools. The board hires, fires and sets pay; a bidder can buy the firm over the board's head and replace management, a threat that disciplines in itself.",
+      "feil": [
+        {
+          "m": "styring-verktoy",
+          "tekst": "They sound like two monitors. Both work through the same mechanism, the vote, so they count as one method."
+        },
+        {
+          "m": "d-friryter",
+          "tekst": "Owning shares sounds like monitoring. Index funds hold the stock only to track the index and small holders free ride, so neither has the incentive to monitor."
+        },
+        null,
+        {
+          "m": "styret",
+          "tekst": "Insiders do know the firm. The CFO reports to the CEO and a CEO who chairs the board runs the body that should monitor the CEO, so neither is an independent check."
+        }
+      ]
+    },
+    {
+      "id": "fs-governance-02",
+      "tema": "governance",
+      "q": "Which board feature is the clearest red flag for monitoring the CEO?",
+      "options": [
+        "The CEO is also the chair of the board",
+        "The CEO has a seat on the board as a director",
+        "The board has eleven members",
+        "The largest shareholders nominate the directors"
+      ],
+      "answer": 0,
+      "why": "The board's job is to monitor the CEO. If the CEO chairs it, the CEO sets the agenda and controls what information reaches the monitors.",
+      "feil": [
+        null,
+        {
+          "m": "styret",
+          "tekst": "Any CEO presence can look like a conflict. A CEO director is normal and brings information; the red flag is the CEO running the meeting that monitors the CEO."
+        },
+        {
+          "m": "styret",
+          "tekst": "Eleven sounds large. It is within the 7 to 11 range the course treats as the sweet spot."
+        },
+        {
+          "m": "d-friryter",
+          "tekst": "Owners picking directors can look like capture. Large holders have the incentive to monitor. Nomination committees of the largest owners raise board independence."
+        }
+      ]
+    },
+    {
+      "id": "fs-governance-03",
+      "tema": "governance",
+      "q": "Which board size does the course see as the sweet spot?",
+      "options": [
+        "Three or four, since a small board decides fast and monitors closely",
+        "Seven to eleven: too few lack capacity, too many invite free riding",
+        "As large as possible, since more directors means more monitoring",
+        "Whatever size the CEO prefers, since the CEO knows what the firm needs"
+      ],
+      "answer": 1,
+      "why": "The course's range is about 7 to 11 directors. Too small a board lacks capacity to monitor; too large a board invites free riding among directors.",
+      "feil": [
+        {
+          "m": "styret",
+          "tekst": "Speed is a real benefit. A very small board has too little capacity and expertise to monitor a complex firm."
+        },
+        null,
+        {
+          "m": "d-friryter",
+          "tekst": "More eyes sound safer. In a large board each director leaves the work to the others, so monitoring weakens."
+        },
+        {
+          "m": "styret",
+          "tekst": "The CEO does know the firm. A board shaped by the CEO is a captive board that owes its seats to the person it should monitor."
+        }
+      ]
+    },
+    {
+      "id": "fs-governance-04",
+      "tema": "governance",
+      "q": "A CEO's bonus pays if EPS reaches a target. Near year end the CEO borrows to buy back shares and EPS rises above the target. What is the problem?",
+      "options": [
+        "None: higher EPS means the shareholders are now richer",
+        "None: a buyback hands cash to shareholders, which makes them richer",
+        "The bonus is too small: a larger EPS bonus would make the CEO aim higher",
+        "The CEO hits the measure without creating value: short-termism"
+      ],
+      "answer": 3,
+      "why": "The CEO hits the EPS target mechanically by cutting the share count with debt. Risk rises and no value is created.",
+      "feil": [
+        {
+          "m": "eps",
+          "tekst": "EPS is a headline number, so a rise looks like success. A leveraged buyback raises EPS mechanically while risk rises too; the share price need not move."
+        },
+        {
+          "m": "utbytte-formue",
+          "tekst": "Cash in hand feels like a gain. Equity value falls by the cash paid out, so the payout only changes the form of the shareholders' wealth."
+        },
+        {
+          "m": "d-mer-kontroll",
+          "tekst": "More pay for performance sounds stronger. A bigger bonus on a gameable measure only rewards the gaming more."
+        },
+        null
+      ]
+    },
+    {
+      "id": "fs-governance-05",
+      "tema": "governance",
+      "q": "Which change to a CEO's pay contract best reduces short-termism?",
+      "options": [
+        "Shares that vest over several years, peer-relative targets and clawbacks",
+        "A larger one-year bonus on EPS, so the CEO focuses on earnings",
+        "Only a fixed salary, so the CEO has nothing left to game",
+        "Stock options that vest within a single year, since options reward the upside"
+      ],
+      "answer": 0,
+      "why": "Multi-year vesting stretches the horizon, peer-relative targets filter out luck and clawbacks remove the gain from short-term tricks. No contract is perfect, but this one targets the short horizon directly.",
+      "feil": [
+        null,
+        {
+          "m": "eps",
+          "tekst": "Earnings sound like the owners' goal. EPS can be pushed up with buybacks or cuts in investment without creating value. A one-year horizon invites exactly that."
+        },
+        {
+          "m": "styring-verktoy",
+          "tekst": "No measure means no gaming. It also means no reason to work hard: fixed pay removes the incentive the contract is meant to create."
+        },
+        {
+          "m": "volatilitet",
+          "tekst": "Options do reward the upside. Their value rises with volatility, so they invite extra risk. Short vesting also keeps the horizon short."
+        }
+      ]
+    },
+    {
+      "id": "fs-governance-06",
+      "tema": "governance",
+      "q": "Owners of an R&D-heavy firm with high-risk, high-reward projects give the CEO a golden parachute. What is the main argument for it?",
+      "options": [
+        "It rewards the CEO for good results, as a performance bonus does",
+        "The CEO need not fear dismissal, so good risky projects are not avoided",
+        "It makes the CEO more careful, since losing the job becomes costlier",
+        "It makes the firm too costly to take over, which always protects owners"
+      ],
+      "answer": 1,
+      "why": "A golden parachute caps the CEO's personal loss from failure or a takeover. In a firm that needs bold R&D bets it removes the fear that blocks good risks, at the cost of possibly rewarding failure.",
+      "feil": [
+        {
+          "m": "styring-verktoy",
+          "tekst": "It is a large payment, so it looks like a reward. It pays when the CEO loses the job, which can reward failure; its purpose is to change attitudes to risk and takeovers."
+        },
+        null,
+        {
+          "m": "d-risiko-retning",
+          "tekst": "Job loss usually disciplines. The parachute caps the CEO's downside. A capped downside pushes toward taking risk, not away from it."
+        },
+        {
+          "m": "d-ensidig",
+          "tekst": "A large parachute does deter bidders. That shields the CEO from the takeover market too, so as a defence it can entrench rather than protect owners."
+        }
+      ]
+    },
+    {
+      "id": "fs-governance-07",
+      "tema": "governance",
+      "q": "Owners debate whether to ban dual-class shares. Which assessment fits the course?",
+      "options": [
+        "Ban them: one share one vote is best for every shareholder",
+        "Keep them: the founders then own most of the cash flow, so they care",
+        "Both sides: control helps a long-term plan but can entrench and block bids",
+        "Irrelevant: small holders free ride anyway, so votes do not matter"
+      ],
+      "answer": 2,
+      "why": "Dual-class shares separate control from cash flow rights. They let founders raise capital and keep a long-term vision, but control without cash flow can entrench them and remove the takeover threat.",
+      "feil": [
+        {
+          "m": "d-ensidig",
+          "tekst": "Equal votes sound fair. Dual-class shares also let founders raise capital while keeping a long-term plan, as at Ford, so the answer needs both sides."
+        },
+        {
+          "m": "styring-verktoy",
+          "tekst": "Founder control sounds aligned. The point of dual-class is control with a small cash flow stake (Ford: about 3 % of equity, 40 % of votes), which can entrench them."
+        },
+        null,
+        {
+          "m": "d-friryter",
+          "tekst": "Small holders do free ride. Large outside holders and bidders monitor through votes. Dual-class shares take that power away from them."
+        }
+      ]
+    },
+    {
+      "id": "fs-governance-08",
+      "tema": "governance",
+      "q": "Why do small retail shareholders rarely research their votes or monitor management?",
+      "options": [
+        "Monitoring is the board's job, so shareholders have no role in it",
+        "Their firm-specific risk is diversified away, so the firm's fate is irrelevant",
+        "Index funds already monitor every firm on their behalf",
+        "Each pays the full cost of acting but gets only a tiny share of the gain"
+      ],
+      "answer": 3,
+      "why": "A holder acts only if stake × value gain beats the full cost. For a small holder it never does, so free riding is rational and large blockholders are the natural monitors.",
+      "feil": [
+        {
+          "m": "styring-verktoy",
+          "tekst": "The board is the main monitor. But shareholders elect it, vote on pay and can run campaigns; the issue is incentive, not role."
+        },
+        {
+          "m": "diversifisering",
+          "tekst": "Diversification does remove the premium for firm-specific risk. Better management still raises the value of every share they own; the gain is just small next to the cost."
+        },
+        {
+          "m": "d-friryter",
+          "tekst": "Index funds hold almost every firm. They hold it only to track the index and do little firm-specific monitoring."
+        },
+        null
+      ]
+    },
+    {
+      "id": "fs-governance-09",
+      "tema": "governance",
+      "q": "You hold 7 % of a firm whose managers shirk and enjoy perks. Which action has the clearest mechanism?",
+      "options": [
+        "Build a coalition, nominate independent directors and threaten a proxy fight",
+        "Vote against the directors at the next meeting and wait for the managers to change",
+        "Ask the firm to hold more cash, so it is safer in bad years",
+        "Wait for the many small holders to act, since they gain as well"
+      ],
+      "answer": 0,
+      "why": "The board is the body that can fire the CEO and set pay. A coalition with board nominations and the threat of a proxy contest reaches it, though the 7 % holder pays the full cost of the campaign.",
+      "feil": [
+        null,
+        {
+          "m": "d-stemme",
+          "tekst": "Voting is the shareholder's right. A protest vote alone rarely wins or changes behaviour; it needs a route to the board that can fire the CEO."
+        },
+        {
+          "m": "styring-verktoy",
+          "tekst": "A cash buffer sounds prudent. Free cash in the hands of shirking managers funds perks; paying it out or adding debt is the governance tool."
+        },
+        {
+          "m": "d-friryter",
+          "tekst": "They do gain. Each pays the full cost for a tiny share of the gain, so they free ride; a 7 % holder is the one with the incentive."
+        }
+      ]
+    },
+    {
+      "id": "fs-governance-10",
+      "tema": "governance",
+      "q": "An owner proposes daily reports, approval of every project and a large personal penalty for any loss. What is the main risk?",
+      "options": [
+        "None: more monitoring always lowers agency costs",
+        "The manager will gamble more to cover any losses",
+        "The manager becomes passive and avoids good but risky projects",
+        "Other shareholders free ride, so the extra monitoring lowers firm value"
+      ],
+      "answer": 2,
+      "why": "Monitoring has a cost. A manager who is controlled too tightly and punished for every loss avoids risk, so good projects are lost: the trade-off between freedom and tight control.",
+      "feil": [
+        {
+          "m": "d-mer-kontroll",
+          "tekst": "Each layer seems to remove room for abuse. Control has costs: it takes effort and money and it removes the freedom to take good risks."
+        },
+        {
+          "m": "d-risiko-retning",
+          "tekst": "Gambling for resurrection is real in distressed firms with limited liability. A personal penalty for every loss pushes the other way, toward too little risk."
+        },
+        null,
+        {
+          "m": "d-friryter",
+          "tekst": "Free riding is real, but it weakens other holders' incentive to monitor, not firm value. The cost of over-monitoring is a passive manager."
+        }
+      ]
+    }
+  ]
+}

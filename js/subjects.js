@@ -197,7 +197,7 @@ window.EDU_SUBJECTS = [
        tallformatet og «Regn selv først» står i selve fila (temaer.py), ikke her.
        Øv uten stopp (/ov) bruker både eksamenstreningen og eksamensoppgavene i
        varianter (tools/bygg-ov.py fra fag/fie402/_ov/). */
-    lazy: { "/trening": ["fag/fie402/trening.js"], "/ov": ["fag/fie402/trening.js", "fag/fie402/ov.js"] },
+    lazy: { "/trening": ["fag/fie402/trening.js"], "/ov": ["fag/fie402/trening.js", "fag/fie402/ov.js"], "/forstaelse": ["fag/fie402/forstaelse.js"] },
   },
   {
     id: "case",

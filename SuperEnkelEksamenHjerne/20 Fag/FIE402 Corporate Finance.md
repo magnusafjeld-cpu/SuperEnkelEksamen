@@ -631,6 +631,16 @@ lagringsnummeret og vises med løpenummer, så ingen lagret fremdrift flyttet se
 
 **Tekstdel og kapitalstruktur (1. desember 2026).** Etter prediksjon 4 ba Magnus om en gjennomgang av kortsvarene: både eksamensformen og oppgaver som spør slik tekstdelen i en regneoppgave gjør. Gjennomgangen mot prediksjonen § 1 viste to hull: kapitalstruktur verbalt (25 % som den andre teorioppgaven) hadde én oppgave, og ingen oppgave var en case med ferdig regnede tall og «hvorfor» på slutten. Ti egne oppgaver ble skrevet i `fag/fie402/_del/k1_regn.py` (kildesettene `del1-k1`, `del2-k1`, `del3-k1`) og lånt av `kort-f7` (hakkeorden, kostnader ved gjeld) og den nye arten «Tekstdel i en regneoppgave» (`kort-t1`–`t4`: ρ mot reell sannsynlighet, Myers-Majluf, gjeld og egenkapital som opsjoner, gjeldsoverheng, venteopsjon, coinsurance, IPO-underprising, tolkning av WACC). Valgt etter tapene i prediksjonene. Motoren skjuler nå en deleksamen der alle oppgavene er lånt av Kortsvar (før ble den vist i sin helhet). Dagsutvalget er `kort-dag2`. Bygg 239.
 
+## Forståelse i Eksamenstrening (2. desember 2026)
+
+Magnus ba om flervalg bare for forståelse, uten regning, som kan avdekke hva han ikke har
+forstått. Fanen «Forståelse» har 160 spørsmål i 17 temaer (hele pensum), skrevet av fire
+skribenter og kontrollert av fire uavhengige kontrollører som svarte blindt: alle fasitene
+stemte, og rettelsene gjaldt tvetydige alternativer, give-aways (lengde, absolutte ord) og
+koblingen til misforståelser. Katalogen (`fag/fie402/_fs/katalog.json`) har 44
+misforståelser, og skribentene la til flere, 108 i bruk. Spesifikasjon:
+`docs/fie402-forstaelse-spek.md`.
+
 ## Må kunne i Eksamenstrening (26. november 2026)
 
 Magnus ba om de oppgavetypene han må ha full kontroll på, hentet fra forelesningene, i en egen
