@@ -1,6 +1,6 @@
 ---
 tags: [prosjekt, historikk]
-oppdatert: 2026-12-01
+oppdatert: 2026-12-02
 ---
 
 # Tidslinje
@@ -118,5 +118,7 @@ ikke står i commit-meldingene.
 | 30. november 2026 | [[FIE402 Corporate Finance]]: prediksjon 4 bare E3 til E6 | Magnus ville ta bare regneoppgavene og så kortsvarene. Settet er nå 76 poeng og 137 minutter med nummereringen 3 til 6 beholdt. flett-pred godtar hull i n. Bygg 238 |
 | 1. desember 2026 | [[FIE402 Corporate Finance]]: tekstdeler og kapitalstruktur under Kortsvar | Ti egne kortsvar etter tapene i prediksjonene: fire sett «Tekstdel i en regneoppgave» og Mest forventet 7. Motoren skjuler kildesett der alt er lånt. Bygg 239 |
 | 1. desember 2026 | [[FIE402 Corporate Finance]]: prediksjon 5 | Hele eksamen (10 · 10 · 20 · 20 · 20 · 20) med temaene ingen prediksjon hadde dekket (FTE, nedlegging med gebyr, coinsurance med tall, utbytte mot tilbakekjøp) og nye runder på ρ, hakkeorden og egenkapital som call. Blindt kontrollert. Bygg 240 |
+| 2. desember 2026 | Planleggeren: eksamensklar vekter hvert sett etter poengene, og et levert sett regnes av oppgavene som er tatt | Seks minicaser veide mer enn fem prediksjonseksamener, og en oppgave som ble hoppet over talte som 0. FIE402 gikk fra C (79 %) til B (rundt 85 %). Planleggeren versjon 31 |
+| 2. desember 2026 | [[FIE402 Corporate Finance]]: Home Assignment 1 og 2 i Problem sets | Begge innleveringene med ordrett oppgavetekst, fire hint per delspørsmål, fasit og retting (21 delspørsmål). Bygg 241 |
 
 Lest ovenfra og ned er fortellingen: *ett fag → en plattform*.

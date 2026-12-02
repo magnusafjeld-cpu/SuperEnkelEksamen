@@ -2179,4 +2179,385 @@ Firma:         75   → 75   (0)</div>
         ] },
     ],
   },
+  {
+    id: "ha1", nr: 5, tittel: "Home Assignment 1", tema: "Capital structure, financial distress and asymmetric information",
+    trinn: ["Retning","Verktøy","Oppsett","Oppskrift"],
+    nivaer: { 1: ["✎", "Innlevering"] },
+    oppgaver: [
+      /* ---------------- 1 ---------------- */
+      { nr: 1, niva: 1, tema: "M&M", tittel: "M&M and systematic risk (Firm Q)",
+        intro: `<p><b>Leverage, beta, required returns, and WACC</b></p>
+<p>Firm Q operates in perfect capital markets with no taxes. Its operating assets and business risk do not change when the firm changes its capital structure.</p>
+<ul><li>The firm currently has D/E = 1/3.</li>
+<li>Its debt is risk-free.</li>
+<li>The risk-free rate is 5%, the expected market return is 7%, and the current equity beta is 1.5.</li></ul>
+<p class="tiny muted">Home Assignment 1, frist 10. september 2026. Oppgaveteksten er gjengitt ordrett.</p>`,
+        deler: [
+          { l: "a",
+            q: `<p>Calculate the firm's current asset beta and expected return on assets (the unlevered cost of capital).</p>`,
+            hint: [
+              `<p>Aktivabetaen måler bare forretningsrisikoen. Du finner den ved å «fjerne» gjelden fra egenkapitalbetaen.</p>`,
+              `<p>Den som eier all egenkapital og all gjeld, eier eiendelene. Derfor er <span class="f">β<sub>U</sub> = E/V β<sub>E</sub> + D/V β<sub>D</sub></span>. Deretter gir CAPM <span class="f">r<sub>U</sub></span>.</p>`,
+              `<p>Gjelden er risikofri, så <span class="f">β<sub>D</sub> = 0</span>. Gjør om D/E = 1/3 til vekter: D/V og E/V.</p>`,
+              `<ol><li>D/E = 1/3 gir <span class="f">D/V = 1/4</span> og <span class="f">E/V = 3/4</span>.</li><li><span class="f">β<sub>U</sub> = E/V × β<sub>E</sub></span> (gjeldsleddet er null).</li><li>Markedspremie = <span class="f">E[R<sub>M</sub>] − r<sub>f</sub></span>.</li><li><span class="f">r<sub>U</sub> = r<sub>f</sub> + β<sub>U</sub></span> × premien.</li></ol>`,
+            ],
+            fasit: `<div class="calc">D/E = 1/3  →  D/V = 1/4, E/V = 3/4
+β_U = 3/4 × 1.5 + 1/4 × 0 = 1.125
+r_U = 5% + 1.125 × (7% − 5%) = 7.25%</div>
+<p>β<sub>U</sub> måler bare forretningsrisikoen og avhenger ikke av finansieringen.</p>` },
+          { l: "b",
+            q: `<p>The firm recapitalizes so that D/V = 1/5. Calculate the new equity beta. Explain why it changes in this direction.</p>`,
+            hint: [
+              `<p>Eiendelene er de samme, så β<sub>U</sub> fra (a) gjelder fortsatt. Det er bare fordelingen mellom gjeld og egenkapital som endres.</p>`,
+              `<p>Bruk MM-sammenhengen for beta: <span class="f">β<sub>E</sub> = β<sub>U</sub> + D/E (β<sub>U</sub> − β<sub>D</sub>)</span>.</p>`,
+              `<p>Oppgaven gir D/V, men formelen trenger D/E. D/V = 1/5 betyr at E/V = 4/5.</p>`,
+              `<ol><li>Regn <span class="f">D/E = (D/V)/(E/V)</span>.</li><li>Sett inn β<sub>U</sub> fra (a) og <span class="f">β<sub>D</sub> = 0</span>.</li><li>Forklar retningen: hvem bærer forretningsrisikoen og over hvor stor egenkapital fordeles den?</li></ol>`,
+            ],
+            fasit: `<div class="calc">D/V = 1/5  →  E/V = 4/5, D/E = 1/4
+β_E = 1.125 + 1/4 × (1.125 − 0) = 1.40625 ≈ 1.41   (før: 1.5)</div>
+<p>Egenkapitalbetaen faller. Forretningsrisikoen er uendret (β<sub>U</sub> = 1.125). Långiverne har et fast og risikofritt krav, så egenkapitalen bærer all forretningsrisiko. Med mindre gjeld fordeles den samme risikoen over en større egenkapital: giringsfaktoren 1 + D/E faller fra 4/3 til 5/4. Den finansielle risikoen for eierne blir mindre og β<sub>E</sub> nærmer seg β<sub>U</sub>.</p>` },
+          { l: "c",
+            q: `<p>Calculate the firm's expected return on equity after the recapitalization.</p>`,
+            hint: [
+              `<p>Ny beta gir ny forventet avkastning. Det finnes to veier og de skal gi samme svar.</p>`,
+              `<p>CAPM med den nye betaen, eller MM II: <span class="f">r<sub>E</sub> = r<sub>U</sub> + D/E (r<sub>U</sub> − r<sub>D</sub>)</span>.</p>`,
+              `<p>Gjelden er risikofri, så <span class="f">r<sub>D</sub> = r<sub>f</sub> = 5%</span>. D/E er 1/4 etter refinansieringen.</p>`,
+              `<ol><li><span class="f">r<sub>E</sub> = r<sub>f</sub> + β<sub>E</sub></span> × markedspremien.</li><li>Kontroller med MM II.</li><li>Sammenlign med r<sub>E</sub> før (CAPM med β<sub>E</sub> = 1.5).</li></ol>`,
+            ],
+            fasit: `<div class="calc">r_E = 5% + 1.40625 × 2% = 7.8125% ≈ 7.81%
+Kontroll (MM II): 7.25% + 1/4 × (7.25% − 5%) = 7.8125% ✓
+Før: r_E = 5% + 1.5 × 2% = 8.00%</div>
+<p>Avkastningskravet til egenkapitalen faller med 0.19 prosentpoeng.</p>` },
+          { l: "d",
+            q: `<p>Calculate WACC before and after the recapitalization. Explain the result using the M&M assumptions.</p>`,
+            hint: [
+              `<p>Det finnes ingen skatt, så WACC er bare et vektet snitt av avkastningskravene. Forvent at svaret blir det samme før og etter.</p>`,
+              `<p><span class="f">r<sub>wacc</sub> = E/V r<sub>E</sub> + D/V r<sub>D</sub></span>, uten skattejustering.</p>`,
+              `<p>Før: vektene 3/4 og 1/4 med r<sub>E</sub> = 8%. Etter: vektene 4/5 og 1/5 med r<sub>E</sub> fra (c). r<sub>D</sub> = 5% begge gangene.</p>`,
+              `<ol><li>Regn WACC før og etter.</li><li>Sammenlign med r<sub>U</sub> fra (a).</li><li>Forklar med MM I (verdien avhenger ikke av finansieringen) og MM II (r<sub>E</sub> faller akkurat nok til å oppveie at vekten flyttes fra billig gjeld til dyrere egenkapital).</li></ol>`,
+            ],
+            fasit: `<div class="calc">Før:   3/4 × 8.00%   + 1/4 × 5% = 6.00% + 1.25% = 7.25%
+Etter: 4/5 × 7.8125% + 1/5 × 5% = 6.25% + 1.00% = 7.25%</div>
+<p>WACC er uendret og lik r<sub>U</sub> = 7.25%. Under MM-antakelsene (ingen skatt, ingen transaksjons-, emisjons- eller konkurskostnader, symmetrisk informasjon og samme lånevilkår for investorer og firmaer) endrer ikke finansieringen kontantstrømmene eller risikoen deres. Kapitalstrukturen fordeler bare de samme kontantstrømmene mellom gjeld og egenkapital (MM I: V<sup>L</sup> = V<sup>U</sup>).</p>
+<p>Å bytte billig gjeld med dyrere egenkapital øker ikke kapitalkostnaden. Egenkapitalen blir tryggere og r<sub>E</sub> faller akkurat nok til å oppveie den nye vektingen (MM II). WACC er derfor alltid lik avkastningskravet til eiendelene.</p>
+<p><b>Utenfor MM:</b> med selskapsskatt gir mindre gjeld mindre skatteskjold og WACC etter skatt stiger.</p>` },
+          { l: "e",
+            q: `<p>Your colleague argues: “Because the expected return on equity falls when leverage falls, the recapitalization must reduce shareholder value.” Is this statement correct? Explain briefly.</p>`,
+            hint: [
+              `<p>Skill mellom avkastningskrav og verdi. Hva er r<sub>E</sub> egentlig en kompensasjon for?</p>`,
+              `<p>MM I sier hva som bestemmer verdien. Se også på risikopremien per enhet beta før og etter.</p>`,
+              `<p>Egenkapitalen er rettferdig priset både før og etter. Spør deg om noen taper på transaksjonen: nye aksjer selges til riktig pris og gjelden er risikofri.</p>`,
+              `<ol><li>Svar ja eller nei.</li><li>Forklar at lavere r<sub>E</sub> speiler lavere risiko.</li><li>Forklar med MM I at verdien er uendret og at refinansieringen har NPV 0.</li><li>Nevn hjemmelaget gjeld som bevis på at eierne ikke taper.</li></ol>`,
+            ],
+            fasit: `<p><b>Nei, påstanden er feil.</b> Forventet avkastning på egenkapitalen er kompensasjonen eierne krever for risikoen de bærer. Den måler ikke verdiskaping. Etter refinansieringen er egenkapitalen mindre risikabel (β<sub>E</sub> faller fra 1.5 til 1.41), så eierne krever mindre: risikopremien faller fra 3.00% til 2.81%. Premien per enhet beta er 2.00% både før og etter.</p>
+<p>Verdien er uendret. Etter MM I bestemmes V av driftskontantstrømmene diskontert med r<sub>U</sub> og de er de samme. Å utstede egenkapital for å innfri gjeld er en transaksjon med NPV 0: nye aksjer selges til riktig pris og risikofri gjeld innfris til pari, så ingen verdi flyttes.</p>
+<p>En investor som vil ha den gamle risikoen tilbake, kan låne selv (hjemmelaget gjeld). Lån b = 1/15 per krone egenkapital: (1 + 1/15) × 1.40625 = 1.5 og forventet avkastning blir igjen 8.00%.</p>` },
+        ] },
+      /* ---------------- 2 ---------------- */
+      { nr: 2, niva: 1, tema: "Financial distress", tittel: "Financial distress and conflicts of interest (Firm A)",
+        intro: `<p><b>Risk shifting, continuation, and liquidation</b></p>
+<p>Assume the risk-free rate is 0%, so no discounting is required. At t = 0, Firm A considers a one-period project that costs 50 and is financed entirely by a risk-neutral creditor. At t = 1, the project produces either 30 or 80, each with probability 1/2.</p>
+<p><b>Debt contract and incentives</b></p>
+<ul><li>The debt contract promises repayment F at t = 1.</li>
+<li>The creditor receives min(F, firm payoff), and shareholders receive the residual max(firm payoff − F, 0).</li>
+<li>The manager acts in the interests of the existing shareholders.</li>
+<li>Once financing is provided, the promised repayment F is fixed.</li></ul>`,
+        deler: [
+          { l: "a",
+            q: `<p>Find the promised repayment F that allows the creditor to break even. Verify that the proposed repayment is consistent with the creditor receiving the full firm payoff in the bad state.</p>`,
+            hint: [
+              `<p>Långiveren er risikonøytral og r<sub>f</sub> = 0. Hun går i null når forventet tilbakebetaling er lik lånet på 50.</p>`,
+              `<p>Långiveren får <span class="f">min(F, firmaets payoff)</span> i hver tilstand. Sett opp <span class="f">½ min(F, 30) + ½ min(F, 80) = 50</span>.</p>`,
+              `<p>Prøv tilfellene. Er F ≤ 30, kan långiveren få høyst 30. Er 30 &lt; F ≤ 80, får hun 30 i dårlig tilstand og F i god.</p>`,
+              `<ol><li>Vis at F ≤ 30 ikke går.</li><li>Løs <span class="f">½ × 30 + ½ × F = 50</span>.</li><li>Kontroller at svaret ligger mellom 30 og 80.</li><li>Sett opp tabellen for firma, gjeld og egenkapital.</li></ol>`,
+            ],
+            fasit: `<div class="calc">F ≤ 30: långiveren får høyst 30 &lt; 50, umulig
+30 &lt; F ≤ 80: ½ × 30 + ½ × F = 50  →  F = 70
+Kontroll: 30 &lt; 70 ≤ 80 ✓
+
+Tilstand   Firma  Gjeld  Egenkapital
+Dårlig       30     30       0
+God          80     70      10
+Verdi        55     50       5</div>
+<p>Firmaet misligholder i dårlig tilstand og långiveren får hele payoffen på 30, slik regimet forutsetter. Prosjektet har NPV 55 − 50 = 5 og alt går til eierne fordi långiveren går i null.</p>` },
+          { l: "b",
+            q: `<p>After financing has been provided, management discovers a costless modification. It changes the project payoffs from (30, 80) to (10, 90), with the two states still equally likely. Will management adopt the modification? Calculate the expected payoffs to the firm, the creditor, and shareholders before and after the modification. Identify the conflict of interest.</p>`,
+            hint: [
+              `<p>F = 70 er låst. Endringen gjør den dårlige tilstanden verre og den gode bedre. Hvem merker hvilken del?</p>`,
+              `<p>Lag samme tabell som i (a) med de nye payoffene. Gjelden får <span class="f">min(70, V)</span>, egenkapitalen <span class="f">max(V − 70, 0)</span>.</p>`,
+              `<p>Egenkapitalen er en call på firmaet med strike F. Eierne får 0 i dårlig tilstand uansett.</p>`,
+              `<ol><li>Regn forventet verdi for firma, gjeld og egenkapital etter endringen.</li><li>Sammenlign med (a).</li><li>Svar ja eller nei ut fra eiernes verdi.</li><li>Gi konflikten navn og forklar den med opsjonslogikk.</li></ol>`,
+            ],
+            fasit: `<div class="calc">Etter endringen, F = 70:
+Tilstand   Firma  Gjeld  Egenkapital
+Dårlig       10     10       0
+God          90     70      20
+Verdi        50     40      10
+
+              Før   Etter   Endring
+Firma          55     50      −5
+Långiver       50     40     −10
+Eierne          5     10      +5</div>
+<p><b>Ja, ledelsen gjennomfører endringen</b>, fordi eiernes verdi stiger fra 5 til 10. Det skjer selv om endringen har NPV −5: den senker forventet firmaverdi og øker risikoen.</p>
+<p>Dette er <b>risk shifting (asset substitution)</b>. Med begrenset ansvar er egenkapitalen en call på eiendelene med strike F = 70. Eierne får ingenting i dårlig tilstand uansett, så det koster dem ingenting at den blir verre. De beholder hele økningen i god tilstand (80 → 90). Långiveren bærer hele nedsiden (30 → 10) uten del i oppsiden. Kontroll: +5 − 10 = −5 ✓</p>
+<p>Hadde långiveren forutsett endringen, ville hun krevd F = 90. Da får eierne 0 og bærer agentkostnaden selv. Derfor kan eierne tjene på å binde seg på forhånd, for eksempel med covenants eller konvertibel gjeld.</p>` },
+          { l: "c",
+            q: `<p>Assume the modification was not adopted. At t = 1, the bad state occurs and the firm is worth 30. The creditor can liquidate immediately for 30 or extend the original debt claim for one additional period at no additional investment. If extended, the firm will be worth 75 with probability X and 25 with probability 1 − X. For which values of X do shareholders prefer extension? For which values does the creditor prefer extension? State the indifference points.</p>`,
+            hint: [
+              `<p>Det opprinnelige kravet forlenges, så F er fortsatt 70. Sammenlign hva hver part får ved avvikling nå og ved forlengelse.</p>`,
+              `<p>Ved forlengelse får långiveren <span class="f">min(70, V)</span> og eierne <span class="f">max(V − 70, 0)</span> i hver tilstand. Ved avvikling får långiveren 30 og eierne 0.</p>`,
+              `<p>Forventet verdi for eierne blir et uttrykk i X. Det samme gjelder for långiveren. Sett hvert uttrykk lik verdien ved avvikling.</p>`,
+              `<ol><li>Eierne: 5 i god tilstand, 0 i dårlig. Når er 5X &gt; 0?</li><li>Långiveren: 70 i god, 25 i dårlig. Sett <span class="f">25 + 45X = 30</span>.</li><li>Oppgi indifferenspunktene.</li></ol>`,
+            ],
+            fasit: `<div class="calc">              Avvikle   God (X)   Dårlig (1 − X)   Forventet ved forlengelse
+Firma            30        75          25              25 + 50X
+Långiver         30        70          25              25 + 45X
+Eierne            0         5           0              5X</div>
+<p><b>Eierne</b> foretrekker forlengelse for alle X &gt; 0 og er indifferente bare ved X = 0. Ved avvikling får de ingenting, så enhver sjanse for en positiv payoff er bedre. Begrenset ansvar beskytter dem mot tapet i dårlig tilstand.</p>
+<div class="calc">Långiveren: 25 + 45X = 30  →  X* = 5/45 = 1/9 ≈ 11.11%</div>
+<p><b>Långiveren</b> forlenger for X &gt; 11.11% og avvikler for X &lt; 11.11%. Hun bytter sikre 30 mot et veddemål: +40 i god tilstand (70 mot 30) og −5 i dårlig (25 mot 30).</p>` },
+          { l: "d",
+            q: `<p>For which values of X does extension increase total expected firm value relative to immediate liquidation? Compare this range with the private incentives in part (c). Identify (i) when shareholders favor a value-destroying continuation and (ii) when the creditor rejects a value-increasing continuation.</p>`,
+            hint: [
+              `<p>Nå spør oppgaven hva som er effektivt for firmaet som helhet, ikke for én part.</p>`,
+              `<p>Forventet firmaverdi ved forlengelse er <span class="f">25 + 50X</span>. Sammenlign med 30.</p>`,
+              `<p>Du har tre terskler: eierne (0), firmaet og långiveren (1/9). Intervallene mellom dem er svarene på (i) og (ii).</p>`,
+              `<ol><li>Løs <span class="f">25 + 50X = 30</span>.</li><li>(i): X mellom 0 og den effektive terskelen.</li><li>(ii): X mellom den effektive terskelen og 1/9.</li><li>Forklar hvorfor hver part avviker: eierne har bare oppside, långiveren har tak på oppsiden og bærer hele nedsiden.</li></ol>`,
+            ],
+            fasit: `<div class="calc">Firmaet: 25 + 50X = 30  →  X* = 5/50 = 1/10 = 10.00%
+
+X              Effektivt     Eierne vil   Långiver vil
+0 &lt; X &lt; 10%     Avvikle       Forlenge     Avvikle
+10% &lt; X &lt; 11.11% Forlenge     Forlenge     Avvikle
+X &gt; 11.11%      Forlenge      Forlenge     Forlenge</div>
+<p><b>(i) 0 &lt; X &lt; 10%: eierne vil ha en verdiødeleggende forlengelse.</b> Forlengelsen er verdt mindre enn 30, men eierne ser bare oppsiden (5X &gt; 0). Tapet havner hos långiveren. Samme opsjonslogikk som i (b): med ingenting å tape vil egenkapitalen gamble med långiverens penger.</p>
+<p><b>(ii) 10% &lt; X &lt; 11.11%: långiveren avviser en verdiskapende forlengelse.</b> Hun bærer hele nedsiden (−5 i dårlig tilstand), men oppsiden er tatt ved F = 70, så 5 av 75 går til eierne. Hun trenger derfor en høyere sannsynlighet (1/9) enn den effektive terskelen (1/10). Dette er ineffektiv avvikling, gjeldsoverheng med byttede roller.</p>
+<p>Med reforhandling (et nytt krav F' ≥ 25 + 5/X) kunne begge parter tjent på å forlenge i intervall (ii). Forhandlingskostnader og asymmetrisk informasjon om X kan hindre det.</p>` },
+        ] },
+      /* ---------------- 3 ---------------- */
+      { nr: 3, niva: 1, tema: "Asymmetric information", tittel: "Equity financing under asymmetric information (Firm C)",
+        intro: `<p><b>Adverse selection, underinvestment, and certification</b></p>
+<p>Firm C is an all-equity firm owned by its existing shareholders. Assume the risk-free rate is 0%, so no discounting is required. At t = 1, the firm's existing assets will produce either 50 (a low-value firm) or 150 (a high-value firm). Before receiving any information, investors assign equal probability to the two types. The manager knows the firm's true type.</p>
+<p><b>Investment opportunity</b></p>
+<ul><li>The firm can invest 25 at t = 0 in a project that produces a certain payoff of 30 at t = 1.</li>
+<li>The investment must be financed entirely by issuing new equity.</li>
+<li>If new investors receive a fraction α of total equity after the issue, existing shareholders retain 1 − α.</li>
+<li>Investors are competitive and risk-neutral, and the manager acts for the existing shareholders.</li></ul>`,
+        deler: [
+          { l: "a",
+            q: `<p>What is the market value of the firm's existing assets before the manager's type is revealed?</p>`,
+            hint: [
+              `<p>Investorene vet ikke typen. De priser eiendelene ut fra det de tror.</p>`,
+              `<p>Risikonøytrale investorer og r<sub>f</sub> = 0: verdien er forventet payoff.</p>`,
+              `<p>To typer med sannsynlighet ½ hver.</p>`,
+              `<ol><li><span class="f">V<sub>0</sub> = ½ × lav + ½ × høy</span>.</li><li>Merk hvor mye prisen bommer for hver type.</li></ol>`,
+            ],
+            fasit: `<div class="calc">V_0 = ½ × 50 + ½ × 150 = 100</div>
+<p>Prisen overvurderer lav type med 50 og undervurderer høy type med 50. Denne feilprisingen driver resten av oppgaven.</p>` },
+          { l: "b",
+            q: `<p>Suppose investors initially price an equity issue using their prior belief that the firm is equally likely to be the low-value or high-value type.</p>
+<ol><li>What fraction α of the post-investment firm must be sold to raise 25?</li>
+<li>Calculate the payoff retained by existing shareholders in the low-value and high-value firms.</li>
+<li>Which type or types would issue equity and undertake the project?</li>
+<li>Is the proposed pooling price consistent with the managers' decisions? Explain.</li></ol>`,
+            hint: [
+              `<p>Investorene tror begge typer utsteder. De krever en andel som gir dem 25 i forventning. Hver type sammenligner så det den beholder med å la være.</p>`,
+              `<p>Break-even: <span class="f">α × (forventet verdi av eiendelene + 30) = 25</span>. Det eierne beholder: <span class="f">(1 − α) × (sann verdi + 30)</span>.</p>`,
+              `<p>Alternativet til å utstede er å la være og beholde 50 eller 150. Til slutt: utsteder virkelig begge typer, slik investorene antok?</p>`,
+              `<ol><li>Løs for α med verdien 100 + 30.</li><li>Regn det lav og høy type beholder.</li><li>Sammenlign med 50 og 150.</li><li>Sjekk om investorene går i null når bare den typen som faktisk utsteder, gjør det.</li></ol>`,
+            ],
+            fasit: `<div class="calc">1. α × (100 + 30) = 25  →  α = 25/130 = 5/26 ≈ 19.23%
+2. Lav:  (1 − 5/26) × 80  = 64.6154 &gt; 50
+   Høy:  (1 − 5/26) × 180 = 145.3846 &lt; 150</div>
+<p><b>3.</b> Bare <b>lav type</b> utsteder og investerer. Aksjene dens er overpriset, så den vinner 14.62: NPV på 5 pluss en overføring på 9.62 fra de nye investorene. Høy type ville overført 5/26 × 180 − 25 = 9.62 til nye investorer, mer enn NPV på 5. Den lar være.</p>
+<p><b>4. Nei.</b> Investorene priset emisjonen som om begge typer utsteder, men bare lav type gjør det. Da betaler de 25 for aksjer verdt 5/26 × 80 = 15.38 og taper 9.62. Troen deres er ikke rasjonell, så pooling-prisen kan ikke være en likevekt.</p>` },
+          { l: "c",
+            q: `<p>Suppose investors believe that any firm issuing equity is the low-value firm.</p>
+<ol><li>What fraction of the firm must be sold to raise 25?</li>
+<li>Will the low-value firm issue equity and undertake the project?</li>
+<li>Would the high-value firm benefit from imitating the low-value firm and issuing at the same terms?</li></ol>`,
+            hint: [
+              `<p>Nå priser investorene enhver emisjon som om firmaet er lav type. Hvem tjener og hvem taper på den prisen?</p>`,
+              `<p>Samme break-even som i (b), men med lav types verdi etter investeringen: <span class="f">α × (50 + 30) = 25</span>.</p>`,
+              `<p>Lav type sammenligner det den beholder med 50. Høy type som etterligner, beholder <span class="f">(1 − α) × 180</span> og sammenligner med 150.</p>`,
+              `<ol><li>Løs for α.</li><li>Regn det lav type beholder.</li><li>Regn det høy type beholder hvis den etterligner.</li><li>Svar ja eller nei på hvert spørsmål.</li></ol>`,
+            ],
+            fasit: `<div class="calc">1. α × 80 = 25  →  α = 25/80 = 5/16 = 31.25%
+2. Lav beholder (1 − 5/16) × 80  = 55 &gt; 50
+3. Høy beholder (1 − 5/16) × 180 = 123.75 &lt; 150</div>
+<p><b>2. Ja</b>, lav type utsteder og investerer. Gevinsten på 5 er lik prosjektets NPV og nye investorer går akkurat i null (5/16 × 80 = 25).</p>
+<p><b>3. Nei</b>, å etterligne ville kostet høy type 26.25. Den ville gitt nye investorer 5/16 × 180 = 56.25 for 25, en overføring på 31.25 som er langt større enn NPV på 5.</p>` },
+          { l: "d",
+            q: `<p>Describe the resulting financing equilibrium. Which type undertakes the project? Is the outcome efficient? Explain how asymmetric information creates an investment distortion.</p>`,
+            hint: [
+              `<p>Sett sammen (b) og (c). Hvilken tro hos investorene blir bekreftet av det firmaene faktisk gjør?</p>`,
+              `<p>En likevekt krever at investorene går i null og at troen deres stemmer med valgene. Effektivitet betyr at alle prosjekter med positiv NPV blir gjennomført.</p>`,
+              `<p>Tenk på hva høy type ville gjort med symmetrisk informasjon: utstedt til riktig pris (α = 25/180). Sammenlign.</p>`,
+              `<ol><li>Beskriv likevekten: hvem utsteder og til hvilken α.</li><li>Si om den er effektiv og hva som går tapt.</li><li>Forklar mekanismen: feilprising, overføring større enn NPV, underinvestering.</li><li>Gi det navn: adverse selection og Myers og Majluf.</li></ol>`,
+            ],
+            fasit: `<p>Utfallet er en <b>separerende likevekt</b>: emisjonsbeslutningen avslører typen. Lav type utsteder til α = 31.25% og investerer. Høy type utsteder ikke og dropper prosjektet. Investorenes tro bekreftes og de går i null.</p>
+<p>Utfallet er <b>ineffektivt</b>. Med symmetrisk informasjon ville høy type utstedt til riktig pris, α = 25/180 = 13.89%, beholdt 155 &gt; 150 og investert. I stedet går et prosjekt med positiv NPV tapt, et forventet effektivitetstap på ½ × 5 = 2.5.</p>
+<p><b>Mekanismen:</b> ledelsen vet mer enn investorene. Investorene kan ikke skille typene, så de priser ny egenkapital for lavt for høy type. For høy type overfører salg av underprisede aksjer mer verdi til nye investorer enn prosjektet skaper, så den <b>underinvesterer</b> (Myers og Majluf, 1984). Dette er <b>adverse selection</b>: bare firmaer med overprisede aksjer vil utstede, så markedet leser en emisjon som dårlige nyheter. Kursen faller fra 102.5 til 55 når emisjonen kunngjøres.</p>
+<p>Risikofri gjeld på 25 ville vært riktig priset for begge typer og fjernet problemet. Det er logikken bak hakkeordenen: interne midler først, så sikker gjeld og egenkapital sist.</p>` },
+          { l: "e",
+            q: `<p>The high-value firm can purchase a perfectly credible certificate proving that its existing assets will produce 150. The certificate costs K and is paid by the existing shareholders. After certification, investors correctly value the firm before purchasing newly issued shares. What is the maximum amount the high-value firm would pay for the certificate?</p>`,
+            hint: [
+              `<p>Sertifikatet fjerner feilprisingen. Hva er det verdt for høy type å bli priset riktig?</p>`,
+              `<p>Med sertifikat: <span class="f">α = 25/180</span>. Uten: det beste alternativet er å la være å utstede.</p>`,
+              `<p>Høy type betaler K så lenge det den beholder med sertifikat, minus K, er minst like mye som uten.</p>`,
+              `<ol><li>Regn det høy type beholder med riktig pris.</li><li>Sammenlign med 150.</li><li><span class="f">K<sub>maks</sub></span> = differansen.</li></ol>`,
+            ],
+            fasit: `<div class="calc">Med sertifikat: α = 25/180 = 5/36 ≈ 13.89%
+Beholder (1 − 5/36) × 180 = 155 før K
+Uten: lar være å utstede og beholder 150
+155 − K ≥ 150  →  K_maks = 5</div>
+<p>Sertifikatet er verdt nøyaktig den NPV-en asymmetrisk informasjon ellers ville ødelagt. Svaret blir det samme om K hentes inn i emisjonen: 180 − 25 − K = 155 − K. Sertifikatet virker fordi det er troverdig. En gratis påstand om at eiendelene er verdt 150 ville blitt ignorert, fordi lav type kunne sagt det samme.</p>` },
+        ] },
+    ],
+  },
+  {
+    id: "ha2", nr: 6, tittel: "Home Assignment 2", tema: "WACC, adjusted present value and option pricing",
+    trinn: ["Retning","Verktøy","Oppsett","Oppskrift"],
+    nivaer: { 1: ["✎", "Innlevering"] },
+    oppgaver: [
+      /* ---------------- 1 ---------------- */
+      { nr: 1, niva: 1, tema: "WACC og APV", tittel: "WACC and adjusted present value (Firm ABC)",
+        intro: `<p><b>Capital structure, taxes, debt capacity, and APV</b></p>
+<p>Firm ABC is considering a project with risks similar to those of the firm as a whole.</p>
+<ul><li>Total firm value is USD 50 million and market capitalization is USD 35 million.</li>
+<li>The equity cost of capital is 25%. The risk-free rate is 3% and the expected market return is 7%.</li>
+<li>The corporate tax rate is 40%. Debt beta is 0.5 because the firm is exposed to global risks.</li>
+<li>The firm maintains a constant D/E ratio.</li>
+<li>The project requires an initial investment of USD 11 million and generates free cash flows of USD 5 million in years 1–2 and USD 4 million in years 3–4.</li></ul>
+<p class="tiny muted">Home Assignment 2. Oppgaveteksten er gjengitt ordrett.</p>`,
+        deler: [
+          { l: "a",
+            q: `<p>Calculate the firm’s WACC.</p>`,
+            hint: [
+              `<p>Du trenger vektene, r<sub>E</sub> og r<sub>D</sub>. Gjelden har beta 0.5, så den er ikke risikofri.</p>`,
+              `<p><span class="f">r<sub>wacc</sub> = E/V r<sub>E</sub> + D/V r<sub>D</sub>(1 − τ<sub>c</sub>)</span>. CAPM gir r<sub>D</sub>.</p>`,
+              `<p>D = V − E = 50 − 35. Bare gjeldsleddet justeres for skatt, fordi renter er fradragsberettiget.</p>`,
+              `<ol><li>Regn D og vektene E/V og D/V.</li><li><span class="f">r<sub>D</sub> = r<sub>f</sub> + β<sub>D</sub>(E[R<sub>M</sub>] − r<sub>f</sub>)</span>.</li><li>Sett inn i WACC-formelen etter skatt.</li></ol>`,
+            ],
+            fasit: `<div class="calc">D = 50 − 35 = 15  →  E/V = 0.70, D/V = 0.30, D/E = 0.4286
+r_D = 3% + 0.5 × (7% − 3%) = 5.00%
+r_wacc = 0.70 × 25% + 0.30 × 5% × (1 − 0.40) = 17.50% + 0.90% = 18.40%</div>
+<p>Prosjektet har firmaets risiko og finansieres med samme gjeldsgrad, så 18.40% er prosjektets diskonteringsrente.</p>` },
+          { l: "b",
+            q: `<p>Calculate the project value and its debt capacity.</p>`,
+            hint: [
+              `<p>Diskonter de frie kontantstrømmene med WACC. Gjeldskapasiteten er gjelden som holder D/V konstant hvert år.</p>`,
+              `<p><span class="f">V<sub>t</sub><sup>L</sup> = (FCF<sub>t+1</sub> + V<sub>t+1</sub><sup>L</sup>) / (1 + r<sub>wacc</sub>)</span> og <span class="f">D<sub>t</sub> = d × V<sub>t</sub><sup>L</sup></span> med d = D/V.</p>`,
+              `<p>Start bakerst: V<sub>4</sub> = 0. Regn deg bakover til t = 0. Merk at V<sub>t</sub> er verdien av kontantstrømmene <i>etter</i> t.</p>`,
+              `<ol><li>V<sub>3</sub> = 4/1.184, V<sub>2</sub> = (4 + V<sub>3</sub>)/1.184 og så videre til V<sub>0</sub>.</li><li>Gang hver V<sub>t</sub> med 0.30.</li><li>NPV = V<sub>0</sub> − 11.</li></ol>`,
+            ],
+            fasit: `<div class="calc">V_0 = 5/1.184 + 5/1.184² + 4/1.184³ + 4/1.184⁴
+    = 4.2230 + 3.5667 + 2.4099 + 2.0354 = 12.2350
+NPV = 12.2350 − 11 = 1.2350
+
+t   FCF      V_t^L     D_t = 0.30 V_t^L
+0  −11.00   12.2350    3.6705
+1    5.00    9.4863    2.8459
+2    5.00    6.2317    1.8695
+3    4.00    3.3784    1.0135
+4    4.00    0.0000    0.0000</div>
+<p>ABC finansierer 3.6705 av de 11 med gjeld. Prosjektets verdi faller etter hvert som kontantstrømmene betales ut, så ABC nedbetaler gjeld hvert år for å holde forholdet konstant. Gjeldskapasiteten følger markedsverdien, ikke kostnaden: D<sub>0</sub> = 3.6705 er større enn 0.30 × 11 = 3.30 fordi prosjektet er verdt mer enn det koster.</p>` },
+          { l: "c",
+            q: `<p>Apply the APV method by finding the unlevered value of the project and the present value of the tax shields. You may use the debt-capacity values from the WACC approach.</p>`,
+            hint: [
+              `<p>APV = verdien uten gjeld pluss verdien av skatteskjoldene. Svaret skal bli det samme som i (b).</p>`,
+              `<p>Diskonter FCF med r<sub>U</sub>. Med konstant gjeldsgrad er <span class="f">r<sub>U</sub></span> lik WACC før skatt og skatteskjoldene diskonteres også med r<sub>U</sub>.</p>`,
+              `<p><span class="f">TS<sub>t</sub> = τ<sub>c</sub> × r<sub>D</sub> × D<sub>t−1</sub></span>. Renten i år t betales på gjelden fra t − 1.</p>`,
+              `<ol><li><span class="f">r<sub>U</sub> = E/V r<sub>E</sub> + D/V r<sub>D</sub></span>.</li><li>V<sup>U</sup> = FCF diskontert med r<sub>U</sub>.</li><li>Regn TS<sub>1</sub> til TS<sub>4</sub> med D<sub>0</sub> til D<sub>3</sub> fra (b).</li><li>Diskonter med r<sub>U</sub> og legg sammen.</li></ol>`,
+            ],
+            fasit: `<div class="calc">r_U = 0.70 × 25% + 0.30 × 5% = 19.00%
+V^U = 5/1.19 + 5/1.19² + 4/1.19³ + 4/1.19⁴ = 12.1008
+
+t   D_(t−1)   Rente   TS_t     PV(TS_t)
+1   3.6705    0.1835  0.0734   0.0617
+2   2.8459    0.1423  0.0569   0.0402
+3   1.8695    0.0935  0.0374   0.0222
+4   1.0135    0.0507  0.0203   0.0101
+                        Sum    0.1342
+
+APV = 12.1008 + 0.1342 = 12.2350   (lik WACC-verdien ✓)</div>
+<p>Skatteskjoldene diskonteres med r<sub>U</sub> fordi gjelden følger prosjektets verdi og derfor har prosjektets risiko. Med r<sub>D</sub> ville APV blitt 12.2714 og ikke stemt med WACC. Drift står for 1.1008 av NPV og skatteskjoldene for 0.1342.</p>` },
+        ] },
+      /* ---------------- 2 ---------------- */
+      { nr: 2, niva: 1, tema: "Opsjoner", tittel: "Risk-neutral option valuation (NOPE)",
+        intro: `<p><b>State prices, market-implied probabilities, and put–call parity</b></p>
+<p>National Oil and Petrol Enterprise (NOPE) is currently trading at USD 45 per share.</p>
+<ul><li>In one year, the stock price will be either USD 55 or USD 20.</li>
+<li>The risk-free rate is 10%.</li>
+<li>This future uncertainty is the only factor affecting the current stock price, so the observed prices are fair.</li>
+<li>The strike price for both options is USD 45.</li></ul>`,
+        deler: [
+          { l: "a",
+            q: `<p>Find the market-implied probabilities of the high and low states.</p>`,
+            hint: [
+              `<p>Den markedsimpliserte sannsynligheten er vekten som gjør at aksjens forventede payoff, diskontert med r<sub>f</sub>, blir lik dagens kurs.</p>`,
+              `<p><span class="f">ρ = ((1 + r<sub>f</sub>)S<sub>0</sub> − S<sub>d</sub>) / (S<sub>u</sub> − S<sub>d</sub>)</span>, fra formelarket.</p>`,
+              `<p>S<sub>0</sub> = 45, S<sub>u</sub> = 55, S<sub>d</sub> = 20, r<sub>f</sub> = 10%. Lav tilstand får 1 − ρ.</p>`,
+              `<ol><li>Regn (1 + r<sub>f</sub>) × S<sub>0</sub>.</li><li>Trekk fra S<sub>d</sub> og del på S<sub>u</sub> − S<sub>d</sub>.</li><li>Kontroller at S<sub>d</sub> &lt; (1 + r<sub>f</sub>)S<sub>0</sub> &lt; S<sub>u</sub>.</li></ol>`,
+            ],
+            fasit: `<div class="calc">ρ = (1.10 × 45 − 20) / (55 − 20) = 29.5/35 = 0.842857
+1 − ρ = 0.157143
+Kontroll: 20 &lt; 49.5 &lt; 55 ✓</div>
+<p>ρ er en prisingsvekt, ikke en prognose. Risikoaversjonen ligger allerede i kursen 45 og derfor diskonterer vi med r<sub>f</sub>. Med positiv beta er den virkelige sannsynligheten for høy tilstand større enn ρ.</p>` },
+          { l: "b",
+            q: `<p>Calculate the prices of the one-year call and put options with strike price USD 45.</p>`,
+            hint: [
+              `<p>Bruk de risikonøytrale sannsynlighetene fra (a) på opsjonenes payoff og diskonter med r<sub>f</sub>.</p>`,
+              `<p><span class="f">C = [ρC<sub>u</sub> + (1 − ρ)C<sub>d</sub>] / (1 + r<sub>f</sub>)</span> og tilsvarende for put.</p>`,
+              `<p>Call betaler max(S − 45, 0), put betaler max(45 − S, 0). Finn payoff i hver tilstand først.</p>`,
+              `<ol><li>Call: (10, 0). Put: (0, 25).</li><li>Sett inn i formelen.</li><li>Kontroller med put-call-paritet: <span class="f">C − P = S<sub>0</sub> − PV(K)</span>.</li></ol>`,
+            ],
+            fasit: `<div class="calc">Call: (C_u, C_d) = (10, 0)   Put: (P_u, P_d) = (0, 25)
+C = 0.842857 × 10 / 1.10 = 7.6623
+P = 0.157143 × 25 / 1.10 = 3.5714
+
+Paritet: C − P = 4.0909 = 45 − 45/1.10 ✓</div>
+<p>Kontroll med replikering: callen er Δ = 10/35 = 0.2857 aksjer finansiert med et lån på 5.1948. Putten er en short på 0.7143 aksjer pluss et innskudd på 35.7143. Callen er en giret long i aksjen og putten er en forsikring.</p>` },
+        ] },
+      /* ---------------- 3 ---------------- */
+      { nr: 3, niva: 1, tema: "Opsjoner", tittel: "Black–Scholes option pricing",
+        intro: `<p><b>Call and put valuation, volatility, and economic intuition</b></p>
+<ul><li>The current stock price is NOK 91.</li>
+<li>The risk-free rate is 5%.</li>
+<li>Annualized volatility, measured by the stock’s standard deviation, is 0.35.</li>
+<li>The call and put expire in one year and have a strike price of NOK 105.</li></ul>`,
+        deler: [
+          { l: "a",
+            q: `<p>Calculate the Black–Scholes prices of the call and put options.</p>`,
+            hint: [
+              `<p>Black-Scholes gir callen direkte. Putten finner du med put-call-paritet eller med put-formelen.</p>`,
+              `<p><span class="f">C = S N(d<sub>1</sub>) − PV(K) N(d<sub>2</sub>)</span>, med <span class="f">d<sub>1</sub> = ln[S/PV(K)]/(σ√T) + σ√T/2</span> og <span class="f">d<sub>2</sub> = d<sub>1</sub> − σ√T</span>.</p>`,
+              `<p>PV(K) = 105/1.05 = 100. Begge d-verdiene blir negative, så bruk <span class="f">N(−x) = 1 − N(x)</span> i tabellen.</p>`,
+              `<ol><li>Regn d<sub>1</sub> og d<sub>2</sub>.</li><li>Slå opp N(d<sub>1</sub>) og N(d<sub>2</sub>).</li><li>Regn C.</li><li><span class="f">P = C − S + PV(K)</span>.</li></ol>`,
+            ],
+            fasit: `<div class="calc">PV(K) = 105/1.05 = 100.0000
+d_1 = ln(91/100)/0.35 + 0.35/2 = −0.269459 + 0.175 = −0.094459
+d_2 = −0.094459 − 0.35 = −0.444459
+N(d_1) = 0.462372   N(d_2) = 0.328355
+
+C = 91 × 0.462372 − 100 × 0.328355 = 42.0759 − 32.8355 = 9.2403
+P = 100 × 0.671645 − 91 × 0.537628 = 67.1645 − 48.9241 = 18.2403
+Paritet: C − P = −9.0000 = 91 − 100 ✓</div>
+<p>Med kontinuerlig rente (PV(K) = 105e<sup>−0.05</sup> = 99.8791) blir C = 9.2801 og P = 18.1592. Begge godtas. En tabell med to desimaler gir 9.2331 og 18.2331.</p>
+<p>Callen er ute av pengene (91 &lt; 105), så hele verdien er tidsverdi. Putten har indre verdi 14 og tidsverdi 4.2403.</p>` },
+          { l: "b",
+            q: `<p>Explain what would happen to both option prices if volatility were higher. No calculation is required.</p>`,
+            hint: [
+              `<p>Tenk på formen på payoffen. Hva skjer med en opsjon når utfallene sprer seg mer i begge retninger?</p>`,
+              `<p>Payoffen har et gulv på null. Se også på put-call-paritet: inneholder den σ?</p>`,
+              `<p>Høyere σ endrer ikke dagens kurs eller forventet verdi under ρ, bare spredningen.</p>`,
+              `<ol><li>Si retningen for begge opsjonene.</li><li>Forklar med den asymmetriske payoffen.</li><li>Bruk pariteten til å vise at de stiger like mye i kroner.</li></ol>`,
+            ],
+            fasit: `<p><b>Begge opsjonene blir mer verdt</b>, med like mange kroner.</p>
+<ul><li><b>Asymmetrisk payoff:</b> høyere σ sprer kursen ved forfall ut i begge haler. Callen tjener på den større oppsiden, mens de ekstra dårlige utfallene fortsatt gir null. Putten tjener på den nedre halen på samme måte. Fordi payoffen har et gulv på null, øker mer spredning verdien av enhver call og put.</li>
+<li><b>Like mye i kroner:</b> put-call-paritet, C − P = S − PV(K) = −9, inneholder ikke σ. En økning i callen må derfor følges av en like stor økning i putten.</li></ul>
+<p>Samme logikk gjør at eiere av et belånt firma kan like mer risiko: egenkapitalen er en call på eiendelene med gjelden som strike.</p>` },
+        ] },
+    ],
+  },
 ];

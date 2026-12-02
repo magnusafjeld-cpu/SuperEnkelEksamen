@@ -1923,6 +1923,351 @@ window.EDU_DATA.svar = {
  "h2025:6:c": {
   "type": "tekst"
  },
+ "ha1:1:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "β<sub>U</sub>",
+    "verdi": 1.125,
+    "enhet": ""
+   },
+   {
+    "navn": "r<sub>U</sub>",
+    "verdi": 7.250000000000001,
+    "enhet": "%"
+   }
+  ]
+ },
+ "ha1:1:b": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "New β<sub>E</sub>",
+    "verdi": 1.40625,
+    "enhet": ""
+   }
+  ],
+  "tallPoeng": 1,
+  "tekstLedd": "Explain why it changes in this direction.",
+  "kriterier": [
+   "States that the equity beta falls (from 1.5 to about 1.41) because the business risk (β_U = 1.125) is unchanged while leverage falls.",
+   "Explains the mechanism: with risk-free debt, equity bears all the business risk and with less debt that risk is spread over a larger equity base (the multiplier 1 + D/E falls from 4/3 to 5/4), so equity carries less financial risk."
+  ]
+ },
+ "ha1:1:c": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "r<sub>E</sub> after the recapitalization",
+    "verdi": 7.8125,
+    "enhet": "%"
+   }
+  ]
+ },
+ "ha1:1:d": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "WACC before",
+    "verdi": 7.25,
+    "enhet": "%"
+   },
+   {
+    "navn": "WACC after",
+    "verdi": 7.25,
+    "enhet": "%"
+   }
+  ],
+  "tallPoeng": 2,
+  "tekstLedd": "Explain the result using the M&M assumptions.",
+  "kriterier": [
+   "States that WACC is unchanged and equal to r_U = 7.25% and links it to M&M I: in perfect capital markets financing does not change the operating cash flows or their risk, so firm value and the cost of capital of the assets are unchanged.",
+   "Explains the M&M II offset: replacing cheap debt with equity does not raise WACC because the equity becomes safer and r_E falls by exactly enough to offset the shift in weights.",
+   "Names the relevant M&M assumptions (no taxes, no distress or transaction costs, symmetric information or equivalent)."
+  ]
+ },
+ "ha1:1:e": {
+  "type": "tekst",
+  "kriterier": [
+   "States that the colleague is wrong: the expected return on equity is the compensation for risk, not a measure of value and it falls because the equity is less risky (beta falls from 1.5 to 1.41).",
+   "Explains that shareholder value is unchanged by M&M I: the operating cash flows and r_U are unchanged and issuing fairly priced equity to retire risk-free debt is a zero-NPV transaction.",
+   "Supports the argument with the risk premium per unit of beta being unchanged (2%) or with homemade leverage restoring the old 8% expected return."
+  ]
+ },
+ "ha1:2:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Break-even repayment F",
+    "verdi": 70.0,
+    "enhet": ""
+   }
+  ],
+  "merknad": "Kontrollen (30 < 70 ≤ 80, långiveren får 30 i dårlig tilstand) er en direkte følge av tallet."
+ },
+ "ha1:2:b": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Expected firm value after",
+    "verdi": 50.0,
+    "enhet": ""
+   },
+   {
+    "navn": "Expected creditor payoff after",
+    "verdi": 40.0,
+    "enhet": ""
+   },
+   {
+    "navn": "Expected shareholder payoff after",
+    "verdi": 10.0,
+    "enhet": ""
+   }
+  ],
+  "tallPoeng": 3,
+  "tekstLedd": "Will management adopt the modification? Identify the conflict of interest.",
+  "kriterier": [
+   "Concludes that management adopts the modification because the shareholders' expected payoff rises from 5 to 10, even though firm value falls from 55 to 50 (negative NPV of −5) and the creditor loses 10.",
+   "Identifies the conflict as risk shifting (asset substitution or excessive risk-taking) between shareholders and the creditor.",
+   "Explains the mechanism: with limited liability equity is a call option on the firm with strike F = 70, so shareholders lose nothing when the bad state gets worse but keep the whole gain in the good state, while the creditor bears the downside."
+  ]
+ },
+ "ha1:2:c": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "X at which shareholders are indifferent",
+    "verdi": 0.0,
+    "enhet": "%",
+    "abs": 0.05
+   },
+   {
+    "navn": "X at which the creditor is indifferent",
+    "verdi": 11.11111111111111,
+    "enhet": "%"
+   }
+  ],
+  "merknad": "Eierne foretrekker forlengelse for alle X > 0, långiveren for X > 1/9. Retningen følger av terskelen."
+ },
+ "ha1:2:d": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "X at which extension is value-neutral",
+    "verdi": 10.0,
+    "enhet": "%"
+   }
+  ],
+  "tallPoeng": 1,
+  "tekstLedd": "Compare this range with the private incentives in part (c). Identify (i) when shareholders favor a value-destroying continuation and (ii) when the creditor rejects a value-increasing continuation.",
+  "kriterier": [
+   "Identifies (i) as 0 < X < 10%: extension destroys value but shareholders want it because they only get the upside (5X > 0) while the loss falls on the creditor.",
+   "Identifies (ii) as 10% < X < 11.11% (1/9): extension creates value but the creditor liquidates because she bears the whole downside while her upside is capped at F = 70, so 5 of the upside goes to shareholders.",
+   "Explains both distortions with the shape of the payoffs (equity convex like a call, debt concave), not only with the numbers."
+  ]
+ },
+ "ha1:3:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Market value of existing assets",
+    "verdi": 100.0,
+    "enhet": ""
+   }
+  ]
+ },
+ "ha1:3:b": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "α (pooling)",
+    "verdi": 19.230769230769234,
+    "enhet": "%"
+   },
+   {
+    "navn": "Retained by the low-value firm",
+    "verdi": 64.61538461538461,
+    "enhet": ""
+   },
+   {
+    "navn": "Retained by the high-value firm",
+    "verdi": 145.3846153846154,
+    "enhet": ""
+   }
+  ],
+  "tallPoeng": 3,
+  "tekstLedd": "Which type or types would issue equity and undertake the project? Is the proposed pooling price consistent with the managers' decisions? Explain.",
+  "kriterier": [
+   "Concludes that only the low-value firm issues: it keeps 64.62 > 50, while the high-value firm keeps 145.38 < 150 because selling undervalued shares transfers 9.62 to new investors, more than the NPV of 5.",
+   "Concludes that the pooling price is not consistent: investors assumed both types issue, but only the low type does, so new investors pay 25 for shares worth 15.38 and lose 9.62. Their beliefs are not rational, so pooling is not an equilibrium."
+  ]
+ },
+ "ha1:3:c": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "α (priced as low-value)",
+    "verdi": 31.25,
+    "enhet": "%"
+   },
+   {
+    "navn": "Retained by the low-value firm",
+    "verdi": 55.0,
+    "enhet": ""
+   },
+   {
+    "navn": "Retained by the high-value firm if it imitates",
+    "verdi": 123.75,
+    "enhet": ""
+   }
+  ],
+  "tallPoeng": 3,
+  "tekstLedd": "Will the low-value firm issue equity and undertake the project? Would the high-value firm benefit from imitating the low-value firm?",
+  "kriterier": [
+   "Answers yes for the low-value firm: it keeps 55 > 50, a gain equal to the NPV of 5 and new investors break even.",
+   "Answers no for the high-value firm: imitating leaves it 123.75 < 150, because it would give new investors 56.25 for 25, a transfer of 31.25 that far exceeds the NPV of 5."
+  ]
+ },
+ "ha1:3:d": {
+  "type": "tekst",
+  "kriterier": [
+   "Describes a separating equilibrium: the low-value firm issues at α = 31.25% and invests, the high-value firm does not issue and forgoes the project and investors' beliefs are confirmed so they break even.",
+   "States that the outcome is inefficient: with symmetric information the high type would issue at α = 25/180, keep 155 > 150 and invest, so a positive-NPV project is lost (expected loss 2.5).",
+   "Explains the distortion: investors cannot tell the types apart, so new equity is underpriced for the high type and the transfer to new investors exceeds the NPV, so it underinvests (adverse selection, lemons, Myers and Majluf)."
+  ]
+ },
+ "ha1:3:e": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Maximum price of the certificate K",
+    "verdi": 5.0,
+    "enhet": ""
+   }
+  ]
+ },
+ "ha2:1:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "r<sub>wacc</sub>",
+    "verdi": 18.4,
+    "enhet": "%"
+   }
+  ]
+ },
+ "ha2:1:b": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Project value V<sub>0</sub><sup>L</sup>",
+    "verdi": 12.235021639349556,
+    "enhet": "USD m"
+   },
+   {
+    "navn": "D<sub>0</sub>",
+    "verdi": 3.6705064918048667,
+    "enhet": "USD m"
+   },
+   {
+    "navn": "D<sub>1</sub>",
+    "verdi": 2.845879686296962,
+    "enhet": "USD m"
+   },
+   {
+    "navn": "D<sub>2</sub>",
+    "verdi": 1.8695215485756027,
+    "enhet": "USD m"
+   },
+   {
+    "navn": "D<sub>3</sub>",
+    "verdi": 1.0135135135135136,
+    "enhet": "USD m"
+   }
+  ]
+ },
+ "ha2:1:c": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "V<sup>U</sup>",
+    "verdi": 12.100843028945713,
+    "enhet": "USD m"
+   },
+   {
+    "navn": "PV(interest tax shields)",
+    "verdi": 0.13417861040384294,
+    "enhet": "USD m",
+    "tol": 0.02
+   },
+   {
+    "navn": "APV",
+    "verdi": 12.235021639349556,
+    "enhet": "USD m"
+   }
+  ],
+  "merknad": "PV(TS) med r_D gir 0.1705 og avvises (27 % for høyt). tol 0.02 gir rom for avrunding i D_t."
+ },
+ "ha2:2:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "ρ (high state)",
+    "verdi": 0.8428571428571431,
+    "enhet": ""
+   },
+   {
+    "navn": "1 − ρ (low state)",
+    "verdi": 0.15714285714285692,
+    "enhet": ""
+   }
+  ]
+ },
+ "ha2:2:b": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Call price",
+    "verdi": 7.662337662337664,
+    "enhet": "USD"
+   },
+   {
+    "navn": "Put price",
+    "verdi": 3.5714285714285663,
+    "enhet": "USD"
+   }
+  ]
+ },
+ "ha2:3:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Call price",
+    "verdi": 9.240338769092233,
+    "enhet": "NOK",
+    "alt": [
+     9.280115906119626
+    ]
+   },
+   {
+    "navn": "Put price",
+    "verdi": 18.240338769092233,
+    "enhet": "NOK",
+    "alt": [
+     18.159205478694595
+    ]
+   }
+  ],
+  "merknad": "Hovedsvaret leser 5 % som effektiv årlig rente (PV(K) = 100). Kontinuerlig rente (9.2801 og 18.1592) godtas som alt."
+ },
+ "ha2:3:b": {
+  "type": "tekst",
+  "kriterier": [
+   "States that both the call and the put become more valuable when volatility rises (holding S, K, r_f and T fixed).",
+   "Explains the mechanism: the option payoff is floored at zero, so a wider spread of outcomes adds to the upside the holder keeps while the extra bad outcomes cost nothing beyond the zero floor.",
+   "Notes that both rise by the same amount because put–call parity, C − P = S − PV(K), does not depend on volatility (or gives an equivalent correct argument)."
+  ]
+ },
  "hint1-1:1:": {
   "type": "tekst"
  },

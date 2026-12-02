@@ -1,6 +1,6 @@
 ---
 tags: [arkitektur, moduler, pedagogikk]
-oppdatert: 2026-11-26
+oppdatert: 2026-12-02
 ---
 
 # Moduler og visninger
@@ -259,8 +259,8 @@ Rettingen er ikke kopiert: `bundle-sett.js` eksporterer den som
 `S.views.sett.retting`. `settAv(ps)` bygger problem settet om til et sett i samme
 form (delspørsmål som deloppgave, fasit som løsning). Lagringen er Eksamenssett-modulens,
 under settets id: `"ps1-e3"` (`inn`, `rett`, `score`) og `"ps1-u3-a"` (usikker). Id-ene
-`ps1` til `ps4` må derfor ikke brukes av et eksamenssett. Svar-dataene ligger i
-`fag/fie402/_svar/ps1.json` til `ps4.json` og bygges inn i `svar.js`. Problem sets har
+`ps1` til `ps4`, `ha1` og `ha2` må derfor ikke brukes av et eksamenssett. Svar-dataene ligger i
+`fag/fie402/_svar/ps1.json` til `ps4.json` (og `ha1.json`, `ha2.json` for innleveringene) og bygges inn i `svar.js`. Problem sets har
 ikke poeng, så de kommer fra dataene: 1 per tall, 2 for tekst og `tallPoeng + 2` for
 blandet. Tekstdelene har egne `kriterier`. Se `docs/fie402-svar-spek.md`.
 
@@ -800,9 +800,12 @@ Den regnes på nytt hver gang siden åpnes.
   eksamen var i dag (`prognose()`), mot A-grensen i faget, med bokstavkarakter og
   endringen i prosentpoeng siden dagen startet (`klar0` = {m, f, ts}, målt på
   forrige bilde før det byttes ut). Anslaget er mestringen (vekt 1) trukket mot
-  hele sett: hvert levert eller ferdig rettet sett veier 3 og mister halve vekten
-  på 21 dager. Settets andel (`prog` i bildet) regner usikre deler halvt, som
-  mestringen. A-grensen settes per fag i innstillingene («A fra», standard 90 %,
+  hele sett: hvert levert eller ferdig rettet sett veier 3 ganger poengene sine
+  delt på 100 (høyst 1, så et minicase på 10 poeng veier 0,3) og mister halve vekten
+  på 21 dager. Settets andel (`prog` i bildet) regnes av oppgavene som har poeng,
+  også i et levert sett, og usikre deler teller halvt, som i mestringen. Fra
+  2. desember 2026: før veide alle sett 3, og et levert sett ble delt på alle
+  poengene, så seks minicaser veide mer enn fem hele prøveeksamener. A-grensen settes per fag i innstillingene («A fra», standard 90 %,
   `innst.fag[id].aGrense`). Ingen av fagene oppgir karaktergrenser, så B til E
   følger en vanlig skala under A-grensen (−10, −30, −40, −50). Gapet til 85 %
   mestring styrer fortsatt hvor mye arbeid som gjenstår per kapittel. Etter arbeidstiden, eller når økta er avsluttet, kommer **Dagen i dag**

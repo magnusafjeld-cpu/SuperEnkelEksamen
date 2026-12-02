@@ -1,0 +1,124 @@
+{
+  "ha2:1:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "r<sub>wacc</sub>",
+        "verdi": 18.4,
+        "enhet": "%"
+      }
+    ]
+  },
+  "ha2:1:b": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Project value V<sub>0</sub><sup>L</sup>",
+        "verdi": 12.235021639349556,
+        "enhet": "USD m"
+      },
+      {
+        "navn": "D<sub>0</sub>",
+        "verdi": 3.6705064918048667,
+        "enhet": "USD m"
+      },
+      {
+        "navn": "D<sub>1</sub>",
+        "verdi": 2.845879686296962,
+        "enhet": "USD m"
+      },
+      {
+        "navn": "D<sub>2</sub>",
+        "verdi": 1.8695215485756027,
+        "enhet": "USD m"
+      },
+      {
+        "navn": "D<sub>3</sub>",
+        "verdi": 1.0135135135135136,
+        "enhet": "USD m"
+      }
+    ]
+  },
+  "ha2:1:c": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "V<sup>U</sup>",
+        "verdi": 12.100843028945713,
+        "enhet": "USD m"
+      },
+      {
+        "navn": "PV(interest tax shields)",
+        "verdi": 0.13417861040384294,
+        "enhet": "USD m",
+        "tol": 0.02
+      },
+      {
+        "navn": "APV",
+        "verdi": 12.235021639349556,
+        "enhet": "USD m"
+      }
+    ],
+    "merknad": "PV(TS) med r_D gir 0.1705 og avvises (27 % for høyt). tol 0.02 gir rom for avrunding i D_t."
+  },
+  "ha2:2:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "ρ (high state)",
+        "verdi": 0.8428571428571431,
+        "enhet": ""
+      },
+      {
+        "navn": "1 − ρ (low state)",
+        "verdi": 0.15714285714285692,
+        "enhet": ""
+      }
+    ]
+  },
+  "ha2:2:b": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Call price",
+        "verdi": 7.662337662337664,
+        "enhet": "USD"
+      },
+      {
+        "navn": "Put price",
+        "verdi": 3.5714285714285663,
+        "enhet": "USD"
+      }
+    ]
+  },
+  "ha2:3:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Call price",
+        "verdi": 9.240338769092233,
+        "enhet": "NOK",
+        "alt": [
+          9.280115906119626
+        ]
+      },
+      {
+        "navn": "Put price",
+        "verdi": 18.240338769092233,
+        "enhet": "NOK",
+        "alt": [
+          18.159205478694595
+        ]
+      }
+    ],
+    "merknad": "Hovedsvaret leser 5 % som effektiv årlig rente (PV(K) = 100). Kontinuerlig rente (9.2801 og 18.1592) godtas som alt."
+  },
+  "ha2:3:b": {
+    "type": "tekst",
+    "kriterier": [
+      "States that both the call and the put become more valuable when volatility rises (holding S, K, r_f and T fixed).",
+      "Explains the mechanism: the option payoff is floored at zero, so a wider spread of outcomes adds to the upside the holder keeps while the extra bad outcomes cost nothing beyond the zero floor.",
+      "Notes that both rise by the same amount because put–call parity, C − P = S − PV(K), does not depend on volatility (or gives an equivalent correct argument)."
+    ]
+  }
+}

@@ -88,7 +88,7 @@ tekstdelen poeng i halve poeng. Summen blir oppgavens poengsum, og studenten kan
 ## Problem sets (fra 25. november 2026)
 
 Problem sets (`/problemsett`, `fag/fie402/problemsett.js`) bruker samme retting. Dataene
-ligger i `fag/fie402/_svar/<id>.json` (`ps1` til `ps4`) med nøkkel `"<id>:<oppgavenr>:<bokstav>"`,
+ligger i `fag/fie402/_svar/<id>.json` (`ps1` til `ps4`, `ha1` og `ha2`) med nøkkel `"<id>:<oppgavenr>:<bokstav>"`,
 for eksempel `"ps1:3:c"`. De bygges inn i `svar.js` sammen med settene.
 
 ```bash

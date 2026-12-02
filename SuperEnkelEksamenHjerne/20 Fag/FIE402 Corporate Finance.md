@@ -1,6 +1,6 @@
 ---
 tags: [fag, fie402, innhold]
-oppdatert: 2026-12-01
+oppdatert: 2026-12-02
 ---
 
 # FIE402 Corporate Finance
@@ -383,7 +383,7 @@ fragmenter er bare en arbeidsform for å skrive flere kapitler i parallell.
 | Flashcards | **528**: 260 oppgavekort i 16 kategorier (forsiden en oppgavetype, baksiden svar og feller) og 268 begrepskort, pluss 80 auto-genererte formelkort |
 | Kapitteloppgaver | **94 åpne oppgaver** over 27 kapitler · 866 poeng · 26 t |
 | Eksamenstrening | **683 spørsmål** i 12 temaer (89 regnefamilier med nye tall og 207 statiske), 509 med tallsvar for «Regn selv først», uten minuspoeng. Spesifikasjon `docs/fie402-trening-spek.md` |
-| Problem sets | **Problem Set 1–4** · 36 oppgaver · 144 delspørsmål med fire hint hver (PS4 er eksemplene i M&A-forelesningen, som Kurbatov kalte PS4) |
+| Problem sets | **Problem Set 1–4 og Home Assignment 1–2** · 42 oppgaver · 165 delspørsmål med fire hint hver (PS4 er eksemplene i M&A-forelesningen, som Kurbatov kalte PS4) |
 | Sjangertrening | **10 stiger · 151 steg**, hver fra null til eksamensnivå, etter eksamensvekt (stige 10 er governance og verbale M&A-motiver), pluss **«Del 3 i korte stiger»: 14 stiger · 80 steg** nederst |
 | Øv uten stopp | **51 eksamensoppgaver** i Kurbatovs format, 12 varianter hver (612), **215 kort** (128 tall, 60 tekst, 27 blandet), pluss eksamenstreningens 276 familier: **491 kort** i repetisjonen. Spesifikasjon `docs/fie402-ov-spek.md` |
 | Aktiv læring | **208** oppgaver |
@@ -483,6 +483,8 @@ på norsk, stjernene fra settet (tutorial, forelesning, egen trening).
 Formelarket fra HTML-siden ble utelatt, siden appen har eksamensarket på alle
 sider. Neste sett legges til som et nytt objekt i samme fil. Se
 [[Moduler og visninger]].
+
+**Home Assignment 1 og 2 (2. desember 2026)** ligger etter PS4 som `ha1` og `ha2` (6 oppgaver, 21 delspørsmål, merket «✎ Innlevering»). Oppgaveteksten er ordrett, og fasiten bygger på referansesvarene i `../7. Semester/FIE402 Corporate Finance/Arbeidskrav 1` og `2`. Regneskriptene er kopiert til `_problemsett/ha1_regn.py` og `ha2_regn.py`. Svar-dataene: ha1 6/2/6 og ha2 6/1/0 (tall/tekst/blandet). HA2 3a godtar både effektiv og kontinuerlig rente.
 
 **Retting (fra 25. november 2026).** Alle 144 delspørsmålene har svar-data i
 `fag/fie402/_svar/ps1.json` til `ps4.json`: 90 `tall`, 23 `tekst` og 31 `blandet`

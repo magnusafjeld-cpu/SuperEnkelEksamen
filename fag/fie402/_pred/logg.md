@@ -110,3 +110,14 @@ som risikofri gjeld pluss skrevet put (E6 e). FTE, nedlegging og coinsurance med
 Blind kontroll: alle 27 tallfelt like, 10 punkter rettet (Miles-Ezzell-tolkningen i E4 f godtas som alt, «only because»
 i E4 g, lekkasjer i merkene til E5 og E6, kriterier som ga poeng for noe som ikke ble spurt om). E6 d gjort om til en
 kontroll for å spare rundt 7 minutter. 1 656 ord, 52 leveranser. Bygg 240.
+
+Resultat (1. desember, eksamensmodus med pause, 118 min brukt, E5 hoppet over og holdt utenfor): **71,5 av 80**
+(89 %). Ikke levert i appen, så Claude rettet alt og skrev rett, score og levert-tid inn i databasen.
+E1 8,5 · E2 8 · E3 18 · E4 19,5 · E6 17,5. Alle 27 tallfelt riktige.
+- **Hakkeordenen for tredje gang** (E2 3, 3 av 4): emisjon som signal om overprising er riktig, men grunnen mangler:
+  risikofri gjeld er verdt det samme uansett hva ledelsen vet, så den kan ikke feilprises.
+- E3 f 1 av 3: forklarer MM I om kapitalstruktur i stedet for utbytteirrelevans (riktig pris og hjemmelaget utbytte),
+  og friksjonen skatt peker mot gjeld i stedet for mot tilbakekjøp.
+- E6 e 2 av 4: lavere volatilitet gir lavere call-verdi er riktig, men ikke to calls mot én, og gjelden som put mangler.
+- E1 4 1 av 2: hva say-on-pay oppnår (rådgivende, offentlig press) mangler. E2 1: skatteskjoldet bare navngitt.
+- E4 g 2,5 av 3: hvorfor én konstant rente virker (konstant D/V) mangler.
