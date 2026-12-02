@@ -121,5 +121,6 @@ ikke står i commit-meldingene.
 | 2. desember 2026 | Planleggeren: eksamensklar vekter hvert sett etter poengene, og et levert sett regnes av oppgavene som er tatt | Seks minicaser veide mer enn fem prediksjonseksamener, og en oppgave som ble hoppet over talte som 0. FIE402 gikk fra C (79 %) til B (rundt 85 %). Planleggeren versjon 31 |
 | 2. desember 2026 | [[FIE402 Corporate Finance]]: Home Assignment 1 og 2 i Problem sets | Begge innleveringene med ordrett oppgavetekst, fire hint per delspørsmål, fasit og retting (21 delspørsmål). Bygg 241 |
 | 2. desember 2026 | [[FIE402 Corporate Finance]]: prediksjon 6, toppvalget | Ny gjennomgang av forelesningene, formelarket (ny Δ-linje i november) og begge Kurbatov-eksamenene. De seks mest sannsynlige temaene i én eksamen. Oppskriften for pred6 og pred7 står i `docs/fie402-prediksjon-spek.md`. Bygg 242 |
+| 2. desember 2026 | [[FIE402 Corporate Finance]]: prediksjon 7 | Det som er sannsynlig, men ikke fikk plass i prediksjon 6: lederkontrakt, bruk av fri kontantstrøm, brannsalg og gjeldsoverheng, CDS, utgang mot gebyr og fusjon av belånte firmaer. Bygg 243 |
 
 Lest ovenfra og ned er fortellingen: *ett fag → en plattform*.

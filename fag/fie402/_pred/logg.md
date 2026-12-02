@@ -137,3 +137,19 @@ i E3 e og E4 e så gammel kurs og gjeld regnet av V^U avvises, p i E6 b godtar 7
 1 631 ord, 51 leveranser. Bygg 242.
 
 Resultat: ikke tatt ennå.
+
+## pred7 (2. desember 2026)
+
+**Det som er sannsynlig, men ikke fikk plass i pred6.** Ikke en ny runde. 12 · 12 · 18 · 18 · 20 · 20. Ingen egen
+verdsettingsoppgave: den står i pred6.
+E1 governance (lederkontrakten i en bedrift med lange utviklingsløp: EPS-bonus, bundne aksjer, fallskjerm),
+E2 fire måter å bruke fri kontantstrøm på og utbytte byttet mot tilbakekjøp, E3 brannsalg og et prosjekt eierne må
+betale selv (hvem vil ha det, senior banklån som løsning), E4 CDS over seks måneder med gjelden som risikofri gjeld
+pluss en skrevet put og ρ mot reell sannsynlighet, E5 starte nå med rett til å gå ut mot gebyr (månedlige
+kontantstrømmer, reelle sannsynligheter, likegyldig sannsynlighet), E6 fusjon av to belånte firmaer med motsatte
+tilstander og så et aksjebytte med formlene på formelarket.
+Blind kontroll: alle 38 tallfelt like, ingen fagfeil. Rettet: toleranser i E6 b og d, vektingen i E6 f (1 + 1 + 1),
+kriterier i E2 som nå godtar nedbetaling av gjeld, skatt og forpliktelse, utskrevne tall i E4 d og to merker som
+røpet retningen. 1 573 ord, 49 leveranser. Bygg 243.
+
+Resultat: ikke tatt ennå.

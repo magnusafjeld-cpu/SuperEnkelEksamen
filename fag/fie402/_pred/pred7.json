@@ -1,0 +1,369 @@
+{
+ "id": "pred7",
+ "kind": "mock",
+ "fane": "pred",
+ "nr": 7,
+ "label": "Prediksjon 7",
+ "minutes": 180,
+ "points": 100,
+ "format": "6 oppgaver · 100 poeng · ingen flervalg",
+ "note": "Oppgavene som er sannsynlige på eksamen, men som ikke fikk plass i prediksjon 6: to teorioppgaver og fire regneoppgaver om gjeld, kreditt, en realopsjon og et oppkjøp. Ta den på tid med penn og papir.",
+ "facts": [
+  "Prediction exam in Kurbatov's format: 6 exercises, 100 points, 180 minutes, no multiple choice, calculator and one bilingual dictionary permitted.",
+  "Points per exercise: 12 · 12 · 18 · 18 · 20 · 20, as in both of Kurbatov's papers. Two verbal exercises with sentence budgets, then four computational exercises.",
+  "The formula sheet is handed out.",
+  "Recommended precision: 4 decimal places. An error carried forward is not penalised again in later parts.",
+  "Written for this app from the prediction of the 2026 exam. Every number in the solutions is computed in a script."
+ ],
+ "exercises": [
+  {
+   "n": 1,
+   "title": "Governance",
+   "points": 12,
+   "topic": "Corporate governance",
+   "chapters": [
+    27
+   ],
+   "merke": "Som H2025 E2: tre punkter à 4 poeng med 2–3 setninger hver · governance som teori 90 %, vinkelen lønn og kontrakt 40 %",
+   "body": "<p>Novaterra Seeds Inc. is a US-listed plant breeder with dispersed ownership. A new crop variety takes eight to ten years to develop and most candidates fail. R&amp;D is 20% of sales and the firm holds $700 million of cash. The last CEO was dismissed after two failed varieties. The board is hiring an outside CEO on a four-year contract. Its compensation committee must settle three points:</p><ol><li>Should the annual cash bonus depend on growth in earnings per share (EPS)?</li><li>Should half of the pay come as shares that the CEO cannot sell for six years?</li><li>Should the contract promise two years' pay if the CEO is dismissed (a golden parachute)?</li></ol><p>For each point, explain what it would encourage the CEO to do at Novaterra and what it costs or risks. Write 2–3 sentences per point and use Novaterra's facts. Each point is worth 4 points.</p>",
+   "solution": "<p><b>Model answer (2–3 sentences per point).</b></p><p><b>1. An EPS bonus: no.</b> EPS is easy to verify, but the bonus pays for one year's accounting number, so the CEO becomes myopic. At Novaterra the target can be reached without creating value: spend part of the $700 million on a share buyback, which cuts the number of shares so that EPS rises mechanically (recording 17, 37:19; recording 18, 1:13:49 to 1:14:40), or cut R&amp;D (20% of sales, expensed at once), which lifts this year's earnings. The lost varieties would be missed only in eight to ten years, long after the four-year contract has ended: the firm forgoes positive-NPV projects.</p><p><b>2. Shares locked for six years: yes.</b> The CEO's wealth then follows the long-run share price, which reflects the value of the breeding pipeline, so an R&amp;D cut or a cosmetic buyback no longer pays and the horizon reaches beyond the four-year contract. The cost is risk: for six years the pay depends on things the CEO cannot control (crop prices, the stock market, the luck of each breeding programme) and cannot diversify, so a risk-averse CEO demands more pay in total and may turn too cautious. The shareholders also give up a slice of the firm.</p><p><b>3. A golden parachute: yes, of moderate size.</b> Most varieties fail and the last CEO was dismissed after two failures, so a CEO who loses everything on dismissal will pick safe, short projects and avoid the risky programmes Novaterra lives on. Two years' pay insures the CEO against bad luck, which makes the good R&amp;D risks acceptable (recording 17, 16:18). The risk is that it also pays for failure caused by low effort: it weakens the threat of dismissal and can keep a weak CEO in place too long, so it should not be paid on dismissal for misconduct.</p><p><b>Also accepted.</b> For 1: keeping an EPS bonus with safeguards (EPS measured with a fixed number of shares and before R&amp;D, a small weight, several years of measurement); other ways to hit the number, such as cutting marketing or booking revenue early. For 2: options with long vesting, with the caveat that options reward risk; long-term milestones (varieties approved) or ESG targets, which are harder to abuse than EPS (recording 17, 38:23); that long-term targets are harder to measure (recording 18, 1:14:40). For 3: a guaranteed term of employment instead of a parachute; a parachute that also stops the CEO from blocking a takeover that is good for the shareholders.</p>",
+   "criteria": [
+    "Each point is worth 4: what it encourages, with the mechanism (2), what it costs or risks (1) and a link to Novaterra's facts: the eight to ten years, R&D at 20% of sales, the $700 million of cash, the dismissed CEO or the four-year contract (1). A label alone («short-termism», «alignment», «risk-taking») earns at most 1 of the 4.",
+    "Point 1: a one-year EPS target makes the CEO myopic. Mechanism: a buyback raises EPS mechanically because the number of shares falls, or an R&D cut raises this year's earnings while the firm forgoes positive-NPV projects. One of the two actions with its mechanism is enough for the 2. Cost: long-term value is lost after the bonus has been paid. That EPS is verifiable and rewards effort is a plus, not required.",
+    "Point 2: how it works: the CEO's wealth follows the long-run share price, so short-term tricks do not pay and the horizon is longer than the contract (2). Cost: the CEO carries risk outside the CEO's control and wants higher pay for it, may become too cautious, the shareholders are diluted, or long-term results are harder to measure (1). «It aligns interests» without a cost earns at most 2 of the 4.",
+    "Point 3: why: after a dismissal for failed varieties a new CEO avoids risky R&D; the parachute insures the CEO against bad luck, so the CEO takes the good risks (2). Risk: it rewards failure, weakens the threat of dismissal or entrenches the CEO (1). A parachute explained only as protection in a takeover earns at most 2 of the 4.",
+    "A yes or a no to each point is not graded; the reasoning is. An answer that argues the other way with a mechanism and Novaterra's facts earns full marks.",
+    "Each answer is 2–3 sentences. Length is not rewarded."
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Payout Policy",
+   "points": 12,
+   "topic": "Payout policy",
+   "chapters": [
+    11,
+    15,
+    16
+   ],
+   "merke": "Teorispørsmålet Kurbatov skisserte i forelesning 5 (12:17) og i oppsummeringen (39:15 og 46:08) · utbetaling verbalt 35 %",
+   "body": "<p>Pendrell Glass plc makes glass bottles and jars and has 70% of its regional market. Sales are flat, there are no positive-NPV projects in its industry and it has little debt. Its free cash flow is a stable £80 million a year. Pendrell has paid a dividend of 50p per share for fifteen years. The CEO now proposes to buy a chain of garden centres.</p><ol><li>Name the four ways Pendrell can use its free cash flow. Rank them for Pendrell from best to worst and give a reason for each place (1–2 sentences per use, 2 points each).</li><li>A director proposes to stop the dividend and buy back shares for the same amount every year instead. What difference does this make in a perfect capital market? How do you expect the share price to react in practice? (3–4 sentences, 4 points)</li></ol>",
+   "solution": "<p><b>Model answer.</b></p><p><b>1. The four uses, ranked for Pendrell.</b></p><p><b>First: pay a dividend.</b> Pendrell earns a stable £80 million a year and has no projects, so the cash belongs with the shareholders. Dividends are sticky, so a regular dividend fits a stable cash flow. It also takes the cash out of the managers' hands.</p><p><b>Second: buy back shares.</b> A buyback also returns the cash and makes no promise for next year. It can signal that the managers see the shares as undervalued. It comes second only because the cash flow is stable and the dividend is established; in a perfect market the two are equivalent.</p><p><b>Third: keep the cash.</b> A buffer spares the firm costly outside financing in a bad year, but with a stable cash flow and little debt Pendrell needs only a small one. A growing pile invites wasteful spending, such as the garden centres.</p><p><b>Last: invest.</b> Investing creates value only if there are good investment opportunities (recording 05, 14:34 to 14:51). Pendrell has none: sales are flat and it already holds 70% of its market. Garden centres are empire building: the shareholders can diversify on their own.</p><p><b>2. A buyback instead of the dividend.</b> In a perfect capital market it makes no difference: the same £80 million leaves the firm and a shareholder who wants cash can sell a few shares, so wealth is unchanged. In practice the switch sends two signals (recording 18, 46:08 to 47:12). Stopping a dividend paid for fifteen years is read as bad news, because dividends are sticky and managers cut them only when they must: the price falls. A buyback suggests that the managers find the shares undervalued: the price rises. Which effect wins depends on how well Pendrell explains the switch; the broken fifteen-year record probably weighs most at first.</p><p><b>Also accepted.</b> A buyback ranked above the dividend, if the answer argues for flexibility or deferred tax for holders who do not sell. Keeping the cash ranked above a payout only with a concrete need. For 2: that a buyback is a weaker commitment than a dividend, so less cash may be paid out later (free cash flow problem); that holders who do not sell defer their tax.</p>",
+   "criteria": [
+    "Question 1 is worth 8 points, 2 per use: 1 for naming the use with its mechanism and 1 for a reason for its place that uses Pendrell's facts (flat sales, no positive-NPV projects, a stable £80 million, little debt, 70% of the market, the fifteen-year dividend, the garden centres).",
+    "Invest: «invest» earns 1 point; the condition «if there are good investment opportunities» earns the other. Pendrell has none, so investing belongs last; the garden centres are empire building or diversification the shareholders can do on their own. Ranking investment first without dealing with the missing projects earns at most 1 for that use.",
+    "Keep the cash: both sides are needed for 2 points: a buffer against costly outside financing, but idle cash invites wasteful spending.",
+    "Dividend and buyback: either order is accepted with a reason (a sticky dividend for a stable flow; flexibility or an undervaluation signal for the buyback). «Dividends are taxed more» is not accepted as a general claim.",
+    "Paying down debt named as a use earns its point if it is reasoned. The four in the course are dividend, buyback, keeping the cash and investing.",
+    "The ranking is not graded as right or wrong («rank them in terms of your own preference and elaborate», recording 05, 12:17), but each place needs a reason from the case.",
+    "Question 2 is worth 4 points: perfect market: no difference, the same cash is paid out and a shareholder who wants cash can sell shares (1); stopping a fifteen-year dividend is a negative signal because dividends are sticky (1); the buyback is a positive signal that the shares are undervalued (1); the two reactions pull in opposite directions and the net effect depends on which is stronger (1). Any reasoned view of the net effect is accepted. A weaker commitment to pay out or the tax deferral for those who do not sell can replace one of the two signal points."
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Debt and risk",
+   "points": 18,
+   "topic": "Risky debt and investment",
+   "chapters": [
+    9,
+    10
+   ],
+   "merke": "Som talleksemplet i oppsummeringen (opptak 18, 28:13 og 29:40) og eksemplet i forelesning 04 (33:41) · risikabel gjeld som regning 65 %",
+   "body": "<p>Tallvik Foundry AB, a Swedish iron foundry, has one debt issue: zero-coupon bonds with a face value of SEK 125 million due in one year. Next year its assets will be worth SEK 220 million if orders are strong (probability 75%) and SEK 80 million if they are weak (probability 25%). If Tallvik cannot repay in full, the bondholders take over and must sell the assets fast: a fire sale brings in only 80% of their value. Investors are risk neutral, the risk-free rate is 5% and there are no taxes. The CEO owns no shares and acts in the interest of the existing shareholders.</p>",
+   "parts": [
+    {
+     "label": "a",
+     "points": 3,
+     "body": "<p>What are Tallvik's bonds and its equity worth today?</p>",
+     "solution": "<p><b>Step 1. Payoffs next year.</b> Strong orders: 220 ≥ 125, so the bondholders get 125 and the shareholders 220 − 125 = 95. Weak orders: 80 &lt; 125, so Tallvik defaults. The fire sale brings in 0.80 × 80 = 64 for the bondholders and the shareholders get 0.</p><p><b>Step 2. Bonds.</b> D = [p × F + (1 − p) × fire-sale value]/(1 + r<sub>f</sub>)</p><p>D = (0.75 × 125 + 0.25 × 64)/1.05 = 109.75/1.05 = <b>104.5238</b></p><p><b>Step 3. Equity.</b> E = p × (V<sub>strong</sub> − F)/(1 + r<sub>f</sub>)</p><p>E = 0.75 × 95/1.05 = 71.25/1.05 = <b>67.8571</b> (SEK million)</p><p>Without the fire-sale discount the bonds would be worth 108.3333.</p>",
+     "criteria": [
+      "Bonds 104.5238: 125 in the strong state and the fire-sale value 64 in the weak state, discounted at 5% (1.5 points).",
+      "Equity 67.8571: 95 in the strong state and 0 in the weak state, discounted (1.5 points).",
+      "Errors: 80 instead of 64 in default (108.3333) or no discounting (109.75 and 71.25)."
+     ]
+    },
+    {
+     "label": "b",
+     "points": 3,
+     "body": "<p>What is the present value of the expected fire-sale loss? Who bears this cost now that the bonds are outstanding and who bore it when the bonds were sold? Explain briefly.</p>",
+     "solution": "<p><b>Step 1. The loss.</b> In default the assets fetch 64 instead of 80: a loss of 16 (the fire-sale example in recording 18, 28:00 to 28:35).</p><p>PV = (1 − p) × loss/(1 + r<sub>f</sub>) = 0.25 × 16/1.05 = <b>3.8095</b> (SEK million)</p><p><b>Check.</b> Assets without the loss: (0.75 × 220 + 0.25 × 80)/1.05 = 176.1905. Bonds plus equity: 104.5238 + 67.8571 = 172.3810. The difference is 3.8095.</p><p><b>Step 2. Who bears it.</b> Now that the bonds are outstanding, the bondholders do: in default they receive 64 instead of 80, while the shareholders get 0 either way. But the bondholders saw this coming when they bought the bonds. They paid 104.5238 instead of 108.3333, so Tallvik raised 3.8095 less for the same promise. The shareholders therefore bore the cost when the bonds were sold.</p>",
+     "criteria": [
+      "PV of the expected loss 3.8095 = 0.25 × 16/1.05 (1 point).",
+      "Now: the bondholders, who get 64 instead of 80 in default (1 point).",
+      "When the bonds were sold: the shareholders, because the bondholders paid less for the bonds (or asked for a higher yield), so the firm raised less money (1 point).",
+      "Errors: not discounting (4.00) or not weighting by the probability (15.2381)."
+     ]
+    },
+    {
+     "label": "c",
+     "points": 2,
+     "body": "<p>A sand-recycling unit costs SEK 34 million today. It saves SEK 42 million in cash next year, whether orders are strong or weak. The cash loses nothing in a fire sale. Tallvik has no cash today.</p><p>What is the NPV of the unit?</p>",
+     "solution": "<p>The saving is certain, so discount it at r<sub>f</sub>.</p><p>NPV = −I + saving/(1 + r<sub>f</sub>) = −34 + 42/1.05 = −34 + 40 = <b>+6</b> (SEK million)</p><p>The unit creates value, so a firm without debt would install it.</p>",
+     "criteria": [
+      "NPV = −34 + 42/1.05 = 6 (2 points). Not discounting gives 8."
+     ]
+    },
+    {
+     "label": "d",
+     "points": 4,
+     "body": "<p>The existing shareholders can pay for the unit by putting in SEK 34 million of new equity. If they do, what are the bonds worth today? How much do the bondholders and the shareholders each gain or lose compared with (a), counting the money the shareholders pay in? Do the bondholders want the unit? Do the shareholders? Will the CEO install it?</p>",
+     "solution": "<p><b>Step 1. Payoffs with the unit.</b> Strong orders: assets 220 + 42 = 262. Weak orders: the fire sale brings in 64 and the cash is 42, in total 106. That is still below 125: Tallvik still defaults in the weak state, so the bonds are not risk-free.</p><p><b>Step 2. Bonds.</b> D = [p × F + (1 − p) × (fire-sale value + cash)]/(1 + r<sub>f</sub>)</p><p>D = (0.75 × 125 + 0.25 × 106)/1.05 = 120.25/1.05 = <b>114.5238</b></p><p>Change for the bondholders: 114.5238 − 104.5238 = <b>+10.0000</b></p><p><b>Step 3. Equity.</b> E = p × (V<sub>strong</sub> + cash − F)/(1 + r<sub>f</sub>)</p><p>E = 0.75 × 137/1.05 = 97.8571</p><p>Change for the shareholders: 97.8571 − 67.8571 − 34 = 30 − 34 = <b>−4.0000</b></p><p><b>Check.</b> +10 + (−4) = +6, the NPV of the unit. This check can fail: with the bonds valued as risk-free (119.0476) the sum would be 10.5238.</p><p><b>Step 4. Who wants it.</b> The bondholders do: they gain 10, because the cash reaches them in the weak state (0.25 × 42/1.05 = 10). The shareholders do not: they pay 34 and their shares rise by only 30. The CEO acts for the shareholders and does not install the unit.</p>",
+     "criteria": [
+      "Bonds 114.5238 with 106 in the weak state: still a default, the fire-sale value plus the cash (1.5 points). Change for the bondholders +10 (0.75 points).",
+      "Change for the shareholders −4: the rise in the equity of 30 minus the 34 paid in (0.75 points).",
+      "The bondholders want the unit, the shareholders do not and the CEO does not install it (1 point). A wealth transfer from the shareholders to the bondholders is the explanation; it is graded in (f).",
+      "Errors: bonds valued as risk-free (119.0476), the fire-sale discount applied to the cash as well (112.5238) or forgotten (118.3333), the 34 not subtracted (+30)."
+     ]
+    },
+    {
+     "label": "e",
+     "points": 3,
+     "body": "<p>Instead, a bank offers to lend the SEK 34 million for one year at a fair interest rate. The bank loan ranks ahead of the bonds. Suppose the bond terms allow this. What are the bonds and the equity worth today if the unit is financed this way?</p>",
+     "solution": "<p><b>Step 1. The bank loan.</b> Even in the weak state Tallvik has 106, more than the bank is owed, so the loan is risk-free and a fair rate is 5%. The bank is repaid 34 × 1.05 = 35.7 first.</p><p><b>Step 2. Bonds.</b> Strong orders: 125. Weak orders: 106 − 35.7 = 70.3, still a default.</p><p>D = (0.75 × 125 + 0.25 × 70.3)/1.05 = 111.325/1.05 = <b>106.0238</b></p><p><b>Step 3. Equity.</b> Strong orders: 262 − 35.7 − 125 = 101.3.</p><p>E = 0.75 × 101.3/1.05 = <b>72.3571</b> (SEK million)</p><p><b>Check.</b> Bondholders +1.5 and shareholders +4.5 compared with (a): together +6, the NPV of the unit.</p>",
+     "criteria": [
+      "The bank loan is risk-free (106 in the weak state covers it), so the bank is repaid 35.7 first (1 point).",
+      "Bonds 106.0238: 125 or 70.3 (1 point). Equity 72.3571: 101.3 in the strong state (1 point).",
+      "Repaying the bank only 34 gives 106.4286 and 73.5714: the interest is missing."
+     ]
+    },
+    {
+     "label": "f",
+     "points": 3,
+     "body": "<p>Explain the shareholders' decision in (d). Does the bank loan in (e) change it and why? Most bond terms forbid new debt that ranks ahead of the bonds. Why? Would Tallvik's bondholders agree to it here?</p>",
+     "solution": "<p><b>The decision in (d): debt overhang.</b> The firm forgoes a positive-NPV project. The shareholders would pay the whole 34, but in the weak state the cash goes to the bondholders, who rank first. Of the 40 the unit is worth, 10 is a wealth transfer from the shareholders to the bondholders and only 30 reaches the shareholders (recording 04, 33:41 to 44:31; recording 18, 29:19 to 30:26).</p><p><b>The bank loan.</b> Yes. The bank ranks first, so the unit's cash repays the lender who financed it instead of topping up the old bonds. The shareholders put in nothing and gain 4.5; the bondholders still gain 1.5. The CEO installs the unit.</p><p><b>Why bond terms forbid it.</b> Debt that ranks ahead takes assets away from the old bondholders in a default. A firm that could always borrow ahead of its old lenders could push them further and further down, so nobody would lend to it in the first place, or only at a high rate (recording 04, 44:31 to 50:13). The covenant protects them, but it also blocks a loan like this one. Here the bondholders would agree: they gain 1.5, since the unit adds more to the weak state (42) than the bank takes out (35.7).</p>",
+     "criteria": [
+      "The decision in (d) (1 point): the firm forgoes positive-NPV projects, because the shareholders pay the full cost while part of the payoff goes to the bondholders in the weak state: a wealth transfer from shareholders to bondholders. «Debt overhang» alone earns 0.5.",
+      "The bank loan (1 point): it changes the decision. The new lender ranks first, so the shareholders no longer pay for a gain to the bondholders; they gain 4.5.",
+      "Bond terms (1 point): new debt ranking ahead would dilute the old bondholders, so without the covenant they would not lend or would ask for a higher rate (0.5); here they would agree, because they still gain 1.5 (0.5)."
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Credit risk",
+   "points": 18,
+   "topic": "Risky debt and credit default swaps",
+   "chapters": [
+    5,
+    22,
+    24
+   ],
+   "merke": "Som CDS-eksemplet i forelesning 13 (17:42) og V2024 P3, med seks måneders løpetid (opptak 18, 10:14) · kreditt som regning 40 %",
+   "body": "<p>Møllebro Kabel A/S, a Danish cable maker, has one debt issue: zero-coupon bonds with a face value of DKK 100 each that mature in six months. They trade at a promised yield of 12% a year. Danish government zero-coupon bonds with the same maturity yield 4% a year, the risk-free rate. Møllebro can default only at maturity. In a default the bondholders take over its assets, worth DKK 75 per bond. Analysts put the probability of default over the six months at 8%.</p><p>A credit default swap (CDS) contract pays DKK 1 at maturity if Møllebro defaults and nothing otherwise. It is paid for today. Let ρ be the risk-neutral probability that Møllebro defaults. All rates are annually compounded: use (1 + r)<sup>T</sup> also for a fraction of a year.</p>",
+   "parts": [
+    {
+     "label": "a",
+     "points": 2,
+     "body": "<p>What are the prices today of a government bond and a Møllebro bond, each with a face value of DKK 100?</p>",
+     "solution": "<p>P = face value/(1 + yield)<sup>T</sup> with T = 0.5.</p><p>Government bond: 100/1.04<sup>0.5</sup> = 100/1.019804 = <b>98.0581</b></p><p>Møllebro bond: 100/1.12<sup>0.5</sup> = 100/1.058301 = <b>94.4911</b> (DKK)</p><p>The promised yield assumes that Møllebro pays in full.</p>",
+     "criteria": [
+      "Government bond 98.0581 and Møllebro bond 94.4911, each discounted for half a year (1 point each).",
+      "Discounting a full year (96.1538 and 89.2857) is the error."
+     ]
+    },
+    {
+     "label": "b",
+     "points": 3,
+     "body": "<p>Using the analysts' probability, what is the expected return per year on a Møllebro bond? Compare it with the promised yield and explain the difference briefly.</p>",
+     "solution": "<p><b>Step 1. Expected payoff.</b> (1 − p) × face value + p × value in default = 0.92 × 100 + 0.08 × 75 = 98</p><p><b>Step 2. Expected return over six months.</b> 98/94.4911 − 1 = 3.7135%</p><p><b>Step 3. Per year.</b> (1 + 0.037135)<sup>2</sup> − 1 = <b>7.5648%</b></p><p><b>Comparison.</b> The promised yield of 12% is what the holder earns only if Møllebro pays in full. With a probability of 8% the holder gets 75 instead of 100, so the expected return is lower: 7.56%. It is still above the risk-free 4%, because investors want a premium for default risk.</p>",
+     "criteria": [
+      "Expected payoff 98 and the return over six months 3.7135% (1 point); annualised with (1 + r)^2: 7.5648% (1 point).",
+      "Explanation (1 point): the promised yield assumes full payment; the expected return takes the loss in default into account and is therefore lower.",
+      "Errors: answering with the promised yield, stopping at 3.71% or doubling it (7.43%)."
+     ]
+    },
+    {
+     "label": "c",
+     "points": 4,
+     "body": "<p>What risk-neutral probability of default ρ does the price of the Møllebro bond imply? What is the price of one CDS contract?</p>",
+     "solution": "<p><b>Step 1. The tree.</b> With probability 1 − ρ the bond pays 100; with probability ρ (default, the lower branch) it pays 75.</p><p><b>Step 2. ρ.</b> Price × (1 + r<sub>f</sub>)<sup>T</sup> = (1 − ρ) × 100 + ρ × 75</p><p>94.4911 × 1.019804 = 96.3624 = 100 − 25ρ</p><p>ρ = (100 − 96.3624)/25 = <b>0.1455</b> (14.55%)</p><p><b>Step 3. CDS.</b> Price = [ρ × 1 + (1 − ρ) × 0]/(1 + r<sub>f</sub>)<sup>T</sup> = 0.1455/1.019804 = <b>0.1427</b> (DKK)</p><p><b>The trap.</b> ρ is the probability of default. 1 − ρ = 0.8545 is the probability that Møllebro survives. Putting it on the payoff of 1 gives 0.8379, far too much for a contract that seldom pays (recording 13, 27:31).</p>",
+     "criteria": [
+      "The bond's price grown at the risk-free rate for half a year equals (1 − ρ) × 100 + ρ × 75: ρ = 0.1455 (2 points).",
+      "CDS price = ρ/(1 + r_f)^0.5 = 0.1427 (2 points).",
+      "Errors: 0.8545 (the probability of survival), 0.2204 (the price not grown at r_f), a CDS price of 0.8379 (1 − ρ on the payoff) or 0.1455 (not discounted).",
+      "An answer that defines the upper branch as default and stays consistent earns full marks."
+     ]
+    },
+    {
+     "label": "d",
+     "points": 3,
+     "body": "<p>A pension fund holds Møllebro bonds with a total face value of DKK 40 million and wants to remove all default risk. How many CDS contracts must it buy and what do they cost? What are the bonds and the contracts worth together?</p>",
+     "solution": "<p><b>Step 1. Contracts.</b> The fund holds 40 million/100 = 400,000 bonds. Each loses 100 − 75 = 25 in default and one contract pays 1, so it needs 25 contracts per bond: <b>10 million</b> contracts.</p><p><b>Step 2. Cost.</b> 10 million × 0.1427 = <b>DKK 1.4268 million</b></p><p><b>Step 3. Together.</b> Bonds: 400,000 × 94.4911 = 37.7964 million. With the contracts: 37.7964 + 1.4268 = <b>DKK 39.2232 million</b></p><p><b>Check.</b> The position pays DKK 40 million whether or not Møllebro defaults, so it must cost the same as government bonds with that face value: 400,000 × 98.0581 = 39.2232 million.</p>",
+     "criteria": [
+      "25 contracts per bond, 10 million in total (1 point); cost 1.4268 million (1 point); bonds plus contracts 39.2232 million (1 point).",
+      "Noting that this equals the price of government bonds with the same face value is a bonus.",
+      "One contract per bond (400,000) or one per krone of face value (40 million) is the error."
+     ]
+    },
+    {
+     "label": "e",
+     "points": 3,
+     "body": "<p>Explain why a Møllebro bond can be seen as a risk-free bond plus a written put option on the firm's assets. What is that put worth per bond?</p>",
+     "solution": "<p><b>The payoff.</b> At maturity the holder gets the smaller of the face value 100 and the assets V: min(V, 100) = 100 − max(100 − V, 0). The first term is a risk-free bond. The second is the payoff of a put on the assets with strike 100, with a minus sign: the holder has written (sold) it.</p><p><b>Who holds the put.</b> The shareholders. Limited liability lets them hand the assets to the bondholders instead of paying 100, which is the same as selling the assets to them for 100. In default the put costs the holder 100 − 75 = 25.</p><p><b>Value.</b> D = PV(F) − P, so P = PV(F) − D = 98.0581 − 94.4911 = <b>3.5669</b> (DKK per bond)</p><p><b>Check.</b> With ρ: 0.1455 × 25/1.019804 = 3.5669. That is also the price of the 25 CDS contracts per bond in (d): buying them buys the put back.</p>",
+     "criteria": [
+      "Payoff: the holder gets 100 when the assets cover it and the assets otherwise, which is 100 minus the payoff of a put with strike 100 (1 point).",
+      "The bondholders have written the put and the shareholders hold it: they can give up the assets instead of repaying (1 point). The sign must be right: risk-free debt plus a written put, D = PV(F) − P. «Risk-free debt minus a written put» earns no credit for the sign.",
+      "Value 3.5669 = 98.0581 − 94.4911, or ρ × 25 discounted (1 point). Not discounting gives 3.6376."
+     ]
+    },
+    {
+     "label": "f",
+     "points": 3,
+     "body": "<p>Compare ρ with the analysts' 8%. Why do they differ? Explain briefly.</p>",
+     "solution": "<p><b>ρ is not a forecast.</b> ρ = 14.55% is the probability that makes the bond's price fair when its payoffs are discounted at r<sub>f</sub>. The analysts' 8% is a forecast of how often Møllebro will in fact default. ρ is the higher of the two.</p><p><b>Why it is higher.</b> Firms default mostly in bad times: in a recession orders fall for many firms at once, so default risk is systematic and cannot be diversified away. In those states investors' other income and wealth are low too, so a krone is worth the most exactly when the bond fails to pay it. Investors therefore pay less for the bond than its expected payoff discounted at r<sub>f</sub> (they demand a risk premium) and pay more for protection that pays in those states. A price that low fits r<sub>f</sub> only with more weight on default: ρ above the real probability.</p><p><b>Use.</b> The CDS is priced with ρ and r<sub>f</sub>. The 8% with r<sub>f</sub> would give 0.0784, too cheap: a seller at that price would not be paid for bearing risk in bad times.</p>",
+     "criteria": [
+      "ρ is higher than the real probability and is not a forecast: it is the probability that makes the traded price fair at r_f (1 point).",
+      "Why (2 points): defaults come in bad times (systematic risk), when money is worth the most, so investors pay less for the bond and more for protection than the real probability implies. «Investors are risk averse» or «a risk premium» without saying that default comes in bad times earns at most 1 of the 2.",
+      "That the CDS must be priced with ρ, not with the analysts' probability, is a plus."
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Real Options",
+   "points": 20,
+   "topic": "Real options",
+   "chapters": [
+    25
+   ],
+   "merke": "Som butikken i forelesning 14 (1:16:17) og H2025 E5, med månedlige kontantstrømmer og et gebyr (opptak 18, 1:06:47 og 10:14) · realopsjon 85 %, denne typen 30 %",
+   "body": "<p>You can buy a licence from Saltwood Sauna AS to run a floating sauna at the quay in Svolvær. The raft and the licence cost NOK 680,000, paid today. Running costs are NOK 41,000 a month. Bookings bring in either NOK 52,000 a month forever (a busy quay, probability 60%) or NOK 32,000 a month forever (a quiet quay, probability 40%). You learn which during the first month. All cash flows come at the end of each month, the first one month from today.</p><p>Whether the quay is busy depends on local taste and has nothing to do with the economy: the risk is not systematic. Discount expected cash flows at the risk-free rate of 6.1678% a year (annual compounding).</p>",
+   "parts": [
+    {
+     "label": "a",
+     "points": 3,
+     "body": "<p>What is the monthly risk-free rate? What is the NPV of buying the licence if it commits you to run the sauna forever?</p>",
+     "solution": "<p><b>Step 1. Monthly rate.</b> (1 + r<sub>m</sub>)<sup>12</sup> = 1 + r, so r<sub>m</sub> = 1.061678<sup>1/12</sup> − 1 = <b>0.5000%</b>. Dividing by 12 gives 0.5140%, which is too high. Using 6.1678% as a monthly rate is the big error (recording 14, 1:16:17 to 1:23:53; recording 18, 10:14).</p><p><b>Step 2. Net cash flow per month.</b> Busy: 52,000 − 41,000 = 11,000. Quiet: 32,000 − 41,000 = −9,000.</p><p><b>Step 3. Perpetuities.</b> PV = C/r<sub>m</sub>, first cash flow in one month.</p><p>Busy: 11,000/0.005 = 2,200,000. Quiet: −9,000/0.005 = −1,800,000.</p><p><b>Step 4. NPV.</b> −I + p × PV<sub>busy</sub> + (1 − p) × PV<sub>quiet</sub></p><p>= −680,000 + 0.6 × 2,200,000 + 0.4 × (−1,800,000) = −680,000 + 1,320,000 − 720,000 = <b>−80,000</b> (NOK)</p><p>Committed forever, you do not buy the licence.</p>",
+     "criteria": [
+      "Monthly rate 0.5000% from (1 + r)^(1/12) − 1 (1.5 points).",
+      "NPV −80,000: net cash flows 11,000 and −9,000 as perpetuities at the monthly rate, weighted by the probabilities, minus the cost today (1.5 points).",
+      "Errors: r/12 (0.5140%, NPV −96,323) or the annual rate used as a monthly rate (NPV −631,360)."
+     ]
+    },
+    {
+     "label": "b",
+     "points": 6,
+     "body": "<p>In fact the licence lets you leave once: right after the cash flow of month 12, by paying Saltwood a fee of NOK 50,000 at that time. After that you pay and receive nothing. If you stay, you are committed forever.</p><p>What are the cash flows after today worth today in the quiet state, including any fee? What is the NPV of buying the licence with the right to leave? How much does that right add to the NPV?</p>",
+     "solution": "<p><b>Step 1. The decision at month 12.</b> Busy: staying is worth 11,000/0.005 = 2,200,000 against −50,000 for leaving, so you stay. Quiet: staying is worth −1,800,000 against −50,000, so you leave. Leaving is compared with minus the fee: not with 0 and not with the losses already made.</p><p><b>Step 2. Quiet state.</b> 12 months of −9,000 and the fee at month 12.</p><p>Annuity factor: [1 − (1 + r<sub>m</sub>)<sup>−12</sup>]/r<sub>m</sub> = (1 − 0.941905)/0.005 = 11.618932. Discount factor: 1/1.005<sup>12</sup> = 0.941905.</p><p>PV = −9,000 × 11.618932 − 50,000 × 0.941905 = −104,570.4 − 47,095.3 = <b>−151,665.7</b></p><p><b>Step 3. NPV with the right.</b> −I + p × PV<sub>busy</sub> + (1 − p) × PV<sub>quiet</sub></p><p>= −680,000 + 0.6 × 2,200,000 + 0.4 × (−151,665.7) = −680,000 + 1,320,000 − 60,666.3 = <b>579,333.7</b>. You buy the licence.</p><p><b>Step 4. What the right adds.</b> 579,333.7 − (−80,000) = <b>659,333.7</b> (NOK), which is 0.4 × (1,800,000 − 151,665.7): the losses you escape in the quiet state, net of the fee.</p>",
+     "criteria": [
+      "Quiet state −151,665.7: leave at month 12, since −50,000 beats −1,800,000; 12 months of −9,000 as an annuity (−104,570.4) plus the discounted fee (−47,095.3) (3 points).",
+      "NPV with the right 579,333.7 (1.5 points); the right adds 659,333.7 (1.5 points).",
+      "Errors: comparing with 0 and leaving out the fee (−104,570, NPV 598,172), valuing the quiet state at 0 (NPV 640,000), never leaving (NPV −80,000) or not discounting the fee (−154,570)."
+     ]
+    },
+    {
+     "label": "c",
+     "points": 4,
+     "body": "<p>Keep the right to leave. At which probability of a busy quay are you indifferent about buying the licence today?</p>",
+     "solution": "<p><b>Indifference.</b> Set the NPV with the right to 0 and solve for p:</p><p>−I + p × PV<sub>busy</sub> + (1 − p) × PV<sub>quiet</sub> = 0 ⇒ p = (I − PV<sub>quiet</sub>)/(PV<sub>busy</sub> − PV<sub>quiet</sub>)</p><p>p = (680,000 + 151,665.7)/(2,200,000 + 151,665.7) = 831,665.7/2,351,665.7 = <b>0.35365</b> (35.365%)</p><p><b>Check.</b> The actual 60% is above 35.365%, in line with the positive NPV in (b). Without the right to leave the answer would be 62%.</p>",
+     "criteria": [
+      "Sets the NPV with the right to leave to 0 with the probability as the unknown (2 points) and solves: 35.365% (2 points).",
+      "Using the quiet state without the right to leave gives 62%; leaving out the fee gives 34.04%."
+     ]
+    },
+    {
+     "label": "d",
+     "points": 3,
+     "body": "<p>Return to a probability of 60%. Instead of buying today, you can let Saltwood run the sauna itself for the first six months. Its bookings will reveal whether the quay is busy or quiet. Right after month 6 you may then buy the raft and the licence for NOK 680,000, paid at that time, with your first cash flow one month later.</p><p>What is the NPV today of waiting?</p>",
+     "solution": "<p><b>Step 1. The decision at month 6.</b> Busy: −680,000 + 2,200,000 = 1,520,000, so you buy. Quiet: even with the right to leave, buying has a negative value, so you do not buy and get 0.</p><p><b>Step 2. NPV today.</b> p × 1,520,000/(1 + r<sub>m</sub>)<sup>6</sup> = 0.6 × 1,520,000/1.030378 = <b>885,112.5</b> (NOK)</p>",
+     "criteria": [
+      "Buy only if the quay is busy: 1,520,000 at month 6, 0 otherwise (1 point).",
+      "Weighted by 60% and discounted six months at the monthly rate: 885,112.5 (2 points).",
+      "Errors: no discounting (912,000), discounting one month (907,463) or discounting only the cost (924,029)."
+     ]
+    },
+    {
+     "label": "e",
+     "points": 4,
+     "body": "<p>Do you buy today or wait? Explain what the right to leave and waiting each protect you against and what waiting costs you. Why can you discount expected cash flows at the risk-free rate here? (4–5 sentences)</p>",
+     "solution": "<p><b>Decision.</b> Wait: 885,112.5 against 579,333.7 for buying today.</p><p><b>What each protects against.</b> The right to leave only cuts the quiet state short: you still pay the 680,000 and lose money for 12 months before you can leave, in total 831,665.7 in present value. Waiting removes the quiet state altogether: you never pay for the raft there. That saves 0.4 × 831,665.7 = 332,666.3.</p><p><b>What waiting costs.</b> In the busy state everything comes six months later: 0.6 × 1,520,000 × (1 − 0.970518) = 26,887.5. The saving is far larger: 332,666.3 − 26,887.5 = 305,778.7, the difference between the two NPVs.</p><p><b>The discount rate.</b> The risk has nothing to do with the economy, so investors can diversify it away and ask no risk premium for it. Expected cash flows under the real probabilities can then be discounted at r<sub>f</sub>. If bookings followed the economy, the quiet state would come in bad times: you would need risk-neutral probabilities (from a traded asset with the same risk) or a higher discount rate.</p>",
+     "criteria": [
+      "Wait, because 885,112.5 exceeds 579,333.7 (0.5 points).",
+      "Protection (1.5 points): the right to leave limits the losses in the quiet state after month 12, but the cost of the raft and 12 months of losses are still paid; waiting avoids the quiet state completely.",
+      "Cost of waiting (1 point): the busy state's value arrives six months later (or: six months of profit are lost, partly offset by paying for the raft later).",
+      "Discount rate (1 point): the risk is not systematic, so it can be diversified away and earns no risk premium; real probabilities with r_f are then right. Saying what would be needed if demand followed the economy is a plus."
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "M&A",
+   "points": 20,
+   "topic": "Mergers and debt",
+   "chapters": [
+    24,
+    26
+   ],
+   "merke": "Som eksemplet sist i forelesning 16 (1:27:59), fulgt av et aksjebytte med formlene på formelarket · M&A med regning 65 %, denne typen 35 %",
+   "body": "<p>Ravnkloa Kino ASA runs cinemas and earns most in a rainy summer. Vikholmen Sommerland AS runs outdoor water parks and earns most in a sunny one. Next summer is rainy with probability 55% and sunny with probability 45%. Each firm has zero-coupon bonds due after the summer:</p><table class=\"data\"><tr><th>NOK million</th><th>Assets after a rainy summer</th><th>Assets after a sunny summer</th><th>Face value of the bonds</th><th>Shares (million)</th></tr><tr><td>Ravnkloa</td><td class=\"n\">160</td><td class=\"n\">45</td><td class=\"n\">75</td><td class=\"n\">17</td></tr><tr><td>Vikholmen</td><td class=\"n\">35</td><td class=\"n\">110</td><td class=\"n\">55</td><td class=\"n\">15</td></tr></table><p>Investors are risk neutral, the risk-free rate is 0% and there are no taxes or bankruptcy costs. In default the bondholders take the assets.</p>",
+   "parts": [
+    {
+     "label": "a",
+     "points": 3,
+     "body": "<p>What are each firm's bonds and equity worth today?</p>",
+     "solution": "<p>Bonds pay the smaller of the face value and the assets; the equity gets the rest. With a risk-free rate of 0% the value is the expected payoff.</p><p><table class=\"data\"><tr><th>NOK million</th><th>Bonds get (rainy, sunny)</th><th>Equity gets (rainy, sunny)</th><th>Bonds today</th><th>Equity today</th></tr><tr><td>Ravnkloa</td><td class=\"n\">75, 45</td><td class=\"n\">85, 0</td><td class=\"n\"><b>61.50</b></td><td class=\"n\"><b>46.75</b></td></tr><tr><td>Vikholmen</td><td class=\"n\">35, 55</td><td class=\"n\">0, 55</td><td class=\"n\"><b>44.00</b></td><td class=\"n\"><b>24.75</b></td></tr></table></p><p>Ravnkloa: bonds 0.55 × 75 + 0.45 × 45 = 61.50, equity 0.55 × 85 = 46.75.</p><p>Vikholmen: bonds 0.55 × 35 + 0.45 × 55 = 44.00, equity 0.45 × 55 = 24.75.</p><p>Each firm defaults in its bad summer.</p>",
+     "criteria": [
+      "Ravnkloa 61.50 and 46.75, Vikholmen 44.00 and 24.75 (0.75 points each).",
+      "Valuing the bonds at face value (75 and 55) is the error: each firm defaults in one state."
+     ]
+    },
+    {
+     "label": "b",
+     "points": 5,
+     "body": "<p>Ravnkloa acquires Vikholmen. First suppose there are no synergies. The merged firm takes over both bond issues.</p><p>What are the merged firm's bonds and equity worth today? By how much does the total value of the bonds change? Who gains, who loses and why, when the merger creates no value?</p>",
+     "solution": "<p><b>Step 1. The merged firm.</b> Assets: 160 + 35 = 195 after a rainy summer and 45 + 110 = 155 after a sunny one. Face value: 75 + 55 = 130. The assets cover it in both states.</p><p><b>Step 2. Values.</b> Bonds: <b>130</b>, now risk-free. Equity: 0.55 × (195 − 130) + 0.45 × (155 − 130) = 35.75 + 11.25 = <b>47</b></p><p><b>Step 3. Changes.</b> Bonds: 130 − (61.50 + 44.00) = <b>+24.50</b>. Equity: 47 − (46.75 + 24.75) = −24.50. Total value is unchanged at 177.</p><p><b>Step 4. Why.</b> The two firms have their good and bad summers in opposite states, so the merged assets never fall below the debt: each firm's good state now pays the other firm's bonds. The bondholders lent on risky terms and now hold safe bonds without paying for it. The shareholders lose the same amount, because the money that they kept in their own good state now covers the other firm's debt. It is a wealth transfer from the shareholders to the bondholders (recording 16, 1:27:59 to 1:31:43).</p>",
+     "criteria": [
+      "Bonds 130 (risk-free: 195 and 155 both cover 130) and equity 47 (2 points); change in the bonds +24.50 (1 point).",
+      "Who and why (2 points): the bondholders gain and the shareholders lose the same amount, a wealth transfer, since total value is unchanged (1); the reason: the firms' states offset each other, so the debt becomes safe, while its terms were set when it was risky (1).",
+      "Adding up the stand-alone values (105.50 and 71.50) is the error."
+     ]
+    },
+    {
+     "label": "c",
+     "points": 3,
+     "body": "<p>Now suppose the merger also creates synergies: the merged firm's assets are worth NOK 30 million more in both states.</p><p>What is the merged firm's equity worth today? How much do the two firms' shareholders gain or lose together, compared with (a)?</p>",
+     "solution": "<p><b>Step 1. Equity.</b> Assets: 225 or 185. The bonds were already safe, so all 30 go to the equity:</p><p>E = 0.55 × (225 − 130) + 0.45 × (185 − 130) = <b>77</b></p><p><b>Step 2. Joint change.</b> 77 − (46.75 + 24.75) = 77 − 71.50 = <b>+5.50</b></p><p><b>Check.</b> Synergies 30 minus the 24.50 that the bondholders gained in (b) = 5.50. Most of the synergies end up with the bondholders.</p>",
+     "criteria": [
+      "Equity 77 (1.5 points). Joint change +5.50, measured against the stand-alone equity values 71.50 (1.5 points).",
+      "Answering 30 forgets the transfer to the bondholders; 101.50 for the equity is the same error."
+     ]
+    },
+    {
+     "label": "d",
+     "points": 4,
+     "body": "<p>The deal is a stock swap: each Vikholmen share is exchanged for 0.65 new Ravnkloa shares. Use the formula sheet with the equity values in (a) as A and T and the shareholders' joint change from (c) as S.</p><p>What fraction of the merged firm will Vikholmen's former shareholders own? What is the NPV of the deal for Ravnkloa's shareholders and for Vikholmen's?</p>",
+     "solution": "<p><b>Step 1. New shares.</b> x = ER × N<sub>T</sub> = 0.65 × 15 = 9.75 million.</p><p><b>Step 2. The fraction.</b> y = x/(N<sub>A</sub> + x) = 9.75/(17 + 9.75) = <b>0.364486</b> (36.4486%)</p><p><b>Step 3. The pie.</b> A + T + S = 46.75 + 24.75 + 5.50 = 77, the merged equity from (c).</p><p><b>Step 4. NPVs.</b> Acquiror: (1 − y)(A + T + S) − A = 0.635514 × 77 − 46.75 = 48.9346 − 46.75 = <b>+2.1846</b></p><p>Target: y(A + T + S) − T = 0.364486 × 77 − 24.75 = 28.0654 − 24.75 = <b>+3.3154</b> (NOK million)</p><p><b>Check.</b> 2.1846 + 3.3154 = 5.50 = S. This sum cannot catch a wrong y. It does catch a wrong S: the formulas split the equity, so S must be what reaches the shareholders, not the 30.</p>",
+     "criteria": [
+      "x = 9.75 million new shares and y = 9.75/26.75 = 0.3645 (2 points).",
+      "NPV for Ravnkloa's shareholders +2.1846 and for Vikholmen's +3.3154, from the formula sheet with A + T + S = 77 (1 point each).",
+      "Errors: y = x/N_A (0.5735) or the share of the old share counts (0.4688); S = 30 (NPVs 17.7547 and 12.2453)."
+     ]
+    },
+    {
+     "label": "e",
+     "points": 2,
+     "body": "<p>What is the highest exchange ratio Ravnkloa's shareholders should accept?</p>",
+     "solution": "<p>From the formula sheet: ER &lt; [(T + S)/A] × (N<sub>A</sub>/N<sub>T</sub>)</p><p>= [(24.75 + 5.50)/46.75] × (17/15) = 0.647059 × 1.133333 = <b>0.7333</b> new Ravnkloa shares per Vikholmen share</p><p><b>Check.</b> At that ratio x = 11.00 million, y = 0.3929 and (1 − y) × 77 = 46.75 = A: the acquiror's NPV is 0. The offer of 0.65 is below the limit.</p>",
+     "criteria": [
+      "[(T + S)/A] × (N_A/N_T) = 0.7333 (2 points).",
+      "Errors: leaving out the share counts (0.6471), turning them upside down (0.5709) or S = 30 (1.3273)."
+     ]
+    },
+    {
+     "label": "f",
+     "points": 3,
+     "body": "<p>Ravnkloa's CEO says the merger would be worth doing even without synergies, because the merged firm is safer. Is that a good reason from the shareholders' point of view? Name one way to change the deal's financing so that the split of value in (b) changes. Explain briefly.</p>",
+     "solution": "<p><b>Not a good reason.</b> Shareholders can remove this risk themselves at no cost by holding both shares, so they pay nothing extra for a firm that does it for them. With debt in place the lower risk is worse than worthless to them: the safety goes to the bondholders, who gain 24.50 in (b) at the shareholders' expense. Equity is like a call option on the assets, which loses value when the assets become less risky.</p><p><b>What they can do.</b> Take the safety back by adding debt: the merged firm can borrow more against its safer assets and pay the money out to the shareholders, which makes the old bonds risky again. Alternatives: buy back the old bonds at their low price before the merger is announced, or make the merger conditional on the bondholders accepting worse terms (a lower face value).</p>",
+     "criteria": [
+      "Not a good reason (1 point): the shareholders can diversify on their own by holding both shares, so risk reduction in the firm creates nothing for them.",
+      "With debt it hurts them (1 point): the lower risk is a wealth transfer to the bondholders, or equity as a call option loses value when risk falls.",
+      "One change with its mechanism (1 point): more debt in the merged firm with a payout to the shareholders, buying back or refinancing the old bonds before the merger, or renegotiated bond terms. A label without the mechanism earns 0.5."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -9681,6 +9681,369 @@ window.EDU_DATA.svar = {
  "pred6:6:e": {
   "type": "tekst"
  },
+ "pred7:1:": {
+  "type": "tekst"
+ },
+ "pred7:2:": {
+  "type": "tekst"
+ },
+ "pred7:3:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Bonds",
+    "verdi": 104.52380952380952,
+    "enhet": "SEK m"
+   },
+   {
+    "navn": "Equity",
+    "verdi": 67.85714285714286,
+    "enhet": "SEK m"
+   }
+  ],
+  "merknad": "Fellene: uten brannsalg 108.3333 og udiskontert 109.75 / 71.25 faller utenfor."
+ },
+ "pred7:3:b": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Expected fire-sale cost, present value",
+    "verdi": 3.8095238095238093,
+    "enhet": "SEK m"
+   }
+  ],
+  "tallPoeng": 1,
+  "tekstLedd": "Who bears this cost now and who bore it when the bonds were sold?",
+  "merknad": "Fellene: udiskontert 4.00 og uvektet 15.2381 faller utenfor."
+ },
+ "pred7:3:c": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "NPV of the unit",
+    "verdi": 6.0,
+    "enhet": "SEK m",
+    "abs": 0.05,
+    "tol": 0.001
+   }
+  ],
+  "merknad": "Udiskontert 8 faller utenfor."
+ },
+ "pred7:3:d": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Bonds with the unit",
+    "verdi": 114.52380952380952,
+    "enhet": "SEK m"
+   },
+   {
+    "navn": "Change for the bondholders (negative for a fall)",
+    "verdi": 10.0,
+    "enhet": "SEK m",
+    "abs": 0.05,
+    "tol": 0.001
+   },
+   {
+    "navn": "Change for the shareholders after paying in the 34 (negative for a fall)",
+    "verdi": -4.000000000000014,
+    "enhet": "SEK m",
+    "abs": 0.05,
+    "tol": 0.001
+   }
+  ],
+  "tallPoeng": 3,
+  "tekstLedd": "Do the bondholders want the unit? Do the shareholders? Will the CEO install it?",
+  "merknad": "Fellene: gjelden som risikofri 119.0476, brannsalg også på kontantene 112.5238 og uten brannsalg 118.3333 faller utenfor."
+ },
+ "pred7:3:e": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Bonds with the bank loan",
+    "verdi": 106.02380952380952,
+    "enhet": "SEK m",
+    "tol": 0.002
+   },
+   {
+    "navn": "Equity with the bank loan",
+    "verdi": 72.35714285714286,
+    "enhet": "SEK m"
+   }
+  ],
+  "merknad": "Obligasjonene har 0,2 % toleranse så fellen uten rente til banken (106.4286) faller utenfor; egenkapitalen 73.5714 faller utenfor med 1 %."
+ },
+ "pred7:3:f": {
+  "type": "tekst"
+ },
+ "pred7:4:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Government bond",
+    "verdi": 98.058067569092,
+    "enhet": "DKK"
+   },
+   {
+    "navn": "Møllebro bond",
+    "verdi": 94.4911182523068,
+    "enhet": "DKK"
+   }
+  ],
+  "merknad": "Fellen med ett helt år (96.1538 og 89.2857) faller utenfor. Enkel rente for et halvt år skiller seg mindre enn toleransen og godtas."
+ },
+ "pred7:4:b": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Expected return per year",
+    "verdi": 7.564800000000016,
+    "enhet": "%",
+    "abs": 0.05,
+    "tol": 0.0001
+   }
+  ],
+  "tallPoeng": 2,
+  "tekstLedd": "Compare it with the promised yield and explain the difference.",
+  "merknad": "Fellene: lovet avkastning 12 %, halvårsavkastningen 3.7135 % og det dobbelte av den 7.4269 % faller utenfor (teksten sier årlig rentes rente)."
+ },
+ "pred7:4:c": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "ρ",
+    "verdi": 14.55035533622737,
+    "enhet": "%",
+    "abs": 0.15,
+    "tol": 0.0001
+   },
+   {
+    "navn": "Price of one CDS contract",
+    "verdi": 0.1426779726714082,
+    "enhet": "DKK"
+   }
+  ],
+  "merknad": "Fellene: overlevelse 85.45 %, uten (1 + r_f)^T 22.04 %, ett helt år 6.92 %; CDS udiskontert 0.1455, ett helt år 0.1399 og 1 − ρ 0.8379 faller utenfor."
+ },
+ "pred7:4:d": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Number of CDS contracts",
+    "verdi": 10.0,
+    "enhet": "million contracts",
+    "alt": [
+     10000000.0
+    ]
+   },
+   {
+    "navn": "Cost of the contracts",
+    "verdi": 1.426779726714082,
+    "enhet": "DKK m",
+    "alt": [
+     1426779.726714082
+    ]
+   },
+   {
+    "navn": "Bonds and contracts together",
+    "verdi": 39.2232270276368,
+    "enhet": "DKK m",
+    "alt": [
+     39223227.0276368
+    ]
+   }
+  ],
+  "merknad": "alt godtar tallene skrevet ut. Fellene faller utenfor: 0.4 og 40 millioner kontrakter og 40 millioner (udiskontert) for summen."
+ },
+ "pred7:4:e": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Value of the put per bond",
+    "verdi": 3.5669493167852044,
+    "enhet": "DKK"
+   }
+  ],
+  "tallPoeng": 1,
+  "tekstLedd": "Why can the bond be seen as a risk-free bond plus a written put on the assets?",
+  "merknad": "Fellene: udiskontert 3.6376 og med analytikernes sannsynlighet 1.9612 faller utenfor."
+ },
+ "pred7:4:f": {
+  "type": "tekst"
+ },
+ "pred7:5:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Monthly risk-free rate",
+    "verdi": 0.5,
+    "enhet": "%",
+    "abs": 0.002,
+    "tol": 0.0001
+   },
+   {
+    "navn": "NPV if committed forever (negative if below zero)",
+    "verdi": -80000.0,
+    "enhet": "NOK"
+   }
+  ],
+  "merknad": "Fellene: r/12 = 0.5140 % (NPV -96323) og årsrenten som månedsrente (NPV -631360) faller utenfor."
+ },
+ "pred7:5:b": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Value today of the quiet state's cash flows (negative if below zero)",
+    "verdi": -151665.65558464147,
+    "enhet": "NOK"
+   },
+   {
+    "navn": "NPV with the right to leave (negative if below zero)",
+    "verdi": 579333.7377661434,
+    "enhet": "NOK"
+   },
+   {
+    "navn": "Added to the NPV by the right to leave",
+    "verdi": 659333.7377661434,
+    "enhet": "NOK"
+   }
+  ],
+  "merknad": "Fellene: gebyret glemt (-104570, NPV 598172), stille tilstand satt til 0 (NPV 640000) og aldri utgang (NPV -80000) faller utenfor. Udiskontert gebyr (-154570) fanges av det første feltet; i NPV-feltet er forskjellen 0,2 % og godtas."
+ },
+ "pred7:5:c": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Probability of a busy quay",
+    "verdi": 35.36496157987575,
+    "enhet": "%"
+   }
+  ],
+  "merknad": "Fellene: uten utgang 62.00 % og gebyret glemt 34.04 % faller utenfor."
+ },
+ "pred7:5:d": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "NPV today of waiting",
+    "verdi": 885112.487108328,
+    "enhet": "NOK"
+   }
+  ],
+  "merknad": "Fellene: udiskontert 912000, én måned 907463, uten sannsynligheten 1475187 og bare kostnaden diskontert 924029 faller utenfor."
+ },
+ "pred7:5:e": {
+  "type": "tekst"
+ },
+ "pred7:6:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Bonds, Ravnkloa",
+    "verdi": 61.5,
+    "enhet": "NOK m"
+   },
+   {
+    "navn": "Equity, Ravnkloa",
+    "verdi": 46.75000000000001,
+    "enhet": "NOK m"
+   },
+   {
+    "navn": "Bonds, Vikholmen",
+    "verdi": 44.0,
+    "enhet": "NOK m"
+   },
+   {
+    "navn": "Equity, Vikholmen",
+    "verdi": 24.749999999999996,
+    "enhet": "NOK m"
+   }
+  ]
+ },
+ "pred7:6:b": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Bonds of the merged firm",
+    "verdi": 130.0,
+    "enhet": "NOK m"
+   },
+   {
+    "navn": "Equity of the merged firm",
+    "verdi": 47.0,
+    "enhet": "NOK m",
+    "abs": 0.05,
+    "tol": 0.001
+   },
+   {
+    "navn": "Change in the total value of the bonds (negative for a fall)",
+    "verdi": 24.5,
+    "enhet": "NOK m",
+    "abs": 0.05,
+    "tol": 0.001
+   }
+  ],
+  "tallPoeng": 3,
+  "tekstLedd": "Who gains, who loses and why, when the merger creates no value?",
+  "merknad": "Fellene: summen av verdiene hver for seg (105.50 og 71.50) og feil fortegn på endringen faller utenfor."
+ },
+ "pred7:6:c": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Equity of the merged firm with synergies",
+    "verdi": 77.0,
+    "enhet": "NOK m"
+   },
+   {
+    "navn": "Joint change for the shareholders (negative for a fall)",
+    "verdi": 5.4999999999999964,
+    "enhet": "NOK m",
+    "abs": 0.05,
+    "tol": 0.001
+   }
+  ],
+  "merknad": "Fellene: 101.50 og 30 (overføringen til kreditorene glemt) faller utenfor."
+ },
+ "pred7:6:d": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Fraction owned by Vikholmen's former shareholders",
+    "verdi": 36.44859813084112,
+    "enhet": "%",
+    "abs": 0.1,
+    "tol": 0.0001
+   },
+   {
+    "navn": "NPV for Ravnkloa's shareholders (negative if below zero)",
+    "verdi": 2.1845794392523317,
+    "enhet": "NOK m",
+    "abs": 0.05
+   },
+   {
+    "navn": "NPV for Vikholmen's shareholders (negative if below zero)",
+    "verdi": 3.315420560747665,
+    "enhet": "NOK m",
+    "abs": 0.05
+   }
+  ],
+  "merknad": "Fellene: y = x/N_A 57.35 %, andel av gamle aksjer 46.88 % og S = 30 (17.7547 og 12.2453) faller utenfor."
+ },
+ "pred7:6:e": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Highest exchange ratio",
+    "verdi": 0.733333333333333,
+    "enhet": ""
+   }
+  ],
+  "merknad": "Fellene: uten aksjetallene 0.6471, snudd 0.5709 og S = 30 1.3273 faller utenfor."
+ },
+ "pred7:6:f": {
+  "type": "tekst"
+ },
  "prove1:1:": {
   "type": "tekst"
  },
