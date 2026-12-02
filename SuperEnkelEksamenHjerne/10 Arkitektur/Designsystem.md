@@ -1,6 +1,6 @@
 ---
 tags: [arkitektur, design, css]
-oppdatert: 2026-11-25
+oppdatert: 2026-12-02
 ---
 
 # Designsystem
@@ -24,6 +24,13 @@ skillelinjer, avrundede hjørner, systemfonten.
 
 **Form** `--r-sm 10px` → `--r-md 16px` → `--r-lg 22px` → `--r-xl 28px` →
 `--r-pill`. Tre skyggenivåer pluss `--shadow-accent`, som også settes per fag.
+
+**G2-hjørner (2. desember 2026).** `border-radius` alene gir G1: sirkelbuer der krumningen
+hopper ved kanten. En `@supports (corner-shape: squircle)`-blokk sist i stilarket gir 102
+selektorer med avrundede hjørner `corner-shape: superellipse(1.5)` (eksponent ≈ 2,8). Det er G2,
+men nær dagens form, så radiene er uendret. Sirkler (50 %), piller (999px, `--r-pill`) og
+radier på 5 px og mindre er tatt ut. Safari støtter det ikke ennå og viser G1 som før.
+Legger du til en ny klasse med avrundede hjørner, legg den også i blokken.
 
 **Typografi** `--font` (SF Pro / systemfont), `--font-serif` (New York — brukes i
 kapittelartiklene), `--mono` (SF Mono).
