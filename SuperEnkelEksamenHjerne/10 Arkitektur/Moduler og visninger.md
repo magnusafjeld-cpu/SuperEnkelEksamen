@@ -1,6 +1,6 @@
 ---
 tags: [arkitektur, moduler, pedagogikk]
-oppdatert: 2026-12-02
+oppdatert: 2026-12-03
 ---
 
 # Moduler og visninger
@@ -926,6 +926,9 @@ API direkte. Forbruket går på brukerens konto. Hvorfor: [[Beslutningslogg]].
   svarets innholdsblokker (med tenkeblokkenes signatur) sendes tilbake uendret. Da
   treffer cachen og tenkeblokkene er gyldige. Avviser API-et en signatur, prøves
   det én gang til uten tenkeblokker.
+- **Svarlengde.** Systemprompten ber om så korte svar som mulig med mindre
+  studenten ber om mer. «Sjekk 1a» gir bare «Riktig.» når svaret er riktig, og
+  «Feil.» med kort forklaring av feilen når det er galt (3. desember 2026).
 - **Forbruk.** Panelet viser et anslag for samtalen og måneden, regnet fra `usage`
   og listeprisene. Kontoen i Console er fasiten.
 - **Nøkkelen sjekkes gratis** med `GET /v1/models/<modell>`, som ikke koster tokens.
