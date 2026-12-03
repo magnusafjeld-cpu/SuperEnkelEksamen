@@ -498,7 +498,7 @@ window.EDU = window.EDU || {};
     const tp = d.type === "blandet" ? d.tallPoeng : 0, cm = d.poeng - tp;
     const tallLinjer = d.type === "blandet" ? d.svar.map((t, i) => `- ${ren(t.navn)}: skrev ${(inn.t || [])[i] || "(tomt)"}${t.enhet ? " " + t.enhet : ""}, fasit ${visTall(t.verdi, t.enhet)} (${(r.tall || [])[i] && r.tall[i].ok ? "riktig" : "feil"})`).join("\n") : "";
     const krit = (d.kriterier || []).map((x, i) => `${i + 1}. ${ren(x)}`).join("\n");
-    return `Du er sensor på FIE402 Corporate Finance ved NHH (eksamen satt av Andrey Kurbatov). Jeg øver til eksamen med repetisjon og vil ha en streng, rettferdig og konkret vurdering, ikke oppmuntring.
+    return `Du er sensor på FIE402 Corporate Finance ved NHH (eksamen satt av Andrey Kurbatov). Jeg øver til eksamen med repetisjon og vil ha poengene en sensor ville gitt, med en konkret begrunnelse, ikke oppmuntring.
 
 ## Casen: ${k.o.tittel}
 ${ren(c.case)}
@@ -523,8 +523,9 @@ ${krit}
 ## Slik retter du
 - Gi poeng bare for tekstdelen, av ${cm}${d.type === "blandet" ? ". Tallene er rettet, så ikke trekk for dem igjen" : ""}. Bruk halve poeng.
 - Vurder bare det som står i svaret. Det som er underforstått, teller ikke. Se bort fra stavefeil og grammatikk.
-- Kriteriene setter nivået for full pott. Får svaret med innholdet i et kriterium, er det oppfylt, også når svaret er kort eller bruker andre ord. Du sjekker innhold, ikke ordlyd.
-- Ikke trekk for detaljer som bare står i løsningen eller i kriterier merket «Optional». Ta dem heller med i toppsvaret.
+- Rett som en sensor, ikke som en sjekkliste. Et svar som besvarer det spørsmålet faktisk spør om, med riktig konklusjon og en riktig mekanisme, får full pott, også når det er kort, bruker andre ord eller ikke dekker hver linje i kriteriene. Løsningen og kriteriene beskriver et svar på toppnivå: bruk dem til å se hva som er kjernen.
+- Trekk bare for 1) noe som er feil, 2) noe spørsmålet uttrykkelig ber om som mangler, og 3) en konklusjon uten begrunnelse der spørsmålet ber om en forklaring. Ikke trekk for at et begrep eller en kontroll ikke er navngitt når innholdet er der.
+- Ikke trekk for detaljer som bare står i løsningen eller i kriterier merket «Optional» eller «Bonus». Ta dem heller med i toppsvaret. Er du i tvil mellom to poengsummer, gir du den høyeste.
 - Før du kaller en formulering feil, sjekk om den stemmer økonomisk, gjerne med tallene. Er den riktig, men upresis, trekker du høyst et halvt poeng for den.
 - Kurbatovs sensorer belønner mekanismen, ikke merkelappen: et begrep uten hvorfor gir lite.
 - Eksamen besvares på engelsk. Skriver jeg på norsk, retter du innholdet som vanlig og minner meg på det i én setning.

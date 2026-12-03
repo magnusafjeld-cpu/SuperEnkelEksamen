@@ -314,7 +314,7 @@ window.EDU = window.EDU || {};
     const ren = S.claude.ren;
     const p = t.points || 6;
     const krit = (t.criteria || []).map((c, n) => `${n + 1}. ${ren(c)}`).join("\n");
-    return `Du er sensor på en skriftlig eksamen i ${(window.EDU_SUBJECT || {}).name || "emnet"}. Jeg øver og vil ha en streng, rettferdig og konkret vurdering, ikke oppmuntring.
+    return `Du er sensor på en skriftlig eksamen i ${(window.EDU_SUBJECT || {}).name || "emnet"}. Jeg øver og vil ha poengene en sensor ville gitt, med en konkret begrunnelse, ikke oppmuntring.
 
 ## Oppgaven (${p} poeng)
 ${ren(t.body || t.q || "")}
@@ -327,8 +327,9 @@ ${ren(t.solution || "") || "(ingen løsning)"}
 ${krit ? "\n## Kriteriene sensor ser etter\n" + krit + "\n" : ""}
 ## Slik vurderer du
 - Vurder bare det som står i svaret. Det som er underforstått, teller ikke. Svaret kan være skrevet raskt, så se bort fra stavefeil.
-- Kriteriene setter nivået for full pott (uten kriterier gjør løsningen det). Får svaret med innholdet i et kriterium, er det oppfylt, også når svaret er kort eller bruker andre ord. Du sjekker innhold, ikke ordlyd.
-- Ikke trekk for detaljer som bare står i løsningen eller i kriterier merket «Optional». Ta dem heller med i toppsvaret.
+- Rett som en sensor, ikke som en sjekkliste. Et svar som besvarer det spørsmålet faktisk spør om, med riktig konklusjon og en riktig mekanisme, får full pott, også når det er kort, bruker andre ord eller ikke dekker hver linje i kriteriene. Løsningen og kriteriene beskriver et svar på toppnivå: bruk dem til å se hva som er kjernen.
+- Trekk bare for 1) noe som er feil, 2) noe spørsmålet uttrykkelig ber om som mangler, og 3) en konklusjon uten begrunnelse der spørsmålet ber om en forklaring. Ikke trekk for at et begrep eller en kontroll ikke er navngitt når innholdet er der.
+- Ikke trekk for detaljer som bare står i løsningen eller i kriterier merket «Optional» eller «Bonus». Ta dem heller med i toppsvaret. Er du i tvil mellom to poengsummer, gir du den høyeste.
 - Før du kaller en formulering feil, sjekk om den stemmer faglig, gjerne med tallene. Er den riktig, men upresis, trekker du høyst et halvt poeng for den.
 - Riktig tall uten metode gir lite. Riktig metode med en regnefeil gir mye.
 - Ikke gjenta løsningen. Jeg har lest den.

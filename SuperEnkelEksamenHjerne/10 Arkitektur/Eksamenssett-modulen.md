@@ -1,6 +1,6 @@
 ---
 tags: [arkitektur, moduler, eksamen]
-oppdatert: 2026-12-01
+oppdatert: 2026-12-03
 ---
 
 # Eksamenssett-modulen
@@ -357,6 +357,14 @@ merkene MÅ KUNNE og MÅ KUNNE SLUTT, skrevet av `tools/flett-mk.py` fra `fag/fi
 10 minutter. `sjekk-prove.js` regner dem ikke som ekte eksamener.
 
 ## Retting med egen API-nøkkel (22. november 2026)
+
+**Som en sensor (3. desember 2026).** Et beløp med enhet godtas også i tusen eller millioner
+(45,2456 for 45 245,6 NOK), men ikke prosent eller tall uten enhet. Claude-rettingen (her, i
+Øv uten stopp og i Kapitteloppgaver) retter som en sensor, ikke som en sjekkliste: riktig
+konklusjon og riktig mekanisme gir full pott selv om ikke hver kriterielinje er dekket. Det
+trekkes bare for feil, for noe spørsmålet uttrykkelig ber om, og for en konklusjon uten
+begrunnelse. «Minimum accepted answer» gir full pott, og ved tvil gis den høyeste
+poengsummen. Linjer som ikke koster poeng, merkes «(ingen trekk)».
 
 Med en Anthropic-nøkkel under Konto (`js/bundle-claude.js`) fører du inn svarene og får
 dem rettet. Uten nøkkel, uten svar-data, i kartleggingen og i oppgaver med ekte flervalg

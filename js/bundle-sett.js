@@ -892,7 +892,9 @@ window.EDU = window.EDU || {};
     return ut;
   }
   /* Riktig innenfor toleransen (standard 1 %). Prosent godtas også som desimaltall
-     (0,0925 for 9,25 %), og en sannsynlighet også i prosent (58,84 for 0,5884). */
+     (0,0925 for 9,25 %), og en sannsynlighet også i prosent (58,84 for 0,5884).
+     Et beløp godtas også oppgitt i tusen eller millioner (45,2456 for 45 245,6 NOK), slik
+     en sensor godtar det når enheten står ved (3. desember 2026). */
   function tallRiktig(inp, t) {
     const grense = (v) => Math.max(t.abs || 0, (t.tol == null ? 0.01 : t.tol) * Math.abs(v), 1e-9);
     const mål = [t.verdi].concat(t.alt || []);
@@ -901,6 +903,7 @@ window.EDU = window.EDU || {};
       if (ok(n)) return true;
       if (t.enhet === "%" && ok(n * 100)) return true;
       if (!t.enhet && v !== 0 && Math.abs(v) < 1 && ok(n / 100)) return true;
+      if (t.enhet && t.enhet !== "%" && v !== 0 && [1e3, 1e6, 1e-3, 1e-6].some((f) => Math.abs(n * f - v) <= grense(v))) return true;
       return false;
     }));
   }
@@ -1016,7 +1019,7 @@ window.EDU = window.EDU || {};
     }).filter(Boolean).join("\n");
     const tallLinjer = d.type === "blandet" ? d.tall.map((t, i) => `- ${ren(t.navn)}: skrev ${(inn.t || [])[i] || "(tomt)"}${t.enhet ? " " + t.enhet : ""}, fasit ${visTall(t.verdi, t.enhet)} (${r.tall && r.tall[i] ? "riktig" : "feil"})`).join("\n") : "";
     const krit = (part.criteria || []).map((c, i) => `${i + 1}. ${ren(c)}`).join("\n");
-    return `Du er sensor på FIE402 Corporate Finance ved NHH (eksamen satt av Andrey Kurbatov). Jeg øver til eksamen og vil ha en streng, rettferdig og konkret vurdering, ikke oppmuntring.
+    return `Du er sensor på FIE402 Corporate Finance ved NHH (eksamen satt av Andrey Kurbatov). Jeg øver til eksamen og vil ha poengene en sensor ville gitt, med en konkret begrunnelse, ikke oppmuntring.
 
 ## Oppgaven: ${set.label}, oppgave ${nrAv(ex)}${ex.title ? " (" + ex.title + ")" : ""}
 ${ren(ex.body || "")}
@@ -1030,8 +1033,10 @@ ${krit ? "\n## Kriteriene sensor ser etter\n" + krit + "\n" : ""}
 ## Slik retter du
 - Gi poeng bare for tekstdelen, av ${cm}${d.type === "blandet" ? ". Tallene er rettet, så ikke trekk for dem igjen" : ""}. Bruk halve poeng.
 - Vurder bare det som står i svaret. Det som er underforstått, teller ikke. Se bort fra stavefeil og grammatikk.
-- Kriteriene setter nivået for full pott (uten kriterier gjør løsningen det). Får svaret med innholdet i et kriterium, er det oppfylt, også når svaret er kort eller bruker andre ord. Du sjekker innhold, ikke ordlyd.
-- Ikke trekk for detaljer som bare står i løsningen eller i kriterier merket «Optional». Ta dem heller med i toppsvaret.
+- Rett som en sensor, ikke som en sjekkliste. Et svar som besvarer det spørsmålet faktisk spør om, med riktig konklusjon og en riktig mekanisme, får full pott, også når det er kort, bruker andre ord eller ikke dekker hver linje i kriteriene. Løsningen og kriteriene beskriver et svar på toppnivå: bruk dem til å se hva som er kjernen.
+- Trekk bare for 1) noe som er feil, 2) noe spørsmålet uttrykkelig ber om som mangler, og 3) en konklusjon uten begrunnelse der spørsmålet ber om en forklaring. Ikke trekk for at en kanal, et begrep, en kildehenvisning eller en kontroll ikke er navngitt når innholdet er der.
+- Det løsningen kaller «minimum accepted answer» eller «accepted», gir full pott. Ikke trekk for detaljer som bare står i løsningen eller i kriterier merket «Optional» eller «Bonus». Ta dem heller med i toppsvaret.
+- Kurbatov har sagt at sensorene ikke trekker hardt for småting. Er du i tvil mellom to poengsummer, gir du den høyeste.
 - Før du kaller en formulering feil, sjekk om den stemmer økonomisk, gjerne med tallene. Er den riktig, men upresis, trekker du høyst et halvt poeng for den.
 - Kurbatovs sensorer belønner mekanismen, ikke merkelappen: «value creation» eller «it signals» uten hvorfor gir lite. Nøkkelfraser teller når de brukes riktig, for eksempel «wealth transfer» og «the firm forgoes positive-NPV projects».
 - Følgefeil gir ikke trekk: bygger svaret riktig videre på mine egne tidligere tall, er det riktig.
@@ -1041,7 +1046,7 @@ ${krit ? "\n## Kriteriene sensor ser etter\n" + krit + "\n" : ""}
 ## Svar kort, på norsk, i denne formen
 Kort er viktigere enn fullstendig: høyst 15 ord per linje utenom toppsvaret. Ikke si det samme to ganger.
 1. **Poeng:** «x av ${cm}» og én kort setning om hvorfor.
-2. **Kriteriene:** én linje per kriterium med ✓, delvis eller ✗. Ved ✓ holder et kort sitat. Ellers sier du bare hva som manglet.
+2. **Kriteriene:** én linje per kriterium med ✓, delvis eller ✗. Ved ✓ holder et kort sitat. Ellers sier du bare hva som manglet. Merk med «(ingen trekk)» det som er til læring, men ikke koster poeng.
 3. **Toppsvar:** én til to setninger på engelsk, slik jeg burde skrevet dem.
 
 Avslutt med en egen linje nøyaktig slik: POENG: x av ${cm}`;
