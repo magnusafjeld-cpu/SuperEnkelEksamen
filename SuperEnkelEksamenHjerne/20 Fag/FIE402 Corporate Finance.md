@@ -1,6 +1,6 @@
 ---
 tags: [fag, fie402, innhold]
-oppdatert: 2026-12-02
+oppdatert: 2026-12-04
 ---
 
 # FIE402 Corporate Finance
@@ -68,6 +68,15 @@ Kurbatov sa det minst fire ganger i oppsummeringsforelesningen 2026: bare intuis
 (hva σ, T, r, S og K gjør med prisen, amerikansk mot europeisk), og N(d1) trenger ikke
 forklares. β_E = Δ(V/E)β_U står derfor som intuisjon, ikke som pugg. **Kursets nye
 formelark (november 2026) har én linje til: Δ = (C_u − C_d)/(S_u − S_d).**
+
+## Oppgavetyper (4. desember 2026)
+
+Magnus ba tre dager før eksamen om et oppslagsverk: trykke på en kategori, se formene innenfor
+den med en enkel steg-for-steg-forklaring, og en rangering av hva som mest sannsynlig kommer.
+`fag/fie402/oppgavetyper.js` har 35 typer i fem kategorier (teori 10, kapitalstruktur 8,
+verdsetting 6, opsjoner 7, M&A 4). Forklaringene er på norsk og setningen å skrive på engelsk.
+Innholdet er det samme som de to NotebookLM-kildene «exam playbook part 1 og 2» fra samme dag.
+Se [[Moduler og visninger]].
 
 ## Prediksjonseksamener (28. november 2026)
 

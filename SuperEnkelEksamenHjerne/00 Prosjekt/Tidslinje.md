@@ -1,6 +1,6 @@
 ---
 tags: [prosjekt, historikk]
-oppdatert: 2026-12-02
+oppdatert: 2026-12-04
 ---
 
 # Tidslinje
@@ -123,5 +123,6 @@ ikke står i commit-meldingene.
 | 2. desember 2026 | [[FIE402 Corporate Finance]]: Home Assignment 1 og 2 i Problem sets | Begge innleveringene med ordrett oppgavetekst, fire hint per delspørsmål, fasit og retting (21 delspørsmål). Bygg 241 |
 | 2. desember 2026 | [[FIE402 Corporate Finance]]: prediksjon 6, toppvalget | Ny gjennomgang av forelesningene, formelarket (ny Δ-linje i november) og begge Kurbatov-eksamenene. De seks mest sannsynlige temaene i én eksamen. Oppskriften for pred6 og pred7 står i `docs/fie402-prediksjon-spek.md`. Bygg 242 |
 | 2. desember 2026 | [[FIE402 Corporate Finance]]: prediksjon 7 | Det som er sannsynlig, men ikke fikk plass i prediksjon 6: lederkontrakt, bruk av fri kontantstrøm, brannsalg og gjeldsoverheng, CDS, utgang mot gebyr og fusjon av belånte firmaer. Bygg 243 |
+| 4. desember 2026 | Ny modul: Oppgavetyper | Oppslagsverk over alt som kan komme i FIE402: 35 typer i fem kategorier med steg, feller og setningen å skrive, rangert etter sannsynlighet og med merking «Kan» eller «Må øves». Bygg 248 |
 
 Lest ovenfra og ned er fortellingen: *ett fag → en plattform*.

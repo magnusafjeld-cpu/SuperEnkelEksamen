@@ -20,6 +20,7 @@ window.EDU = window.EDU || {};
       { route: "#/quiz", match: "/quiz", label: "Quiz", ico: "quiz" },
       { route: "#/kapitteloppgaver", match: "/kapitteloppgaver", label: "Kapitteloppgaver", ico: "check" },
       { route: "#/problemsett", match: "/problemsett", label: "Problem sets", ico: "book" },
+      { route: "#/oppgavetyper", match: "/oppgavetyper", label: "Oppgavetyper", ico: "layers" },
       { route: "#/sjangre", match: "/sjangre", label: "Sjangertrening", ico: "chart" },
       { route: "#/trening", match: "/trening", label: "Eksamenstrening", ico: "target" },
       { route: "#/sjekkliste", match: "/sjekkliste", label: "Sjekkliste", ico: "check" },
@@ -89,6 +90,7 @@ window.EDU = window.EDU || {};
     "/notebooklm": () => (window.EDU_DATA.curriculum || []).length > 0,
     "/kapitteloppgaver": () => Object.keys(window.EDU_DATA.chapterTasks || {}).length > 0,
     "/problemsett": () => !!(S.views.problemsett && S.views.problemsett.finnes()),
+    "/oppgavetyper": () => !!(S.views.oppgavetyper && S.views.oppgavetyper.finnes()),
     "/sjangre": () => !!(S.views.sjangre && S.views.sjangre.finnes()),
     "/kjerne": () => (window.EDU_DATA.kjerne || []).length > 0,
     /* Spørsmålsbanken er stor og lastes først når modulen åpnes (manifest.lazy),
@@ -204,6 +206,9 @@ window.EDU = window.EDU || {};
     when("/problemsett", "/problemsett", () => setView(() => V.problemsett.render()));
     when("/problemsett", "/problemsett/:id", (p) => setView(() => V.problemsett.render(p.id)));
     when("/problemsett", "/problemsett/:id/:nr", (p) => setView(() => V.problemsett.render(p.id, p.nr)));
+    when("/oppgavetyper", "/oppgavetyper", () => setView(() => V.oppgavetyper.render()));
+    when("/oppgavetyper", "/oppgavetyper/:kat", (p) => setView(() => V.oppgavetyper.render(p.kat)));
+    when("/oppgavetyper", "/oppgavetyper/:kat/:type", (p) => setView(() => V.oppgavetyper.render(p.kat, p.type)));
     when("/sjangre", "/sjangre", () => setView(() => V.sjangre.render()));
     when("/sjangre", "/sjangre/:id", (p) => setView(() => V.sjangre.render(p.id)));
     when("/sjangre", "/sjangre/:id/:n", (p) => setView(() => V.sjangre.render(p.id, p.n)));

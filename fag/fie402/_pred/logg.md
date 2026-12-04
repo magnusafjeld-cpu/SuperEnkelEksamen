@@ -136,7 +136,14 @@ sannsynlighet gir lavere kurs), E5 f (den amerikanske retten er verdt nøyaktig 
 i E3 e og E4 e så gammel kurs og gjeld regnet av V^U avvises, p i E6 b godtar 73 %, ordlyd i E5 b, E5 c og E6 a.
 1 631 ord, 51 leveranser. Bygg 242.
 
-Resultat: ikke tatt ennå.
+Resultat (3. og 4. desember, eksamensmodus med pause, 132 min brukt): **98 av 100** etter sensorjustering,
+skrevet inn i databasen (appen ga 95,5). E1 10 · E2 8 · E3 20 · E4 20 · E5 20 · E6 20. Alle 42 tallfelt riktige,
+også ρ (0,405) og den replikerende porteføljen (16 mill. aksjer og lån 548,57).
+- Sensorjustert: E1 9,5 til 10 (rapportering om forskningen svarer på casen), E2 6,5 til 8, E5 f 2,5 til 3.
+- **Hakkeordenen for fjerde gang** (E2): rekkefølgen kontanter, gjeld og egenkapital er riktig, men grunnen mangler:
+  verdien av trygg gjeld avhenger ikke av det ledelsen vet, så den kan ikke feilprises. «Does not signal anything»
+  er konklusjonen, ikke grunnen.
+- E2 bruker ikke fakta fra casen i signalet (60 % kursoppgang og £140m i kontanter), selv om oppgaven ber om det.
 
 ## pred7 (2. desember 2026)
 

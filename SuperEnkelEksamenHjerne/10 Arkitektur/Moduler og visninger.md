@@ -1,6 +1,6 @@
 ---
 tags: [arkitektur, moduler, pedagogikk]
-oppdatert: 2026-12-03
+oppdatert: 2026-12-04
 ---
 
 # Moduler og visninger
@@ -27,6 +27,7 @@ oppdatert: 2026-12-03
 | Kapitteloppgaver | `/kapitteloppgaver`, `/kapitteloppgaver/:num`, `/kapitteloppgaver/:num/:oppg` | Oppgaver i fagets eksamensformat per kapittel: flervalg med fasit med en gang (FIE432) eller åpne oppgaver med løsning og sensorkriterier (FIE402) |
 | Sjangertrening | `/sjangre`, `/sjangre/:id`, `/sjangre/:id/:n` | Én stige per oppgavesjanger, fra null til eksamensnivå: teori, eksempel og én flervalgsoppgave per steg. Bare FIE402 foreløpig |
 | Problem sets | `/problemsett`, `/problemsett/:id`, `/problemsett/:id/:nr` | Øvingssettene fra kurset, med fire hint per delspørsmål og fasit bak en knapp. Bare FIE402 foreløpig |
+| Oppgavetyper | `/oppgavetyper`, `/oppgavetyper/:kat`, `/oppgavetyper/:kat/:type` | Oppslagsverk over alt som kan komme på eksamen: kategorier, typer med steg, feller og setningen du skriver, og en rangering etter sannsynlighet. Bare FIE402 foreløpig |
 | Eksamenstrening | `/trening` | Stor flervalgsbank i eksamensformat. Velg temaer og antall, få kort fasit med en gang og full gjennomgang på knapp |
 | Øv uten stopp | `/ov` | Én oppgave om gangen uten oppsett, styrt av repetisjon som Anki (FSRS). Hver deloppgave er et kort, og når det kommer tilbake, får du nye tall. Bare FIE402 foreløpig, se under |
 | Sjekkliste | `/sjekkliste` | Alt som kan komme på eksamen, punkt for punkt, merket ✓ (kan) eller ? (usikker), med testmodus og liste over usikre punkter. Bare FIE432, se under |
@@ -217,6 +218,27 @@ som `EDU_DATA.sjangerSeksjoner`), gruppert etter `emne` med en liten overskrift 
 skifter. `symboler: "<sjanger>"` lar en kort stige låne symbolbetydningene til en lang stige;
 uten feltet brukes `sg-<egen id>`. Kontrollen godtar 3–8 steg i en seksjon og feiler på en
 seksjon som ikke står i `seksjoner.json`. Lagring og id-regler er de samme som før.
+
+## Oppgavetyper: oppslagsverk over eksamensoppgavene
+
+`/oppgavetyper` (4. desember 2026) er laget for å bla raskt gjennom alt som kan komme og finne
+det du ikke kan, eller slå opp hvordan en bestemt oppgave løses. Det er ikke øving i seg selv:
+hver type lenker til der den øves. Motoren er `js/bundle-oppgavetyper.js`, dataene
+`EDU_DATA.oppgavetyper` (for FIE402 i `fag/fie402/oppgavetyper.js`).
+
+Forsiden har to faner: «Etter emne» (kategoriene) og «Mest sannsynlig først» (alle typene sortert
+på `sanns`, med et filter som skjuler dem som er merket «Kan»). En kategori viser typene som
+sammenleggbare kort. Hver type har faste deler: slik kjenner du den igjen, stegene, fellene, et
+lite talleksempel der det hjelper, setningen du skriver (på engelsk) og lenker til øving.
+`/oppgavetyper/:kat/:type` åpner kategorien med den typen åpnet og ruller dit.
+
+Hver type merkes «Kan» eller «Må øves». Merket lagres per type som `exams["ot:<typeId>"] =
+{ s: "kan" | "ov" | "", t }` og oppdateres på stedet, så kortet blir stående åpent. Typenes id
+er lagringsnøkler og må ikke endres.
+
+Rangeringen er ikke en egen liste: den sorterer typene på `sanns`. Tallene kommer fra
+`docs/fie402-prediksjon.md` § 1 og § 2 og gjennomgangen 2. desember. Endres en sannsynlighet
+der, må den endres i `oppgavetyper.js` også.
 
 ## Problem sets: øvingssettene fra kurset, med hintstige
 
