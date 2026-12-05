@@ -1,6 +1,6 @@
 ---
 tags: [arkitektur, moduler, pedagogikk]
-oppdatert: 2026-12-04
+oppdatert: 2026-12-05
 ---
 
 # Moduler og visninger
@@ -27,7 +27,7 @@ oppdatert: 2026-12-04
 | Kapitteloppgaver | `/kapitteloppgaver`, `/kapitteloppgaver/:num`, `/kapitteloppgaver/:num/:oppg` | Oppgaver i fagets eksamensformat per kapittel: flervalg med fasit med en gang (FIE432) eller åpne oppgaver med løsning og sensorkriterier (FIE402) |
 | Sjangertrening | `/sjangre`, `/sjangre/:id`, `/sjangre/:id/:n` | Én stige per oppgavesjanger, fra null til eksamensnivå: teori, eksempel og én flervalgsoppgave per steg. Bare FIE402 foreløpig |
 | Problem sets | `/problemsett`, `/problemsett/:id`, `/problemsett/:id/:nr` | Øvingssettene fra kurset, med fire hint per delspørsmål og fasit bak en knapp. Bare FIE402 foreløpig |
-| Oppgavetyper | `/oppgavetyper`, `/oppgavetyper/:kat`, `/oppgavetyper/:kat/:type` | Oppslagsverk over alt som kan komme på eksamen: kategorier, typer med steg, feller og setningen du skriver, og en rangering etter sannsynlighet. Bare FIE402 foreløpig |
+| Oppgavetyper | `/oppgavetyper`, `/oppgavetyper/:kat`, `/oppgavetyper/:kat/:type`, `/oppgavetyper/:kat/:type/ov` | Alt som kan komme på eksamen, delt i de fire delene av pensum: en forklaring skritt for skritt per type, en rangering etter sannsynlighet og en øvemodus der en case løses ett steg om gangen. Bare FIE402 foreløpig |
 | Eksamenstrening | `/trening` | Stor flervalgsbank i eksamensformat. Velg temaer og antall, få kort fasit med en gang og full gjennomgang på knapp |
 | Øv uten stopp | `/ov` | Én oppgave om gangen uten oppsett, styrt av repetisjon som Anki (FSRS). Hver deloppgave er et kort, og når det kommer tilbake, får du nye tall. Bare FIE402 foreløpig, se under |
 | Sjekkliste | `/sjekkliste` | Alt som kan komme på eksamen, punkt for punkt, merket ✓ (kan) eller ? (usikker), med testmodus og liste over usikre punkter. Bare FIE432, se under |
@@ -219,26 +219,38 @@ skifter. `symboler: "<sjanger>"` lar en kort stige låne symbolbetydningene til 
 uten feltet brukes `sg-<egen id>`. Kontrollen godtar 3–8 steg i en seksjon og feiler på en
 seksjon som ikke står i `seksjoner.json`. Lagring og id-regler er de samme som før.
 
-## Oppgavetyper: oppslagsverk over eksamensoppgavene
+## Oppgavetyper: de fire delene, forklaring og øvemodus
 
-`/oppgavetyper` (4. desember 2026) er laget for å bla raskt gjennom alt som kan komme og finne
-det du ikke kan, eller slå opp hvordan en bestemt oppgave løses. Det er ikke øving i seg selv:
-hver type lenker til der den øves. Motoren er `js/bundle-oppgavetyper.js`, dataene
-`EDU_DATA.oppgavetyper` (for FIE402 i `fag/fie402/oppgavetyper.js`).
+`/oppgavetyper` (4. desember 2026, bygd om 5. desember) er laget for å gå gjennom alt som kan
+komme og være sikker på at framgangsmåten sitter. Motoren er `js/bundle-oppgavetyper.js`,
+dataene `EDU_DATA.oppgavetyper`. For FIE402 setter `fag/fie402/oppgavetyper.js` opp rammen og
+`oppgavetyper-del1.js` til `-del4.js` legger inn hver sin del i `kategorier`.
 
-Forsiden har to faner: «Etter emne» (kategoriene) og «Mest sannsynlig først» (alle typene sortert
-på `sanns`, med et filter som skjuler dem som er merket «Kan»). En kategori viser typene som
-sammenleggbare kort. Hver type har faste deler: slik kjenner du den igjen, stegene, fellene, et
-lite talleksempel der det hjelper, setningen du skriver (på engelsk) og lenker til øving.
-`/oppgavetyper/:kat/:type` åpner kategorien med den typen åpnet og ruller dit.
+Oppsettet følger podkastkilden «exam playbook»: pensum er delt i fire deler og teorioppgavene
+ligger i den delen de hører til (feltet `teori: true`). Forsiden har tre faner: «De fire
+delene», «Mest sannsynlig først» (alle typene sortert på `sanns`, med et filter som skjuler dem
+som er merket «Kan») og «Øvemodus». En del viser typene som en liste. Hver type har sin egen
+side med faste deler: slik kjenner du den igjen, skritt for skritt (`steg: [[tittel,
+forklaring]]`), et lite eksempel, fellene, setningen du skriver (på engelsk), et sannsynlig
+tilleggsspørsmål (`hale`) og lenker til hele oppgaver av typen.
 
-Hver type merkes «Kan» eller «Må øves». Merket lagres per type som `exams["ot:<typeId>"] =
-{ s: "kan" | "ov" | "", t }` og oppdateres på stedet, så kortet blir stående åpent. Typenes id
-er lagringsnøkler og må ikke endres.
+Øvemodus (`/oppgavetyper/:kat/:type/ov`): hver type har en `case` med tekst, oppgave og steg
+(`[[tittel, utregning]]`). Appen viser casen og spør «Hva er det første du gjør?». Du tenker,
+trykker «Vis steget» og svarer «Ja» eller «Nei» på om du hadde rett. Slik går du videre til
+hele oppgaven er løst. Stegene du er ferdig med blir stående over, og fra steg 2 kan casen åpnes
+på nytt i det aktive kortet. Til slutt vises antall steg rett, stegene du bommet på og setningen.
+Fanen «Øvemodus» foreslår den mest sannsynlige typen du ikke har klart uten feil.
 
-Rangeringen er ikke en egen liste: den sorterer typene på `sanns`. Tallene kommer fra
-`docs/fie402-prediksjon.md` § 1 og § 2 og gjennomgangen 2. desember. Endres en sannsynlighet
-der, må den endres i `oppgavetyper.js` også.
+Lagring per type: `exams["ot:<typeId>"] = { s: "kan" | "ov" | "", t, ov: { n, r, av, feil, t } }`.
+`s` settes for hånd på forklaringssiden og automatisk etter en øving: «Kan» når alle steg var
+rett, ellers «Må øves». `ov` holder antall gjennomføringer, steg rett sist, antall steg og
+indeksene du bommet på. Øktene holdes i minnet per type, så en omtegning ikke nullstiller
+fremdriften. Typenes id er lagringsnøkler og må ikke endres.
+
+Tallene i casene er kontrollregnet i `fag/fie402/_oppgavetyper/case_regn.py`. Endres en case,
+må skriptet oppdateres og kjøres. Rangeringen er ikke en egen liste: den sorterer typene på
+`sanns`. Tallene kommer fra `docs/fie402-prediksjon.md` § 1 og § 2 og gjennomgangen 2. desember.
+Endres en sannsynlighet der, må den endres i datafilene også.
 
 ## Problem sets: øvingssettene fra kurset, med hintstige
 

@@ -1,6 +1,6 @@
 ---
 tags: [fag, fie402, innhold]
-oppdatert: 2026-12-04
+oppdatert: 2026-12-05
 ---
 
 # FIE402 Corporate Finance
@@ -69,13 +69,19 @@ Kurbatov sa det minst fire ganger i oppsummeringsforelesningen 2026: bare intuis
 forklares. β_E = Δ(V/E)β_U står derfor som intuisjon, ikke som pugg. **Kursets nye
 formelark (november 2026) har én linje til: Δ = (C_u − C_d)/(S_u − S_d).**
 
-## Oppgavetyper (4. desember 2026)
+## Oppgavetyper (4. og 5. desember 2026)
 
-Magnus ba tre dager før eksamen om et oppslagsverk: trykke på en kategori, se formene innenfor
-den med en enkel steg-for-steg-forklaring, og en rangering av hva som mest sannsynlig kommer.
-`fag/fie402/oppgavetyper.js` har 35 typer i fem kategorier (teori 10, kapitalstruktur 8,
-verdsetting 6, opsjoner 7, M&A 4). Forklaringene er på norsk og setningen å skrive på engelsk.
-Innholdet er det samme som de to NotebookLM-kildene «exam playbook part 1 og 2» fra samme dag.
+Magnus ba tre dager før eksamen om et oppslagsverk over oppgavetypene med en rangering av hva
+som mest sannsynlig kommer. Dagen etter ba han om å få det bygd om etter podkastkilden «exam
+playbook»: de fire delene av pensum, en klar forklaring skritt for skritt per type og en
+øvemodus der han får en case, tenker ut første steg, sjekker og går videre til oppgaven er løst.
+
+De 35 typene ligger nå i fire deler: kapitalstruktur og utbetaling (12), verdsetting med gjeld
+(7), opsjoner og realopsjoner (8) og oppkjøp og governance (8). Teorioppgavene ligger i den
+delen de hører til. Hver type har en egen øvecase med fem til åtte steg. Dataene ligger i
+`fag/fie402/oppgavetyper.js` (rammen) og `oppgavetyper-del1.js` til `-del4.js`. Tallene er
+kontrollregnet i `fag/fie402/_oppgavetyper/case_regn.py`. Forklaringene er på norsk og
+setningene å skrive på engelsk. Id-ene er de samme som før, så merkene hans er beholdt.
 Se [[Moduler og visninger]].
 
 ## Prediksjonseksamener (28. november 2026)

@@ -159,4 +159,18 @@ Blind kontroll: alle 38 tallfelt like, ingen fagfeil. Rettet: toleranser i E6 b 
 kriterier i E2 som nå godtar nedbetaling av gjeld, skatt og forpliktelse, utskrevne tall i E4 d og to merker som
 røpet retningen. 1 573 ord, 49 leveranser. Bygg 243.
 
-Resultat: ikke tatt ennå.
+Resultat (5. desember, generalprøve i eksamensmodus, 138 min brukt): **78,5 av 83** (95 %) etter sensorjustering.
+E5 b til e ble hoppet over og holdes utenfor (score for E5 er tatt ut i databasen, så planleggeren regner 75,5 av 80).
+E1 11 · E2 9 · E3 17,5 · E4 18 · E5 a 3 av 3 · E6 20. Alle 33 tallfelt riktige.
+- **Hullene fra før er tettet:** ρ mot reell sannsynlighet fikk fullt (E4 f: «defaults usually happens in bad times
+  where money is worth more»), gjeld som risikofri gjeld minus en put fikk fullt (E4 e) og coinsurance med egenkapital
+  som call fikk fullt (E6 f).
+- E2 9 av 12: svarte ikke på «what difference does this make in a perfect capital market?» (−1). Rangeringen bruker
+  lite fakta fra casen, og «keep the cash» mangler de to sidene (buffer mot sløsing).
+- E1 11 av 12 (appen ga 10,5): fallskjermen er ikke knyttet til casen (forrige CEO avsatt etter to mislykkede sorter).
+- E3 f 2,5 av 3: banklånet løser overhenget fordi det er senior, ikke fordi eierne slipper å bruke egne penger.
+
+Tillegg samme dag: settet ble åpnet igjen (pause med 138 min brukt) så Magnus kunne ta E5 b til e. Levert på nytt etter
+153 min i alt: **95,5 av 100**. E5 19 av 20 (appen ga 18,5), alle 7 tallfelt riktige, også stille tilstand med gebyr
+(−151 666) og likegyldig sannsynlighet (35,35 %). E5 e 3 av 4: grunnen til r_f manglet (risikoen er ikke systematisk).
+Appen rettet E2 på nytt ved leveringen og ga 10 i stedet for 9. Det står.

@@ -1,6 +1,6 @@
 ---
 tags: [arkitektur, kode]
-oppdatert: 2026-12-04
+oppdatert: 2026-12-05
 ---
 
 # Arkitektur
@@ -24,8 +24,8 @@ js/
   bundle-historier.js      historiebank
   bundle-kapitteloppgaver.js  flervalg i eksamensformat per kapittel
   bundle-problemsett.js    problem sets: kursets øvingssett med fire hint per delspørsmål
-  bundle-oppgavetyper.js   oppgavetyper: oppslagsverk over eksamensoppgavene, sortert i
-                           kategorier og rangert etter sannsynlighet
+  bundle-oppgavetyper.js   oppgavetyper: de fire delene av pensum, en forklaring skritt for
+                           skritt per type, rangering etter sannsynlighet og øvemodus
   bundle-sjangre.js        sjangertrening: én stige per oppgavesjanger, fra null til eksamensnivå
   bundle-notebooklm.js     pensum som ren tekst, ett kapittel per kilde
   bundle-kjerne.js         kjernepensum: kort lesevei etter eksamensblokker,

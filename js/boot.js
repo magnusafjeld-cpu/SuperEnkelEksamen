@@ -209,6 +209,7 @@ window.EDU = window.EDU || {};
     when("/oppgavetyper", "/oppgavetyper", () => setView(() => V.oppgavetyper.render()));
     when("/oppgavetyper", "/oppgavetyper/:kat", (p) => setView(() => V.oppgavetyper.render(p.kat)));
     when("/oppgavetyper", "/oppgavetyper/:kat/:type", (p) => setView(() => V.oppgavetyper.render(p.kat, p.type)));
+    when("/oppgavetyper", "/oppgavetyper/:kat/:type/:modus", (p) => setView(() => V.oppgavetyper.render(p.kat, p.type, p.modus)));
     when("/sjangre", "/sjangre", () => setView(() => V.sjangre.render()));
     when("/sjangre", "/sjangre/:id", (p) => setView(() => V.sjangre.render(p.id)));
     when("/sjangre", "/sjangre/:id/:n", (p) => setView(() => V.sjangre.render(p.id, p.n)));
