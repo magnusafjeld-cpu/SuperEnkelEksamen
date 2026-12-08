@@ -819,12 +819,12 @@ window.EDU = window.EDU || {};
       el(".spacer"),
       el("button.btn.ghost.sm", { onclick: () => { lagreØkt(Object.assign({}, o, { slutt: S.u.nowTs() })); S.app.refresh(); } }, "Avslutt"),
       åpen && variant ? el("button.btn.ghost.sm", { title: "Samme regnestykke med nye tall, rett etter dette (V)", onclick: () => taVariant(o, pos, variant) }, "Ny variant") : null,
-      åpen ? el("button.btn.primary", { onclick: () => neste(o, liste, pos) }, pos + 1 < liste.length ? "Neste →" : "Se resultatet →") : null));
+      åpen ? el("button.btn.primary", { title: "W eller Enter", onclick: () => neste(o, liste, pos) }, pos + 1 < liste.length ? "Neste →" : "Se resultatet →") : null));
     wrap.appendChild(kortEl);
     const s = minus ? "S står over" : "S viser fasiten";
     wrap.appendChild(el("p.tiny.muted.tr-taster", tallModus
       ? `Tastatur: skriv tallet og trykk Enter. Utenfor feltet gir H et trinn hjelp, ${s} og M merker for øving.`
-      : `Tastatur: 1–4 svarer, H gir et trinn hjelp, ${s}, M merker for øving, F åpner gjennomgangen, V gir en ny variant, Enter går videre.`));
+      : `Tastatur: 1–4 svarer, H gir et trinn hjelp, ${s}, M merker for øving, F åpner gjennomgangen, V gir en ny variant, W eller Enter går videre.`));
     return wrap;
   }
 
@@ -1095,7 +1095,7 @@ window.EDU = window.EDU || {};
       if (k === "m") { e.preventDefault(); merk(sp, !erMerket(sp.id)); S.app.refresh(); return; }
       if (åpen && k === "v") { const v = nyVariant(o, sp); if (v) { e.preventDefault(); taVariant(o, pos, v); } return; }
       if (åpen && k === "f") { e.preventDefault(); visFull = !visFull; S.app.refresh(); return; }
-      if (åpen && (k === "enter" || k === "arrowright")) { e.preventDefault(); neste(o, liste, pos); return; }
+      if (åpen && (k === "enter" || k === "w" || k === "arrowright")) { e.preventDefault(); neste(o, liste, pos); return; }
       if (k === "arrowleft" && pos > 0) { e.preventDefault(); gåTil(o, pos - 1); }
     });
   }
