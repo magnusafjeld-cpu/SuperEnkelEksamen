@@ -1,6 +1,6 @@
 ---
 tags: [arkitektur, moduler, pedagogikk]
-oppdatert: 2026-12-06
+oppdatert: 2026-12-08
 ---
 
 # Moduler og visninger
@@ -28,7 +28,7 @@ oppdatert: 2026-12-06
 | Sjangertrening | `/sjangre`, `/sjangre/:id`, `/sjangre/:id/:n` | Én stige per oppgavesjanger, fra null til eksamensnivå: teori, eksempel og én flervalgsoppgave per steg. Bare FIE402 foreløpig |
 | Problem sets | `/problemsett`, `/problemsett/:id`, `/problemsett/:id/:nr` | Øvingssettene fra kurset, med fire hint per delspørsmål og fasit bak en knapp. Bare FIE402 foreløpig |
 | Oppgavetyper | `/oppgavetyper`, `/oppgavetyper/:kat`, `/oppgavetyper/:kat/:type`, `/oppgavetyper/:kat/:type/ov` | Alt som kan komme på eksamen, delt i de fire delene av pensum: en forklaring skritt for skritt per type, en rangering etter sannsynlighet og en øvemodus der en case løses ett steg om gangen. Bare FIE402 foreløpig |
-| Eksamenstrening | `/trening` | Stor flervalgsbank i eksamensformat. Velg temaer og antall, få kort fasit med en gang og full gjennomgang på knapp |
+| Eksamenstrening | `/trening` | Stor flervalgsbank i eksamensformat. Velg temaer og antall, få kort fasit med en gang og full gjennomgang på knapp. Spørsmålskortet har klassen `tr-kort`: fra 1000 px skjermbredde er det 880 px bredt med større tekst (spørsmål 20 px, alternativer 17,5 px). Mobil er uendret, og quizen (`.quiz-card` uten `tr-kort`) er uendret (bygg 255, 8. desember 2026) |
 | Øv uten stopp | `/ov` | Én oppgave om gangen uten oppsett, styrt av repetisjon som Anki (FSRS). Hver deloppgave er et kort, og når det kommer tilbake, får du nye tall. Bare FIE402 foreløpig, se under |
 | Sjekkliste | `/sjekkliste` | Alt som kan komme på eksamen, punkt for punkt, merket ✓ (kan) eller ? (usikker), med testmodus og liste over usikre punkter. Bare FIE432, se under |
 | NotebookLM | `/notebooklm` | Pensum som ren tekst, ett kapittel per kilde, med kopiknapp — se under |

@@ -690,7 +690,7 @@ window.EDU = window.EDU || {};
     const riktige = liste.filter((s) => o.svar[s.id] === s.answer).length;
     const tema = temaFor(sp.tema);
 
-    const kortEl = el(".card.pad-lg.quiz-card");
+    const kortEl = el(".card.pad-lg.quiz-card.tr-kort");
     const prog = el(".q-progress");
     liste.forEach((s, i) => {
       const v = o.svar[s.id];
