@@ -1,6 +1,6 @@
 ---
 tags: [drift, fallgruver, viktig]
-oppdatert: 2026-12-06
+oppdatert: 2026-12-08
 ---
 
 # Fallgruver
@@ -731,6 +731,14 @@ Det som virket 21. november 2026: kopier `index.html`, manualen, `js/` og `fag/`
 scratchpad-mappa med `rsync` og start en midlertidig oppføring med `/bin/sh -c "cd
 <kopien> && exec python3 -I -m http.server <port>"`. Skallet må bytte mappe før
 Python starter. Fjern oppføringen etterpå. Synk kopien på nytt etter hver endring.
+
+**Bruk aldri port 4179 eller 4178 til å teste (8. desember 2026).** localStorage følger
+opprinnelsen (port), og Magnus er innlogget på `localhost:4179` fra en tidligere økt.
+En test der ga en gammel lokal kopi av eksamenstreningsrunden, som ble synket opp
+og slettet de 14 svarene han nettopp hadde gitt på telefonen. `trening:okt` er én
+nøkkel, og nyeste `savedAt` vinner hele nøkkelen. Bruk en fast ubrukt port
+(`autoPort: false`, for eksempel 4183) og sjekk at sidefeltet sier «Ikke innlogget»
+før du klikker eller trykker noe.
 
 ## 7z. proveN_regn.py skriver filer når det kjøres
 

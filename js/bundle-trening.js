@@ -720,7 +720,7 @@ window.EDU = window.EDU || {};
         else if (prøvd.includes(i)) kls += ".wrong";
         const låst = åpen || prøvd.includes(i);
         alt.appendChild(el(kls, { disabled: låst, onclick: () => { if (!låst) { velg(sp, i); S.app.refresh(); } } },
-          el(".key", String.fromCharCode(65 + i)), el("span", frag(String(tekst)))));
+          el(".key", String(i + 1)), el("span", frag(String(tekst)))));
       });
       kortEl.appendChild(alt);
     }
@@ -788,7 +788,7 @@ window.EDU = window.EDU || {};
     const s = minus ? "S står over" : "S viser fasiten";
     wrap.appendChild(el("p.tiny.muted.tr-taster", tallModus
       ? `Tastatur: skriv tallet og trykk Enter. Utenfor feltet gir H et trinn hjelp, ${s} og M merker for øving.`
-      : `Tastatur: A–D svarer, H gir et trinn hjelp, ${s}, M merker for øving, F åpner gjennomgangen, V gir en ny variant, Enter går videre.`));
+      : `Tastatur: 1–4 svarer, H gir et trinn hjelp, ${s}, M merker for øving, F åpner gjennomgangen, V gir en ny variant, Enter går videre.`));
     return wrap;
   }
 
@@ -831,7 +831,7 @@ window.EDU = window.EDU || {};
       const ul = el("ul.tr-feller");
       const dine = new Set([svar].concat(((o && o.forsok) || {})[sp.id] || []));
       feller.forEach((f) => ul.appendChild(el("li" + (dine.has(f.i) ? ".ditt" : ""),
-        el("b", String.fromCharCode(65 + f.i) + (f.i === svar ? (tt ? " (ditt tall): " : " (ditt svar): ") : dine.has(f.i) ? " (prøvd): " : ": ")), frag(String(f.t)))));
+        el("b", String(f.i + 1) + (f.i === svar ? (tt ? " (ditt tall): " : " (ditt svar): ") : dine.has(f.i) ? " (prøvd): " : ": ")), frag(String(f.t)))));
       full.appendChild(ul);
     }
     full.appendChild(lesMer(sp));
@@ -975,9 +975,14 @@ window.EDU = window.EDU || {};
     }
 
     const bom = liste.filter((s) => { const v = o.svar[s.id]; return v != null && v !== s.answer; });
+    /* Avsluttet før slutten: fortsett fra første ubesvarte er hovedvalget, ikke ny runde. */
+    const førsteÅpne = liste.findIndex((s) => o.svar[s.id] == null);
+    const fortsett = () => { visFull = false; lagreØkt(Object.assign({}, o, { slutt: null, pos: førsteÅpne })); S.app.refresh(); window.scrollTo({ top: 0 }); };
+    const nyKls = ubesvart ? "button.btn" : "button.btn.primary";
     kort.appendChild(el(".row.wrap", { style: { gap: "10px", marginTop: "22px" } },
-      o.sjekk && sjekkFor(o.sjekk) ? el("button.btn.primary", { onclick: () => startSjekk(sjekkFor(o.sjekk)) }, "Ta sjekken på nytt")
-        : el("button.btn.primary", { onclick: () => start(o.temaer, liste.length, o.modus) }, "Ny runde"),
+      ubesvart ? el("button.btn.primary", { onclick: fortsett }, `Fortsett der du slapp (${ubesvart} igjen)`) : null,
+      o.sjekk && sjekkFor(o.sjekk) ? el(nyKls, { onclick: () => startSjekk(sjekkFor(o.sjekk)) }, "Ta sjekken på nytt")
+        : el(nyKls, { onclick: () => start(o.temaer, liste.length, o.modus) }, "Ny runde"),
       bom.length ? el("button.btn", { onclick: () => start(o.temaer, bom.length, o.modus, bom.map((s) => s.id)) }, `Øv på de ${bom.length} du ikke fikk riktig`) : null,
       liste.some((s) => erMerket(s.id)) ? el("button.btn", { onclick: () => { const ids = liste.filter((s) => erMerket(s.id)).map((s) => s.id); start(o.temaer, ids.length, "merket", ids); } },
         `Øv på de ${liste.filter((s) => erMerket(s.id)).length} du merket`) : null,
@@ -1029,7 +1034,7 @@ window.EDU = window.EDU || {};
     tasterKoblet = true;
     window.addEventListener("hashchange", lukkIntro);
     document.addEventListener("keydown", (e) => {
-      /* Mens innføringen er åpen, skal A–D ikke svare på spørsmålet bak den. */
+      /* Mens innføringen er åpen, skal 1–4 ikke svare på spørsmålet bak den. */
       if (modal) { if (e.key === "Escape") { e.preventDefault(); lukkIntro(); } return; }
       if (!/^#\/trening/.test(location.hash || "")) return;
       /* Tastene gjelder spørsmålsbanken bare når den fanen vises. */
@@ -1043,7 +1048,8 @@ window.EDU = window.EDU || {};
       if (!sp) return;
       const k = e.key.toLowerCase();
       const åpen = erÅpen(o, sp);
-      const i = "abcd".indexOf(k) > -1 ? "abcd".indexOf(k) : "1234".indexOf(k);
+      /* Alternativene er nummerert 1, 2, 3 …; A–D virker fortsatt for den som er vant til dem. */
+      const i = /^[1-9]$/.test(k) ? Number(k) - 1 : "abcd".indexOf(k);
       /* Med «Regn selv først» er alternativene skjult til tallet er sjekket. Et
          siffer utenfor feltet flytter fokus dit, så tegnet havner i feltet. */
       if (!åpen && venterTall(o, sp) && /^[\d.,\-−]$/.test(e.key)) { const f = document.querySelector(".tr-tall-inn"); if (f) f.focus(); return; }
