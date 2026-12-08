@@ -262,6 +262,11 @@ det nye laget kommer i tillegg. Spesifikasjonen er `docs/fie459-eksempelstil-spe
 - **Rundene** (`temaer.py`): `<pakke>-kort` per pakke, `foreleser` og `slutt-janei`. Spørsmål
   med id på `-k`, `-j` eller `-x` holdes utenfor de gamle rundene, så ingenting kommer to ganger
   samme dag. Studieplanen har «Eksamensstil» først hver pakkedag.
+- **Repetisjon** (8. desember): `rep-b` til `rep-e` er faste blandede runder fra pakkene før
+  (20, 25, 30 og 30 spørsmål, `REPETISJON` i `temaer.py`), likt fra hver tidligere pakke og
+  jevnt over temaene. Ingen runde gjentar spørsmål fra en tidligere, og `-x` er holdt utenfor.
+  Faste runder i stedet for `modus=tilfeldig` fordi tilfeldig trekk ville tatt med foreleserens
+  åtte. Planen har dem etter dagens feilrunde, og på dag 6 før den store feilrunden.
 - **Fasiten som er strengere enn foilene**: «ESG issues can affect firm value through which
   channel» har fasit «Cash flow channel», og «Cost of capital channel» er markert som feil,
   selv om forelesning 9 har begge. Gjennomgangen (`esg-x02`) og kapittel 0 sier regelen: står

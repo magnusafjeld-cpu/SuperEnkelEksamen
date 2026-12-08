@@ -38,12 +38,17 @@ const _A = "sf,etikk,eksternaliteter", _B = "stakeholder,governance,forretningsm
   _C = "rapportering,investering,esg-priser", _D = "obligasjoner,bank,forsikring,koalisjoner", _E = "gjest,artikler";
 const _ALLE = [_A, _B, _C, _D, _E].join(",");
 const _kilde = (x, navn) => `Last opp «FIE459 NotebookLM source package ${x} ${navn}.md» fra NotebookLM-kilder i emnemappen. Prompten står i «FIE459 NotebookLM prompt.md» i samme mappe.`;
+/* Repetisjon (8. desember): en blandet runde fra pakkene før, sist på hver pakkedag
+   fra B. Rundene er faste (temaer.py, REPETISJON) og holder foreleserens åtte utenfor. */
+const _REP = { B: ["A", 20], C: ["A og B", 25], D: ["A, B og C", 30], E: ["A, B, C og D", 30] };
+const _rep = (x) => ({ t: `Repetisjon · pakke ${_REP[x][0]}`, sub: `${_REP[x][1]} blandede spørsmål fra pakkene før, også det du svarte riktig på. 15–25 minutter, så det gamle ikke glipper.`, rute: `#/trening?sjekk=rep-${x.toLowerCase()}` });
 const _pakkedag = (x, temaer, runder, nesteX, nesteNavn, gårs) => [
   ...(gårs ? [{ t: "Start med gårsdagens feil", sub: "Bare det du bommet på i går. 20–40 minutter.", rute: `#/trening?temaer=${gårs}&modus=feil` }] : []),
   { t: `Eksamensstil · pakke ${x}`, sub: "Korte spørsmål som foreleserens eksempler: én linje, korte alternativer og ja/nei med nektelser. Ta dem først.", rute: `#/trening?sjekk=${x.toLowerCase()}-kort` },
   { t: `Sant/usant · pakke ${x}`, sub: "Raskt gjennom alle påstandene. Merk med M det du blander sammen.", rute: `#/trening?sjekk=${x.toLowerCase()}-tf` },
   ...runder.map(([id, navn]) => ({ t: navn, sub: "Alle flervalgene i temaet. Les den fulle gjennomgangen når du bommer.", rute: `#/trening?sjekk=${x.toLowerCase()}-${id}` })),
   { t: `Feilrunde · pakke ${x}`, sub: "Bare det du bommet på i dag. Bommer du igjen, slå opp i kapitlet.", rute: `#/trening?temaer=${temaer}&modus=feil` },
+  ...(gårs ? [_rep(x)] : []),
   ...(nesteX ? [{ t: `Kveld: podkast om pakke ${nesteX} på turen`, sub: _kilde(nesteX, nesteNavn) }] : []),
 ];
 window.EDU_DATA.plan = {
@@ -153,6 +158,7 @@ window.EDU_DATA.plan = {
         { t: "Sant/usant · pakke E", sub: "Gjesteforelesningene og artiklene.", rute: "#/trening?sjekk=e-tf" },
         { t: "Gjesteforelesningene", sub: "Alle flervalgene. De teller like mye som resten på eksamen.", rute: "#/trening?sjekk=e-gjest" },
         { t: "Artiklene", sub: "Starks og Hart og Zingales.", rute: "#/trening?sjekk=e-artikler" },
+        _rep("E"),
         { t: "Stor feilrunde · pakke A–E", sub: "Alt du har bommet på hele uka. Ta så mange du rekker.", rute: `#/trening?temaer=${_ALLE}&modus=feil` },
         { t: "Kveld: hør podkastene for pakke A og B på nytt", sub: "De er lengst siden. Gjerne i høyere fart." },
       ],

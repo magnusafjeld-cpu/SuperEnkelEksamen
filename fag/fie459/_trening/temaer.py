@@ -95,6 +95,10 @@ PAKKER = [
 ]
 
 
+# Antall spørsmål i repetisjonsrunden på dagen for hver pakke (fra pakke B).
+REPETISJON = {"b": 20, "c": 25, "d": 30, "e": 30}
+
+
 def _er_tf(sp):
     return len(sp["options"]) == 2
 
@@ -143,6 +147,33 @@ def SJEKKER(bank):
                 liste.append(dict(id=f"{kode}-{tema}", navn=f"{navn} · {tittel}", kort=f"{len(mc)} flervalg",
                                   tekst="Alle flervalgene i temaet, også de fra det hun sa i timen.",
                                   ids=_stokk(mc, f"{kode}-{tema}")))
+    # Repetisjon (8. desember 2026): sist på hver pakkedag fra B en blandet runde fra
+    # pakkene før, med alle spørsmålstyper og også det du svarte riktig på. Hver
+    # runde trekker andre spørsmål enn de forrige, likt fra hver tidligere pakke og
+    # jevnt over temaene i pakka. Foreleserens åtte (-x) er holdt utenfor: dem vil
+    # Magnus ikke se før dag 7.
+    brukt = set()
+    for i, (kode, _navn, _t) in enumerate(PAKKER[1:], start=1):
+        tidligere = PAKKER[:i]
+        totalt = REPETISJON[kode]
+        valgt = []
+        for j, (pk, _pn, temaer) in enumerate(tidligere):
+            n = totalt // len(tidligere) + (1 if j < totalt % len(tidligere) else 0)
+            kø = {t: [sp["id"] for sp in _stokk(bank, f"rep-{kode}-{t}")
+                      if sp["tema"] == t and not _EKSEMPEL.search(sp["id"]) and sp["id"] not in brukt]
+                  for t, _ in temaer}
+            fra_pakke = []
+            while len(fra_pakke) < n and any(kø.values()):
+                for t, _ in temaer:
+                    if kø[t] and len(fra_pakke) < n:
+                        fra_pakke.append(kø[t].pop(0))
+            valgt += fra_pakke
+        brukt.update(valgt)
+        fra = ", ".join(pk.upper() for pk, _, _ in tidligere[:-1]) + (" og " if len(tidligere) > 1 else "") + tidligere[-1][0].upper()
+        liste.append(dict(id=f"rep-{kode}", navn=f"Repetisjon · pakke {fra}", kort=f"{len(valgt)} spørsmål",
+                          tekst=f"Blandet fra pakke {fra}, også det du svarte riktig på, så det gamle "
+                                f"holdes varmt. Hører til dagen med pakke {kode.upper()}.",
+                          ids=_stokk(valgt, f"rep-{kode}")))
     # Siste dag: 40 sant/usant på tvers av hele kurset, like mange fra hvert tema.
     per_tema = {}
     for sp in bank:
