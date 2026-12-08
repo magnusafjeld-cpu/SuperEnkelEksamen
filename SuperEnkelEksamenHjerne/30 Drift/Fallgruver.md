@@ -1,6 +1,6 @@
 ---
 tags: [drift, fallgruver, viktig]
-oppdatert: 2026-11-28
+oppdatert: 2026-12-06
 ---
 
 # Fallgruver
@@ -267,6 +267,12 @@ begreper, og lot deg stå igjen uten en vei inn i noe.
 `day.tasks` løser det: en liste med `{ t, sub, rute }` som rendres som «Gjør
 dette», med avkryssing per linje og lenke rett inn i øvelsen. Avkryssingen ligger
 i `state.active` under `dag-<n>-<i>`.
+
+`rute` kan ha spørrestreng (fra 6. desember 2026): `#/trening?sjekk=…`,
+`#/trening?temaer=…&modus=feil` og `#/sett?id=…&modus=exam`. Modulene som tar
+imot, må bytte ut lenken med den rene ruten før de starter noe, ellers starter en
+omlasting runden eller eksamenen på nytt. Se [[Moduler og visninger]] og
+[[Eksamenssett-modulen]].
 
 ## 7l. Gjennomgangen som fant ni feller til
 

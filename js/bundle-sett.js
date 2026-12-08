@@ -1492,7 +1492,10 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
     /* Minuspoeng velges per økt, så et eldre sett uten straff kan kjøres slik
        eksamen faktisk blir. Forvalget følger settet. */
     let wf = (set.mc && typeof set.mc.wrongFactor === "number") ? set.mc.wrongFactor : 0;
-    if (settHarMC(set)) {
+    /* Et fag som har sagt at eksamen ikke har minuspoeng (manifestets wrongFactor: 0,
+       som FIE459), får ikke valget: det ville bare lure deg til å la ting stå tomt. */
+    const fagUtenMinus = (window.EDU_SUBJECT || {}).wrongFactor === 0;
+    if (settHarMC(set) && !fagUtenMinus) {
       const boks = el("label.check" + (wf ? ".done" : ""), { style: { display: "flex", gap: "10px", alignItems: "flex-start", marginTop: "14px", cursor: "pointer" } });
       const cb = el("input", { type: "checkbox" }); cb.checked = !!wf;
       cb.addEventListener("change", () => { wf = cb.checked ? -1 / 3 : 0; boks.classList.toggle("done", cb.checked); });
@@ -1957,6 +1960,16 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
   /* ================= inngang ================= */
   function render() {
     stopTicker();
+    /* Direktelenke (6. desember 2026): #/sett?id=<settId>&modus=exam|practice åpner
+       settet, så en studieplan kan peke rett på en prøveeksamen. Lenken byttes ut med
+       #/sett, så en omlasting ikke åpner settet på nytt over en pågående økt. */
+    const q = (S.router.getCurrent() || {}).query || {};
+    if (q.id) {
+      history.replaceState(null, "", location.pathname + location.search + "#/sett");
+      S.router.getCurrent().query = {};
+      if (setById(q.id)) { openSet = q.id; mode = q.modus === "exam" ? "exam" : "practice"; cursor = 0; bareUsikre = false; tilbake = null; }
+      else S.u.toast("Fant ikke settet");
+    }
     const set = openSet ? setById(openSet) : null;
     if (!set) { openSet = null; tilbake = null; return renderList(); }
     return erKart(set) || mode === "exam" ? renderExam(set) : renderPractice(set);

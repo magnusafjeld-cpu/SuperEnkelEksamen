@@ -162,6 +162,7 @@ let medTall = 0;
 /* ---------- per spørsmål ---------- */
 const ider = new Set(), qTekst = new Map();
 const pos = [0, 0, 0, 0];
+const tfTeller = [0, 0];
 const perFam = new Map(), perTema = new Map();
 let tekstSp = 0, lengst = 0;
 for (const s of ALLE) {
@@ -171,14 +172,21 @@ for (const s of ALLE) {
   ider.add(s.id);
   if (!temaer.has(s.tema)) feil.push(`${hvor}: ukjent tema «${s.tema}»`);
   perTema.set(s.tema, (perTema.get(s.tema) || 0) + 1);
-  if (!Array.isArray(s.options) || s.options.length !== 4) { feil.push(`${hvor}: må ha fire alternativer`); continue; }
-  if (!(Number.isInteger(s.answer) && s.answer >= 0 && s.answer < 4)) { feil.push(`${hvor}: answer utenfor 0–3`); continue; }
-  if (!Array.isArray(s.traps) || s.traps.length !== 4) feil.push(`${hvor}: traps må ha fire plasser`);
+  /* Sant/usant (6. desember 2026): nøyaktig «True» og «False», i den rekkefølgen. */
+  const tf = Array.isArray(s.options) && s.options.length === 2;
+  /* Ja/nei (7. desember 2026): «Yes» og «No», som i foreleserens eksempelspørsmål. */
+  const toAlt = tf && ((s.options[0] === "True" && s.options[1] === "False") || (s.options[0] === "Yes" && s.options[1] === "No"));
+  if (tf && !toAlt) { feil.push(`${hvor}: to alternativer skal være «True» og «False» eller «Yes» og «No», i den rekkefølgen`); continue; }
+  const nAlt = tf ? 2 : 4;
+  if (!Array.isArray(s.options) || s.options.length !== nAlt) { feil.push(`${hvor}: må ha fire alternativer (eller True/False)`); continue; }
+  if (!(Number.isInteger(s.answer) && s.answer >= 0 && s.answer < nAlt)) { feil.push(`${hvor}: answer utenfor 0–${nAlt - 1}`); continue; }
+  if (!Array.isArray(s.traps) || s.traps.length !== nAlt) feil.push(`${hvor}: traps må ha ${nAlt} plasser`);
   else s.traps.forEach((t, i) => {
     if (i === s.answer && t != null) feil.push(`${hvor}: traps[${i}] skal være null, det er fasiten`);
     if (i !== s.answer && !String(t || "").trim()) feil.push(`${hvor}: traps[${i}] mangler forklaring av det gale alternativet`);
   });
-  pos[s.answer]++;
+  if (tf) { tfTeller[s.answer]++; if (/\b(true|false)\b/i.test(ren(s.q))) advarsel.push(`${hvor}: påstanden nevner true eller false`); }
+  else pos[s.answer]++;
   if (s.fam) { const f = perFam.get(s.fam) || [0, 0, 0, 0]; f[s.answer]++; perFam.set(s.fam, f); }
 
   sjekkHtml(s.q || "", hvor + ".q");
@@ -275,8 +283,8 @@ for (const s of ALLE) {
 
   /* Fallgruve 7y: fasiten skal ikke være det lengste alternativet i hvert
      begrepsspørsmål. Tall teller ikke; der er lengden tilfeldig. */
-  const erTall = s.options.every((o) => RG.erTall.test(RG.enheter ? ren(o).replace(RG.enheter, "") : ren(o)));
-  if (!erTall) {
+  const erTall = tf || s.options.every((o) => RG.erTall.test(RG.enheter ? ren(o).replace(RG.enheter, "") : ren(o)));
+  if (!erTall && !tf) {
     tekstSp++;
     const l = s.options.map((o) => ren(o).length);
     if (l[s.answer] === Math.max(...l) && l.filter((x) => x === l[s.answer]).length === 1) lengst++;
@@ -300,7 +308,7 @@ for (const [id, t] of temaer) {
   const n = perTema.get(id) || 0;
   if (t.mal && n < t.mal) advarsel.push(`tema ${id}: ${n} spørsmål, målet er ${t.mal}`);
 }
-const n = ALLE.length || 1;
+const n = pos.reduce((a, b) => a + b, 0) || 1;
 if (Math.max(...pos) / n > 0.32 && n >= 40) advarsel.push(`fasitposisjonene er skjeve: ${pos.join("/")}`);
 for (const [fam, f] of perFam) {
   const sum = f.reduce((a, b) => a + b, 0);
@@ -310,6 +318,11 @@ if (tekstSp >= 10 && lengst / tekstSp > 0.4) advarsel.push(`fasiten er det lengs
 
 console.log(`  ${ALLE.length} spørsmål · ${temaer.size} temaer · ${perFam.size} familier · fasit A–D ${pos.join("/")}`);
 console.log(`  fasiten er lengst i ${lengst} av ${tekstSp} tekstspørsmål`);
+if (tfTeller[0] + tfTeller[1]) {
+  console.log(`  sant/usant: ${tfTeller[0]} sanne og ${tfTeller[1]} usanne`);
+  const a = tfTeller[0] / (tfTeller[0] + tfTeller[1]);
+  if (tfTeller[0] + tfTeller[1] >= 20 && (a < 0.35 || a > 0.65)) advarsel.push(`sant/usant er skjevt: ${tfTeller[0]} sanne og ${tfTeller[1]} usanne`);
+}
 if (medTall) console.log(`  ${medTall} spørsmål med tallsvar («Regn selv først») · språk ${SPRÅK}`);
 for (const [id, t] of temaer) console.log(`    ${id.padEnd(17)} ${String(perTema.get(id) || 0).padStart(4)} / ${t.mal || "–"}`);
 const vis = (liste, merke, maks) => {

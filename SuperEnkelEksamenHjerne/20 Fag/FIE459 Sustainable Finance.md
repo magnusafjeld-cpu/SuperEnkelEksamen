@@ -1,6 +1,6 @@
 ---
 tags: [fag, fie459, innhold]
-oppdatert: 2026-11-21
+oppdatert: 2026-12-07
 ---
 
 # FIE459 Sustainable Finance
@@ -36,14 +36,15 @@ strategy!». Det finnes **ingen tidligere eksamener**. Derfor ingen
 | Modul | Innhold |
 |---|---|
 | Manual | 14 kapitler: k0 kurs og eksamen, k1–k13 én per forelesning. PwC-gjesteforelesningen ligger i k7 |
-| Studieplan | 8 moduler i progresjonsmodus, rundt 17 timer, kalibrert med `tools/rekalibrer-plan.py` |
+| Studieplan | **Eksamensuka**: 9 datostyrte dager, 7.–15. desember 2026, med lenker rett inn i rundene (fra 6. desember 2026). Den gamle planen med 8 moduler ligger i git-historikken |
 | Quiz | **107 spørsmål: 66 flervalg og 41 sant/usant**, samme format som eksamen. Fasit 16/16/17/17 og 20 sanne/21 usanne |
 | Flashcards | 94 skrevne kort i tre kortstokker: begrep, mekanisme, intuisjon |
 | Kjernepensum | 8 deler, rundt 7 800 ord og 2 t 30 min med sjekker og minicaser (lagt inn 21. oktober 2026). Minicasene har to flervalg og ett sant/usant, uten minuspoeng |
 | Forelesninger | 13 interaktive gjennomganger, én per forelesning, 267 steg og rundt 3 timer (12–17 min hver). 146 oppgaver med poeng: gjett, sant/usant og sortering (lagt inn 19. november 2026) |
-| Eksamenstrening | 419 flervalg i 14 temaer, ett per forelesning pluss gjesteforelesningene (Folketrygdfondet, Fondsfinans, Heidelberg Materials). Ingen minuspoeng, ingen regning (lagt inn 21. november 2026) |
+| Eksamenstrening | **1 116 spørsmål i 15 temaer**: 842 flervalg, 208 sant/usant og 66 ja/nei. 419 kom 21. november 2026, 446 i eksamensuka (6. desember) og 251 i eksamensstil (7. desember, se under). Temaet «artikler» er nytt. 28 faste runder for eksamensuka. Ingen minuspoeng, ingen regning |
+| Eksamenssett | **To prøveeksamener** i eksamensformatet (10 sant/usant à 1, 30 flervalg à 2, 10 flervalg à 3, 180 min, ingen minuspoeng), lagt inn 6. desember 2026 |
 
-Ingen dybdetrening, lynlæring, kapitteloppgaver eller eksamenssett. Eksamenstreningen kom 21. november 2026, se under. Det holder
+Ingen dybdetrening, lynlæring eller kapitteloppgaver. Eksamenstreningen kom 21. november 2026 og prøveeksamenene 6. desember, se under. Det holder
 faget kort, og quizen har allerede eksamensformatet. Kapitteloppgaver i
 flervalgsformat, som i FIE432, er det naturlige neste steget om Magnus vil ha mer
 eksamenstrening.
@@ -205,3 +206,66 @@ rettferdig omstilling («A just transition is our common goal»).
 - `tools/sjekk-manual.py` respekterer `refSections: {}`: faget har uttrykkelig
   ingen formelsamling, og da gjetter ikke kontrollen seg fram til en. Før pekte
   den ut k1 og varslet om formelkort som appen aldri lager.
+
+## Eksamensuka (6. desember 2026)
+
+Magnus ba om at appen skulle være klar til mandag 7. desember, etter Corp-eksamen:
+«Det skal være klart nøyaktig hva jeg skal gjøre og store mengden spørsmål.» Planen
+følger gameplanen i emnemappen (`FIE459 Gameplan eksamen 16.12.md`): én pakke per dag
+(A F1–3, B F4–6, C F7–9, D F10–13, E gjester og artikler), prøveeksamen 13. og 14.
+desember og en kort dag 15. desember. Dagtid er spørsmål på sal, kvelden er en tur med
+NotebookLM-podkast om neste pakke. Spesifikasjonen er `docs/fie459-eksamensuke-spek.md`.
+
+- **Studieplanen** er datostyrt med `day.tasks`. Hver linje lenker rett inn i arbeidet:
+  `#/trening?sjekk=<pakke>-tf`, `#/trening?sjekk=<pakke>-<tema>`,
+  `#/trening?temaer=…&modus=feil` og `#/sett?id=prove1&modus=exam`.
+- **Rundene** lages av `SJEKKER(bank)` i `temaer.py` fra `PAKKER`: én sant/usant-runde
+  per pakke, én flervalgsrunde per tema og `slutt-tf` (40 sant/usant fra hele kurset).
+- **Nye spørsmål**: `timen_<a-d>.py` (15 flervalg per tema, 12 i pakke D, bygd på det
+  hun sa i timen, med tidspunkt i tekstingen), `tf_<a-e>.py` (sant/usant),
+  `gjest_e.py` (30 nye om gjestene, PwC og DNB først) og `artikler_e.py` (Starks og
+  Hart og Zingales). Hurtiginnføringen for artiklene ligger i `_intro_f.py`.
+- **Prøveeksamenene** skrives i `fag/fie459/_prove/prove<N>.json` og bygges til
+  `fag/fie459/sett.js` med `tools/fie459-bygg-prove.py`. Fasitposisjonene er trukket på
+  forhånd i `_prove/fasitplan.json`. Prøve 2 er litt vanskeligere enn eksamen.
+- **Podkastkildene** (én per pakke, engelsk, 3 800–5 000 ord) og prompten ligger i
+  emnemappen, `NotebookLM-kilder/`.
+- **Kontrollen**: sju skribenter, deretter en uavhengig løser uten fasit på hver pakke
+  og hvert sett, og en ny løser på alt som ble skrevet om. Ingen fasit var feil.
+  Løserne fant derimot et mønster i pakke A og D: de gale alternativene og de usanne
+  påstandene hadde absolutte ord («never», «only», «always») eller falske
+  «since»-ledd, og fasiten var det eneste nøkterne. Det er skrevet om. I B, C og E
+  er skjevheten liten (rundt 11–18 % av flervalgene), omtrent som i den gamle banken.
+- **Forelesning 7 ble ikke tatt opp.** Spørsmålene om rapportering bygger på foilene og
+  det hun sa om temaet i andre opptak.
+- **Spenning mellom kildene**: hun rådet til å ikke justere WACC for ESG (ingen
+  konsensus), mens manualen sier studiene peker mot lavere kapitalkostnad. Spørsmålene
+  spør etter rådet hennes og nevner studiene i gjennomgangen.
+- **Eksamenssett uten minuspoeng**: avkryssingen for minuspoeng er skjult for fag med
+  `wrongFactor: 0`, se [[Eksamenssett-modulen]].
+
+## Eksamensstil etter foreleserens eksempler (7. desember 2026)
+
+Magnus fikk tak i foreleserens åtte eksempelspørsmål («Sample MCQ», Mentimeter) og ba om at
+oppgavene skulle passe til dem. Eksemplene er **korte gjenkjenningsspørsmål**: én linje og
+alternativer på noen få ord, og del I er ja/nei-spørsmål («Is utilitarianism classified as a
+non-consequentialist ethical theory?»). Banken fra før er case-tung. Den er beholdt urørt, og
+det nye laget kommer i tillegg. Spesifikasjonen er `docs/fie459-eksempelstil-spek.md`.
+
+- **`eksempel.py`**: de åtte ordrett, med hennes fasit (id `-xNN`). Runden `foreleser`.
+- **`kort_<a-e>.py`**: 243 nye (177 flervalg `-kNN` og 66 ja/nei `-jNN`), 12 + 5 per
+  forelesning i A–C, 10 + 4 i D, og 14 + 6 om gjestene og 10 + 4 om artiklene.
+- **Ja/nei** lages med `janei(...)` i `tools/trening_lib.py`. Byggeren og kontrollen godtar nå
+  to par: «True»/«False» og «Yes»/«No».
+- **Rundene** (`temaer.py`): `<pakke>-kort` per pakke, `foreleser` og `slutt-janei`. Spørsmål
+  med id på `-k`, `-j` eller `-x` holdes utenfor de gamle rundene, så ingenting kommer to ganger
+  samme dag. Studieplanen har «Eksamensstil» først hver pakkedag.
+- **Fasiten som er strengere enn foilene**: «ESG issues can affect firm value through which
+  channel» har fasit «Cash flow channel», og «Cost of capital channel» er markert som feil,
+  selv om forelesning 9 har begge. Gjennomgangen (`esg-x02`) og kapittel 0 sier regelen: står
+  begge uten et «begge», velg cash flow. Nye spørsmål har aldri begge kanalene som alternativer.
+- **Kontrollen**: fem skribenter. A, B og E ble blindtestet av en fersk løser hos skribenten,
+  og C, D og de fem B-spørsmålene som ble skrevet om, av en egen løser uten fasit: 112 av 112.
+- **Kapittel 0** har fått eksamensformatet (10/30/10) og hva eksemplene viser.
+- **Åpent**: de åtte eksempelspørsmålene ble ikke delt ut av foreleseren («will not be made
+  available outside the lectures»). Repoet er offentlig, så de blir synlige når det publiseres.

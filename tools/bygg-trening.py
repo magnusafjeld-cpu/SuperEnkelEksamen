@@ -8,7 +8,8 @@
      1. lager `antall` varianter av hver familie, hver med sin faste seed
         («<familie>:<n>:<forsøk>»), og trekker på nytt når en variant blir
         avvist eller har samme spørsmålstekst som en tidligere variant,
-     2. validerer hvert spørsmål (fire alternativer, ett riktig, ingen like),
+     2. validerer hvert spørsmål (fire alternativer, ett riktig, ingen like;
+        eller sant/usant: nøyaktig «True» og «False», alltid i den rekkefølgen),
      3. bestemmer rekkefølgen på alternativene: tall stigende, tekst stokket
         slik at fasiten fordeler seg jevnt på A–D over hele banken,
      4. skriver fila med ett spørsmål per linje.
@@ -23,6 +24,8 @@
                 korte, faste sjekker i fast rekkefølge (lagt til 22. november 2026).
                 Hver id i ids står for familien sin. Motoren trekker varianten du
                 har sett minst. Byggeren avviser en id som ikke finnes i banken.
+                Kan også være en funksjon som får den ferdige banken (en liste med
+                spørsmålene) og returnerer ordboken. Den kalles ikke med --bare.
    Bare det som er satt, skrives til fila, så et fag uten oppsett får samme fil
    som før.
 
@@ -192,8 +195,34 @@ def norm_alt(s):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t)).strip()
 
 
+SANT_USANT = ("True", "False")
+JA_NEI = ("Yes", "No")   # 7. desember 2026: foreleserens eksempelspørsmål er ja/nei-spørsmål
+TO_ALT = (SANT_USANT, JA_NEI)
+
+
+def _par(alt):
+    """Paret («True», «False») eller («Yes», «No») som alternativene utgjør, ellers None."""
+    if len(alt) != 2:
+        return None
+    t = sorted(str(a.tekst).strip() for a in alt)
+    return next((p for p in TO_ALT if sorted(p) == t), None)
+
+
+def er_sant_usant(alt):
+    """Sant/usant (lagt til 6. desember 2026, FIE459): nøyaktig to alternativer,
+       «True» og «False». Motoren viser dem som A og B uten endringer."""
+    return _par(alt) is not None
+
+
 def valider(sp, hvor):
     alt = sp["alternativer"]
+    if er_sant_usant(alt):
+        if sum(isinstance(a, L.R) for a in alt) != 1 or any(not isinstance(a, (L.R, L.F)) for a in alt):
+            raise L.Avvis(f"{hvor}: sant/usant må ha ett R og ett F")
+        for k in ("q", "kort", "full"):
+            if not str(sp.get(k) or "").strip():
+                raise L.Avvis(f"{hvor}: mangler {k}")
+        return
     if len(alt) != 4:
         raise L.Avvis(f"{hvor}: må ha nøyaktig fire alternativer, har {len(alt)}")
     if sum(isinstance(a, L.R) for a in alt) != 1:
@@ -215,10 +244,20 @@ def valider(sp, hvor):
     lag_tall(sp, alt, hvor)
 
 
+TF_TELLER = [0, 0]
+
+
 def ordne(sp, rng, teller):
     """Returnerer (options, answer, traps). Tall stigende; tekst stokket mot den
        posisjonen fasiten har stått minst på så langt."""
     alt = list(sp["alternativer"])
+    if er_sant_usant(alt):
+        # Alltid «True» først og «False» etter. Teller ikke i A–D-balansen.
+        par = _par(alt)   # «True» eller «Yes» først
+        alt.sort(key=lambda a: par.index(str(a.tekst).strip()))
+        svar = next(i for i, a in enumerate(alt) if isinstance(a, L.R))
+        TF_TELLER[svar] += 1
+        return alt, svar, "fast"
     modus = sp.get("rekkefolge") or "stokk"
     if modus == "stigende":
         if any(a.verdi is None for a in alt):
@@ -340,6 +379,13 @@ def main():
             print("\nFEIL:\n" + "\n".join(feil))
         return
 
+    # SJEKKER kan være en funksjon som får den ferdige banken og lager sjekkene
+    # (6. desember 2026: rundene i FIE459s eksamensuke, som tar alle spørsmålene i et tema).
+    if callable(oppsett.get("SJEKKER")):
+        if bare:
+            oppsett.pop("SJEKKER")
+        else:
+            oppsett["SJEKKER"] = oppsett["SJEKKER"]([dict(r) for r in ut])
     if oppsett.get("SJEKKER") and not bare:
         feil += sjekk_sjekkene(oppsett["SJEKKER"], {r["id"] for r in ut})
 
@@ -371,6 +417,8 @@ def main():
     print(f"\n{len(L.FAMILIER)} familier · {len(L.STATISKE)} statiske · {len(ut)} spørsmål"
           + (f" · {med_tall} med tallsvar" if med_tall else ""))
     print(f"fasit på A–D: {'/'.join(str(x) for x in teller)}")
+    if sum(TF_TELLER):
+        print(f"sant/usant: {TF_TELLER[0]} sanne og {TF_TELLER[1]} usanne")
     print(f"{os.path.relpath(mål, ROT)}: {len(tekst.encode('utf-8')) / 1024:.0f} KB")
 
 

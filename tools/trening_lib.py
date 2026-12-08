@@ -216,6 +216,25 @@ def statisk(id, tema, q, alternativer, kort, full, type="begrep", rekkefolge=Non
                          sp=sporsmal(q, alternativer, kort, full, rekkefolge, hjelp, tall)))
 
 
+def sant(id, tema, q, sann, felle, kort, full, hjelp=None, type="sant"):
+    """Sant/usant-spørsmål (lagt til 6. desember 2026). q er påstanden, sann er
+       True eller False, felle forklarer hvorfor det gale svaret er galt (vises
+       når leseren velger det). Byggeren setter alltid «True» først."""
+    alt = [R("True"), F("False", felle)] if sann else [F("True", felle), R("False")]
+    STATISKE.append(dict(id=id, tema=tema, type=type,
+                         sp=sporsmal(q, alt, kort, full, "fast", hjelp, None)))
+
+
+def janei(id, tema, q, ja, felle, kort, full, hjelp=None, type="janei"):
+    """Ja/nei-spørsmål (lagt til 7. desember 2026, FIE459): foreleserens
+       eksempelspørsmål til del I er formet som spørsmål («Is utilitarianism
+       classified as a non-consequentialist ethical theory?») med «Yes» og «No».
+       q er spørsmålet, ja er True når svaret er «Yes». Ellers som sant()."""
+    alt = [R("Yes"), F("No", felle)] if ja else [F("Yes", felle), R("No")]
+    STATISKE.append(dict(id=id, tema=tema, type=type,
+                         sp=sporsmal(q, alt, kort, full, "fast", hjelp, None)))
+
+
 # ---------------------------------------------------------------- små hjelpere
 def nær(a, b, rel=0.005):
     """Sant når to tall ligger så tett at de ikke bør stå som hvert sitt alternativ."""

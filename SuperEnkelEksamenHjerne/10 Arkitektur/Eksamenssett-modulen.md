@@ -1,6 +1,6 @@
 ---
 tags: [arkitektur, moduler, eksamen]
-oppdatert: 2026-12-03
+oppdatert: 2026-12-06
 ---
 
 # Eksamenssett-modulen
@@ -251,6 +251,14 @@ to deler med en bryter øverst: «Tidligere eksamener» og «Prøveeksamener», 
 aldri blandes. Motoren kjører dem ellers likt. Forvalget for minuspoeng følger
 settets `mc.wrongFactor`, så prøveeksamenene i 2026-formatet starter med
 minuspoeng på. Lagt til 29. oktober 2026 for FIE432.
+
+**Fag uten minuspoeng får ikke valget** (fra 6. desember 2026). Har manifestet
+`wrongFactor: 0` (FIE459), vises ikke avkryssingen for minuspoeng i eksamensmodus.
+Teksten der er skrevet for FIE432s format og ville lært FIE459 å la ting stå tomt.
+
+**Direktelenke** (fra 6. desember 2026). `#/sett?id=<settId>&modus=exam|practice`
+åpner settet. Lenken byttes ut med `#/sett`, så en omlasting ikke åpner settet på
+nytt over en pågående økt. Brukes av studieplanen i FIE459.
 
 For åpne, selvvurderte prøveeksamener (FIE402) sjekker den i stedet poengmønsteret mot de nyeste ekte settene og at hvert ledd har løsning og kriterier. Prøvesettene flettes inn med `tools/flett-prove.py <rot> <fag> <id …>`.
 

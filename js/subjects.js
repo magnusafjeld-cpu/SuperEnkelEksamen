@@ -394,7 +394,7 @@ window.EDU_SUBJECTS = [
     blurb: "Etikk, eksternaliteter, eierstyring, rapportering og ESG-investering, kort og konsist, med quiz i eksamensformatet: flervalg og sant/usant.",
     /* Mosegrønn: gulgrønn, så den skilles fra FIE402s blågrønne smaragd i velgeren. */
     accent: "#5b7a19", accentInk: "#465f12", accentSoft: "#f2f6e6", accentSoft2: "#e0eac4",
-    scripts: ["fag/fie459/data.js", "fag/fie459/quiz.js", "fag/fie459/kjerne.js"],
+    scripts: ["fag/fie459/data.js", "fag/fie459/quiz.js", "fag/fie459/kjerne.js", "fag/fie459/sett.js"],
     /* Ingenting i kildene sier at feil svar gir minuspoeng på eksamen. Flervalget
        i minicasene regnes derfor uten minus, og «stå over» vises ikke. */
     wrongFactor: 0,
@@ -421,19 +421,20 @@ window.EDU_SUBJECTS = [
       searchTerms: ["externality", "double materiality", "stakeholder", "CSRD", "EU taxonomy", "SFDR",
                     "ESG integration", "stewardship", "greenium", "integrated value", "SF 2.0"],
       kjerneIntro: "Det viktigste i FIE459 på et par timer, i åtte korte deler bygd rundt skillelinjene eksamen spør om. Etter hver del kommer raske sjekker og en minicase i eksamensformatet: to flervalg og ett sant/usant. Feil svar gir ingen minuspoeng, så svar på alt. Teksten er på engelsk, som eksamen.",
-      planEyebrow: "Studieplan · 8 moduler",
-      planIntro: "Modul 1–6 følger forelesningene: grunnlaget, etikk og eksternaliteter, selskapet og investering. Modul 7 er obligasjoner, bank, forsikring, koalisjoner og omstilling, og modul 8 er repetisjon i eksamensformatet. Faget er bevisst kort: målet er en grei forståelse av hvert tema.",
+      planEyebrow: "Eksamensuka · 7.–15. desember",
+      planIntro: "Én pakke per dag fra tirsdag til lørdag, to prøveeksamener på tid søndag og mandag og en kort dag før eksamen. Hver linje under «Gjør dette» åpner runden direkte. Dagtid er spørsmål på sal, kvelden er tur med podkast om neste pakke.",
     },
-    /* Ingen dybdetrening, lynlæring eller eksamenssett: det finnes ingen
-       tidligere eksamener, og faget skal være kort. Eksamen er flervalg og
-       sant/usant. Quizen har begge; eksamenstreningen (/trening) er bare
-       flervalg, etter ønske fra Magnus 21. november 2026. */
+    /* Ingen dybdetrening eller lynlæring: det finnes ingen tidligere eksamener,
+       og faget skal være kort. Eksamenssettene (/sett) er to prøveeksamener i
+       eksamensformatet, bygd av tools/fie459-bygg-prove.py (6. desember 2026).
+       Eksamenstreningen (/trening) har både flervalg og sant/usant siden samme
+       dag; før det var den bare flervalg. */
     /* Forelesningsgjennomgangene og eksamenstreningen er store og lastes først
        når modulen åpnes. Eksamenstreningen bygges av tools/bygg-trening.py fra
        fag/fie459/_trening/ (419 flervalg i 14 temaer, ett per forelesning pluss
        gjesteforelesningene). */
     lazy: { "/forelesninger": ["fag/fie459/forelesninger.js"], "/trening": ["fag/fie459/trening.js"] },
-    modules: ["/plan", "/curriculum", "/kjerne", "/forelesninger", "/trening", "/quiz", "/flashcards", "/review", "/search", "/notebooklm"],
+    modules: ["/plan", "/curriculum", "/kjerne", "/forelesninger", "/trening", "/sett", "/quiz", "/flashcards", "/review", "/search", "/notebooklm"],
   },
 ];
 

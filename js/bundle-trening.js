@@ -1197,10 +1197,43 @@ window.EDU = window.EDU || {};
       return sh().empty("📭", "Ingen eksamenstrening ennå", "Faget har ikke lagt inn EDU_DATA.trening.");
     }
     kobleTaster();
+    if (direkteLenke()) return el(".fade-in", el(".card.pad-lg", { style: { textAlign: "center" } },
+      el(".spinner", { style: { margin: "10px auto 14px" } }), el("p.muted", "Starter runden …")));
     const o = økt();
     if (o && o.ids && o.ids.length && !o.slutt) return runde();
     if (o && o.ids && o.ids.length && o.slutt) return resultat();
     return oppsett();
+  }
+
+  /* Direktelenker (6. desember 2026), så en studieplan kan peke rett på en runde:
+       #/trening?sjekk=<id>                      starter den faste sjekken
+       #/trening?temaer=a,b&modus=feil&antall=N  starter en runde i de temaene
+     modus er nye (standard), feil, merket eller tilfeldig; antall utelatt gir hele
+     utvalget. Lenken byttes ut med #/trening før runden starter, så en omlasting
+     ikke starter den på nytt. Gir lenken ingen spørsmål (for eksempel ingen feil
+     ennå), sier en melding fra og oppsettet vises. */
+  function direkteLenke() {
+    const q = (S.router.getCurrent() || {}).query || {};
+    if (!q.sjekk && !q.temaer) return false;
+    history.replaceState(null, "", location.pathname + location.search + "#/trening");
+    S.router.getCurrent().query = {};
+    /* Starter etter at denne visningen er satt inn: start() tegner siden på nytt selv. */
+    setTimeout(() => {
+      if (q.sjekk) {
+        const s = sjekkFor(q.sjekk);
+        if (s) startSjekk(s); else { S.u.toast("Fant ikke runden"); S.app.refresh(); }
+        return;
+      }
+      const ider = q.temaer.split(",").map((x) => x.trim()).filter((x) => temaFor(x));
+      if (!ider.length) { S.u.toast("Fant ikke temaene"); S.app.refresh(); return; }
+      const modus = MODI.some(([k]) => k === q.modus) ? q.modus : "nye";
+      const tilgjengelig = ALLE().filter((sp) => ider.includes(sp.tema)).length;
+      const antall = Math.min(parseInt(q.antall, 10) || tilgjengelig, tilgjengelig);
+      const før = økt();
+      start(ider, antall, modus);
+      if (økt() === før) S.app.refresh();
+    }, 0);
+    return true;
   }
 
   /* Brukes av boot.js for å vise modulen før dataene er lastet. */

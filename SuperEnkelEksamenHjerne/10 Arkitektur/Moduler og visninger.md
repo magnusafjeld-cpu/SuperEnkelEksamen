@@ -1,6 +1,6 @@
 ---
 tags: [arkitektur, moduler, pedagogikk]
-oppdatert: 2026-12-05
+oppdatert: 2026-12-06
 ---
 
 # Moduler og visninger
@@ -613,6 +613,23 @@ Hver id står for familien sin. Ved start tas varianten du har sett minst, så
 regnespørsmålene får nye tall neste gang. Runden husker sjekken (`okt.sjekk`) og
 resultatsiden har «Ta sjekken på nytt». Byggeren avviser en id som ikke finnes.
 FIE402 har én sjekk per opsjonsforelesning: se [[FIE402 Corporate Finance]].
+
+`SJEKKER` kan også være en funksjon som får hele den bygde banken og returnerer
+lista (fra 6. desember 2026). FIE459 bruker det til rundene i eksamensuka: én
+sant/usant-runde per pakke, én flervalgsrunde per tema og 40 sant/usant fra hele
+kurset til siste dag. Da følger rundene banken når spørsmål legges til.
+
+**Sant/usant i banken** (fra 6. desember 2026). Et spørsmål med nøyaktig
+alternativene «True» og «False» er sant/usant. Skrives med `sant()` i
+`tools/trening_lib.py`. Byggeren og kontrollen godtar to alternativer bare i den
+formen, måler andelen sanne for seg (35–65 %) og holder dem utenfor A–D-balansen.
+
+**Direktelenker** (fra 6. desember 2026). `#/trening?sjekk=<id>` starter en fast
+runde, og `#/trening?temaer=a,b&modus=feil|nye|merket|tilfeldig&antall=N` starter
+en runde i de temaene. Lenken byttes ut med `#/trening` før runden starter, så en
+omlasting ikke starter den på nytt. Starten utsettes med `setTimeout`, ellers tegner
+den ytre visningen over runden. Finnes ingen spørsmål (for eksempel ingen feil
+ennå), kommer en melding og oppsettet vises. Brukes av studieplanens `rute`.
 
 **Hurtiginnføring per tema.** Hvert temakort har en knapp som åpner et lite
 vindu med hva temaet tester, formlene du må kunne og de typiske fellene, og en

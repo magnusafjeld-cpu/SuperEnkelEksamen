@@ -58,8 +58,11 @@ TEMAER = [
          beskrivelse="Pooling, provisions and capital, catastrophe models, VaR, cat bonds, PSI and regulation."),
     dict(id="koalisjoner", navn="Coalitions, governments and transition management", kort="Coalitions", vekt=4, kap=[13], kjerne="kj7", mal=30,
          beskrivelse="Why firms join coalitions, free riding, Ostrom's principles, the role of government and backcasting."),
-    dict(id="gjest", navn="Guest lectures: Folketrygdfondet, Fondsfinans and Heidelberg Materials", kort="Guest lectures", vekt=2, kap=[], kjerne=None, mal=24,
-         beskrivelse="The pension fund as an owner, an asset manager's view and carbon capture in cement (Brevik)."),
+    dict(id="gjest", navn="Guest lectures: PwC, Folketrygdfondet, Fondsfinans, DNB and Heidelberg Materials", kort="Guest lectures", vekt=4, kap=[], kjerne=None, mal=45,
+         beskrivelse="Reporting in practice (PwC), the pension fund as an owner, an asset manager's view, sustainable lending at DNB and carbon capture in cement (Brevik)."),
+    # Lagt til 6. desember 2026 for pakke E i eksamensuka: artiklene i pensum.
+    dict(id="artikler", navn="The articles: Starks (2023) and Hart and Zingales", kort="Articles", vekt=3, kap=[1, 4], kjerne=None, mal=35,
+         beskrivelse="Value against values, shareholder welfare against shareholder value, and the other papers the lectures lean on."),
 ]
 
 INTRO = {}
@@ -71,3 +74,102 @@ for _p in sorted(_glob.glob(_os.path.join(_os.path.dirname(_os.path.abspath(__fi
 for _t in TEMAER:
     if _t["id"] in INTRO:
         _t["intro"] = INTRO[_t["id"]]
+
+
+# ---------------------------------------------------------------- eksamensuka
+# Rundene i eksamensuka (6. desember 2026). Studieplanen (data.js) lenker rett
+# til dem med #/trening?sjekk=<id>. Hver pakke er én dag i gameplanen: først alle
+# sant/usant-spørsmålene i pakka, så alle flervalgene, ett tema om gangen.
+# Rekkefølgen stokkes fast (samme seed gir samme rekkefølge), så gamle og nye
+# spørsmål blandes. Lages av byggeren når hele banken er lest (SJEKKER kan være
+# en funksjon, se tools/bygg-trening.py).
+PAKKER = [
+    ("a", "Pakke A", [("sf", "F1 SF og ESG"), ("etikk", "F2 Etikk"), ("eksternaliteter", "F3 Eksternaliteter")]),
+    ("b", "Pakke B", [("stakeholder", "F4 Shareholder og stakeholder"), ("governance", "F5 Governance"),
+                      ("forretningsmodell", "F6 Forretningsmodeller")]),
+    ("c", "Pakke C", [("rapportering", "F7 Rapportering"), ("investering", "F8 Investering for LTVC"),
+                      ("esg-priser", "F9 ESG og priser")]),
+    ("d", "Pakke D", [("obligasjoner", "F10 Obligasjoner"), ("bank", "F11 Bank"), ("forsikring", "F12 Forsikring"),
+                      ("koalisjoner", "F13 Koalisjoner")]),
+    ("e", "Pakke E", [("gjest", "Gjesteforelesningene"), ("artikler", "Artiklene")]),
+]
+
+
+def _er_tf(sp):
+    return len(sp["options"]) == 2
+
+
+# Eksamensstil (7. desember 2026): korte spørsmål etter foreleserens eksempler.
+# id-ene slutter på -kNN (flervalg), -jNN (ja/nei) eller -xNN (foreleserens egne
+# åtte, eksempel.py). De får sin egen runde per pakke og holdes utenfor de andre
+# rundene, så ingen spørsmål kommer to ganger samme dag.
+import re as _re
+_KORT = _re.compile(r"-[kjx]\d+$")
+_EKSEMPEL = _re.compile(r"-x\d+$")
+
+
+def _er_kort(sp):
+    return bool(_KORT.search(sp["id"]))
+
+
+def _stokk(ider, seed):
+    import random as _r
+    ider = list(ider)
+    _r.Random(seed).shuffle(ider)
+    return ider
+
+
+def SJEKKER(bank):
+    liste = []
+    for kode, navn, temaer in PAKKER:
+        ids = {t for t, _ in temaer}
+        kort = [sp["id"] for sp in bank if sp["tema"] in ids and _er_kort(sp)]
+        if kort:
+            liste.append(dict(id=f"{kode}-kort", navn=f"{navn} · eksamensstil", kort=f"{len(kort)} spørsmål",
+                              tekst="Korte spørsmål som foreleserens eksempler: én linje, korte alternativer, "
+                                    "ja/nei med nektelser. Ta denne først.",
+                              ids=_stokk(kort, f"{kode}-kort")))
+        tf = [sp["id"] for sp in bank if sp["tema"] in ids and _er_tf(sp) and not _er_kort(sp)]
+        if tf:
+            liste.append(dict(id=f"{kode}-tf", navn=f"{navn} · sant/usant", kort=f"{len(tf)} spørsmål",
+                              tekst="Alle sant/usant-påstandene i pakka. Raskt, og viser hvilke skiller som sitter.",
+                              ids=_stokk(tf, f"{kode}-tf")))
+        for tema, tittel in temaer:
+            mc = [sp["id"] for sp in bank if sp["tema"] == tema and not _er_tf(sp) and not _er_kort(sp)]
+            if mc:
+                liste.append(dict(id=f"{kode}-{tema}", navn=f"{navn} · {tittel}", kort=f"{len(mc)} flervalg",
+                                  tekst="Alle flervalgene i temaet, også de fra det hun sa i timen.",
+                                  ids=_stokk(mc, f"{kode}-{tema}")))
+    # Siste dag: 40 sant/usant på tvers av hele kurset, like mange fra hvert tema.
+    per_tema = {}
+    for sp in bank:
+        if _er_tf(sp) and not _er_kort(sp):
+            per_tema.setdefault(sp["tema"], []).append(sp["id"])
+    blanding = []
+    runde = 0
+    kø = {t: _stokk(v, "slutt-" + t) for t, v in per_tema.items()}
+    while len(blanding) < 40 and any(kø.values()):
+        for t in sorted(kø):
+            if kø[t] and len(blanding) < 40:
+                blanding.append(kø[t].pop())
+        runde += 1
+    if blanding:
+        liste.append(dict(id="slutt-tf", navn="Siste dag · sant/usant fra hele kurset", kort=f"{len(blanding)} spørsmål",
+                          tekst="Et utvalg fra alle temaene. Tar 15 minutter og varmer opp før eksamen.",
+                          ids=_stokk(blanding, "slutt-tf")))
+    # Foreleserens egne åtte eksempelspørsmål, ordrett (eksempel.py), og alle de
+    # korte ja/nei-spørsmålene fra hele kurset til siste dag.
+    eks = [sp["id"] for sp in bank if _EKSEMPEL.search(sp["id"])]
+    if eks:
+        liste.insert(0, dict(id="foreleser", navn="Foreleserens eksempelspørsmål", kort=f"{len(eks)} spørsmål",
+                             tekst="De åtte spørsmålene hun viste i timen, ordrett og med hennes fasit. "
+                                   "Slik ser eksamen ut.",
+                             ids=sorted(eks, key=lambda i: (0 if _er_tf(next(sp for sp in bank if sp["id"] == i)) else 1, i))))
+    janei = [sp["id"] for sp in bank if _er_tf(sp) and _er_kort(sp)]
+    if janei:
+        liste.append(dict(id="slutt-janei", navn="Siste dag · ja/nei fra hele kurset", kort=f"{len(janei)} spørsmål",
+                          tekst="Alle ja/nei-spørsmålene i eksamensstil. Les hvert ord: nektelsene avgjør.",
+                          ids=_stokk(janei, "slutt-janei")))
+    return dict(tittel="Rundene i eksamensuka",
+                tekst="Studieplanen sier hvilke runder du tar hver dag. Du kan også starte dem herfra.",
+                liste=liste)
