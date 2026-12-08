@@ -102,7 +102,9 @@ def _er_tf(sp):
 # Eksamensstil (7. desember 2026): korte spørsmål etter foreleserens eksempler.
 # id-ene slutter på -kNN (flervalg), -jNN (ja/nei) eller -xNN (foreleserens egne
 # åtte, eksempel.py). De får sin egen runde per pakke og holdes utenfor de andre
-# rundene, så ingen spørsmål kommer to ganger samme dag.
+# rundene, så ingen spørsmål kommer to ganger samme dag. Foreleserens åtte er
+# bare i runden «foreleser» (8. desember: Magnus vil ha dem etter hele pensum,
+# så de står først på dag 7, før prøveeksamen 1).
 import re as _re
 _KORT = _re.compile(r"-[kjx]\d+$")
 _EKSEMPEL = _re.compile(r"-x\d+$")
@@ -123,7 +125,8 @@ def SJEKKER(bank):
     liste = []
     for kode, navn, temaer in PAKKER:
         ids = {t for t, _ in temaer}
-        kort = [sp["id"] for sp in bank if sp["tema"] in ids and _er_kort(sp)]
+        kort = [sp["id"] for sp in bank if sp["tema"] in ids and _er_kort(sp)
+                and not _EKSEMPEL.search(sp["id"])]
         if kort:
             liste.append(dict(id=f"{kode}-kort", navn=f"{navn} · eksamensstil", kort=f"{len(kort)} spørsmål",
                               tekst="Korte spørsmål som foreleserens eksempler: én linje, korte alternativer, "

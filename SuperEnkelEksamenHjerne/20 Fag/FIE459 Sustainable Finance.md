@@ -1,6 +1,6 @@
 ---
 tags: [fag, fie459, innhold]
-oppdatert: 2026-12-07
+oppdatert: 2026-12-08
 ---
 
 # FIE459 Sustainable Finance
@@ -252,7 +252,9 @@ alternativer på noen få ord, og del I er ja/nei-spørsmål («Is utilitarianis
 non-consequentialist ethical theory?»). Banken fra før er case-tung. Den er beholdt urørt, og
 det nye laget kommer i tillegg. Spesifikasjonen er `docs/fie459-eksempelstil-spek.md`.
 
-- **`eksempel.py`**: de åtte ordrett, med hennes fasit (id `-xNN`). Runden `foreleser`.
+- **`eksempel.py`**: de åtte ordrett, med hennes fasit (id `-xNN`). De står bare i runden
+  `foreleser`, ikke i pakkerundene. Den ligger på dag 7 før prøveeksamen 1 og på dag 9
+  (8. desember: Magnus vil ikke se dem før han har vært gjennom hele pensum).
 - **`kort_<a-e>.py`**: 243 nye (177 flervalg `-kNN` og 66 ja/nei `-jNN`), 12 + 5 per
   forelesning i A–C, 10 + 4 i D, og 14 + 6 om gjestene og 10 + 4 om artiklene.
 - **Ja/nei** lages med `janei(...)` i `tools/trening_lib.py`. Byggeren og kontrollen godtar nå

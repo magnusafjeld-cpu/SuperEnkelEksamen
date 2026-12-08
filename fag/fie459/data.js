@@ -90,9 +90,9 @@ window.EDU_DATA.plan = {
       ],
       keyConcepts: ["SF 1.0–3.0", "Starks' spectrum", "Utilitarianism", "Moral intensity", "Externality", "Integrated value"],
       review: [],
-      tasks: [{ t: "Foreleserens åtte eksempelspørsmål", sub: "Ordrett fra timen, med hennes fasit. Fem minutter, og du ser nivået på eksamen.", rute: "#/trening?sjekk=foreleser" }, ..._pakkedag("A", _A, [["sf", "F1 SF og ESG"], ["etikk", "F2 Etikk"], ["eksternaliteter", "F3 Eksternaliteter"]], "B", "lectures 4-6", null)],
+      tasks: [..._pakkedag("A", _A, [["sf", "F1 SF og ESG"], ["etikk", "F2 Etikk"], ["eksternaliteter", "F3 Eksternaliteter"]], "B", "lectures 4-6", null)],
       milestone: "Pakke A sitter",
-      tip: "Eksempelspørsmålene er ren gjenkjenning: én linje og korte alternativer. Ja/nei-spørsmålene skjuler ofte en nektelse, som «non-consequentialist». Les hvert ord." },
+      tip: "Eksamensstil er ren gjenkjenning: én linje og korte alternativer. Ja/nei-spørsmålene skjuler ofte en nektelse, som «non-consequentialist». Les hvert ord." },
 
     { day: 3, date: "2026-12-09", weekday: "Onsdag", phase: "Pakke B",
       title: "Pakke B: forelesning 4–6",
@@ -169,6 +169,7 @@ window.EDU_DATA.plan = {
       keyConcepts: ["Eksamensformatet", "Tidsbruk", "Skillelinjene"],
       review: [],
       tasks: [
+        { t: "Foreleserens åtte eksempelspørsmål", sub: "Ordrett fra timen, med hennes fasit. Fem minutter før prøven, så du har stilen og nivået i hodet. De dekker hele pensum, derfor kommer de først nå.", rute: "#/trening?sjekk=foreleser" },
         { t: "Prøveeksamen 1 på tid", sub: "Tre timer, som eksamen. Svar på alt: feil gir ikke minuspoeng.", rute: "#/sett?id=prove1&modus=exam" },
         { t: "Gå gjennom hver feil", sub: "Åpne prøven i øvingsmodus og les løsningen på alt du bommet på eller var usikker på.", rute: "#/sett?id=prove1" },
         { t: "Feilrunde i banken", sub: "Alt du fortsatt har som feil, fra hele uka.", rute: `#/trening?temaer=${_ALLE}&modus=feil` },
