@@ -773,3 +773,12 @@ eller i tekstingen.
 på nytt sist i filen. Alt som står etter merket, forsvinner. Prediksjonseksamenene
 (`tools/flett-pred.py`, 28. november 2026) står derfor rett **før** MÅ KUNNE, og verktøyet
 setter dem inn der. Legger du til en ny blokk i `sett.js`, plasser den foran MÅ KUNNE.
+
+## 19. Oppgavene i studieplanen er nøklet på plassen i lista
+
+Avhukingen av «Gjør dette» lagres som `active["dag-<n>-<i>"]`, der `i` er plassen i
+`tasks`. Fjerner eller flytter du en oppgave i en dag som er i bruk, flytter alle
+avhukinger etter den seg til feil oppgave. Legg nye oppgaver sist, eller flytt hakene
+med. Oppgaver som lenker til en sjekk (`?sjekk=<id>`) hukes av av sammendraget i
+`trening:sjekk:<id>` og er ikke avhengige av plassen (8. desember 2026).
+

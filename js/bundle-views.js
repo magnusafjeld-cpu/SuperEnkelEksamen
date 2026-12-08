@@ -182,7 +182,14 @@ window.EDU.views = window.EDU.views || {};
       tc.appendChild(el("h3", { style: { fontSize: "16px", marginBottom: "12px" } }, "Gjør dette"));
       d.tasks.forEach((t, i) => {
         const nøkkel = `dag-${n}-${i}`;
-        const gjort = !!S.store.get().active[nøkkel];
+        /* En lenke til en sjekk i eksamenstreningen (#/trening?sjekk=<id>) leser rundens
+           sammendrag ("trening:sjekk:<id>"._sum). Alt besvart huker av oppgaven selv. */
+        const sjekkId = ((t.rute || "").match(/[?&]sjekk=([\w-]+)/) || [])[1];
+        const sum = sjekkId ? ((S.store.get().exams || {})["trening:sjekk:" + sjekkId] || {})._sum : null;
+        const ferdig = !!(sum && sum.antall && sum.besvart >= sum.antall);
+        const gjort = ferdig || !!S.store.get().active[nøkkel];
+        const sumTekst = !sum || !sum.besvart ? null
+          : ferdig ? `Ferdig: ${sum.rett} av ${sum.antall} riktig` : `Påbegynt: ${sum.besvart} av ${sum.antall} besvart`;
         const rad = el(".chap-row", { style: { gridTemplateColumns: "40px 1fr auto" }, onclick: t.rute ? sh().go(t.rute) : null });
         const boks = el(".check" + (gjort ? ".done" : ""), {
           title: gjort ? "Gjort" : "Marker som gjort",
@@ -191,7 +198,8 @@ window.EDU.views = window.EDU.views || {};
         boks.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg>';
         rad.appendChild(boks);
         rad.appendChild(el("div", el(".ctitle", { style: gjort ? { opacity: .55, textDecoration: "line-through" } : null }, t.t),
-          t.sub ? el(".cmeta", t.sub) : null));
+          t.sub ? el(".cmeta", t.sub) : null,
+          sumTekst ? el(".cmeta", { style: { color: ferdig ? "var(--green)" : "var(--accent-ink)", fontWeight: 600 } }, sumTekst) : null));
         if (t.rute) rad.appendChild(el("div", { html: icon("arrow"), style: { color: "var(--ink-4)" } }));
         tc.appendChild(rad);
       });

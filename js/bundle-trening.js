@@ -118,7 +118,42 @@ window.EDU = window.EDU || {};
   const økt = () => exams()["trening:okt"] || null;
   const valg = () => Object.assign({ temaer: [], antall: 20, modus: "nye", feil: "fasit", regn: !!(T() || {}).regnSelv }, exams()["trening:valg"] || {});
   function settValg(patch) { S.store.setExam("trening:valg", patch); }
-  function lagreØkt(o) { exams()["trening:okt"] = o; S.store.emit(); }
+  function lagreØkt(o) {
+    exams()["trening:okt"] = o;
+    huskSjekk(o);
+    S.store.emit();
+  }
+  /* Sjekk-runder huskes hver for seg (8. desember 2026), i "trening:sjekk:<id>" med et
+     sammendrag (_sum: antall, besvart, rett) og tidspunkt (_t). Før dette fantes bare
+     "trening:okt": en lenke i studieplanen startet sjekken på nytt og tok med seg en
+     ferdig runde med 53 svar. Nå åpner lenken den lagrede runden, og studieplanen leser
+     sammendraget. En ny, tom runde overskriver ikke en lagret runde med svar før det
+     første svaret er gitt. */
+  const sjekkNøkkel = (id) => "trening:sjekk:" + id;
+  const harSvar = (o) => !!(o && o.svar && Object.keys(o.svar).length);
+  function huskSjekk(o) {
+    if (!o || !o.sjekk || !(o.ids || []).length) return;
+    const før = exams()[sjekkNøkkel(o.sjekk)];
+    if (!harSvar(o) && harSvar(før) && før.start !== o.start) return;
+    const finn = (id) => ALLE().find((s) => s.id === id);
+    const besvart = o.ids.filter((id) => o.svar[id] != null).length;
+    const rett = o.ids.filter((id) => { const sp = finn(id); return sp && o.svar[id] === sp.answer; }).length;
+    exams()[sjekkNøkkel(o.sjekk)] = Object.assign({}, o, { _sum: { antall: o.ids.length, besvart, rett }, _t: S.u.nowTs() });
+  }
+  /* Den lagrede runden for en sjekk, uten sammendraget, klar til å bli "trening:okt". */
+  function lagretSjekk(id) {
+    const l = exams()[sjekkNøkkel(id)];
+    if (!harSvar(l)) return null;
+    const o = Object.assign({}, l); delete o._sum; delete o._t;
+    return o;
+  }
+  function åpneSjekk(s) {
+    const nå = økt();
+    if (nå && nå.sjekk === s.id && harSvar(nå)) { S.app.refresh(); return; }
+    const l = lagretSjekk(s.id);
+    if (l) { visFull = false; lagreØkt(l); S.app.refresh(); window.scrollTo({ top: 0 }); return; }
+    startSjekk(s);
+  }
   function forkastØkt() { delete exams()["trening:okt"]; S.store.emit(); }
 
   /* Et svar låses, som på eksamen. Det siste svaret kan likevel angres, for et
@@ -439,7 +474,8 @@ window.EDU = window.EDU || {};
           el("div", { style: { fontWeight: 620 } }, s.navn + (s.kort ? " · " + s.kort : "")),
           s.tekst ? el(".tiny.muted", s.tekst) : null),
         el(".tiny.muted", status),
-        el("button.btn.primary.sm", { onclick: () => startSjekk(s) }, "Start")));
+        lagretSjekk(s.id) ? el("button.btn.primary.sm", { onclick: () => åpneSjekk(s) }, "Åpne") : null,
+        el(lagretSjekk(s.id) ? "button.btn.sm" : "button.btn.primary.sm", { onclick: () => startSjekk(s) }, lagretSjekk(s.id) ? "Start på nytt" : "Start")));
     });
     return kort;
   }
@@ -1227,7 +1263,8 @@ window.EDU = window.EDU || {};
     setTimeout(() => {
       if (q.sjekk) {
         const s = sjekkFor(q.sjekk);
-        if (s) startSjekk(s); else { S.u.toast("Fant ikke runden"); S.app.refresh(); }
+        /* Lenken åpner runden du allerede har for sjekken. Ny runde bare uten svar. */
+        if (s) åpneSjekk(s); else { S.u.toast("Fant ikke runden"); S.app.refresh(); }
         return;
       }
       const ider = q.temaer.split(",").map((x) => x.trim()).filter((x) => temaFor(x));
