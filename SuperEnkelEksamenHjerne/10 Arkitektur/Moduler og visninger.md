@@ -1,6 +1,6 @@
 ---
 tags: [arkitektur, moduler, pedagogikk]
-oppdatert: 2026-12-08
+oppdatert: 2026-12-09
 ---
 
 # Moduler og visninger
@@ -851,11 +851,21 @@ Den regnes på nytt hver gang siden åpnes.
   får dermed lite selv om eksamen er nær.
 - **Dagens mål (fra 31. oktober 2026, versjon 23).** Øverst på siden tre ringer
   (`ringerKort()`): **Tid** i arbeidsøkta mot studietiden i dag, **Riktige** og
-  **Nytt** (oppgaver du ikke har gjort før). Målene følger anbefalingen: ett riktig
-  per fem minutter av tiden som ikke går til forelesninger, én ny oppgave per fire
-  minutter av tiden til sjangertrening og svake kapitler, halvparten i Corp. Med
-  minst tre dager med en time i økta følger målene medianen av ditt eget tempo
-  (riktige per time), pluss 10 %. Sidepanelet viser «🎯 18/32 riktige · 5/31 nye» i
+  **Nytt** (oppgaver du ikke har gjort før). **Fra versjon 32 (9. desember 2026)
+  bygger målene på dine egne gode dager** (`egneTall()`), fordi det felles tempoet
+  fra Corp (rundt to riktige i timen) ga FIE459 under 60 riktige på dager med over
+  250, og tidsmålet var hele studietiden (6 t 20 min), som Magnus nesten aldri nådde.
+  Tid: 75-persentilen av de siste ti dagene med minst en time i økta, rundet til
+  kvarter, høyst studietiden. Riktige: tempoet i faget per time i økta på en god dag
+  (75-persentilen fra tre dager, ellers medianen), målt på dager der faget var minst
+  80 % av det som ble løst, ganget med fagets andel av tidsmålet. Nytt: 80 % av
+  medianen, siden nye spørsmål i en pakke tar slutt. Innspurt (tre dager eller mindre
+  til eksamen): riktige halveres og nytt blir en firedel. Det målte tempoet gjelder
+  hele fagets tid og ikke bare anbefalingens fordeling, for anbefalingen trodde
+  FIE459 skulle bruke eksamensuka på forelesning 5 til 13, som aldri ble merket som
+  sett. Uten målinger gjelder de gamle reglene: tolv riktige i timen utenom
+  forelesninger (Corp halvparten), én ny oppgave per fire minutter til nytt stoff og
+  hele sett i eksamenstempo. Sidepanelet viser «🎯 18/32 riktige · 5/31 nye» i
   alle fag. Under ringene **Eksamensklar** (`klarKort()`): anslått poengsum hvis
   eksamen var i dag (`prognose()`), mot A-grensen i faget, med bokstavkarakter og
   endringen i prosentpoeng siden dagen startet (`klar0` = {m, f, ts}, målt på
