@@ -174,6 +174,8 @@ window.EDU = window.EDU || {};
     const s = i === BLANK ? -1 : i === sp.answer ? 1 : 0;
     const h = Math.min(hjelpNivå(o, sp.id), hjelpeTrinn(sp).length);
     S.store.setExam("tr:" + sp.id, { n: g.n + 1, r: g.r + (s === 1 ? 1 : 0), s, t: S.u.nowTs(), h });
+    /* Feil eller fasit vist: den fulle gjennomgangen åpnes med en gang. */
+    visFull = s !== 1;
   }
   function angre(sp) {
     const o = økt();
