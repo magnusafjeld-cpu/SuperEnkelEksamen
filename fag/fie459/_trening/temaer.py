@@ -98,6 +98,25 @@ PAKKER = [
 # Antall spørsmål i repetisjonsrunden på dagen for hver pakke (fra pakke B).
 REPETISJON = {"b": 20, "c": 25, "d": 30, "e": 30}
 
+# Sant/usant er kortet ned (9. desember 2026): de gir bare 10 av 100 poeng på
+# eksamen, og Magnus hadde 44 av 45 i pakke A. Pakke A beholder alle 45 (runden er
+# tatt), B–E får 20 per pakke, likt fordelt på temaene, og siste dag 25 påstander
+# som helst ikke har vært med i en pakkerunde.
+TF_PER_PAKKE = 20
+TF_SLUTT = 25
+TF_HELE = {"a"}
+
+
+def _jevnt(køer, n):
+    """Trekker n id-er på rundgang fra listene i køer (tema -> liste)."""
+    kø = {t: list(v) for t, v in køer.items()}
+    ut = []
+    while len(ut) < n and any(kø.values()):
+        for t in sorted(kø):
+            if kø[t] and len(ut) < n:
+                ut.append(kø[t].pop(0))
+    return ut
+
 
 def _er_tf(sp):
     return len(sp["options"]) == 2
@@ -127,6 +146,8 @@ def _stokk(ider, seed):
 
 def SJEKKER(bank):
     liste = []
+    temaet = {sp["id"]: sp["tema"] for sp in bank}
+    tf_brukt = set()
     for kode, navn, temaer in PAKKER:
         ids = {t for t, _ in temaer}
         kort = [sp["id"] for sp in bank if sp["tema"] in ids and _er_kort(sp)
@@ -137,9 +158,15 @@ def SJEKKER(bank):
                                     "ja/nei med nektelser. Ta denne først.",
                               ids=_stokk(kort, f"{kode}-kort")))
         tf = [sp["id"] for sp in bank if sp["tema"] in ids and _er_tf(sp) and not _er_kort(sp)]
+        if tf and kode not in TF_HELE:
+            køer = {t: _stokk([i for i in tf if temaet[i] == t], f"{kode}-tf-{t}") for t in ids}
+            tf = _jevnt(køer, TF_PER_PAKKE)
+        tf_brukt.update(tf)
         if tf:
             liste.append(dict(id=f"{kode}-tf", navn=f"{navn} · sant/usant", kort=f"{len(tf)} spørsmål",
-                              tekst="Alle sant/usant-påstandene i pakka. Raskt, og viser hvilke skiller som sitter.",
+                              tekst=("Alle sant/usant-påstandene i pakka." if kode in TF_HELE else
+                                     "Et utvalg av sant/usant-påstandene, likt fra hvert tema.")
+                                    + " Raskt, og viser hvilke skiller som sitter.",
                               ids=_stokk(tf, f"{kode}-tf")))
         for tema, tittel in temaer:
             mc = [sp["id"] for sp in bank if sp["tema"] == tema and not _er_tf(sp) and not _er_kort(sp)]
@@ -174,22 +201,20 @@ def SJEKKER(bank):
                           tekst=f"Blandet fra pakke {fra}, også det du svarte riktig på, så det gamle "
                                 f"holdes varmt. Hører til dagen med pakke {kode.upper()}.",
                           ids=_stokk(valgt, f"rep-{kode}")))
-    # Siste dag: 40 sant/usant på tvers av hele kurset, like mange fra hvert tema.
+    # Siste dag: TF_SLUTT sant/usant på tvers av hele kurset, like mange fra hvert
+    # tema. Påstander som ikke var med i en pakkerunde kommer først.
     per_tema = {}
     for sp in bank:
         if _er_tf(sp) and not _er_kort(sp):
             per_tema.setdefault(sp["tema"], []).append(sp["id"])
-    blanding = []
-    runde = 0
-    kø = {t: _stokk(v, "slutt-" + t) for t, v in per_tema.items()}
-    while len(blanding) < 40 and any(kø.values()):
-        for t in sorted(kø):
-            if kø[t] and len(blanding) < 40:
-                blanding.append(kø[t].pop())
-        runde += 1
+    køer = {}
+    for t, v in per_tema.items():
+        stokket = _stokk(v, "slutt-" + t)
+        køer[t] = [i for i in stokket if i not in tf_brukt] + [i for i in stokket if i in tf_brukt]
+    blanding = _jevnt(køer, TF_SLUTT)
     if blanding:
         liste.append(dict(id="slutt-tf", navn="Siste dag · sant/usant fra hele kurset", kort=f"{len(blanding)} spørsmål",
-                          tekst="Et utvalg fra alle temaene. Tar 15 minutter og varmer opp før eksamen.",
+                          tekst="Et utvalg fra alle temaene. Tar 10 minutter og varmer opp før eksamen.",
                           ids=_stokk(blanding, "slutt-tf")))
     # Foreleserens egne åtte eksempelspørsmål, ordrett (eksempel.py), og alle de
     # korte ja/nei-spørsmålene fra hele kurset til siste dag.

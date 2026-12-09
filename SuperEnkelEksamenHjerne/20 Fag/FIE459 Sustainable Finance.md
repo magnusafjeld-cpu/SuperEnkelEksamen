@@ -1,6 +1,6 @@
 ---
 tags: [fag, fie459, innhold]
-oppdatert: 2026-12-08
+oppdatert: 2026-12-09
 ---
 
 # FIE459 Sustainable Finance
@@ -220,7 +220,11 @@ NotebookLM-podkast om neste pakke. Spesifikasjonen er `docs/fie459-eksamensuke-s
   `#/trening?sjekk=<pakke>-tf`, `#/trening?sjekk=<pakke>-<tema>`,
   `#/trening?temaer=…&modus=feil` og `#/sett?id=prove1&modus=exam`.
 - **Rundene** lages av `SJEKKER(bank)` i `temaer.py` fra `PAKKER`: én sant/usant-runde
-  per pakke, én flervalgsrunde per tema og `slutt-tf` (40 sant/usant fra hele kurset).
+  per pakke, én flervalgsrunde per tema og `slutt-tf` (sant/usant fra hele kurset).
+- **Sant/usant kortet ned** (9. desember 2026, bygg 262): de gir bare 10 av 100 poeng, og
+  Magnus hadde 44 av 45 i pakke A. `a-tf` beholder alle 45 (tatt), `b-tf` til `e-tf` har 20
+  likt fra hvert tema (`TF_PER_PAKKE`), og `slutt-tf` har 25 (`TF_SLUTT`) med påstander
+  som ikke var i en pakkerunde først. Resten av planen er uendret.
 - **Nye spørsmål**: `timen_<a-d>.py` (15 flervalg per tema, 12 i pakke D, bygd på det
   hun sa i timen, med tidspunkt i tekstingen), `tf_<a-e>.py` (sant/usant),
   `gjest_e.py` (30 nye om gjestene, PwC og DNB først) og `artikler_e.py` (Starks og

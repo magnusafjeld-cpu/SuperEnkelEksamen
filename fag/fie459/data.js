@@ -45,7 +45,7 @@ const _rep = (x) => ({ t: `Repetisjon · pakke ${_REP[x][0]}`, sub: `${_REP[x][1
 const _pakkedag = (x, temaer, runder, nesteX, nesteNavn, gårs) => [
   ...(gårs ? [{ t: "Start med gårsdagens feil", sub: "Bare det du bommet på i går. 20–40 minutter.", rute: `#/trening?temaer=${gårs}&modus=feil` }] : []),
   { t: `Eksamensstil · pakke ${x}`, sub: "Korte spørsmål som foreleserens eksempler: én linje, korte alternativer og ja/nei med nektelser. Ta dem først.", rute: `#/trening?sjekk=${x.toLowerCase()}-kort` },
-  { t: `Sant/usant · pakke ${x}`, sub: "Raskt gjennom alle påstandene. Merk med M det du blander sammen.", rute: `#/trening?sjekk=${x.toLowerCase()}-tf` },
+  { t: `Sant/usant · pakke ${x}`, sub: x === "A" ? "Raskt gjennom alle påstandene. Merk med M det du blander sammen." : "20 påstander, likt fra hvert tema. Rundt 10 minutter. Merk med M det du blander sammen.", rute: `#/trening?sjekk=${x.toLowerCase()}-tf` },
   ...runder.map(([id, navn]) => ({ t: navn, sub: "Alle flervalgene i temaet. Les den fulle gjennomgangen når du bommer.", rute: `#/trening?sjekk=${x.toLowerCase()}-${id}` })),
   { t: `Feilrunde · pakke ${x}`, sub: "Bare det du bommet på i dag. Bommer du igjen, slå opp i kapitlet.", rute: `#/trening?temaer=${temaer}&modus=feil` },
   ...(gårs ? [_rep(x)] : []),
@@ -155,7 +155,7 @@ window.EDU_DATA.plan = {
       tasks: [
         { t: "Start med gårsdagens feil", sub: "Bare det du bommet på i pakke D.", rute: `#/trening?temaer=${_D}&modus=feil` },
         { t: "Eksamensstil · pakke E", sub: "Korte spørsmål som foreleserens eksempler, om gjestene og artiklene. Ta dem først.", rute: "#/trening?sjekk=e-kort" },
-        { t: "Sant/usant · pakke E", sub: "Gjesteforelesningene og artiklene.", rute: "#/trening?sjekk=e-tf" },
+        { t: "Sant/usant · pakke E", sub: "20 påstander om gjesteforelesningene og artiklene. Rundt 10 minutter.", rute: "#/trening?sjekk=e-tf" },
         { t: "Gjesteforelesningene", sub: "Alle flervalgene. De teller like mye som resten på eksamen.", rute: "#/trening?sjekk=e-gjest" },
         { t: "Artiklene", sub: "Starks og Hart og Zingales.", rute: "#/trening?sjekk=e-artikler" },
         _rep("E"),
@@ -217,7 +217,7 @@ window.EDU_DATA.plan = {
         { t: "Siste feilrunde", sub: "Høyst 60 spørsmål.", rute: `#/trening?temaer=${_ALLE}&modus=feil&antall=60` },
         { t: "Foreleserens åtte eksempelspørsmål", sub: "En gang til, så du har stilen i hodet.", rute: "#/trening?sjekk=foreleser" },
         { t: "Ja/nei fra hele kurset", sub: "Alle ja/nei-spørsmålene i eksamensstil. Les hvert ord: nektelsene avgjør.", rute: "#/trening?sjekk=slutt-janei" },
-        { t: "Sant/usant fra hele kurset", sub: "40 påstander, 15 minutter.", rute: "#/trening?sjekk=slutt-tf" },
+        { t: "Sant/usant fra hele kurset", sub: "25 påstander, 10 minutter.", rute: "#/trening?sjekk=slutt-tf" },
         { t: "Les eksamensformatet en gang til", sub: "Kapittel 0. Onsdag kl. 09, NHH, ta med PC og lader.", rute: "#/chapter/0" },
         { t: "Rolig tur og tidlig kveld", sub: "Ingen ny podkast. Søvn gir mer enn én time til." },
       ],
