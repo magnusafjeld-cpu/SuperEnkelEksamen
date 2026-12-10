@@ -439,7 +439,17 @@ window.EDU = window.EDU || {};
 
   /* ---------- korte sjekker ---------- */
   const SJEKKER = () => ((T() || {}).sjekker || {});
-  const sjekkFor = (id) => (SJEKKER().liste || []).find((s) => s.id === id) || null;
+  /* «<id>-topp<N>» (10. desember 2026) er de N første spørsmålene i runden <id>, som egen
+     runde med egen lagring. Studieplanen bruker det til å korte ned en dag uten at
+     banken må bygges på nytt. Runden er stokket, så de N første er et tilfeldig utvalg. */
+  const sjekkFor = (id) => {
+    const liste = SJEKKER().liste || [];
+    const hel = liste.find((s) => s.id === id);
+    if (hel) return hel;
+    const m = /^(.+)-topp(\d+)$/.exec(id || "");
+    const basis = m && liste.find((s) => s.id === m[1]);
+    return basis ? Object.assign({}, basis, { id, ids: basis.ids.slice(0, Number(m[2])), kort: `${Math.min(Number(m[2]), basis.ids.length)} spørsmål` }) : null;
+  };
   const familien = (id) => { const sp = ALLE().find((s) => s.id === id); const f = sp ? (sp.fam || sp.id) : id; return ALLE().filter((s) => (s.fam || s.id) === f); };
   /* Varianten av familien du har sett minst: aldri sett, så bommet, så riktig. */
   function variant(id) {
