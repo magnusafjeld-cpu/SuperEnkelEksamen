@@ -1,6 +1,6 @@
 ---
 tags: [arkitektur, moduler, eksamen]
-oppdatert: 2026-12-06
+oppdatert: 2026-12-10
 ---
 
 # Eksamenssett-modulen
@@ -160,6 +160,11 @@ ha det per deloppgave samme dag: ofte er bare ett ledd flaks.
 - Settkortet viser «⚑ N usikre», talt i ledd.
 - Øvingsmodus har bryteren «Alle / Bare usikre». Med den på viser navigasjonen og
   Forrige/Neste bare oppgaver med minst ett merket ledd.
+- **Toppfeltet i øving** (10. desember 2026, bygg 267) er som i eksamenstreningen: en stripe med
+  ett felt per oppgave (grønt riktig, rødt feil eller delvis, mørkt grått ubesvart, lyst grått
+  ikke rettet), «Oppgave X av N», tema, usikker-knappen og «R av N riktige». Stripen erstatter
+  nummerknappene (`øvingTopp` og `oppgFarge` i `js/bundle-sett.js`). Flervalg får bare toppfeltet;
+  skriftlige oppgaver beholder hodet med tittel og poeng under stripen.
 - «↺ Prøv på nytt» i øving lukker fasiten og fjerner svar og poeng for én oppgave.
   Den vises ikke etter levering, for da ville den endret eksamensresultatet.
 - Merket ligger i en egen nøkkel, `<settId>-u<n>-<del>` = `{ u: 1 | 0, t }`,

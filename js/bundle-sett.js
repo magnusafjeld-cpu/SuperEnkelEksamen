@@ -1237,6 +1237,37 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
     return kort;
   }
 
+  /* Toppfeltet i øving (10. desember 2026), som i eksamenstreningen: en stripe med ett
+     felt per oppgave (grønt riktig, rødt feil eller delvis, mørkt grått ubesvart eller
+     «vet ikke», lyst grått ikke rettet), «Oppgave X av N», tema, merket og hvor mange
+     som er riktige. Stripen erstatter nummerknappene; trykk på et felt for å gå dit. */
+  function oppgFarge(set, ex) {
+    const hva = oppgStatus(set, ex).deler.map((s) => s.hva);
+    if (hva.some((h) => h === "feil" || h === "delvis" || h === "selv")) return "galt";
+    if (hva.some((h) => h === "ubesvart" || h === "vet ikke")) return "blank";
+    return hva.length && hva.every((h) => h === "riktig") ? "rett" : "";
+  }
+  function øvingTopp(set, exs, synlige) {
+    const ex = exs[cursor];
+    const farger = exs.map((e) => oppgFarge(set, e));
+    const riktige = farger.filter((f) => f === "rett").length;
+    const rettet = farger.filter(Boolean).length;
+    const prog = el(".q-progress");
+    synlige.forEach((i) => {
+      const f = farger[i];
+      prog.appendChild(el("span" + (f ? "." + f : i === cursor ? ".cur" : "") + (i === cursor ? ".her" : ""),
+        { title: `Oppgave ${nrAv(exs[i])}`, onclick: () => { cursor = i; S.app.refresh(); } }));
+    });
+    const mc = erMC(ex);
+    return el("div", prog,
+      el(".row.wrap", { style: { gap: "8px", alignItems: "center", marginBottom: mc ? "10px" : "14px" } },
+        el(".tiny.muted", `Oppgave ${nrAv(ex)} av ${exs.length}` + (mc && ex.points ? ` · ${pts(Number(ex.points))} p` : "")),
+        el(".spacer"),
+        mc && ex.topic ? el(".chip.slate", ex.topic) : null,
+        mc && !(ex.parts || []).length ? usikkerKnapp(set, ex, "") : null,
+        el(".chip" + (riktige > 0 ? ".green" : ""), `${riktige} av ${rettet} riktige`)));
+  }
+
   function renderPractice(set) {
     stopTicker();
     const wrap = el(".fade-in");
@@ -1266,21 +1297,15 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
       wrap.appendChild(seg);
     }
 
-    const nav = el(".row.wrap", { style: { gap: "6px", marginBottom: "16px" } });
-    synlige.forEach((i) => {
-      const ex = exs[i];
-      const revealed = !!exState(set.id, ex.n).revealed;
-      const us = harMerke(set, ex);
-      const cls = i === cursor ? "button.chip.sett-nav.on" : us ? "button.chip.amber.sett-nav" : revealed ? "button.chip.green.sett-nav" : "button.chip.sett-nav";
-      nav.appendChild(el(cls, { title: us ? "Usikker eller feil" : "", onclick: () => { cursor = i; S.app.refresh(); } },
-        `${nrAv(ex)}`, us ? el("span", { style: { marginLeft: "4px" } }, "⚑") : revealed && i !== cursor ? el("span", { style: { marginLeft: "4px" } }, "✓") : null));
-    });
-    wrap.appendChild(nav);
-
     const ex = exs[cursor];
     const card = el(".card.pad-lg");
-    card.appendChild(exerciseHead(set, ex));
-    if (ex.topic) card.appendChild(el(".row.wrap", { style: { gap: "6px", marginBottom: "12px" } }, el(".chip.slate", ex.topic)));
+    card.appendChild(øvingTopp(set, exs, synlige));
+    /* Flervalg får bare toppfeltet, som i eksamenstreningen. Skriftlige oppgaver
+       beholder tittelen og poengene i eget hode. */
+    if (!erMC(ex)) {
+      card.appendChild(exerciseHead(set, ex));
+      if (ex.topic) card.appendChild(el(".row.wrap", { style: { gap: "6px", marginBottom: "12px" } }, el(".chip.slate", ex.topic)));
+    }
     card.appendChild(body(ex.body));
 
     const open = solutionOpen(set.id, ex.n);
