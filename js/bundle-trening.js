@@ -1878,6 +1878,14 @@ window.EDU = window.EDU || {};
       "Svar så lenge du vil. Appen velger neste spørsmål: først det du har bommet på, så de svakeste delemnene."));
     const fk = flytKort();
     wrap.appendChild(fk || sh().empty("📭", "Ingen spørsmål i eksamensstil", "Faget har ikke merket spørsmål for Flyt."));
+    /* Flyt som egen app på telefonen: lenken åpner Flyt uten meny, og derfra legges den på hjemskjermen. */
+    if (fk && !document.documentElement.classList.contains("flyt-app")) {
+      const fag = (window.EDU_SUBJECT || {}).id || "";
+      wrap.appendChild(el("p.muted.small", { style: { marginTop: "18px" } },
+        "Vil du ha Flyt som egen app på telefonen? Åpne ",
+        el("a", { href: "?fag=" + encodeURIComponent(fag) + "&app=flyt#/flyt" }, "Flyt uten meny"),
+        " i Safari, trykk Del og så «Legg til på Hjem-skjerm». Logg inn i appen én gang, så følger fremdriften med."));
+    }
     return wrap;
   }
   const harFlyt = () => finnes();

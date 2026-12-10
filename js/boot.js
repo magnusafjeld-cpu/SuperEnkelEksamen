@@ -128,12 +128,15 @@ window.EDU = window.EDU || {};
   }
 
   let contentEl, currentView = () => V.dashboard.render();
+  /* Flyt som egen app (?app=flyt, satt i head i index.html): ingen meny, bare Flyt
+     og Konto. Krever at faget har Flyt, ellers oppfører appen seg som vanlig. */
+  const flytApp = () => document.documentElement.classList.contains("flyt-app") && has("/flyt");
 
   function brand() {
     const s = sub();
-    return el(".brand", { onclick: () => S.router.navigate("#/"), style: { cursor: "pointer" } },
+    return el(".brand", { onclick: () => S.router.navigate(flytApp() ? "#/flyt" : "#/"), style: { cursor: "pointer" } },
       el(".logo", s.logo || "?"),
-      el("div", el(".bt", s.short || s.name || "Læring"), el(".bs", s.tagline || "Eksamenstrening")));
+      el("div", el(".bt", s.short || s.name || "Læring"), el(".bs", flytApp() ? "Flyt" : s.tagline || "Eksamenstrening")));
   }
   function navButton(it) { const btn = el("button.nav-item", { dataset: { match: it.match }, onclick: () => S.router.navigate(it.route) }); btn.innerHTML = icon(it.ico) + `<span>${it.label}</span>`; if (it.badge) btn.appendChild(el(".badge", { dataset: { badge: it.match } })); return btn; }
   function buildSidebar() {
@@ -148,7 +151,7 @@ window.EDU = window.EDU || {};
      sidepanelet skjult, og da ville Konto vært uten inngang. */
   function buildTopbar() {
     const tb = el(".topbar"); tb.appendChild(brand()); tb.appendChild(el(".spacer"));
-    if (has("/search")) tb.appendChild(el("button.iconbtn", { onclick: () => S.router.navigate("#/search"), html: icon("search"), title: "Søk" }));
+    if (has("/search") && !flytApp()) tb.appendChild(el("button.iconbtn", { onclick: () => S.router.navigate("#/search"), html: icon("search"), title: "Søk" }));
     tb.appendChild(el("button.iconbtn", { onclick: () => S.router.navigate("#/konto"), html: icon("user"), title: "Konto" }));
     return tb;
   }
@@ -188,7 +191,7 @@ window.EDU = window.EDU || {};
   function routes() {
     const R = S.router;
     const when = (match, path, fn) => { if (has(match)) R.on(path, fn); };
-    R.on("/", () => setView(() => V.dashboard.render()));
+    R.on("/", () => (flytApp() ? S.router.navigate("#/flyt") : setView(() => V.dashboard.render())));
     when("/plan", "/plan", () => setView(() => V.planOverview.render()));
     when("/plan", "/day/:n", (p) => setView(() => V.day.render(p.n)));
     when("/curriculum", "/curriculum", () => setView(() => V.curriculum.render()));
@@ -234,13 +237,14 @@ window.EDU = window.EDU || {};
     UTV.forEach((u) => (u.ruter || []).forEach((r) => R.on(r.path, (p, q) => setView(() => r.render(p, q)))));
     /* Også gamle lenker til #/progress havner her. Fremdrift-siden ble fjernet
        28. september 2026: fremdriften vises inne i hver modul. */
-    R.setNotFound(() => setView(() => V.dashboard.render()));
+    R.setNotFound(() => (flytApp() ? S.router.navigate("#/flyt") : setView(() => V.dashboard.render())));
   }
   function init() {
     buildShell(); routes();
     S.store.subscribe(S.u.debounce(updateNav, 150));
     if (S.account) S.account.mountSidebar(document.getElementById("account-slot"));
     S.router.start();
+    if (flytApp()) document.title = "Flyt · " + (sub().short || sub().name || "");
     startet = true;
   }
   S.hasModule = has;   // visningene bruker denne så de ikke lenker til moduler faget har av
