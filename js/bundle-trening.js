@@ -1205,6 +1205,23 @@ window.EDU = window.EDU || {};
 
   /* ---------- én runde ---------- */
   let visFull = false;     // om den fulle gjennomgangen er åpen for spørsmålet du står på
+  /* Flyt som egen app på telefonen (?app=flyt): kortet er kompakt, og skjermen låses mens
+     spørsmålet og et riktig svar får plass. Etter feil svar, med full gjennomgang eller
+     «Mer» åpen, kan du skrolle. «Mer» viser tallene, temaet og Forrige/Avslutt. */
+  let visMer = false;
+  const iApp = () => document.documentElement.classList.contains("flyt-app");
+  function flytLås() {
+    const h = document.documentElement;
+    h.classList.remove("tr-laas");
+    if (!iApp()) return;
+    const kort = document.querySelector(".tr-kort.tr-flyt");
+    if (!kort || kort.classList.contains("tr-feil") || kort.classList.contains("vis-mer")) return;
+    if (kort.querySelector(".tr-full:not([hidden]), .tr-hjelp")) return;
+    requestAnimationFrame(() => {
+      if (h.scrollHeight <= window.innerHeight + 2) { window.scrollTo(0, 0); h.classList.add("tr-laas"); }
+    });
+  }
+  window.addEventListener("hashchange", () => document.documentElement.classList.remove("tr-laas"));
   /* Det du har skrevet i tallfeltet, så det overlever at visningen tegnes på
      nytt (hjelp, merking, synk). Lagres ikke: det er ikke et svar ennå. */
   let utkast = { id: null, tekst: "", feil: "" };
@@ -1288,15 +1305,21 @@ window.EDU = window.EDU || {};
     const riktige = liste.filter((s) => o.svar[s.id] === s.answer).length;
     const tema = temaFor(sp.tema);
 
-    const kortEl = el(".card.pad-lg.quiz-card.tr-kort");
     const f = o.flyt;
+    const tilstandKls = !f ? "" : svar == null && !igjen ? ".tr-ubesvart" : åpen && svar === sp.answer ? ".tr-rett" : ".tr-feil";
+    const kortEl = el(".card.pad-lg.quiz-card.tr-kort" + (f ? ".tr-flyt" + tilstandKls + (visMer ? ".vis-mer" : "") : ""));
     if (f) {
       /* Flyt: tre tall i stedet for prikkrekka. */
       const t = flytTall(o.temaer, o.fokus);
       const hull = t.bommet, lærer = t.usikker, ko = (f.ko || []).length;
       const HVORFOR = { igjen: "Kommer igjen fordi du bommet", igjenUsikker: "Kommer igjen fordi du var usikker", igjenGjettet: "Kommer igjen fordi du gjettet", igjenHjelp: "Kommer igjen fordi du brukte hjelp",
         repetisjon: "Repetisjon av noe du kunne", hull: "Et hull fra før", laerer: "Noe du var usikker på", ny: "Nytt spørsmål", ajour: "Du er à jour. Repetisjon før tiden" };
-      kortEl.appendChild(el(".row.wrap", { style: { gap: "14px", alignItems: "baseline", marginBottom: "10px", paddingBottom: "10px", borderBottom: "1px solid var(--hairline)" } },
+      /* Bare i appen: én tynn linje med grunnen og «Mer». */
+      kortEl.appendChild(el(".tr-apphode",
+        el("span.tiny.muted", svar == null ? (HVORFOR[f.hvorfor] || "") : `${f.r} av ${f.n} riktige i økta`),
+        el(".spacer"),
+        el("button.btn.ghost.sm", { type: "button", onclick: () => { visMer = !visMer; S.app.refresh(); } }, visMer ? "Mindre" : "Mer")));
+      kortEl.appendChild(el(".row.wrap.tr-flyttall", { style: { gap: "14px", alignItems: "baseline", marginBottom: "10px", paddingBottom: "10px", borderBottom: "1px solid var(--hairline)" } },
         el("span.tiny", el("b", String(ko)), " i køen"),
         el("span.tiny", el("b", String(lærer)), " usikre"),
         el("span.tiny", el("b", String(hull)), " hull"),
@@ -1304,7 +1327,7 @@ window.EDU = window.EDU || {};
         el("span.tiny", el("b", String(t.ny)), " ikke sett"),
         el(".spacer"),
         el("span.tiny.muted", !ko && !hull && !lærer && !t.forfalt ? "Du er à jour. Resten er nytt stoff." : `${t.mestret} av ${t.antall} oppgavetyper sitter`)));
-      if (svar == null && f.hvorfor) kortEl.appendChild(el(".tiny.muted", { style: { marginBottom: "4px" } }, HVORFOR[f.hvorfor] || ""));
+      if (svar == null && f.hvorfor) kortEl.appendChild(el(".tiny.muted.tr-hvorfor", { style: { marginBottom: "4px" } }, HVORFOR[f.hvorfor] || ""));
     } else {
       const prog = el(".q-progress");
       liste.forEach((s, i) => {
@@ -1314,7 +1337,7 @@ window.EDU = window.EDU || {};
       });
       kortEl.appendChild(prog);
     }
-    kortEl.appendChild(el(".row.wrap", { style: { gap: "8px", alignItems: "center", marginBottom: "6px" } },
+    kortEl.appendChild(el(".row.wrap.tr-meta", { style: { gap: "8px", alignItems: "center", marginBottom: "6px" } },
       el(".tiny.muted", f ? `Svar ${(f.teller || 0) + (svar == null ? 1 : 0)} i økta` : `Spørsmål ${pos + 1} av ${liste.length}`),
       el(".spacer"),
       tema ? (tema.intro
@@ -1396,7 +1419,7 @@ window.EDU = window.EDU || {};
     }
 
     const variant = åpen ? nyVariant(o, sp) : null;
-    kortEl.appendChild(el(".row.wrap", { style: { marginTop: "20px", gap: "10px", alignItems: "center" } },
+    kortEl.appendChild(el(".row.wrap.tr-nav", { style: { marginTop: "20px", gap: "10px", alignItems: "center" } },
       pos > 0 ? el("button.btn.ghost.sm", { onclick: () => gåTil(o, pos - 1) }, "← Forrige") : null,
       el(".spacer"),
       el("button.btn.ghost.sm", { onclick: () => { lagreØkt(Object.assign({}, o, { slutt: S.u.nowTs() })); S.app.refresh(); } }, "Avslutt"),
@@ -1413,6 +1436,7 @@ window.EDU = window.EDU || {};
         el("button.btn.primary.sm", { title: "Kan det. Kommer igjen om en dag (3, W eller Enter)", onclick: () => vurder(sp, 3) }, el("span.tr-tast", "3"), " Sikker →"))));
     }
     wrap.appendChild(kortEl);
+    if (f) setTimeout(flytLås, 0);
     const s = minus ? "S står over" : "S viser fasiten";
     wrap.appendChild(el("p.tiny.muted.tr-taster", tallModus
       ? `Tastatur: skriv tallet og trykk Enter. Utenfor feltet gir H et trinn hjelp, ${s} og M merker for øving.`
@@ -1473,7 +1497,7 @@ window.EDU = window.EDU || {};
     }
     full.appendChild(lesMer(sp));
     const knapp = el("button.btn.sm" + (visFull ? ".ghost" : ""), { "aria-expanded": String(visFull),
-      onclick: () => { visFull = !visFull; full.hidden = !visFull; knapp.textContent = visFull ? "Skjul gjennomgangen" : "Vis full gjennomgang"; knapp.classList.toggle("ghost", visFull); knapp.setAttribute("aria-expanded", String(visFull)); } },
+      onclick: () => { visFull = !visFull; full.hidden = !visFull; knapp.textContent = visFull ? "Skjul gjennomgangen" : "Vis full gjennomgang"; knapp.classList.toggle("ghost", visFull); knapp.setAttribute("aria-expanded", String(visFull)); flytLås(); } },
       visFull ? "Skjul gjennomgangen" : "Vis full gjennomgang");
     boks.appendChild(el(".row", { style: { marginTop: "12px" } }, knapp));
     boks.appendChild(full);
@@ -1851,6 +1875,7 @@ window.EDU = window.EDU || {};
   /* Flyt som egen side: #/flyt, og #/flyt?pakker=a,b eller ?temaer=x,y fra studieplanen. */
   function renderFlyt() {
     side = "flyt";
+    setTimeout(flytLås, 0);
     if (!T()) return lasteside();
     kobleTaster();
     flyttGammelFlyt();
