@@ -319,6 +319,11 @@ kan, og se hva som mangler. Det ble **Flyt**, et kort øverst i Eksamenstrening 
   Innen temaet holdes forholdet 10/30/10 mellom stil 1, 2 og 3.
 - **Tilstand per spørsmål** i `tr:<id>`: `k` (riktige på rad uten hjelp), `f` (forfall: 0, 1, 3, 7 dager)
   og `g` (gjettet). Gamle svar uten `k` tolkes som `k = 1` hvis riktig uten hjelp.
+- **Flyt starter fra null (bygg 271).** Magnus ville ikke at svar fra før Flyt fantes skulle telle. Flyt
+  ser bare svar med `t` etter `FLYT_FRA` (publiseringen av bygg 270, 10.12.2026 16.24), via `flytLogg`.
+  Eldre svar står som ikke sett i Flyt, men brukes fortsatt av de vanlige rundene og feillistene.
+  Rekken `k` og tellerne `fn`/`fr` (forsøk og riktige i Flyt-tiden, grunnlaget for anslaget) starter på
+  null når et gammelt spørsmål besvares. Fagdataene kan flytte grensen med `flyt.fra`.
 - **Begreper:** `_trening/_begrep_<pakke>.json` (id → begrep), lest av `BEGREP` i `temaer.py`.
   Bommer han, tar Flyt et annet spørsmål om samme begrep, så han ikke bare husker svaret.
 - **Dekningskart og anslag** på Flyt-kortet: per tema sitter, hull, ikke sett, og anslått treff på

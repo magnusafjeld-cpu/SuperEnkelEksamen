@@ -191,9 +191,12 @@ window.EDU = window.EDU || {};
     lagreØkt(Object.assign({}, o, ekstra || {}, flyt ? { flyt } : {},
       { svar, angre: { id: sp.id, logg: før ? Object.assign({}, før) : null, flyt: o.flyt || null } }));
     /* k: riktige på rad uten hjelp. f: når spørsmålet skal repeteres. g: gjettet. */
-    const k = sikker ? (rekke(før) || 0) + 1 : 0;
+    /* Rekken og Flyt-tellerne (fn, fr) starter på null for svar fra før Flyt fantes. */
+    const ny = nyttSvar(før);
+    const k = sikker ? ((ny ? rekke(før) : 0) || 0) + 1 : 0;
+    const fn = (ny ? flytForsøk(før) : 0) + 1, fr = (ny ? flytRiktige(før) : 0) + (s === 1 ? 1 : 0);
     const nå = S.u.nowTs();
-    S.store.setExam("tr:" + sp.id, { n: g.n + 1, r: g.r + (s === 1 ? 1 : 0), s, t: nå, h, k, f: nå + INTERVALL[Math.min(k, 3)], g: 0 });
+    S.store.setExam("tr:" + sp.id, { n: g.n + 1, r: g.r + (s === 1 ? 1 : 0), s, t: nå, h, k, f: nå + INTERVALL[Math.min(k, 3)], g: 0, fn, fr });
     /* Feil eller fasit vist: den fulle gjennomgangen åpnes med en gang. */
     visFull = s !== 1;
   }
@@ -217,7 +220,8 @@ window.EDU = window.EDU || {};
   function gjett(sp) {
     const o = økt();
     if (!o || o.svar[sp.id] !== sp.answer || (o.gjett || {})[sp.id]) return;
-    S.store.setExam("tr:" + sp.id, { k: 0, f: S.u.nowTs(), g: 1 });
+    const før = logg(sp.id) || {};
+    S.store.setExam("tr:" + sp.id, { k: 0, f: S.u.nowTs(), g: 1, fr: Math.max(0, (før.fr != null ? før.fr : 1) - 1) });
     /* Svaret ble telt som sikkert riktig da det ble gitt. Det trekkes fra igjen. */
     let flyt = null;
     if (o.flyt) {
@@ -525,11 +529,23 @@ window.EDU = window.EDU || {};
   const harStil = () => ALLE().some((s) => s.stil != null);
   const iFlyt = (sp) => (harStil() ? sp.stil >= 1 : true);
   const nøkkel = (sp) => sp.begrep || sp.fam || sp.id;
+  /* Flyt ser bare svar fra og med publiseringen av Flyt (bygg 270, 10.12.2026 16.24).
+     Eldre svar ligger igjen for de vanlige rundene og feillistene, men Flyt
+     regner dem som ikke sett: alt skal vises på nytt og måles fra null.
+     Fagdataene kan overstyre med flyt.fra (ms). */
+  const FLYT_FRA = 1796916269000;
+  const flytFra = () => FLYT().fra || FLYT_FRA;
+  const nyttSvar = (g) => !!g && (g.t || 0) >= flytFra();
+  /* Loggen slik Flyt ser den: null for svar fra før Flyt fantes. */
+  const flytLogg = (id) => { const g = logg(id); return nyttSvar(g) ? g : null; };
+  /* Forsøk og riktige siden Flyt kom. Svar fra før feltene fn og fr fantes, teller som ett forsøk. */
+  const flytForsøk = (g) => (g.fn != null ? g.fn : 1);
+  const flytRiktige = (g) => (g.fr != null ? g.fr : g.s === 1 && !g.g ? 1 : 0);
   function rekke(g) { if (!g) return null; if (g.k != null) return g.k; return g.s === 1 && !g.h ? 1 : 0; }
   function forfall(g) { if (!g) return null; if (g.f != null) return g.f; return (g.t || 0) + INTERVALL[Math.min(rekke(g), 3)]; }
   /* ny, bommet (feil eller stått over sist), usikker (riktig med hjelp eller gjettet), mestret. */
   function tilstand(sp) {
-    const g = logg(sp.id);
+    const g = flytLogg(sp.id);
     if (!g) return "ny";
     if (g.s !== 1) return "bommet";
     return rekke(g) >= 1 && !g.h && !g.g ? "mestret" : "usikker";
@@ -555,7 +571,7 @@ window.EDU = window.EDU || {};
   /* Siste svar per spørsmål i temaet: sikre riktige mot resten. */
   function temaTreff(pool, tema) {
     let r = 0, n = 0;
-    pool.forEach((sp) => { if (sp.tema !== tema) return; const g = logg(sp.id); if (!g) return; n++; if (!ikkeMestret(g)) r++; });
+    pool.forEach((sp) => { if (sp.tema !== tema) return; const g = flytLogg(sp.id); if (!g) return; n++; if (!ikkeMestret(g)) r++; });
     return { r, n };
   }
 
@@ -611,12 +627,12 @@ window.EDU = window.EDU || {};
     /* 2. Forfalte repetisjoner av det du kunne, høyst hvert tredje spørsmål. */
     const forfalte = pool.filter((sp) => {
       if (nylig.has(sp.id) || iKø.has(nøkkel(sp)) || tilstand(sp) !== "mestret") return false;
-      return forfall(logg(sp.id)) <= nå;
+      return forfall(flytLogg(sp.id)) <= nå;
     });
     /* Kandidater til nytt stoff: aldri sett, bommet eller usikre fra før. */
     const nye = pool.filter((sp) => tilstand(sp) !== "mestret" && !nylig.has(sp.id) && !iKø.has(nøkkel(sp)));
     if (forfalte.length && ((f.sidenRep || 0) >= 2 || !nye.length)) {
-      const sp = forfalte.sort((a, b) => andel(a.tema) - andel(b.tema) || forfall(logg(a.id)) - forfall(logg(b.id)))[0];
+      const sp = forfalte.sort((a, b) => andel(a.tema) - andel(b.tema) || forfall(flytLogg(a.id)) - forfall(flytLogg(b.id)))[0];
       return { sp, hvorfor: "repetisjon" };
     }
 
@@ -654,7 +670,7 @@ window.EDU = window.EDU || {};
 
     /* 4. Alt er mestret og ingenting forfalt: det som forfaller først. */
     const rest = pool.filter((sp) => !nylig.has(sp.id));
-    const sp = (rest.length ? rest : pool).slice().sort((a, b) => (forfall(logg(a.id)) || 0) - (forfall(logg(b.id)) || 0))[0];
+    const sp = (rest.length ? rest : pool).slice().sort((a, b) => (forfall(flytLogg(a.id)) || 0) - (forfall(flytLogg(b.id)) || 0))[0];
     return { sp, hvorfor: "ajour" };
   }
 
@@ -714,7 +730,7 @@ window.EDU = window.EDU || {};
     const t = { ny: 0, bommet: 0, usikker: 0, mestret: 0, forfalt: 0, antall: 0 };
     flytPool(temaer).forEach((sp) => {
       const s = tilstand(sp); t[s]++; t.antall++;
-      if (s === "mestret" && forfall(logg(sp.id)) <= nå) t.forfalt++;
+      if (s === "mestret" && forfall(flytLogg(sp.id)) <= nå) t.forfalt++;
     });
     return t;
   }
@@ -725,7 +741,7 @@ window.EDU = window.EDU || {};
   function anslag(temaer) {
     const pool = flytPool(temaer);
     const per = {};
-    pool.forEach((sp) => { const g = logg(sp.id); const x = per[sp.tema] || (per[sp.tema] = { r: 0, n: 0 }); if (g) { x.n += g.n || 0; x.r += g.r || 0; } });
+    pool.forEach((sp) => { const g = flytLogg(sp.id); const x = per[sp.tema] || (per[sp.tema] = { r: 0, n: 0 }); if (g) { x.n += flytForsøk(g); x.r += flytRiktige(g); } });
     let sum = 0, vekt = 0;
     Object.entries(per).forEach(([t, x]) => { const w = (temaFor(t) || {}).vekt || 1; sum += w * (x.r + 1) / (x.n + 2); vekt += w; });
     return vekt ? Math.round(100 * sum / vekt) : 0;
