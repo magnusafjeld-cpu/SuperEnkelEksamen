@@ -143,9 +143,22 @@ window.EDU = window.EDU || {};
   /* Den lagrede runden for en sjekk, uten sammendraget, klar til å bli "trening:okt". */
   function lagretSjekk(id) {
     const l = exams()[sjekkNøkkel(id)];
-    if (!harSvar(l)) return null;
+    if (!harSvar(l)) return fraHelRunde(id);
     const o = Object.assign({}, l); delete o._sum; delete o._t;
     return o;
+  }
+  /* En kort runde («<id>-topp<N>») uten egne svar arver svarene fra den hele runden på de
+     N første spørsmålene (10. desember 2026). Uten dette mistet Magnus 15 svar i F8 da
+     studieplanen byttet lenke fra hel til kort runde midt på dagen. */
+  function fraHelRunde(id) {
+    const m = /^(.+)-topp(\d+)$/.exec(id || "");
+    const hel = m && lagretSjekk(m[1]);
+    if (!hel) return null;
+    const ids = (hel.ids || []).slice(0, Number(m[2]));
+    const svar = {};
+    ids.forEach((x) => { if (hel.svar[x] != null) svar[x] = hel.svar[x]; });
+    if (!Object.keys(svar).length) return null;
+    return Object.assign({}, hel, { ids, svar, sjekk: id, pos: Math.min(hel.pos || 0, ids.length - 1) });
   }
   function åpneSjekk(s) {
     const nå = økt();
