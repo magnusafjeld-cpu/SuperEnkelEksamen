@@ -47,7 +47,7 @@ const _rep = (x) => ({ t: `Repetisjon · pakke ${_REP[x][0]}`, sub: `${_REP[x][1
    hullene dine. Erstatter den faste repetisjonsrunden fra dag 5. */
 const _flyt = (pakker, navn) => ({ t: `Flyt · ${navn}`,
   sub: "Appen velger spørsmålene: først det du har bommet på, så de svakeste temaene. Det du kan, holdes unna. Trykk «Jeg gjettet» (G) når du traff på flaks. Hold på så lenge du orker, gjerne 30–60 minutter.",
-  rute: `#/trening?flyt=1&pakker=${pakker}` });
+  rute: `#/flyt?pakker=${pakker}` });
 const _medFlyt = (t, rep, f) => t.map((x) => (x.rute === `#/trening?sjekk=${rep}` ? f : x));
 const _pakkedag = (x, temaer, runder, nesteX, nesteNavn, gårs) => [
   ...(gårs ? [{ t: "Start med gårsdagens feil", sub: "Bare det du bommet på i går. 20–40 minutter.", rute: `#/trening?temaer=${gårs}&modus=feil` }] : []),
@@ -175,6 +175,8 @@ window.EDU_DATA.plan = {
         { t: "Sant/usant · pakke E", sub: "20 påstander om gjesteforelesningene og artiklene. Rundt 10 minutter.", rute: "#/trening?sjekk=e-tf" },
         { t: "Gjesteforelesningene", sub: "Alle flervalgene. De teller like mye som resten på eksamen.", rute: "#/trening?sjekk=e-gjest" },
         { t: "Artiklene", sub: "Starks og Hart og Zingales.", rute: "#/trening?sjekk=e-artikler" },
+        /* Foreleseren på Canvas 8.12: «Simple calculation may be required, you are allowed to bring a calculator.» */
+        { t: "Regneoppgaver fra hele kurset", sub: "Enkle utregninger med tall fra foilene, som foreleseren sa kan komme. Ta frem kalkulatoren og skriv tallet før du ser alternativene. 20–30 minutter.", rute: "#/trening?sjekk=regn" },
         _flyt("a,b,c,d,e", "hele pensum"),
         { t: "Stor feilrunde · pakke A–E", sub: "Alt du har bommet på hele uka. Ta så mange du rekker.", rute: `#/trening?temaer=${_ALLE}&modus=feil` },
         { t: "Kveld: hør podkastene for pakke A og B på nytt", sub: "De er lengst siden. Gjerne i høyere fart." },

@@ -1,0 +1,95 @@
+{
+ "sf": [
+  {"id": "finans-grunnlag", "navn": "Finans i et nøtteskall", "begreper": ["finance in a nutshell", "Modigliani-Miller propositions", "principal-agent problem", "adverse selection and moral hazard"]},
+  {"id": "hva-sf-er", "navn": "Hva bærekraftig finans er", "begreper": ["definitions of sustainable finance", "integrating ESG into finance", "traditional vs sustainable finance", "CSR and SRI", "ESG as measurement"]},
+  {"id": "drivere", "navn": "Drivere og investorforventninger", "begreper": ["drivers of sustainable finance", "double materiality", "Giglio et al. (2025)"]},
+  {"id": "starks-sf-typologi", "navn": "Starks og SF-typologien", "begreper": ["value versus values", "Starks' spectrum", "SF 1.0", "SF 2.0", "SF 3.0"]}
+ ],
+ "etikk": [
+  {"id": "relativisme", "navn": "Absolutisme og relativisme", "begreper": ["normative vs descriptive theories", "ethical absolutism vs relativism", "ethical relativism theories"]},
+  {"id": "konsekvens-plikt", "navn": "Konsekvens- og pliktetikk", "begreper": ["consequentialist vs non-consequentialist", "ethical egoism", "utilitarianism", "ethics of duty"]},
+  {"id": "beslutning-kohlberg", "navn": "Beslutningsmodeller og Kohlberg", "begreper": ["rationalist vs intuitionist perspective", "four-stage decision model", "individual factors", "cognitive moral development", "whistleblowing"]},
+  {"id": "situasjon-telenor", "navn": "Situasjon, CSR og Telenor", "begreper": ["situational factors", "moral intensity", "moral framing and muteness", "rationalisation tactics", "Bénabou and Tirole (2010)", "Telenor in Myanmar"]}
+ ],
+ "eksternaliteter": [
+  {"id": "markedssvikt", "navn": "Eksternaliteter og markedssvikt", "begreper": ["definition of an externality", "types of externalities", "market failure", "two-firm example", "market outcome with externalities", "enlarged production function"]},
+  {"id": "internalisering", "navn": "Internalisering og hindringer", "begreper": ["internalisation", "who internalises externalities", "Unerman spectrum of internalisation", "territoriality of jurisdiction", "greenwashing", "political frictions and lobbying"]},
+  {"id": "integrated-value", "navn": "Integrated value", "begreper": ["integrated value", "stranded assets", "Air France-KLM case"]},
+  {"id": "scenarier", "navn": "Scenarier og stresstester", "begreper": ["sources of uncertainty", "scenario analysis and stress testing", "climate scenarios"]}
+ ],
+ "stakeholder": [
+  {"id": "friedman-freeman", "navn": "Friedman mot Freeman", "begreper": ["Friedman (1970) shareholder theory", "Freeman stakeholder theory", "Business Roundtable statement"]},
+  {"id": "kritikk", "navn": "Kritikk av stakeholderteori", "begreper": ["Harvard Law School Forum critique", "Bebchuk and Tallarita (2020)", "Jensen (2002)"]},
+  {"id": "stakeholdere-lov", "navn": "Stakeholdere i lovverket", "begreper": ["stakeholders in law (charters and codetermination)", "Mehrotra and Morck (2017)", "CFO survey (Graham, 2022)"]},
+  {"id": "hart-zingales", "navn": "Hart og Zingales", "begreper": ["Hart and Zingales shareholder welfare", "Hart and Zingales: amoral drift and remedies", "separability (Friedman vs Hart and Zingales)"]},
+  {"id": "edmans-praksis", "navn": "Edmans og praksis", "begreper": ["Edmans grow the pie", "supply chain stakeholders", "CSR and employee wages"]}
+ ],
+ "governance": [
+  {"id": "agentproblemet", "navn": "Agentproblemet", "begreper": ["agency costs", "principal-agent problem", "adverse selection vs moral hazard"]},
+  {"id": "eierstyring", "navn": "Eierstyring og aksjonærmakt", "begreper": ["definition and purpose of corporate governance", "voice and exit", "corporate governance practices"]},
+  {"id": "styre-baerekraft", "navn": "Hvorfor styre bærekraft", "begreper": ["benefits of governing sustainability", "finance as usual challenges", "EMH vs AMH", "governance challenges of SF 1.0 and SF 2.0"]},
+  {"id": "retningslinjer-lonn", "navn": "Retningslinjer og ESG-lønn", "begreper": ["Schoenmaker and Schramade governance guidelines", "ESG-linked executive pay", "stakeholder value objective and agency costs"]}
+ ],
+ "forretningsmodell": [
+  {"id": "modell-strategi", "navn": "Forretningsmodell og strategi", "begreper": ["business model definition (Osterwalder and Pigneur)", "competitive position (Porter)", "business model components (Johnson et al.)", "strategy elements (Hambrick and Fredrickson)"]},
+  {"id": "verdidrivere", "navn": "Verdidrivere og immaterielle verdier", "begreper": ["value drivers and free cash flow", "DuPont formula", "characteristics of intangibles (Haskel and Westlake)", "intangible assets vs intangible resources"]},
+  {"id": "vesentlighet", "navn": "Vesentlighet", "begreper": ["double materiality", "pathways to materiality", "financial vs impact materiality (SASB vs GRI)", "material vs immaterial issues (Khan, Serafeim and Yoon)"]},
+  {"id": "impact-ltvc", "navn": "Stakeholdere, impact og LTVC", "begreper": ["stakeholder analysis", "impact criteria", "LTVC guidelines"]}
+ ],
+ "rapportering": [
+  {"id": "rammeverk", "navn": "Rapporteringsrammeverk", "begreper": ["voluntary versus mandatory reporting", "reporting framework lens", "six capitals in <IR>", "Integrated Reporting evidence", "TCFD and CDP", "TCFD pillars"]},
+  {"id": "csrd", "navn": "CSRD og vesentlighet", "begreper": ["CSRD", "double materiality", "asset manager materiality"]},
+  {"id": "taxonomy-sfdr", "navn": "EU Taxonomy og SFDR", "begreper": ["EU Taxonomy", "EU Taxonomy minimum safeguards", "SFDR Articles 6, 8 and 9"]},
+  {"id": "effekt-rating", "navn": "Effekt og ESG-ratinger", "begreper": ["Overselling Sustainability Reporting (HBR)", "Kotsantonis and Serafeim (2019)"]}
+ ],
+ "investering": [
+  {"id": "portefolje-sfdr", "navn": "Portefølje, bransje og SFDR", "begreper": ["portfolio optimisation with ESG", "investment industry", "SFDR Articles 6, 8 and 9", "Article 9 to 8 reclassification", "avoid and advance (BlackRock)"]},
+  {"id": "sri-strategier", "navn": "SRI-strategier", "begreper": ["why investors buy SRI", "negative versus best-in-class screening", "ESG integration", "thematic investing", "how active each strategy is"]},
+  {"id": "impact-stewardship", "navn": "Impact og stewardship", "begreper": ["impact investing", "stewardship", "Dimson, Karakaş and Li"]},
+  {"id": "barrierer-ltvc", "navn": "Barrierer og LTVC", "begreper": ["barriers to integration", "LTVC versus traditional investing"]}
+ ],
+ "esg-priser": [
+  {"id": "kontantstrom", "navn": "Kontantstrømkanalen", "begreper": ["value drivers and DCF", "cash flow channel"]},
+  {"id": "kapitalkostnad", "navn": "ESG og kapitalkostnad", "begreper": ["cost of capital channel", "expected versus realised returns", "taste and risk premium", "green-minus-brown evidence"]},
+  {"id": "capm-apt", "navn": "CAPM, APT og faktorer", "begreper": ["CAPM and alpha", "APT", "is ESG a factor"]},
+  {"id": "investormal", "navn": "Investormål og strategier", "begreper": ["investor objectives (S&S)", "portfolio tilting", "Amel-Zadeh and Serafeim (2018)", "method fit by investor type"]},
+  {"id": "engasjere-avhende", "navn": "Engasjere eller avhende", "begreper": ["stewardship", "washing machine (Gollier and Pouget)", "Cohen, Gurun and Nguyen (2020)"]}
+ ],
+ "obligasjoner": [
+  {"id": "obligasjonspris", "navn": "Obligasjonspris og kreditt", "begreper": ["debt payoff and ESG downside", "bond valuation drivers", "credit ratings and ESG", "sovereign vs corporate ESG issues"]},
+  {"id": "gronne-standarder", "navn": "Grønne obligasjonsstandarder", "begreper": ["ICMA principles and EU standard", "Green Bond Principles components", "use of proceeds vs sustainability-linked bonds"]},
+  {"id": "flammer-effekt", "navn": "Flammer og effekten", "begreper": ["Flammer (2021)", "why bonds matter for sustainability"]},
+  {"id": "andre-aktiva", "navn": "Andre aktivaklasser", "begreper": ["global market portfolio", "real estate and green buildings", "sustainable infrastructure", "ESG-related derivatives"]}
+ ],
+ "bank": [
+  {"id": "forretningsmodell", "navn": "Bankens forretningsmodell", "begreper": ["bank business model", "bank risk types", "bank monitoring role"]},
+  {"id": "verdibasert", "navn": "Verdibasert bankdrift", "begreper": ["indirect material issues of banks", "social impact of banks", "risk-based vs value-based banking", "GABV values-based banks"]},
+  {"id": "kreditt-lan", "navn": "Kredittvurdering og grønne lån", "begreper": ["Weber (2010)", "sustainability credit score", "green loans vs sustainability-linked loans"]},
+  {"id": "prinsipper-regulering", "navn": "Prinsipper og regulering", "begreper": ["Equator Principles", "UN Principles for Responsible Banking", "EBA Pillar 3 and green asset ratio"]}
+ ],
+ "forsikring": [
+  {"id": "rolle-balanse", "navn": "Forsikringens rolle og balanse", "begreper": ["role of insurers and life vs non-life", "insurer balance sheet and value drivers", "Gatzert, Reichel and Zitzmann (2020)", "SASB material issues for insurers"]},
+  {"id": "katastrofemodell", "navn": "Katastrofemodeller og risikomål", "begreper": ["catastrophe model components", "DNB (2017) scenario analysis", "catastrophe risk measures and VaR"]},
+  {"id": "risikodeling-klima", "navn": "Risikodeling og klima", "begreper": ["sharing catastrophe risk", "catastrophe bonds", "insurance and climate change"]},
+  {"id": "prinsipper-regulering", "navn": "Prinsipper og regulering", "begreper": ["Principles for Sustainable Insurance", "Solvency II and IDD", "microinsurance"]}
+ ],
+ "koalisjoner": [
+  {"id": "hvorfor-koalisjon", "navn": "Hvorfor koalisjoner", "begreper": ["motives for joining a coalition", "free riding in coalitions", "coalition groups", "Dimson, Karakaş and Li (2015)", "Dimson, Karakaş and Li (2020)"]},
+  {"id": "koalisjonsdesign", "navn": "Koalisjonsdesign", "begreper": ["Ostrom design principles", "Table 4.3 coalition assessment"]},
+  {"id": "myndigheter", "navn": "Myndigheter og politikk", "begreper": ["Table 3.1 five players", "Gates on government policy", "physical vs transition risk paths"]},
+  {"id": "backcasting", "navn": "Backcasting og omstilling", "begreper": ["backcasting", "transition management"]}
+ ],
+ "gjest": [
+  {"id": "csrd-pwc", "navn": "CSRD og rapportering", "begreper": ["CSRD scope and reporting pressure", "reporting quality and best practice", "double materiality", "beyond compliance reporting"]},
+  {"id": "esg-avkastning", "navn": "ESG og avkastning", "begreper": ["active ownership tools", "from ESG issue to valuation", "ESG and financial return", "green premium"]},
+  {"id": "dnb-bank", "navn": "DNB og klimarisiko", "begreper": ["sustainable loan labels", "DNB ESG risk assessment", "climate risk as a finance issue"]},
+  {"id": "esg-merking", "navn": "ESG-merking og ratinger", "begreper": ["ESG versus sustainability", "ESG rating divergence", "SFDR fund categories", "greenwashing and greenhushing"]},
+  {"id": "sement-ccs", "navn": "Sement og CCS", "begreper": ["Brevik CCS and Longship", "cement and concrete footprint", "avoided emissions"]}
+ ],
+ "artikler": [
+  {"id": "starks", "navn": "Value versus values", "begreper": ["value versus values", "Starks' spectrum of approaches", "processes versus outcomes", "climate risk in Starks", "E, S and G as separate issues"]},
+  {"id": "shareholder-welfare", "navn": "Shareholder welfare og Friedman", "begreper": ["shareholder welfare versus market value", "when Friedman is right"]},
+  {"id": "amoral-drift", "navn": "Amoral drift og stemmegivning", "begreper": ["amoral drift", "shareholder voting"]},
+  {"id": "invest-engage", "navn": "Invest, engage eller divest", "begreper": ["invest and engage", "asset managers' fiduciary duty", "divestment effectiveness"]}
+ ]
+}

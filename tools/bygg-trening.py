@@ -27,6 +27,8 @@
                 Feltet «stil» skrives på hvert spørsmål.
      BEGREP     funksjon (spørsmål → tekst eller None): begrepet spørsmålet tester.
                 Flyt tar et annet spørsmål om samme begrep når du har bommet.
+     DEL        funksjon (spørsmål → delemne-id eller None): delemnet i temaet, ett
+                hakk under forelesningen. Navnene står i FLYT["deler"].
      SJEKKER    {"tittel", "tekst", "liste": [{"id", "navn", "kort", "tekst", "ids"}]}:
                 korte, faste sjekker i fast rekkefølge (lagt til 22. november 2026).
                 Hver id i ids står for familien sin. Motoren trekker varianten du
@@ -72,7 +74,7 @@ sporsmal: [
 MAKS_FORSØK = 60
 
 
-OPPSETT = ("SPRAK", "POENG", "REGN_SELV", "SJEKKER", "FLYT", "STIL", "BEGREP")
+OPPSETT = ("SPRAK", "POENG", "REGN_SELV", "SJEKKER", "FLYT", "STIL", "BEGREP", "DEL")
 
 
 def last_moduler(mappe, bare):
@@ -424,7 +426,10 @@ def main():
         if callable(oppsett.get("BEGREP")):
             b = oppsett["BEGREP"](r)
             if b: r["begrep"] = b
-    oppsett.pop("STIL", None); oppsett.pop("BEGREP", None)
+        if callable(oppsett.get("DEL")):
+            d = oppsett["DEL"](r)
+            if d: r["del"] = d
+    oppsett.pop("STIL", None); oppsett.pop("BEGREP", None); oppsett.pop("DEL", None)
     if feil:
         print("\n".join("FEIL " + f for f in feil))
         sys.exit(1)

@@ -22,6 +22,7 @@ window.EDU = window.EDU || {};
       { route: "#/problemsett", match: "/problemsett", label: "Problem sets", ico: "book" },
       { route: "#/oppgavetyper", match: "/oppgavetyper", label: "Oppgavetyper", ico: "layers" },
       { route: "#/sjangre", match: "/sjangre", label: "Sjangertrening", ico: "chart" },
+      { route: "#/flyt", match: "/flyt", label: "Flyt", ico: "repeat" },
       { route: "#/trening", match: "/trening", label: "Eksamenstrening", ico: "target" },
       { route: "#/sjekkliste", match: "/sjekkliste", label: "Sjekkliste", ico: "check" },
       { route: "#/linjer", match: "/linjer", label: "Varianter", ico: "flag", badge: () => (S.views.sjakk && S.views.sjakk.antallForfalt()) || null },
@@ -46,6 +47,7 @@ window.EDU = window.EDU || {};
     { route: "#/lyn", match: "/lyn", label: "Lyn", ico: "bolt" },
     { route: "#/forelesninger", match: "/forelesninger", label: "Forelesning", ico: "play" },
     { route: "#/plan", match: "/plan", label: "Plan", ico: "calendar" },
+    { route: "#/flyt", match: "/flyt", label: "Flyt", ico: "repeat" },
     { route: "#/trening", match: "/trening", label: "Trening", ico: "target" },
     { route: "#/linjer", match: "/linjer", label: "Varianter", ico: "flag" },
     { route: "#/quiz", match: "/quiz", label: "Quiz", ico: "quiz" },
@@ -96,6 +98,9 @@ window.EDU = window.EDU || {};
     /* Spørsmålsbanken er stor og lastes først når modulen åpnes (manifest.lazy),
        så her holder det at faget har den. */
     "/trening": () => !!(S.views.trening && S.views.trening.finnes()),
+    /* Flyt (10. desember 2026) bruker spørsmålsbanken, men vises bare der faget har
+       den med i modules: fagene uten stil-merking skal ikke få den. */
+    "/flyt": () => !!(S.views.trening && S.views.trening.harFlyt()) && (sub().modules || []).indexOf("/flyt") > -1,
     /* Øv uten stopp laster eksamensoppgavene og eksamenstreningen først når den åpnes. */
     "/ov": () => !!(S.views.ov && S.views.ov.finnes()),
     /* Sjekklisten lastes også først når den åpnes. */
@@ -215,6 +220,7 @@ window.EDU = window.EDU || {};
     when("/sjangre", "/sjangre/:id/:n", (p) => setView(() => V.sjangre.render(p.id, p.n)));
     when("/notebooklm", "/notebooklm", () => setView(() => V.notebooklm.render()));
     when("/trening", "/trening", () => setView(() => V.trening.render()));
+    when("/flyt", "/flyt", () => setView(() => V.trening.renderFlyt()));
     when("/ov", "/ov", () => setView(() => V.ov.render()));
     when("/sjekkliste", "/sjekkliste", () => setView(() => V.sjekkliste.render()));
     when("/forelesninger", "/forelesninger", () => setView(() => V.forelesninger.render()));

@@ -324,7 +324,31 @@ kan, og se hva som mangler. Det ble **Flyt**, et kort øverst i Eksamenstrening 
   Eldre svar står som ikke sett i Flyt, men brukes fortsatt av de vanlige rundene og feillistene.
   Rekken `k` og tellerne `fn`/`fr` (forsøk og riktige i Flyt-tiden, grunnlaget for anslaget) starter på
   null når et gammelt spørsmål besvares. Fagdataene kan flytte grensen med `flyt.fra`.
+- **Foreleserens svar på Canvas 8.12** (om eksamen): «Memorising is not recommended, understanding the
+  concepts is a must for the final exam. Simple calculation may be required, you are allowed to bring a
+  calculator.» To følger (bygg 274):
+  - **Regneoppgaver** (`-rNN`, `regn_abc.py` og `regn_de.py`, 34 stykker): enkle utregninger med formler og
+    tall fra foilene, alle med «Regn selv først» (`tallsvar`). Stil 3 i Flyt. Holdt utenfor pakkerundene,
+    så de ikke endret seg, og samlet i runden `regn` (lørdag i studieplanen). Bygg 274. Forelesning 2, 5 og 7 har
+    ingen tall på foilene og derfor ingen regneoppgaver. PD × LGD × EAD, PCAF og premie med påslag står
+    ikke i kildene og er utelatt.
+  - **Navnespørsmål ut av Flyt:** `UTENFOR_FLYT` i `temaer.py` (16 id-er der svaret bare er et
+    forfatternavn) gir stil 0. De står fortsatt i de vanlige rundene. Sju nye begrepsspørsmål
+    (`flyt_navn.py`) tester ideen i stedet, så begrepene ikke ble tynne.
 - **Begreper:** `_trening/_begrep_<pakke>.json` (id → begrep), lest av `BEGREP` i `temaer.py`.
+- **Delemner (bygg 274):** ett hakk under forelesningen, 63 i alt (4 eller 5 per tema), for eksempel
+  «Rapporteringsrammeverk» (TCFD, CDP, <IR>) og «EU Taxonomy og SFDR». `_trening/_deler.json`
+  (tema → [{id, navn, begreper}]) gir feltet `del` via `DEL` i `temaer.py`, og navnene ligger i
+  `flyt.deler`. Flyt velger først tema, så det svakeste delemnet i temaet (begge med Thompson-trekning).
+  Dekningskartet viser «Øv mest på» (delemner under 80 % blant dem du har prøvd minst to ganger) og
+  delemnene under hvert tema. «Øv på dette» starter Flyt med bare det delemnet (`o.fokus`, «tema/del»).
+  Simulert student som er svak bare i rammeverkene: 98 av 200 spørsmål fra det delemnet.
+- **Regn selv først** er på for FIE459 fra bygg 274 (`REGN_SELV = True`). Gjelder bare spørsmål med tall.
+- **Flyt har egen side (bygg 276):** menypunktet «Flyt» (`#/flyt`) under Øving, ikke lenger et kort i
+  Eksamenstrening. Magnus ville ha Flyt som en del av appen. Økta ligger i `trening:flytokt`, så en vanlig
+  runde (`trening:okt`) ikke overskriver den. En gammel Flyt-økt i `trening:okt` flyttes første gang en av
+  sidene åpnes. Studieplanen lenker til `#/flyt?pakker=…`, og gamle lenker `#/trening?flyt=1…` sendes dit.
+  Faget må ha `/flyt` i `modules` (subjects.js) for å få menypunktet.
   Bommer han, tar Flyt et annet spørsmål om samme begrep, så han ikke bare husker svaret.
 - **Dekningskart og anslag** på Flyt-kortet: per tema sitter, hull, ikke sett, og anslått treff på
   eksamen (alle forsøk per tema, vektet).

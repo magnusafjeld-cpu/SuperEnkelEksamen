@@ -47,7 +47,6 @@
   "bnd-k18": "ESG-related derivatives",
   "bnd-j07": "ESG-related derivatives",
   "bnd-d04": "ESG-related derivatives",
-
   "bnk-tf12": "bank business model",
   "bnk-k03": "bank business model",
   "bnk-tf02": "bank business model",
@@ -97,7 +96,6 @@
   "bnk-tf11": "EBA Pillar 3 and green asset ratio",
   "bnk-d06": "EBA Pillar 3 and green asset ratio",
   "bnk-k20": "social impact of banks",
-
   "ins-k02": "role of insurers and life vs non-life",
   "ins-tf02": "role of insurers and life vs non-life",
   "ins-k14": "role of insurers and life vs non-life",
@@ -147,7 +145,6 @@
   "ins-tf06": "insurance and climate change",
   "ins-j08": "insurance and climate change",
   "ins-k23": "insurance and climate change",
-
   "coa-k01": "motives for joining a coalition",
   "coa-k02": "motives for joining a coalition",
   "coa-j05": "motives for joining a coalition",
@@ -194,5 +191,16 @@
   "coa-d03": "backcasting",
   "coa-k10": "transition management",
   "coa-k18": "transition management",
-  "coa-j07": "transition management"
+  "coa-j07": "transition management",
+  "bnd-r01": "debt payoff and ESG downside",
+  "bnd-r02": "bond valuation drivers",
+  "bnd-r03": "use of proceeds vs sustainability-linked bonds",
+  "bnk-r01": "bank business model",
+  "bnk-r02": "sustainability credit score",
+  "bnk-r03": "EBA Pillar 3 and green asset ratio",
+  "ins-r01": "catastrophe risk measures and VaR",
+  "ins-r02": "catastrophe risk measures and VaR",
+  "ins-r03": "catastrophe risk measures and VaR",
+  "ins-r04": "DNB (2017) scenario analysis",
+  "coa-r01": "free riding in coalitions"
 }

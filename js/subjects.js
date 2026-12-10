@@ -434,7 +434,7 @@ window.EDU_SUBJECTS = [
        fag/fie459/_trening/ (419 flervalg i 14 temaer, ett per forelesning pluss
        gjesteforelesningene). */
     lazy: { "/forelesninger": ["fag/fie459/forelesninger.js"], "/trening": ["fag/fie459/trening.js"] },
-    modules: ["/plan", "/curriculum", "/kjerne", "/forelesninger", "/trening", "/sett", "/quiz", "/flashcards", "/review", "/search", "/notebooklm"],
+    modules: ["/plan", "/curriculum", "/kjerne", "/forelesninger", "/flyt", "/trening", "/sett", "/quiz", "/flashcards", "/review", "/search", "/notebooklm"],
   },
 ];
 

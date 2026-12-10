@@ -17,7 +17,7 @@
      SPRAK      engelsk, som eksamen
      POENG      ingen minuspoeng: ingenting i kildene sier at feil svar trekker
                 (samme valg som wrongFactor: 0 i manifestet)
-     REGN_SELV  av: faget har ingen regneoppgaver
+     REGN_SELV  på (10. desember 2026): regneoppgavene (-rNN) viser tallfeltet først. Gjelder bare spørsmål med tall
 
    Hurtiginnføringene (INTRO) skrives av skribentene i _intro_<del>.py, én fil
    per skribent, og flettes inn her. Filer som starter med _ lastes ikke som
@@ -29,7 +29,7 @@ import os as _os
 
 SPRAK = "en"
 POENG = {"rett": 1, "feil": 0, "blank": 0}
-REGN_SELV = False
+REGN_SELV = True
 
 TEMAER = [
     dict(id="sf", navn="Sustainable finance and ESG: what it is", kort="SF and ESG", vekt=5, kap=[1], kjerne="kj1", mal=30,
@@ -144,8 +144,15 @@ def _stokk(ider, seed):
     return ider
 
 
+_REGN = _re.compile(r"-r\d+$")   # regneoppgaver (10. desember 2026), egen runde
+
+
 def SJEKKER(bank):
     liste = []
+    # Regneoppgavene kom etter at pakkerundene var tatt. De holdes utenfor dem, så
+    # rundene ikke endrer seg, og får sin egen runde sist.
+    regn = [sp["id"] for sp in bank if _REGN.search(sp["id"])]
+    bank = [sp for sp in bank if not _REGN.search(sp["id"])]
     temaet = {sp["id"]: sp["tema"] for sp in bank}
     tf_brukt = set()
     for kode, navn, temaer in PAKKER:
@@ -229,6 +236,11 @@ def SJEKKER(bank):
         liste.append(dict(id="slutt-janei", navn="Siste dag · ja/nei fra hele kurset", kort=f"{len(janei)} spørsmål",
                           tekst="Alle ja/nei-spørsmålene i eksamensstil. Les hvert ord: nektelsene avgjør.",
                           ids=_stokk(janei, "slutt-janei")))
+    if regn:
+        liste.append(dict(id="regn", navn="Regneoppgaver fra hele kurset", kort=f"{len(regn)} spørsmål",
+                          tekst="Enkle utregninger med tall fra foilene. Foreleseren: «Simple calculation may "
+                                "be required». Ta med kalkulator, og regn før du ser på alternativene.",
+                          ids=_stokk(regn, "regn")))
     return dict(tittel="Rundene i eksamensuka",
                 tekst="Studieplanen sier hvilke runder du tar hver dag. Du kan også starte dem herfra.",
                 liste=liste)
@@ -240,13 +252,24 @@ def SJEKKER(bank):
 #   1  sant/usant (-tfNN) og ja/nei i eksamensstil (-jNN): del I
 #   2  korte flervalg i eksamensstil (-kNN): del II
 #   3  del III-stil (-dNN): kort scenario eller skille mellom nære begreper
-#   0  casespørsmålene (-sNN, -lNN, -nNN) og foreleserens egne åtte (-xNN)
+#   3  også regneoppgavene (-rNN): enkle utregninger med tall fra foilene
+#   0  casespørsmålene (-sNN, -lNN, -nNN), foreleserens egne åtte (-xNN) og UTENFOR_FLYT
 FLYT = dict(pakker=[dict(id=kode, navn=navn, temaer=[t for t, _ in temaer]) for kode, navn, temaer in PAKKER])
 
-_STIL = ((_re.compile(r"-x\d+$"), 0), (_re.compile(r"-(tf|j)\d+$"), 1), (_re.compile(r"-k\d+$"), 2), (_re.compile(r"-d\d+$"), 3))
+_STIL = ((_re.compile(r"-x\d+$"), 0), (_re.compile(r"-(tf|j)\d+$"), 1), (_re.compile(r"-k\d+$"), 2), (_re.compile(r"-d\d+$"), 3), (_re.compile(r"-r\d+$"), 3))
+
+# Holdt utenfor Flyt (10. desember 2026): spørsmål der svaret bare er et
+# forfatternavn. Foreleseren på Canvas 8.12: «Memorising is not recommended,
+# understanding the concepts is a must». De står fortsatt i de vanlige rundene.
+UTENFOR_FLYT = {
+    "eti-k09", "eti-k20", "eti-k26", "ext-k23", "stk-k01", "stk-k03", "stk-k10", "stk-d01",
+    "gov-k05", "bm-k03", "bm-k13", "bm-d05", "inv-k01", "coa-k06", "gst-k06", "art-k02",
+}
 
 
 def STIL(sp):
+    if sp["id"] in UTENFOR_FLYT:
+        return 0
     for mønster, st in _STIL:
         if mønster.search(sp["id"]):
             return st
@@ -264,3 +287,16 @@ for _f in sorted(_glob.glob(_os.path.join(_os.path.dirname(_os.path.abspath(__fi
 
 def BEGREP(sp):
     return _BEGREPER.get(sp["id"])
+
+
+# Delemner (10. desember 2026): ett hakk under forelesningen, for eksempel
+# rapporteringsrammeverkene. _deler.json: tema → [{id, navn, begreper}]. Flyt
+# trekker mer fra delemnene du er svak i, og dekningskartet viser dem.
+_DELER_FIL = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "_deler.json")
+_DELER = _json.load(open(_DELER_FIL, encoding="utf-8")) if _os.path.exists(_DELER_FIL) else {}
+_DEL_AV = {(t, b): d["id"] for t, liste in _DELER.items() for d in liste for b in d["begreper"]}
+FLYT["deler"] = {t: [dict(id=d["id"], navn=d["navn"]) for d in liste] for t, liste in _DELER.items()}
+
+
+def DEL(sp):
+    return _DEL_AV.get((sp["tema"], _BEGREPER.get(sp["id"])))

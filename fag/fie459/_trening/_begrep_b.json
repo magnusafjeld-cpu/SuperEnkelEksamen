@@ -156,5 +156,14 @@
  "bm-d04": "financial vs impact materiality (SASB vs GRI)",
  "bm-d05": "material vs immaterial issues (Khan, Serafeim and Yoon)",
  "bm-d06": "stakeholder analysis",
- "bm-d07": "impact criteria"
+ "bm-d07": "impact criteria",
+ "stk-r01": "Hart and Zingales shareholder welfare",
+ "stk-r02": "Hart and Zingales shareholder welfare",
+ "bm-r01": "DuPont formula",
+ "bm-r02": "value drivers and free cash flow",
+ "bm-k23": "business model definition (Osterwalder and Pigneur)",
+ "bm-k24": "material vs immaterial issues (Khan, Serafeim and Yoon)",
+ "stk-k23": "Freeman stakeholder theory",
+ "stk-k24": "Jensen (2002)",
+ "stk-k25": "Mehrotra and Morck (2017)"
 }

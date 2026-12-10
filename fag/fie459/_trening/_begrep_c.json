@@ -178,5 +178,12 @@
  "esg-d05": "is ESG a factor",
  "esg-d06": "method fit by investor type",
  "esg-d07": "portfolio tilting",
- "esg-d08": "portfolio tilting"
+ "esg-d08": "portfolio tilting",
+ "inv-r01": "portfolio optimisation with ESG",
+ "inv-r02": "portfolio optimisation with ESG",
+ "inv-r03": "portfolio optimisation with ESG",
+ "esg-r01": "CAPM and alpha",
+ "esg-r02": "CAPM and alpha",
+ "esg-r03": "expected versus realised returns",
+ "esg-r04": "cash flow channel"
 }
