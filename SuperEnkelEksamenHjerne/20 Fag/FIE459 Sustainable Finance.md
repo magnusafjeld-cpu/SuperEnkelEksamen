@@ -302,3 +302,43 @@ det nye laget kommer i tillegg. Spesifikasjonen er `docs/fie459-eksempelstil-spe
 - Dag 4 i studieplanen lenker til begge før kveldens podkast.
 - Korte runder: sjekk-id `<runde>-topp<N>` gir de N første spørsmålene i en fast runde som egen runde
   (`sjekkFor` i `js/bundle-trening.js`). Brukt for F8 (15) og F9 (25) på dag 4.
+
+## Flyt: adaptiv, endeløs øving (10. desember 2026)
+
+Magnus ba om noe som Anki: sitte og svare om og om igjen, mer av det han ikke kan, lite av det han
+kan, og se hva som mangler. Det ble **Flyt**, et kort øverst i Eksamenstrening (bygg 268, nye spørsmål i bygg 270).
+
+- **Bare eksamenslike spørsmål.** Hvert spørsmål har feltet `stil` (fra `STIL` i `_trening/temaer.py`):
+  1 sant/usant og ja/nei, 2 korte flervalg, 3 del III-stil (`-dNN`), 0 caser og foreleserens åtte.
+  Målt mot de åtte: spørsmålene i eksamensstil har median 14 ord i spørsmålet og 2 per alternativ,
+  casene 38 og 10. Flyt trekker bare stil 1–3 (472 spørsmål ved start).
+- **Planleggeren** (`flytVelg` i `js/bundle-trening.js`): læringskøen først (bommet eller «Jeg
+  gjettet» kommer igjen etter 4–6 andre og igjen etter 20, ute etter to riktige på rad), så forfalte
+  repetisjoner av det han kunne (høyst hvert tredje spørsmål), ellers nytt eller kjent hull fra det
+  svakeste temaet (Thompson-trekning fra Beta(riktige + 1, feil + 1) ganger eksamensvekten).
+  Innen temaet holdes forholdet 10/30/10 mellom stil 1, 2 og 3.
+- **Tilstand per spørsmål** i `tr:<id>`: `k` (riktige på rad uten hjelp), `f` (forfall: 0, 1, 3, 7 dager)
+  og `g` (gjettet). Gamle svar uten `k` tolkes som `k = 1` hvis riktig uten hjelp.
+- **Begreper:** `_trening/_begrep_<pakke>.json` (id → begrep), lest av `BEGREP` i `temaer.py`.
+  Bommer han, tar Flyt et annet spørsmål om samme begrep, så han ikke bare husker svaret.
+- **Dekningskart og anslag** på Flyt-kortet: per tema sitter, hull, ikke sett, og anslått treff på
+  eksamen (alle forsøk per tema, vektet).
+- **Lenke:** `#/trening?flyt=1&pakker=a,b,c`. Studieplanen bruker den fra dag 5 i stedet for den
+  faste repetisjonsrunden og feilrunden etter prøveeksamenene.
+- **Stilkontroll:** `node tools/sjekk-stil.js fie459 [--fil <utkast>] [--temaer …] [--dekning]` måler
+  mot stilprofilen (`docs/fie459-eksempelstil-spek.md` § 8) og lister begreper med for få spørsmål.
+  Ett galt alternativ med «all» og fasiten lengst med noen ord er foreleserens egen stil, så det er
+  advarsler, ikke feil.
+- **Nye spørsmål** skrives i `_trening/flyt_<pakke>.py` og går gjennom stilkontroll, blind løser og en
+  forvekslingstest mot foreleserens åtte før de publiseres.
+- **Første runde nye spørsmål (bygg 270):** 353 i `flyt_a.py` til `flyt_e.py` (A 87, B 62, C 77, D 83,
+  E 44), 101 av dem i del III-stil. Banken har 1 490 spørsmål, 825 i eksamensstil. 222 begreper, tre
+  er fortsatt tynne (CFO-undersøkelsen, bankers sosiale effekt, koalisjonsgrupper) fordi foilene er bilder.
+  Blind løser: 353 av 353, og de omskrevne på nytt. Forvekslingstest: 5 av 8 før og 3 av 8 etter at
+  161 henvisninger til «lecture N» og «the lecturer» og norske anførselstegn ble fjernet (tilfeldig gir 2).
+  `sjekk-stil.js` stopper nå begge deler. Funnene står i spesifikasjonen § 8.5 og 8.6.
+- **Mulig neste steg:** hennes del I-eksempler er ja/nei-spørsmål, og dommeren kjente igjen alle
+  sant/usant-påstandene våre. De 208 `-tfNN` kan skrives om til ja/nei.
+- Testet med en simulert student (svake temaer fikk tre ganger så mange spørsmål, bommet begrep tilbake
+  etter 5 til 8 andre, ingen mestrede gjentatt samme dag) og i en lokal kopi (kø, gjettet, omlasting
+  midt i økta, nytt spørsmål om samme begrep seks svar etter et bom).

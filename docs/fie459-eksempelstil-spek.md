@@ -181,3 +181,104 @@ bort fra. Les advarslene om dine egne spørsmål og rett dem, bortsett fra advar
 
 Antall flervalg og ja/nei per tema, antall «Yes» og «No», blindtestresultatet, kontrollens
 oppsummering og id-ene du er usikker på med én linje om hvorfor.
+
+---
+
+## 8. Flyt: fler eksamenslike spørsmål, del III-stil og begreper (10. desember 2026)
+
+Flyt (Eksamenstrening) trekker **bare** eksamenslike spørsmål: sant/usant (`-tfNN`), ja/nei
+(`-jNN`), korte flervalg (`-kNN`) og del III-stil (`-dNN`). Casespørsmålene er utenfor. Målt
+mot foreleserens åtte har banken 472 slike, og ingen i del III-stil. Denne delen gjelder for
+skribentene som fyller hullene.
+
+### 8.1 Fasiten om eksamen
+
+- 50 spørsmål: del I 10 sant/usant eller ja/nei (1 poeng), del II 30 flervalg (2 poeng),
+  del III 10 flervalg (3 poeng). Ett riktig, ingen minuspoeng.
+- De åtte eksemplene (§ 1) viser del I og del II. **Del III har ingen sett.** Hintet fra timen er
+  «koble teorien til hva selskaper gjør». Vi dekker to varianter, likt fordelt:
+  - **Kort scenario:** to til tre setninger om en anonym aktør («A pension fund …», «A bank …»),
+    så «This is an example of:» eller «Which concept best explains …?». Alternativene er
+    begreper fra kurset.
+  - **Skille mellom nære begreper:** «Which statement correctly distinguishes X from Y?» eller
+    «Which of these is true of X but not of Y?». Alternativene er korte påstander.
+- Hun sa i timene at **dobbel materialitet** kommer «definitely» og at **kognitiv moralsk
+  utvikling** er «a very important concept». Dekk dem godt der de hører til.
+- **Ordlyden hentes fra foilene.** Hun skriver spørsmålene fra sine egne lysbilder. Bruk hennes
+  begreper og formuleringer, ikke lærebokas eller dine egne.
+
+### 8.2 Grensene (`node tools/sjekk-stil.js fie459 --fil <utkast>`)
+
+| Stil | Spørsmålet | Alternativene |
+|---|---|---|
+| 1 ja/nei | ≤ 24 ord | Yes / No |
+| 2 kort flervalg | ≤ 22 ord | ≤ 9 ord, høyst ett ≤ 14 |
+| 3 del III-stil | ≤ 45 ord | ≤ 12 ord, høyst ett ≤ 18 |
+
+- Ett galt alternativ med et absolutt ord («Eliminate all externalities») er hennes stil. To
+  eller flere gale med absolutte ord og ingen i fasiten røper svaret, og stopper kontrollen.
+- Fasiten skal ikke være lengst oftere enn i ca. hvert fjerde flervalg.
+- Del III er tyngre fordi du må kjenne igjen teorien i en situasjon, ikke fordi teksten er lang.
+
+### 8.3 Begreper og hull
+
+1. Lag en **begrepsliste per forelesning** fra foilteksten (`…/_claude/tekst/FIE459 H26 N - ….txt`)
+   og manualkapitlet `fag/fie459/_fragmenter/kN.html`: hvert rammeverk, hver definisjon, hver
+   navngitt forfatter eller studie, hver kategori og hvert skille hun bruker tid på. Typisk 20 til
+   40 per forelesning. Korte engelske navn, for eksempel `TCFD pillars`, `double materiality`,
+   `Friedman (1970)`.
+2. Merk **hvert eksisterende** spørsmål med stil 1 eller 2 i pakken din med ett begrep fra lista.
+   Skriv til `fag/fie459/_trening/_begrep_<pakke>.json` (`{"bnd-k01": "bond payoff and ESG downside", …}`).
+   Samme navn for samme begrep, nøyaktig likt, så Flyt kan finne andre spørsmål om det.
+3. **Hull:** et begrep med færre enn tre eksamenslike spørsmål, eller uten flervalg (stil 2 eller 3).
+   `node tools/sjekk-stil.js fie459 --fil <utkast> --temaer <dine> --dekning` lister dem.
+4. **Fyll hullene** med nye spørsmål i `fag/fie459/_trening/flyt_<pakke>.py`. Merk dem også i
+   `_begrep_<pakke>.json`. Hvert begrep skal ha minst ett ja/nei eller sant/usant og to flervalg,
+   og de viktigste (rammeverk, navngitte forfattere) gjerne ett i del III-stil.
+5. **Id-ene** fortsetter nummereringen: finn høyeste `<prefiks>kNN` og `<prefiks>jNN` i pakken og
+   fortsett derfra. Del III-stil får `<prefiks>d01`, `d02` …. Ja/nei med `janei(...)`, flervalg
+   med `statisk(...)` som i § 3. Del III bruker `statisk(..., type="tolkning")`.
+6. **Ikke skriv om eksisterende spørsmål**, med ett unntak: rett spørsmålene i pakken din som
+   `sjekk-stil.js` gir FEIL på. Fasitposisjonen er låst, så bytt bare ordlyden i alternativene.
+
+### 8.4 Kontrollene før et spørsmål slipper inn
+
+1. **Stilkontrollen** (`sjekk-stil.js`) og **byggekontrollen** (`sjekk-trening.js`): ingen feil.
+2. **Blind løser:** en uavhengig agent løser alle nye spørsmål uten fasit, bare med foilene.
+   Avvik eller «to kan forsvares» skrives om.
+3. **Forvekslingstest:** en dommer får foreleserens åtte blandet med 24 nye og skal peke ut de
+   åtte ekte. Spørsmål dommeren plukker ut som «ikke hennes» med en begrunnelse, skrives om.
+   Målet er at dommeren ikke treffer bedre enn tilfeldig.
+
+### 8.5 Resultatet av kontrollene 10. desember 2026
+
+- **Blind løser:** 353 nye spørsmål i pakke A til E, 353 like fasiten. De 45 som ble skrevet om
+  etter første runde, ble løst på nytt: 45 av 45.
+- **Det løseren fant mest av:** svaret var det eneste alternativet av sitt slag (det eneste med
+  «mandatory», det eneste positive, det eneste som ikke er en eksklusjon), stammen brukte et ord fra
+  fasiten («hedging» → insurance, «theme» → thematic), og ett spørsmål røpet svaret på et annet om
+  samme begrep. Det siste betyr mye i Flyt, som viser spørsmål om samme begrep tett etter hverandre.
+- **Forvekslingstest 1:** dommeren fant 5 av foreleserens 8 (tilfeldig gir 2). Alle 12 spørsmål
+  dommeren var sikker på at var etterligninger, var det.
+- **Forvekslingstest 2** (etter at 161 kurshenvisninger var fjernet, nytt utvalg av 24): 3 av 8,
+  nær tilfeldig. Gjenstående kjennetegn: norske anførselstegn («») i engelske spørsmål (rettet,
+  `sjekk-stil.js` stopper dem nå), sant/usant-påstander (alle fire i utvalget var våre, hennes
+  del I-eksempler er ja/nei-spørsmål), sitater av typen «According to X and Y (2019)» om et enkelt
+  funn, og konstruerte scenarier.
+
+### 8.6 Stilreglene fra forvekslingstesten
+
+1. **Aldri vis til kurset.** Ikke «In lecture 1», «the lecture's table», «on DNB's slide», «shown by
+   PwC». Dette var det sikreste kjennetegnet. `sjekk-stil.js` stopper det nå. Forankre heller i
+   begrepet, forfatteren eller rammeverket («Under SF 1.0, …», «In the TCFD framework, …»).
+2. **Korte stammer**, gjerne med kolon til slutt («Full ESG integration means:»). Ingen lange
+   oppsett unntatt i del III.
+3. **Alternativer på ett til tre ord.** Unngå perfekt parallelle alternativer og speilpar
+   (fasiten med sidene byttet).
+4. **Generelle ja/nei-spørsmål** («Is utilitarianism a consequentialist theory?»), ikke bundet til
+   en artikkel, et årstall eller en modellbetegnelse.
+5. **Kjente kilder kan siteres** («Friedman (1970)»). Nisjeartikler med årstall er et kjennetegn på
+   etterligning, men pensumartiklene (Starks, Hart og Zingales) kan stå.
+6. **Distraktorene hennes er lettere enn våre.** Hun bruker åpenbart gale eller litt tullete
+   alternativer («Adding an ESG logo», «Tax channel»). Vi beholder plausible distraktorer fra
+   nabobegreper med vilje: det gjør øvingen strengere enn eksamen, ikke mildere.

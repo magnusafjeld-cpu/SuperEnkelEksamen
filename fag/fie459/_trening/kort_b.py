@@ -203,7 +203,7 @@ statisk(
         "Applicants bid a wage for the same job. One group saw information about the firm's social responsibility (the CSR treatment group) and the control group did not.",
         "<p>Recall which group had the higher mean wage bid, then turn that into what applicants accept.</p>",
     ),
-    q="<p>The field experiment in lecture 4 shows that applicants to a socially responsible firm are willing to:</p>",
+    q="<p>In a field experiment, applicants to a socially responsible firm are willing to:</p>",
     alternativer=[
         R("Be paid less for the same job"),
         F("Demand a higher wage for the same job", "This turns the finding around. The mean bid was higher in the control group."),
@@ -432,7 +432,7 @@ statisk(
         "Voice has two parts in the lecture: voting in shareholder annual meetings and one more activity. Exit is the other form of direct action.",
         "<p>Recall which activity the lecture puts the nickname next to.</p>",
     ),
-    q="<p>In lecture 5, \"jawboning\" refers to shareholders:</p>",
+    q="<p>\"Jawboning\" refers to shareholders:</p>",
     alternativer=[
         R("Engaging with companies"),
         F("Selling their shares", "Selling the shares is exit, the other form of direct action."),
@@ -527,7 +527,7 @@ statisk(
         "Finance as usual has three challenges: business ethics, public policy and contractual issues. The two sustainable models have their own lists.",
         "<p>Place each alternative under its model and pick the one on the SF 2.0 slide.</p>",
     ),
-    q="<p>Which challenge does lecture 5 list for the stakeholder model (SF 2.0)?</p>",
+    q="<p>Which governance challenge belongs to the stakeholder model (SF 2.0)?</p>",
     alternativer=[
         R("Balancing the interests of all stakeholders"),
         F("A narrow focus on shareholder value", "This is the business ethics challenge of finance as usual."),
@@ -541,7 +541,7 @@ statisk(
 
 janei(
     "gov-j01", tema="governance",
-    q="<p>Does lecture 5 say the refined shareholder model (SF 1.0) makes managers easier to hold accountable?</p>",
+    q="<p>Does the refined shareholder model (SF 1.0) make managers easier to hold accountable?</p>",
     ja=False,
     felle="<p>The direction is turned around. The lecture's first challenge for SF 1.0 is about what several objectives do to accountability.</p>",
     kort="<p><b>No.</b> SF 1.0 leaves managers unaccountable, because optimising several objectives at once is difficult to measure and control.</p>",
@@ -571,7 +571,7 @@ janei(
 
 janei(
     "gov-j03", tema="governance",
-    q="<p>Does lecture 5 present the correlation between ESG pay and ESG performance as causal?</p>",
+    q="<p>Is the correlation between ESG pay and ESG performance causal?</p>",
     ja=False,
     felle="<p>The slide says the opposite in plain words: the correlation is weak and not causal.</p>",
     kort="<p><b>No.</b> The lecture notes a weak correlation between ESG pay and ESG performance and adds \"not causal\".</p>",
@@ -661,7 +661,7 @@ statisk(
         "The sources of competitive advantage in the lecture are resources, knowledge, human capital and culture and networks or access.",
         "<p>Match each name to its topic: business model definition, intangibles, strategy and competitive position.</p>",
     ),
-    q="<p>In lecture 6, the analysis of competitive position is associated with:</p>",
+    q="<p>The analysis of competitive position is associated with:</p>",
     alternativer=[
         R("Porter (1985)"),
         F("Osterwalder and Pigneur (2010)", "They give the definition of a business model."),
@@ -832,7 +832,7 @@ statisk(
         "The criteria ask how relevant the impact is to the value drivers, whether it is a deliberate choice and whether the company drives major change for the better.",
         "<p>Separate the impact criteria from terms that belong to intangibles, strategy and stakeholder analysis.</p>",
     ),
-    q="<p>Which of these is one of the three impact criteria in lecture 6?</p>",
+    q="<p>Which of these is a criterion for assessing a company's impact?</p>",
     alternativer=[
         R("Transformational"),
         F("Scalable", "Scalable is a characteristic of intangibles in Haskel and Westlake."),

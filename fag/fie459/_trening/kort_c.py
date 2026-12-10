@@ -296,7 +296,7 @@ statisk(
         "integrated report. &lt;IR&gt; beats some of the other groups but not all.",
         "<p>Ask which group already puts the ESG information clearly in front of users.</p>",
     ),
-    q="<p>According to lecture 7, companies do not benefit from switching to &lt;IR&gt; from:</p>",
+    q="<p>Companies do not benefit from switching to &lt;IR&gt; from:</p>",
     alternativer=[
         R("Stand-alone ESG reporting"),
         F("No ESG reporting", "The lecture says &lt;IR&gt; is superior to no ESG reporting."),
@@ -371,8 +371,7 @@ statisk(
 
 janei(
     "rep-j01", tema="rapportering",
-    q="<p>Does an entirely voluntary CSR approach prevent greenwashing according to the research reviewed in "
-      "lecture 7?</p>",
+    q="<p>Does an entirely voluntary CSR approach prevent greenwashing?</p>",
     ja=False,
     felle="<p>The review found the opposite direction: without mandatory elements firms can choose what to "
           "show.</p>",
@@ -432,7 +431,7 @@ janei(
 
 janei(
     "rep-j04", tema="rapportering",
-    q="<p>Does the HBR article «Overselling Sustainability Reporting» recommend more frameworks and more "
+    q="<p>Does the HBR article “Overselling Sustainability Reporting” recommend more frameworks and more "
       "measurement?</p>",
     ja=False,
     felle="<p>The article sees the plethora of frameworks as unwieldy, confusing and burdensome for "
@@ -685,7 +684,7 @@ statisk(
         "are open to an active investor and to a passive investor.",
         "<p>Think of what «walking» away from a company means for a shareholder.</p>",
     ),
-    q="<p>The «Wall Street Walk» refers to:</p>",
+    q="<p>The “Wall Street Walk” refers to:</p>",
     alternativer=[
         R("Exit by selling the shares"),
         F("Voting against management", "Voting is a form of voice and passive investors can do it too."),
@@ -736,7 +735,7 @@ statisk(
         "one is about the links between saver and company and one is about ESG ratings and indices.",
         "<p>Match each alternative to one of the three areas. Only one fits.</p>",
     ),
-    q="<p>Which of these is one of the three barriers to integrating sustainability in lecture 8?</p>",
+    q="<p>Which of these is a barrier to integrating sustainability into investment?</p>",
     alternativer=[
         R("Long investment chains"),
         F("Concentrated portfolios", "A concentrated portfolio is a condition for long-term value creation, "
@@ -786,7 +785,7 @@ statisk(
         "companies or outcomes it wants to support.",
         "<p>Ask which style works by taking companies out of the portfolio.</p>",
     ),
-    q="<p>In BlackRock's «avoid and advance» chart, which investing style falls under «avoid»?</p>",
+    q="<p>In BlackRock's “avoid and advance” chart, which investing style falls under “avoid”?</p>",
     alternativer=[
         R("Screening"),
         F("ESG integration", "ESG investing based on scores and rating systems is under «advance»."),
@@ -915,7 +914,7 @@ janei(
 
 janei(
     "inv-j06", tema="investering",
-    q="<p>Did the lecturer find LGIM's claim of engaging over 2,800 companies more trustworthy than Schroders' 24?</p>",
+    q="<p>Is an asset manager that claims to engage over 2,800 companies more credible than one that engages 24?</p>",
     ja=False,
     felle="<p>She said the reverse. She found Schroders' figure of 24 more trustworthy, because engagement is "
           "costly and time-consuming.</p>",
@@ -947,7 +946,7 @@ statisk(
         "used to discount those amounts.",
         "<p>For each alternative, ask whether it is an amount of money or a rate.</p>",
     ),
-    q="<p>Which of these does lecture 9 list under the cash flow channel?</p>",
+    q="<p>Which of these works through the cash flow channel?</p>",
     alternativer=[
         R("Stranded assets"),
         F("The discount rate", "The discount rate is how the other channel works."),
@@ -1150,7 +1149,7 @@ statisk(
         "has its own strategy. The four objectives line up with finance as usual, SF 1.0, SF 2.0 and SF 3.0.",
         "<p>See what is maximised and what is only a floor. A floor on SEV removes the worst firms.</p>",
     ),
-    q="<p>In Schoenmaker and Schramade's objectives, «Max FV subject to a minimum SEV» matches which "
+    q="<p>In Schoenmaker and Schramade's objectives, “Max FV subject to a minimum SEV” matches which "
       "strategy?</p>",
     alternativer=[
         R("Exclusionary screening"),
@@ -1175,7 +1174,7 @@ statisk(
         "machine» is about the second route.",
         "<p>Think of what a washing machine does: dirty goes in and clean comes out.</p>",
     ),
-    q="<p>In Gollier and Pouget's (2014) «washing machine», a large activist investor earns abnormal returns "
+    q="<p>In Gollier and Pouget's (2014) “washing machine”, a large activist investor earns abnormal returns "
       "by:</p>",
     alternativer=[
         R("Buying non-responsible companies and making them responsible"),
@@ -1255,7 +1254,7 @@ statisk(
         "when such shifts stop.",
         "<p>Think of prices returning to equilibrium.</p>",
     ),
-    q="<p>According to lecture 9, green stocks that outperform because of unexpected demand shifts will eventually:</p>",
+    q="<p>Green stocks that outperform because of unexpected demand shifts will eventually:</p>",
     alternativer=[
         R("Face a correction"),
         F("Earn a permanent risk premium", "Green assets are a hedge against climate risk, so the risk argument "
@@ -1388,7 +1387,7 @@ janei(
 
 janei(
     "esg-j05", tema="esg-priser",
-    q="<p>Is the «risk premium» argument in Pástor, Stambaugh and Taylor (2022) that greener assets are a "
+    q="<p>Is the “risk premium” argument in Pástor, Stambaugh and Taylor (2022) that greener assets are a "
       "better hedge against climate risk?</p>",
     ja=True,
     felle="<p>This is the risk argument. The other argument, about investors liking green assets, is the "

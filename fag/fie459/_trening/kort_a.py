@@ -48,7 +48,7 @@ statisk(
         "<p>Decide whether ESG is something a firm or investor does, or something that comes "
         "after the doing.</p>",
     ),
-    q="<p>In the lecture's concept chain, ESG is best described as:</p>",
+    q="<p>In the concept chain from sustainability to ESG, ESG is best described as:</p>",
     alternativer=[
         R("Measurement of stakeholder outcomes"),
         F("The corporate side of stakeholder management",
@@ -318,8 +318,7 @@ statisk(
         "what is maximised. Sustainable finance changes each line a little.",
         "<p>Look for the option that widens the group whose interests are maximised.</p>",
     ),
-    q="<p>In the lecture's comparison with traditional finance, sustainable finance deals "
-      "with:</p>",
+    q="<p>Compared with traditional finance, sustainable finance deals with:</p>",
     alternativer=[
         R("Stakeholder welfare maximisation"),
         F("Shareholder value maximisation",
@@ -340,7 +339,7 @@ statisk(
 
 janei(
     "sf-j01", tema="sf",
-    q="<p>Is CSR the investor side of stakeholder management in the lecture's concept chain?</p>",
+    q="<p>Is CSR the investor side of stakeholder management?</p>",
     ja=False,
     felle="<p>The chain has one label for firms and one for investors. Check which side the "
           "word corporate points to.</p>",
@@ -795,7 +794,7 @@ janei(
 
 janei(
     "eti-j03", tema="etikk",
-    q="<p>Is virtue ethics grouped under ethical absolutism in the lecture?</p>",
+    q="<p>Is virtue ethics a form of ethical absolutism?</p>",
     ja=False,
     felle="<p>The absolutist table holds only egoism, utilitarianism, ethics of duty and "
           "rights and justice.</p>",
@@ -837,7 +836,7 @@ janei(
 
 janei(
     "eti-j05", tema="etikk",
-    q="<p>Is appeal to higher loyalties one of the rationalisation tactics in the lecture?</p>",
+    q="<p>Is appeal to higher loyalties a rationalisation tactic?</p>",
     ja=True,
     felle="<p>The tactic of saying you did it to protect the team is on the lecture's list.</p>",
     kort="<p><b>Yes.</b> It is one of six tactics that redescribe an act so it no longer "
@@ -898,8 +897,8 @@ statisk(
         R("Fails to allocate resources at the socially optimal level"),
         F("Sets prices without government intervention",
           "This is the definition of a free-market economy, not of its failure."),
-        F("Passes all costs on to consumers", "Pass-on is about who pays a charge."),
-        F("Produces too little of every good",
+        F("Passes the producer's costs on to consumers", "Pass-on is about who pays a charge."),
+        F("Makes too little of a polluting good",
           "With a negative externality the market makes too much of the good."),
     ],
     kort="<p><b>Fails to allocate resources at the socially optimal level.</b> The result is "
@@ -920,7 +919,7 @@ statisk(
         "positive. The lecture gives one example in each of the four cells.",
         "<p>Ask whether the harm comes from making the product or from using it.</p>",
     ),
-    q="<p>In the lecture's 2×2 of externalities, smoking is an example of a:</p>",
+    q="<p>Smoking is an example of a:</p>",
     alternativer=[
         R("Negative consumption externality"),
         F("Negative production externality", "The lecture's example in this cell is pollution."),
@@ -944,7 +943,7 @@ statisk(
         "from what the firm does, not from how the product is used.",
         "<p>Look for a firm activity whose benefits spill over to others.</p>",
     ),
-    q="<p>Which is the lecture's example of a positive production externality?</p>",
+    q="<p>Which of these is a typical positive production externality?</p>",
     alternativer=[
         R("R&amp;D"),
         F("Vaccines", "Vaccines are the example of a positive consumption externality."),
@@ -1183,8 +1182,7 @@ janei(
 
 janei(
     "ext-j02", tema="eksternaliteter",
-    q="<p>Is consumer behaviour one of the three sources of uncertainty about internalisation "
-      "named in the lecture?</p>",
+    q="<p>Is consumer behaviour a source of uncertainty about internalisation?</p>",
     ja=True,
     felle="<p>The lecture's three sources include how buyers act and what they prefer.</p>",
     kort="<p><b>Yes.</b> The three are technology, policy and consumer behaviour and "

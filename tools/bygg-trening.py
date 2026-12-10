@@ -20,6 +20,13 @@
      POENG      {"rett": 1, "feil": 0, "blank": 0}. Utelatt: +3/−1/0 som i FIE432.
                 Med feil 0 viser motoren antall riktige og prosent, uten minustekster.
      REGN_SELV  True: «Regn selv først» er på som standard i oppsettet.
+     FLYT       {"pakker": [{"id", "navn", "temaer"}]}: pakkene du kan velge i Flyt
+                (10. desember 2026). Utelatt: Flyt bruker alle temaene.
+     STIL       funksjon (spørsmål → 0–3): hvor eksamenslikt spørsmålet er. 1 sant/usant
+                og ja/nei, 2 kort flervalg, 3 del III-stil, 0 holdes utenfor Flyt.
+                Feltet «stil» skrives på hvert spørsmål.
+     BEGREP     funksjon (spørsmål → tekst eller None): begrepet spørsmålet tester.
+                Flyt tar et annet spørsmål om samme begrep når du har bommet.
      SJEKKER    {"tittel", "tekst", "liste": [{"id", "navn", "kort", "tekst", "ids"}]}:
                 korte, faste sjekker i fast rekkefølge (lagt til 22. november 2026).
                 Hver id i ids står for familien sin. Motoren trekker varianten du
@@ -65,7 +72,7 @@ sporsmal: [
 MAKS_FORSØK = 60
 
 
-OPPSETT = ("SPRAK", "POENG", "REGN_SELV", "SJEKKER")
+OPPSETT = ("SPRAK", "POENG", "REGN_SELV", "SJEKKER", "FLYT", "STIL", "BEGREP")
 
 
 def last_moduler(mappe, bare):
@@ -107,6 +114,8 @@ def oppsett_tekst(oppsett):
         ut += "sprak: " + json.dumps(oppsett["SPRAK"]) + ",\n"
     if oppsett.get("REGN_SELV"):
         ut += "regnSelv: true,\n"
+    if oppsett.get("FLYT"):
+        ut += "flyt: " + json.dumps(oppsett["FLYT"], ensure_ascii=False, separators=(",", ":")) + ",\n"
     if oppsett.get("SJEKKER"):
         ut += "sjekker: " + json.dumps(oppsett["SJEKKER"], ensure_ascii=False, separators=(",", ":")) + ",\n"
     return ut
@@ -401,6 +410,21 @@ def main():
     if oppsett.get("SJEKKER") and not bare:
         feil += sjekk_sjekkene(oppsett["SJEKKER"], {r["id"] for r in ut})
 
+    if feil:
+        print("\n".join("FEIL " + f for f in feil))
+        sys.exit(1)
+
+    # Stil og begrep for Flyt (10. desember 2026).
+    for r in ut:
+        if callable(oppsett.get("STIL")):
+            st = oppsett["STIL"](r)
+            if st not in (0, 1, 2, 3):
+                feil.append(f"{r['id']}: STIL ga «{st}», ikke 0–3")
+            r["stil"] = st
+        if callable(oppsett.get("BEGREP")):
+            b = oppsett["BEGREP"](r)
+            if b: r["begrep"] = b
+    oppsett.pop("STIL", None); oppsett.pop("BEGREP", None)
     if feil:
         print("\n".join("FEIL " + f for f in feil))
         sys.exit(1)

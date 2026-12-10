@@ -85,8 +85,7 @@ sant(
 
 sant(
     "bnd-tf04", tema=B,
-    q="<p>In S&amp;P's corporate rating framework shown in lecture 10, management and governance is a named factor, "
-      "while environmental and social issues have no box of their own.</p>",
+    q="<p>In S&amp;P's corporate rating framework, management and governance is a named factor, while environmental and social issues have no box of their own.</p>",
     sann=True,
     felle="<p>Look at the list of modifiers: governance is named among them, but no box is labelled environmental "
           "or social.</p>",
@@ -186,8 +185,7 @@ sant(
 
 sant(
     "bnd-tf08", tema=B,
-    q="<p>Lecture 10 described the bond market as larger than the equity market, even though shares are easier for "
-      "individual investors to buy and sell.</p>",
+    q="<p>The bond market is larger than the equity market, even though shares are easier for individual investors to buy and sell.</p>",
     sann=True,
     felle="<p>Ease of trading and market size are different things. The lecture lists market size as a reason why "
           "bonds matter.</p>",
@@ -410,8 +408,7 @@ sant(
 
 sant(
     "bnk-tf05", tema=K,
-    q="<p>Lecture 11 described a bank's most important ESG issues as indirect, arising through its credits and "
-      "investments.</p>",
+    q="<p>A bank's most important ESG issues are indirect, arising through its credits and investments.</p>",
     sann=True,
     felle="<p>The lecture's slide says it outright: the bank's indirect material issues are its credits and "
           "investments.</p>",
@@ -508,8 +505,7 @@ sant(
 
 sant(
     "bnk-tf09", tema=K,
-    q="<p>In the GABV data shown in lecture 11, the return on equity of values-based banks varied less over 2006 to "
-      "2015 than that of global systemically important banks.</p>",
+    q="<p>In GABV data for 2006 to 2015, the return on equity of values-based banks varied less than that of global systemically important banks.</p>",
     sann=True,
     felle="<p>The standard deviation of ROE was 4.9% for values-based banks against 7.7% for global banks: the "
           "values-based banks were more stable.</p>",
@@ -557,8 +553,7 @@ sant(
 
 sant(
     "bnk-tf11", tema=K,
-    q="<p>The Basel capital requirements recalled in lecture 11 require a bank to hold a minimum share of green "
-      "assets.</p>",
+    q="<p>The Basel capital requirements require a bank to hold a minimum share of green assets.</p>",
     sann=False,
     felle="<p>Capital requirements concern how much equity a bank keeps as a cushion. A share of green assets is the "
           "idea behind the green asset ratio.</p>",
@@ -582,8 +577,7 @@ sant(
 
 sant(
     "bnk-tf12", tema=K,
-    q="<p>Lecture 11 named large listed companies as the firms for which bank funding is particularly "
-      "important.</p>",
+    q="<p>Bank funding is particularly important for large listed companies rather than for small and medium-sized enterprises.</p>",
     sann=False,
     felle="<p>The lecture names small and medium-sized enterprises. Large listed firms can raise capital by "
           "selling shares.</p>",
@@ -631,8 +625,7 @@ sant(
 
 sant(
     "ins-tf02", tema=I,
-    q="<p>Lecture 12 described non-life insurance as harder to model than life insurance, because its "
-      "risks, from natural catastrophes to liability, are more diverse.</p>",
+    q="<p>Non-life insurance is harder to model than life insurance, because its risks, from natural catastrophes to liability, are more diverse.</p>",
     sann=True,
     felle="<p>The slide calls life insurance fairly stable and easier to predict and non-life insurance more diverse "
           "and more difficult to model.</p>",
@@ -701,9 +694,7 @@ sant(
 
 sant(
     "ins-tf05", tema=I,
-    q="<p>In lecture 12's layers of catastrophe risk sharing, government programmes such as the US National"
-      " Flood Insurance Programme take the first part of the risk, before insurers and reinsurers share the"
-      " rest.</p>",
+    q="<p>In catastrophe risk sharing, government programmes such as the US National Flood Insurance Programme take the first part of the risk, before insurers and reinsurers share the rest.</p>",
     sann=False,
     felle="<p>Government programmes come in when insurance and reinsurance do not suffice. They back up the private "
           "layers; they do not replace them.</p>",
@@ -847,8 +838,7 @@ sant(
 
 sant(
     "ins-tf11", tema=I,
-    q="<p>In EY's sustainable finance package for insurers shown in lecture 12, the SFDR applies to non-"
-      "life insurers as well as to life insurers.</p>",
+    q="<p>In the EU sustainable finance rules for insurers, the SFDR applies to non-life insurers as well as to life insurers.</p>",
     sann=False,
     felle="<p>The SFDR applies only to life insurance, the savings and investment side. Solvency II, the IDD "
           "and the Taxonomy apply to both.</p>",
@@ -872,8 +862,7 @@ sant(
 
 sant(
     "ins-tf12", tema=I,
-    q="<p>Lecture 12 listed better access to healthcare as the economic impact of microinsurance and the "
-      "difficulty of making the firms profitable as its social impact.</p>",
+    q="<p>For microinsurance, better access to healthcare is the economic impact and the difficulty of making the firms profitable is the social impact.</p>",
     sann=False,
     felle="<p>The two are swapped. Better access to healthcare is the social impact; the struggle to be "
           "profitable is the economic one.</p>",
@@ -1106,8 +1095,7 @@ sant(
 
 sant(
     "coa-tf10", tema=C,
-    q="<p>Lecture 13 linked high-emission paths to physical risks and low-emission paths to transition "
-      "risks, so a path with less of one risk brings more of the other.</p>",
+    q="<p>High-emission paths bring more physical risk and low-emission paths more transition risk, so a path with less of one risk brings more of the other.</p>",
     sann=True,
     felle="<p>High emissions bring more climate and weather events; low emissions require a faster adjustment of the "
           "economy.</p>",
@@ -1154,7 +1142,7 @@ sant(
 
 sant(
     "coa-tf12", tema=C,
-    q="<p>In Bill Gates's list of why government policies matter, «Stay up to date» refers to consumers who lack "
+    q="<p>In Bill Gates's list of why government policies matter, “Stay up to date” refers to consumers who lack "
       "information about green products.</p>",
     sann=False,
     felle="<p>Missing information is part of «Overcome non-market barriers». «Stay up to date» is about old "

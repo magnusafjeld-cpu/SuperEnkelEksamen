@@ -129,7 +129,7 @@ def _er_tf(sp):
 # bare i runden «foreleser» (8. desember: Magnus vil ha dem etter hele pensum,
 # så de står først på dag 7, før prøveeksamen 1).
 import re as _re
-_KORT = _re.compile(r"-[kjx]\d+$")
+_KORT = _re.compile(r"-[kjxd]\d+$")   # d: del III-stil (10. desember 2026)
 _EKSEMPEL = _re.compile(r"-x\d+$")
 
 
@@ -232,3 +232,35 @@ def SJEKKER(bank):
     return dict(tittel="Rundene i eksamensuka",
                 tekst="Studieplanen sier hvilke runder du tar hver dag. Du kan også starte dem herfra.",
                 liste=liste)
+
+
+# Flyt (10. desember 2026): endeløs, adaptiv øving i Eksamenstrening. Pakkene er
+# valgene i Flyt. STIL sier hvor eksamenslikt hvert spørsmål er, og bare stil 1–3
+# er med i Flyt (se _trening/STIL.md):
+#   1  sant/usant (-tfNN) og ja/nei i eksamensstil (-jNN): del I
+#   2  korte flervalg i eksamensstil (-kNN): del II
+#   3  del III-stil (-dNN): kort scenario eller skille mellom nære begreper
+#   0  casespørsmålene (-sNN, -lNN, -nNN) og foreleserens egne åtte (-xNN)
+FLYT = dict(pakker=[dict(id=kode, navn=navn, temaer=[t for t, _ in temaer]) for kode, navn, temaer in PAKKER])
+
+_STIL = ((_re.compile(r"-x\d+$"), 0), (_re.compile(r"-(tf|j)\d+$"), 1), (_re.compile(r"-k\d+$"), 2), (_re.compile(r"-d\d+$"), 3))
+
+
+def STIL(sp):
+    for mønster, st in _STIL:
+        if mønster.search(sp["id"]):
+            return st
+    return 0
+
+
+# Begrepet hvert spørsmål tester (_begrep_<pakke>.json: id → begrep, én fil per
+# pakke så skribentene ikke skriver i samme fil). Flyt tar et annet spørsmål om
+# samme begrep når du har bommet, så du ikke bare husker svaret.
+import json as _json, os as _os, glob as _glob
+_BEGREPER = {}
+for _f in sorted(_glob.glob(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "_begrep_*.json"))):
+    _BEGREPER.update(_json.load(open(_f, encoding="utf-8")))
+
+
+def BEGREP(sp):
+    return _BEGREPER.get(sp["id"])

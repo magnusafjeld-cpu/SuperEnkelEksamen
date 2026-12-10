@@ -18,8 +18,7 @@ A = "artikler"
 # ===========================================================================
 sant(
     "gst-tf01", tema=G,
-    q="<p>PwC's guest lecture presented a high-quality sustainability statement as the end goal of the company's "
-      "sustainability work.</p>",
+    q="<p>A high-quality sustainability statement is the end goal of a company's sustainability work.</p>",
     sann=False,
     felle="<p>PwC's best-practice slide ended the other way round: a just transition is the common goal, not the "
           "sustainability statement in itself.</p>",
@@ -145,7 +144,7 @@ sant(
 
 sant(
     "gst-tf07", tema=G,
-    q="<p>In DNB's ESG risk assessment of clients, the subject «responsible business conduct» looks at the level of "
+    q="<p>In DNB's ESG risk assessment of clients, the subject “responsible business conduct” looks at the level of "
       "controversy around the client and how the client works with and reports on ESG.</p>",
     sann=True,
     felle="<p>That is how DNB's slide defined the subject: controversies plus the client's own ESG work and "
@@ -165,8 +164,7 @@ sant(
 
 sant(
     "gst-tf08", tema=G,
-    q="<p>DNB's guest lecture used the FTSE 100 companies with the highest ESG ratings to show that a high rating "
-      "confirms a company's products are sustainable.</p>",
+    q="<p>A high ESG rating confirms that a company's products are sustainable.</p>",
     sann=False,
     felle="<p>The slide made the opposite point: the top five included a tobacco company and a coal-mining "
           "company.</p>",
@@ -189,7 +187,7 @@ sant(
 sant(
     "gst-tf09", tema=G,
     q="<p>In DNB's history of sustainable finance in Norway, the Paris Agreement and Mark Carney's speech opened the "
-      "phase of «green competitiveness», when climate risk became a finance issue.</p>",
+      "phase of “green competitiveness”, when climate risk became a finance issue.</p>",
     sann=True,
     felle="<p>That is how DNB's timeline placed them: 2015 opens phase 3, green competitiveness.</p>",
     kort="<p><b>Correct.</b> Phase 3 (2015 to 2019) began with the Paris Agreement and Carney's speech, which made "

@@ -39,7 +39,7 @@ statisk(
         "The lecture lists one set of risk drivers for states (macroeconomic figures and history) and another for firms (default and trading risks).",
         "<p>Ask which item describes a country's economy and not a single firm's bond.</p>",
     ),
-    q="<p>Which of these is a valuation driver of sovereign bonds in the lecture?</p>",
+    q="<p>Which of these is a country-level valuation driver of sovereign bonds?</p>",
     alternativer=[
         R("External debt"),
         F("Loss given default", "The lecture lists this under corporate bonds."),
@@ -112,8 +112,8 @@ statisk(
     alternativer=[
         R("A combination of green and social projects"),
         F("General corporate purposes", "That describes a sustainability-linked bond, where the money is not earmarked."),
-        F("Green projects only", "That describes a green bond."),
-        F("Social projects only", "That describes a social bond."),
+        F("Projects with environmental benefits", "That describes a green bond."),
+        F("Projects with positive social outcomes", "That describes a social bond."),
     ],
     kort="<p><b>A combination of green and social projects.</b> It is a use-of-proceeds bond, like the green bond and the social bond.</p>",
     full="<p>ICMA has four sets of voluntary principles. Green bonds fund projects with environmental benefits. "
@@ -154,7 +154,7 @@ statisk(
         "The reasons build on what bondholders can do and on features of the bond market itself.",
         "<p>Ask which item is a right that only shareholders have.</p>",
     ),
-    q="<p>Which of these is not one of the lecture's reasons why bonds matter for sustainability?</p>",
+    q="<p>Which of these is not a reason why bonds matter for sustainability?</p>",
     alternativer=[
         R("Voting rights"),
         F("Maturity and the need to refinance", "This is on the list. Bonds expire, so issuers must come back to investors."),
@@ -246,7 +246,7 @@ statisk(
         "The lecturer linked infrastructure to a kind of good from economics 101: the output is shared by everyone, but the cost is borne by the investor alone.",
         "<p>Ask which kind of good gives a private investor little return of its own.</p>",
     ),
-    q="<p>In lecture 10, sustainable infrastructure is underinvested in because it works like a:</p>",
+    q="<p>Sustainable infrastructure is underinvested in because it works like a:</p>",
     alternativer=[
         R("Public good"),
         F("Private good", "A private good lets the investor keep the return. The problem here is that everyone shares the output."),
@@ -268,7 +268,7 @@ statisk(
         "Firms investing in developing countries face perceived physical, legal and institutional risk. Someone else steps in so that they still get some return if things go wrong.",
         "<p>Ask who carries part of the risk so that private firms dare to invest.</p>",
     ),
-    q="<p>Blended finance, as the lecturer described it in lecture 10, means:</p>",
+    q="<p>Blended finance means:</p>",
     alternativer=[
         R("Governments backing projects so private investors face less risk"),
         F("Mixing green and social projects in one bond", "That is a sustainability bond, a use-of-proceeds bond."),
@@ -404,7 +404,7 @@ statisk(
         "Banks give long-term loans and fund them with short-term deposits. The P&amp;L has interest income, fee income, interest paid, loan losses and expenses.",
         "<p>Ask which item comes from the core activity of lending and taking deposits.</p>",
     ),
-    q="<p>According to the lecture, a bank's profitability is determined mainly by:</p>",
+    q="<p>A bank's profitability is determined mainly by:</p>",
     alternativer=[
         R("The spread between lending and borrowing rates"),
         F("Underwriting fees", "Fees are the other, smaller source of income from capital market transactions."),
@@ -426,7 +426,7 @@ statisk(
         "The SASB map for commercial banks has no environmental category. The lecture adds a second, indirect group of material issues.",
         "<p>Ask through which activities a bank is tied to the ESG problems of other firms.</p>",
     ),
-    q="<p>The lecture describes a bank's indirect material issues as its:</p>",
+    q="<p>A bank's indirect material ESG issues are its:</p>",
     alternativer=[
         R("Credits and investments"),
         F("Data security", "This is a direct issue on the SASB map for commercial banks."),
@@ -584,7 +584,7 @@ statisk(
         "The textbook splits banks into a risk-based approach (sustainable finance 1.0 and 2.0) and a value-based approach (impact, 3.0). The lecturer said most banks use one of them.",
         "<p>Ask which approach a famous Dutch bank was shown to illustrate.</p>",
     ),
-    q="<p>In lecture 11, the Dutch Triodos Bank was shown as an example of:</p>",
+    q="<p>The Dutch Triodos Bank is an example of:</p>",
     alternativer=[
         R("A value-based bank"),
         F("A risk-based bank", "Most banks still use the risk-based approach. Triodos was shown as the contrast."),
@@ -634,7 +634,7 @@ janei(
 
 janei(
     "bnk-j03", tema=K,
-    q="<p>Does the lecture describe credit risk as indirectly all risks a counterparty faces?</p>",
+    q="<p>Does credit risk indirectly include all risks a counterparty faces?</p>",
     ja=True,
     felle="<p>Whatever hurts a borrower can end in a default, so the borrower's risks become the bank's risk. The slide says so in these words.</p>",
     kort="<p><b>Yes.</b> Credit risk is counterparty default risk, «indirectly all risks a counterparty faces».</p>",
@@ -764,11 +764,11 @@ statisk(
         "The figure marks the expected loss (EL) and the unexpected loss (UL) along the loss axis, up to a chosen confidence level.",
         "<p>Ask how far out on the axis VaR lies, measured from zero.</p>",
     ),
-    q="<p>On the lecture's loss distribution, value at risk (VaR) equals:</p>",
+    q="<p>On a loss distribution, value at risk (VaR) equals:</p>",
     alternativer=[
         R("Expected loss plus unexpected loss"),
-        F("Unexpected loss only", "This leaves out the first stretch of the axis, from zero to the average."),
-        F("Expected loss only", "This is the average loss, which premiums and provisions cover."),
+        F("Unexpected loss", "This leaves out the first stretch of the axis, from zero to the average."),
+        F("Expected loss", "This is the average loss, which premiums and provisions cover."),
         F("The largest possible loss", "Losses beyond VaR still occur, with probability 100% minus the confidence level."),
     ],
     kort="<p><b>Expected loss plus unexpected loss.</b> VaR = EL + UL at the chosen confidence level. Only the tail lies beyond it.</p>",
@@ -809,7 +809,7 @@ statisk(
         "The slide shows a study, via the NGFS, of climate-related claims under 1.5 °C and 3.5 °C scenarios. The abbreviation DNB can mislead a Norwegian reader.",
         "<p>Ask what kind of institution publishes climate scenarios for a country's insurers.</p>",
     ),
-    q="<p>The DNB (2017) scenario analysis in the insurance lecture comes from:</p>",
+    q="<p>The DNB (2017) scenario analysis for insurers comes from:</p>",
     alternativer=[
         R("De Nederlandsche Bank"),
         F("The Norwegian bank DNB", "The Norwegian bank gave the guest lecture on loans. It is not the source of this study."),
@@ -901,7 +901,7 @@ statisk(
         "Reinsurance can come from a different insurance company or from an entity in the same insurance group. The lecturer linked the choice to Akerlof's lemons.",
         "<p>Ask which information problem is smaller between entities of one group.</p>",
     ),
-    q="<p>The lecturer said reinsurance often happens within one insurance group because:</p>",
+    q="<p>Reinsurance often happens within one insurance group because:</p>",
     alternativer=[
         R("Information flows better, so adverse selection is smaller"),
         F("It removes the systemic risk between insurers", "She said the opposite: reinsurance networks carry a domino effect when one company goes down."),
@@ -924,7 +924,7 @@ statisk(
         "The lecturer named two typical ways to cover the higher cost. One changes the price. The other changes what is covered.",
         "<p>Ask what an insurer can do besides charging more.</p>",
     ),
-    q="<p>When claims rise with more natural disasters, the lecturer said insurers can raise premiums or:</p>",
+    q="<p>When claims rise with more natural disasters, insurers can raise premiums or:</p>",
     alternativer=[
         R("Stop insuring certain activities"),
         F("Cut their technical provisions", "Provisions cover expected claims. Cutting them when claims rise widens the gap that equity must fill."),
@@ -947,7 +947,7 @@ statisk(
         "The slide lists average annual loss with its standard deviation, exceedance frequency, return period loss and value at risk.",
         "<p>Ask which measure she linked to a confidence level and called really common among practitioners.</p>",
     ),
-    q="<p>Which catastrophe risk measure did the lecturer call the most important one used by practitioners?</p>",
+    q="<p>Which catastrophe risk measure do practitioners treat as the most important?</p>",
     alternativer=[
         R("Value at risk"),
         F("Average annual loss", "This is the expected loss per year. She listed it first, but did not single it out."),
@@ -965,7 +965,7 @@ statisk(
 
 janei(
     "ins-j01", tema=I,
-    q="<p>Does the lecture describe catastrophes as high-probability but low-impact events?</p>",
+    q="<p>Are catastrophes high-probability but low-impact events?</p>",
     ja=False,
     felle="<p>Frequent small losses are easy to pool and price. Catastrophes are hard for the opposite reason.</p>",
     kort="<p><b>No.</b> The two words are swapped: catastrophes are low-probability but high-impact events.</p>",
@@ -1239,7 +1239,7 @@ statisk(
         "The lecture presents transition management through a video with a professor of socio-economic transitions at Erasmus University Rotterdam.",
         "<p>Ask which name the lecture ties to transitions and not to commons or climate policy.</p>",
     ),
-    q="<p>In the lecture, transition management is presented through:</p>",
+    q="<p>Transition management is closely associated with:</p>",
     alternativer=[
         R("Derk Loorbach"),
         F("Elinor Ostrom", "Ostrom stands behind the design principles for coalitions."),

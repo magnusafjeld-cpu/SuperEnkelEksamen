@@ -58,8 +58,7 @@ sant(
 
 sant(
     "rep-tf03", tema="rapportering",
-    q="<p>In the UBS materiality matrix shown in lecture 8, environmental issues ranked among the most important topics "
-      "for both UBS and its stakeholders.</p>",
+    q="<p>In the UBS materiality matrix, environmental issues ranked among the most important topics for both UBS and its stakeholders.</p>",
     sann=False,
     felle="<p>She pointed out that UBS rated environmental issues low for its own performance and relatively low for "
           "stakeholders; compliance sat in the top right corner.</p>",
@@ -142,8 +141,7 @@ sant(
 
 sant(
     "rep-tf07", tema="rapportering",
-    q="<p>The lecturer explained the mass reclassification of funds from Article 9 to Article 8 as funds raising "
-      "their sustainability ambition.</p>",
+    q="<p>The mass reclassification of funds from Article 9 to Article 8 reflected funds raising their sustainability ambition.</p>",
     sann=False,
     felle="<p>Moving from 9 to 8 lowers the claim. She linked it to earlier greenwashing and to tighter disclosure "
           "requirements.</p>",
@@ -226,7 +224,7 @@ sant(
 
 sant(
     "rep-tf11", tema="rapportering",
-    q="<p>For an asset manager, the material issue «selling practices and product labelling» is about whether a fund "
+    q="<p>For an asset manager, the material issue “selling practices and product labelling” is about whether a fund "
       "sold as green or sustainable really is what its label says.</p>",
     sann=True,
     felle="<p>This is how she explained the issue: is the fund telling the truth about its label, or is it "
@@ -247,8 +245,7 @@ sant(
 
 sant(
     "rep-tf12", tema="rapportering",
-    q="<p>In lecture 1 the lecturer noted that ratings from different ESG data providers are highly correlated, so the "
-      "choice of provider matters little.</p>",
+    q="<p>Ratings from different ESG data providers are highly correlated, so the choice of provider matters little.</p>",
     sann=False,
     felle="<p>She said the opposite: the correlation between providers' ratings is not that high, which creates "
           "problems.</p>",
@@ -288,8 +285,7 @@ sant(
 
 sant(
     "rep-tf14", tema="rapportering",
-    q="<p>After comparing UBS and Santander, the lecturer concluded that banks share almost the same materiality "
-      "matrix, so one bank's matrix can serve the whole sector.</p>",
+    q="<p>UBS and Santander have almost the same materiality matrix, so one bank's matrix can serve the whole sector.</p>",
     sann=False,
     felle="<p>She showed the two matrices to make the opposite point: the relevance of issues can differ completely "
           "between institutions.</p>",
@@ -373,8 +369,7 @@ sant(
 
 sant(
     "inv-tf03", tema="investering",
-    q="<p>In the lecture 8 model, adding an emission limit to the portfolio problem shifts the feasible set so that "
-      "the best attainable Sharpe ratio rises.</p>",
+    q="<p>Adding an emission limit to the portfolio problem shifts the feasible set so that the best attainable Sharpe ratio rises.</p>",
     sann=False,
     felle="<p>A constraint shrinks the menu of portfolios, so the best Sharpe ratio can only fall or stay the same.</p>",
     kort="<p><b>False.</b> The constrained feasible set is narrower and the new capital market line is flatter.</p>",
@@ -413,8 +408,7 @@ sant(
 
 sant(
     "inv-tf05", tema="investering",
-    q="<p>The lecturer used the size of the largest asset managers to illustrate how much pressure large institutional "
-      "investors can put on companies.</p>",
+    q="<p>The size of the largest asset managers shows how much pressure large institutional investors can put on companies.</p>",
     sann=True,
     felle="<p>She did link the trillions managed by the biggest firms to the governance power of large institutional "
           "investors.</p>",
@@ -456,8 +450,7 @@ sant(
 
 sant(
     "inv-tf07", tema="investering",
-    q="<p>The lecturer described positive screening as a highly active strategy that requires deep engagement with "
-      "each company.</p>",
+    q="<p>Positive screening is a highly active strategy that requires deep engagement with each company.</p>",
     sann=False,
     felle="<p>She called positive screening fairly passive: it often relies on ESG scores, which suits passive "
           "funds.</p>",
@@ -518,8 +511,7 @@ sant(
 
 sant(
     "inv-tf10", tema="investering",
-    q="<p>The BlackRock comparison of strategies shown in lecture 8 favoured screening over the more active "
-      "approaches.</p>",
+    q="<p>BlackRock's comparison of strategies favoured screening over the more active approaches.</p>",
     sann=False,
     felle="<p>She found it interesting that BlackRock suggested against screening, despite being mainly a passive "
           "manager.</p>",
@@ -702,7 +694,7 @@ sant(
 
 sant(
     "esg-tf04", tema="esg-priser",
-    q="<p>For the group project, the lecturer recommended lowering the WACC for companies with strong ESG profiles.</p>",
+    q="<p>When valuing a company with a strong ESG profile in a DCF, the analyst should lower the WACC.</p>",
     sann=False,
     felle="<p>She advised the opposite: leave the WACC alone, since there is no consensus that ESG changes the cost of "
           "capital.</p>",
@@ -778,8 +770,7 @@ sant(
 
 sant(
     "esg-tf08", tema="esg-priser",
-    q="<p>The lecturer presented the evidence on carbon emissions and stock returns as having settled that ESG risk is "
-      "priced as a factor.</p>",
+    q="<p>The evidence on carbon emissions and stock returns has settled that ESG risk is priced as a factor.</p>",
     sann=False,
     felle="<p>She said there are counter-arguments that it is mispricing, not risk and that there is no consensus in "
           "academia.</p>",
@@ -837,7 +828,7 @@ sant(
 
 sant(
     "esg-tf11", tema="esg-priser",
-    q="<p>Gollier and Pouget's «washing machine» result rests on a large empirical sample of activist campaigns.</p>",
+    q="<p>Gollier and Pouget's “washing machine” result rests on a large empirical sample of activist campaigns.</p>",
     sann=False,
     felle="<p>She described it as a pure theory paper: a model, with no empirical evidence behind it.</p>",
     kort="<p><b>False.</b> The washing machine is a theoretical result, not an empirical one.</p>",

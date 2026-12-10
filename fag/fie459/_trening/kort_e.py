@@ -29,10 +29,10 @@ statisk(
     q="<p>In PwC's three approaches to sustainability, the reporting- and compliance-driven approach carries the "
       "slogan:</p>",
     alternativer=[
-        R("«Keep it real»"),
-        F("«Make it a reality»", "This slogan belongs to the transformation-driven layer, operations and innovation."),
-        F("«Design the new reality»", "This slogan belongs to the strategy-driven layer at the top."),
-        F("«Greenwashing is over»", "This is a quote from Bruno Le Maire on another PwC slide, not one of the three slogans."),
+        R("“Keep it real”"),
+        F("“Make it a reality”", "This slogan belongs to the transformation-driven layer, operations and innovation."),
+        F("“Design the new reality”", "This slogan belongs to the strategy-driven layer at the top."),
+        F("“Greenwashing is over”", "This is a quote from Bruno Le Maire on another PwC slide, not one of the three slogans."),
     ],
     kort="<p><b>«Keep it real».</b> Reporting and attestation is about telling the truth about what the firm "
          "does.</p>",
@@ -75,7 +75,7 @@ statisk(
         "to steering.",
         "<p>The author is a management thinker, not a finance professor or a politician.</p>",
     ),
-    q="<p>PwC quoted «You can't manage what you don't measure». The slide attributes the quote to:</p>",
+    q="<p>The quote “You can't manage what you don't measure” is attributed to:</p>",
     alternativer=[
         R("Peter Drucker"),
         F("Bruno Le Maire", "PwC quoted the French minister on another slide, saying that greenwashing is over."),
@@ -168,8 +168,8 @@ statisk(
         "ordinary investment analysis.",
         "<p>The source is an article titled «The end of ESG».</p>",
     ),
-    q="<p>Who wrote that considering long-term factors when valuing a company «isn't ESG investing; it's "
-      "investing»?</p>",
+    q="<p>Who wrote that considering long-term factors when valuing a company “isn't ESG investing; it's "
+      "investing”?</p>",
     alternativer=[
         R("Alex Edmans"),
         F("George Serafeim", "Folketrygdfondet quoted Serafeim on firms that invest in material ESG issues, a different quote."),
@@ -262,7 +262,7 @@ statisk(
         "providers.",
         "<p>Ask what is being aggregated and who is confused: the data providers do not agree.</p>",
     ),
-    q="<p>«Aggregate Confusion» by Berg, Koelbel and Rigobon, cited by Fondsfinans, is a study of:</p>",
+    q="<p>“Aggregate Confusion” by Berg, Koelbel and Rigobon, cited by Fondsfinans, is a study of:</p>",
     alternativer=[
         R("The divergence of ESG ratings"),
         F("The pricing of carbon risk", "Carbon risk pricing is a topic in the lecture on asset prices, not the subject of this study."),
@@ -375,8 +375,7 @@ statisk(
 
 janei(
     "gst-j04", tema=G,
-    q="<p>In the WEF Global Risks Report 2026 shown by DNB, are extreme weather events ranked first over ten "
-      "years?</p>",
+    q="<p>In the WEF Global Risks Report 2026, are extreme weather events ranked first over ten years?</p>",
     ja=True,
     felle="<p>Check which horizon the question asks about. The two-year and ten-year lists have different top "
           "risks.</p>",
@@ -518,7 +517,7 @@ statisk(
         "if someone pays for it. The slide asked who should pay.",
         "<p>Ask what the customer, regulator or shareholder would be paying extra for.</p>",
     ),
-    q="<p>In Fondsfinans' Prysmian and Vestas case, «the green premium» is the extra cost of:</p>",
+    q="<p>In Fondsfinans' Prysmian and Vestas case, “the green premium” is the extra cost of:</p>",
     alternativer=[
         R("Lower-carbon materials and products"),
         F("Emission allowances under the EU ETS", "Allowances are the price of emitting. The green premium is the higher cost of the low-carbon option."),
@@ -544,7 +543,7 @@ statisk(
         "emissions and where in concrete they sit. One belief it called a myth among all stakeholders.",
         "<p>Rule out the statements that appear as facts on Heidelberg's own slides.</p>",
     ),
-    q="<p>Under «Main challenges», Heidelberg Materials called which belief held by all stakeholders a myth?</p>",
+    q="<p>Under “Main challenges”, Heidelberg Materials called which belief held by all stakeholders a myth?</p>",
     alternativer=[
         R("Low-carbon concrete is more expensive"),
         F("Concrete is the world's most produced material", "This is a fact on Heidelberg's own slide: concrete is by far the most produced material."),
@@ -596,7 +595,7 @@ statisk(
         "important to financial value. The other treats it as a matter of what the investor believes in.",
         "<p>Ask which of the two is not about money.</p>",
     ),
-    q="<p>In Starks (2023), a «values» motivation for ESG investing is driven by:</p>",
+    q="<p>In Starks (2023), a “values” motivation for ESG investing is driven by:</p>",
     alternativer=[
         R("Nonpecuniary preferences"),
         F("Expected risk and return", "This is the value motivation: ESG as information that matters for financial value."),
@@ -802,7 +801,7 @@ statisk(
         "and plans to switch to dirty. Each small shareholder tenders, since she is very unlikely to be pivotal.",
         "<p>Ask which mechanism lets a bidder buy the shares without a vote.</p>",
     ),
-    q="<p>In Hart and Zingales (2017), «amoral drift» pushes a board from clean to dirty through:</p>",
+    q="<p>In Hart and Zingales (2017), “amoral drift” pushes a board from clean to dirty through:</p>",
     alternativer=[
         R("The market for corporate control"),
         F("Shareholder voting on policy", "Voting is their remedy. A vote makes shareholders feel responsible."),

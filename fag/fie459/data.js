@@ -43,6 +43,12 @@ const _kilde = (x, navn) => `Last opp «FIE459 NotebookLM source package ${x} ${
    fra B. Rundene er faste (temaer.py, REPETISJON) og holder foreleserens åtte utenfor. */
 const _REP = { B: ["A", 20], C: ["A og B", 25], D: ["A, B og C", 30], E: ["A, B, C og D", 30] };
 const _rep = (x) => ({ t: `Repetisjon · pakke ${_REP[x][0]}`, sub: `${_REP[x][1]} blandede spørsmål fra pakkene før, også det du svarte riktig på. 15–25 minutter, så det gamle ikke glipper.`, rute: `#/trening?sjekk=rep-${x.toLowerCase()}` });
+/* Flyt (10. desember): endeløs øving der appen velger neste spørsmål og starter med
+   hullene dine. Erstatter den faste repetisjonsrunden fra dag 5. */
+const _flyt = (pakker, navn) => ({ t: `Flyt · ${navn}`,
+  sub: "Appen velger spørsmålene: først det du har bommet på, så de svakeste temaene. Det du kan, holdes unna. Trykk «Jeg gjettet» (G) når du traff på flaks. Hold på så lenge du orker, gjerne 30–60 minutter.",
+  rute: `#/trening?flyt=1&pakker=${pakker}` });
+const _medFlyt = (t, rep, f) => t.map((x) => (x.rute === `#/trening?sjekk=${rep}` ? f : x));
 const _pakkedag = (x, temaer, runder, nesteX, nesteNavn, gårs) => [
   ...(gårs ? [{ t: "Start med gårsdagens feil", sub: "Bare det du bommet på i går. 20–40 minutter.", rute: `#/trening?temaer=${gårs}&modus=feil` }] : []),
   { t: `Eksamensstil · pakke ${x}`, sub: "Korte spørsmål som foreleserens eksempler: én linje, korte alternativer og ja/nei med nektelser. Ta dem først.", rute: `#/trening?sjekk=${x.toLowerCase()}-kort` },
@@ -148,7 +154,8 @@ window.EDU_DATA.plan = {
       ],
       keyConcepts: ["Green bond", "Sustainability-linked bond", "Value-based banking", "Cat bond", "Free riding", "Backcasting"],
       review: [7, 8, 9],
-      tasks: _pakkedag("D", _D, [["obligasjoner", "F10 Obligasjoner"], ["bank", "F11 Bank"], ["forsikring", "F12 Forsikring"], ["koalisjoner", "F13 Koalisjoner"]], "E", "guest lectures and articles", _C),
+      tasks: _medFlyt(_pakkedag("D", _D, [["obligasjoner", "F10 Obligasjoner"], ["bank", "F11 Bank"], ["forsikring", "F12 Forsikring"], ["koalisjoner", "F13 Koalisjoner"]], "E", "guest lectures and articles", _C),
+        "rep-d", _flyt("a,b,c,d", "pakke A til D")),
       milestone: "Hele forelesningsrekka er gjennomgått",
       tip: "Fire temaer i dag, men lettere foiler. Er du sliten, ta koalisjoner i morgen sammen med pakke E." },
 
@@ -168,7 +175,7 @@ window.EDU_DATA.plan = {
         { t: "Sant/usant · pakke E", sub: "20 påstander om gjesteforelesningene og artiklene. Rundt 10 minutter.", rute: "#/trening?sjekk=e-tf" },
         { t: "Gjesteforelesningene", sub: "Alle flervalgene. De teller like mye som resten på eksamen.", rute: "#/trening?sjekk=e-gjest" },
         { t: "Artiklene", sub: "Starks og Hart og Zingales.", rute: "#/trening?sjekk=e-artikler" },
-        _rep("E"),
+        _flyt("a,b,c,d,e", "hele pensum"),
         { t: "Stor feilrunde · pakke A–E", sub: "Alt du har bommet på hele uka. Ta så mange du rekker.", rute: `#/trening?temaer=${_ALLE}&modus=feil` },
         { t: "Kveld: hør podkastene for pakke A og B på nytt", sub: "De er lengst siden. Gjerne i høyere fart." },
       ],
@@ -188,7 +195,7 @@ window.EDU_DATA.plan = {
         { t: "Foreleserens åtte eksempelspørsmål", sub: "Ordrett fra timen, med hennes fasit. Fem minutter før prøven, så du har stilen og nivået i hodet. De dekker hele pensum, derfor kommer de først nå.", rute: "#/trening?sjekk=foreleser" },
         { t: "Prøveeksamen 1 på tid", sub: "Tre timer, som eksamen. Svar på alt: feil gir ikke minuspoeng.", rute: "#/sett?id=prove1&modus=exam" },
         { t: "Gå gjennom hver feil", sub: "Åpne prøven i øvingsmodus og les løsningen på alt du bommet på eller var usikker på.", rute: "#/sett?id=prove1" },
-        { t: "Feilrunde i banken", sub: "Alt du fortsatt har som feil, fra hele uka.", rute: `#/trening?temaer=${_ALLE}&modus=feil` },
+        _flyt("a,b,c,d,e", "hele pensum"),
         { t: "Kveld: podkast om feilene dine", sub: "Trykk «Kopier det jeg ikke kunne» i prøveeksamenen, lim det inn som kilde i NotebookLM og bruk feilprompten i «FIE459 NotebookLM prompt.md»." },
       ],
       milestone: "Første prøve tatt",
@@ -206,7 +213,7 @@ window.EDU_DATA.plan = {
       tasks: [
         { t: "Prøveeksamen 2 på tid", sub: "Litt vanskeligere enn eksamen. Tre timer.", rute: "#/sett?id=prove2&modus=exam" },
         { t: "Gå gjennom hver feil", sub: "Øvingsmodus, løsningen på alt du bommet på eller var usikker på.", rute: "#/sett?id=prove2" },
-        { t: "Feilrunde i banken", sub: "Alt du fortsatt har som feil.", rute: `#/trening?temaer=${_ALLE}&modus=feil` },
+        _flyt("a,b,c,d,e", "hele pensum"),
         { t: "Kveld: podkast om feilene dine", sub: "Samme framgangsmåte som i går, med feilene fra prøveeksamen 2." },
       ],
       milestone: "Begge prøvene tatt",

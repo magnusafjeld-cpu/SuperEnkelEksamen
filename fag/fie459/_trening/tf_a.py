@@ -15,8 +15,7 @@ from trening_lib import *  # noqa: F401,F403
 # ===========================================================================
 sant(
     "sf-tf01", tema="sf",
-    q="<p>In lecture 1, adverse selection arises before a contract is signed, while moral hazard arises after it is "
-      "signed.</p>",
+    q="<p>Adverse selection arises before a contract is signed, while moral hazard arises after it is signed.</p>",
     sann=True,
     felle="<p>The timing is exactly how the lecturer told the two apart: hidden information at the contract stage "
           "versus hidden action once the contract is in place.</p>",
@@ -59,8 +58,7 @@ sant(
 
 sant(
     "sf-tf03", tema="sf",
-    q="<p>In lecture 1, real options capture the value of being able to wait with an investment until uncertainty, "
-      "for example about a new technology, is resolved.</p>",
+    q="<p>Real options capture the value of being able to wait with an investment until uncertainty, for example about a new technology, is resolved.</p>",
     sann=True,
     felle="<p>This is the lecturer's own shipping example: deferring the purchase of a ship until a cleaner "
           "technology arrives is a real option.</p>",
@@ -81,8 +79,7 @@ sant(
 
 sant(
     "sf-tf04", tema="sf",
-    q="<p>The lecturer presented double materiality as a one-way idea: a firm's impact on the environment matters "
-      "only once it affects the firm's financial performance.</p>",
+    q="<p>Double materiality is a one-way idea: a firm's impact on the environment matters only once it affects the firm's financial performance.</p>",
     sann=False,
     felle="<p>Double materiality has two directions. Impact materiality counts in its own right; it can also become "
           "financially material, but it does not need to.</p>",
@@ -208,8 +205,7 @@ sant(
 
 sant(
     "sf-tf10", tema="sf",
-    q="<p>In the lecture's concept chain, ESG is what firms and investors do, while CSR is how the outcomes are "
-      "measured.</p>",
+    q="<p>In the concept chain from sustainability to ESG, ESG is what firms and investors do, while CSR is how the outcomes are measured.</p>",
     sann=False,
     felle="<p>The roles are swapped. CSR (corporate side) and SRI (investor side) are actions; ESG metrics measure "
           "the outcomes.</p>",
@@ -229,7 +225,7 @@ sant(
 
 sant(
     "sf-tf11", tema="sf",
-    q="<p>Lecture 1 lists ESG ratings among the ways to deal with the principal-agent problem.</p>",
+    q="<p>ESG ratings can help deal with the principal-agent problem.</p>",
     sann=True,
     felle="<p>The slide lists corporate governance, disclosure requirements, regulations, auditing and «credit ratings "
           "(ESG ratings)».</p>",
@@ -268,8 +264,7 @@ sant(
 
 sant(
     "sf-tf13", tema="sf",
-    q="<p>The lecturer grouped the drivers of sustainable finance into materiality, client demand and regulation and "
-      "noted that regulation binds even a firm that cares about neither of the others.</p>",
+    q="<p>The drivers of sustainable finance can be grouped into materiality, client demand and regulation. Regulation binds even a firm that cares about neither of the others.</p>",
     sann=True,
     felle="<p>This is how she summed up the drivers in class: even if you do not care about materiality or client "
           "demand, there are regulations, with the EU leading.</p>",
@@ -289,8 +284,7 @@ sant(
 
 sant(
     "sf-tf14", tema="sf",
-    q="<p>The lecturer said ESG ratings from different providers are highly correlated, so the choice of provider "
-      "matters little.</p>",
+    q="<p>Different ESG rating providers usually agree on which firms are ESG leaders.</p>",
     sann=False,
     felle="<p>She said the opposite: when you compare ratings across platforms, the correlation is not that high, "
           "which creates problems.</p>",
@@ -310,8 +304,7 @@ sant(
 
 sant(
     "sf-tf15", tema="sf",
-    q="<p>The doughnut shown in lecture 1 has two boundaries: an ecological ceiling that should not be overshot and a "
-      "social foundation below which people fall short of basic needs.</p>",
+    q="<p>Raworth's doughnut has two boundaries: an ecological ceiling that should not be overshot and a social foundation below which people fall short of basic needs.</p>",
     sann=True,
     felle="<p>The doughnut has both rings. The lecturer stressed the inner one too: many people still live below the "
           "social foundation.</p>",
@@ -376,8 +369,7 @@ sant(
 
 sant(
     "eti-tf03", tema="etikk",
-    q="<p>According to the lecturer, an ethical egoist may still take other people's suffering into account, for "
-      "example when seeing them suffer would make the decision maker feel bad.</p>",
+    q="<p>An ethical egoist may still take other people's suffering into account, for example when seeing them suffer would make the decision maker feel bad.</p>",
     sann=True,
     felle="<p>The lecturer said this is exactly what separates ethical egoism from plain selfishness.</p>",
     kort="<p><b>True.</b> An egoist maximises his own desires, which can include not feeling bad about others. A "
@@ -660,8 +652,7 @@ sant(
 
 sant(
     "ext-tf02", tema="eksternaliteter",
-    q="<p>In lecture 3's two-firm example, a firm that switches to the clean technology on its own while the other "
-      "keeps polluting earns more than when both pollute.</p>",
+    q="<p>In a two-firm pollution game with a prisoner's dilemma structure, a firm that switches to the clean technology on its own while the other keeps polluting earns more than when both pollute.</p>",
     sann=False,
     felle="<p>Alone, the clean firm pays its higher own cost and still bears the cost the polluter imposes on it, so "
           "it earns less.</p>",
@@ -761,7 +752,7 @@ sant(
 
 sant(
     "ext-tf07", tema="eksternaliteter",
-    q="<p>A firm can move beyond «externality not recognised» purely for financial reasons, by recognising the "
+    q="<p>A firm can move beyond “externality not recognised” purely for financial reasons, by recognising the "
       "financial risks or opportunities the externality creates.</p>",
     sann=True,
     felle="<p>The second step of the spectrum is exactly that: financial risks recognised and managed, financial "
@@ -843,8 +834,7 @@ sant(
 
 sant(
     "ext-tf11", tema="eksternaliteter",
-    q="<p>In the Bank of England chart shown in lecture 3, paths with less warming carry higher transition risk, while "
-      "paths with more warming carry higher physical risk.</p>",
+    q="<p>In climate scenarios, paths with less warming carry higher transition risk, while paths with more warming carry higher physical risk.</p>",
     sann=True,
     felle="<p>Low warming requires strict policy and fast change, which is transition risk; high warming brings more "
           "climate damage, which is physical risk.</p>",

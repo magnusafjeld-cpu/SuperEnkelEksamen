@@ -201,8 +201,7 @@ sant(
 
 sant(
     "stk-tf09", tema="stakeholder",
-    q="<p>Under the Norwegian rules shown in lecture 4, employee representation on the board is mandatory in every firm "
-      "with more than 30 employees.</p>",
+    q="<p>Under Norwegian rules, employee representation on the board is mandatory in every firm with more than 30 employees.</p>",
     sann=False,
     felle="<p>Above 30 employees the employees may elect board members; it becomes mandatory only above 200, unless the "
           "firm has a corporate assembly.</p>",
@@ -224,8 +223,7 @@ sant(
 
 sant(
     "stk-tf10", tema="stakeholder",
-    q="<p>In the Duke CFO survey shown in lecture 4 (Graham, 2022), CFOs' answers to on whose behalf a company should be run "
-      "moved towards stakeholders between the 2010 and 2022 waves.</p>",
+    q="<p>In the Duke CFO survey (Graham, 2022), CFOs' views on whose behalf a company should be run moved towards stakeholders between 2010 and 2022.</p>",
     sann=True,
     felle="<p>The later wave shows fewer CFOs at the shareholders-only end and many more in the middle of the scale.</p>",
     kort="<p><b>True.</b> From 2010 to 2022 more CFOs said a company should take at least some account of stakeholders. "
@@ -318,8 +316,7 @@ sant(
 
 sant(
     "stk-tf14", tema="stakeholder",
-    q="<p>In the field experiment shown in lecture 4, job applicants asked for higher wages when told that the employer "
-      "was socially responsible.</p>",
+    q="<p>In a field experiment, job applicants asked for higher wages when told that the employer was socially responsible.</p>",
     sann=False,
     felle="<p>The direction is reversed: the mean wage bid was significantly higher in the control group.</p>",
     kort="<p><b>False.</b> Applicants told about the firm's social responsibility bid lower wages. They are willing to be "
@@ -454,7 +451,7 @@ sant(
 
 sant(
     "gov-tf05", tema="governance",
-    q="<p>Engagement with a company's management, which the lecture calls \"jawboning\", is a form of exit.</p>",
+    q="<p>Engagement with a company's management, also called \"jawboning\", is a form of exit.</p>",
     sann=False,
     felle="<p>Engagement means staying and talking. Lecture 5 lists it under voice, together with voting.</p>",
     kort="<p><b>False.</b> Engagement (\"jawboning\") is voice. Exit means selling the shares.</p>",
@@ -474,8 +471,7 @@ sant(
 
 sant(
     "gov-tf06", tema="governance",
-    q="<p>Lecture 5's board leadership practice says the CEO should not also chair the board and if she does, the board "
-      "should have a lead independent director.</p>",
+    q="<p>Good board leadership means the CEO does not also chair the board and if she does, the board has a lead independent director.</p>",
     sann=True,
     felle="<p>This matches the slide: CEO not chair, otherwise a lead independent director.</p>",
     kort="<p><b>True.</b> CEO duality concentrates power, so the fallback is a lead independent director.</p>",
@@ -497,7 +493,7 @@ sant(
 
 sant(
     "gov-tf07", tema="governance",
-    q="<p>Lecture 5 recommends dual-class shares as a way to protect the rights of ordinary shareholders.</p>",
+    q="<p>Dual-class shares are a good way to protect the rights of ordinary shareholders.</p>",
     sann=False,
     felle="<p>Lecture 5 recommends avoiding dual-class shares. They give some owners, such as founders, more votes than "
           "others.</p>",
@@ -520,8 +516,7 @@ sant(
 
 sant(
     "gov-tf08", tema="governance",
-    q="<p>According to lecture 5, good governance of sustainability issues can improve a company's access to capital and "
-      "lower its cost of capital.</p>",
+    q="<p>Good governance of sustainability issues can improve a company's access to capital and lower its cost of capital.</p>",
     sann=True,
     felle="<p>This is the third benefit on the slide: improved capital flow through more confidence from banks and "
           "investors.</p>",
@@ -566,8 +561,7 @@ sant(
 
 sant(
     "gov-tf10", tema="governance",
-    q="<p>Lecture 5 names lobbying by incumbent companies, agency problems between companies and investors and investors' "
-      "behavioural biases as forces that maintain the status quo.</p>",
+    q="<p>Lobbying by incumbent companies, agency problems between companies and investors and investors' behavioural biases are forces that maintain the status quo.</p>",
     sann=True,
     felle="<p>These are the three forces on the slide that push to maintain finance as usual.</p>",
     kort="<p><b>True.</b> All three keep firms from acting on externalities: lobbying, agency problems and biases such as "
@@ -590,8 +584,7 @@ sant(
 
 sant(
     "gov-tf11", tema="governance",
-    q="<p>Increased subjectivity, with the potential to raise agency costs, is listed in lecture 5 as a governance challenge "
-      "of the stakeholder model (SF 2.0).</p>",
+    q="<p>Increased subjectivity, with the potential to raise agency costs, is a governance challenge of the stakeholder model (SF 2.0).</p>",
     sann=True,
     felle="<p>The SF 2.0 slide lists exactly this, next to balancing all stakeholders and measuring integrated value.</p>",
     kort="<p><b>True.</b> When managers must balance all stakeholders, subjectivity rises and with it the room for agency "
@@ -613,8 +606,7 @@ sant(
 
 sant(
     "gov-tf12", tema="governance",
-    q="<p>The evidence shown in lecture 5 establishes that tying executive pay to ESG targets causes better ESG "
-      "performance.</p>",
+    q="<p>The evidence establishes that tying executive pay to ESG targets causes better ESG performance.</p>",
     sann=False,
     felle="<p>The correlation shown is weak and not causal; firms with high ESG ratings may simply be more likely to adopt "
           "ESG pay.</p>",
@@ -635,8 +627,7 @@ sant(
 
 sant(
     "gov-tf13", tema="governance",
-    q="<p>In the study of ESG-linked pay shown in lecture 5, most firms judged their executives' ESG performance with scores "
-      "defined and measured by external parties.</p>",
+    q="<p>In a study of ESG-linked executive pay, most firms judged their executives' ESG performance with scores defined and measured by external parties.</p>",
     sann=False,
     felle="<p>Only a small minority used external evaluation. Most relied on self-evaluation, metrics the firm defines and "
           "measures itself.</p>",
@@ -953,8 +944,7 @@ sant(
 
 sant(
     "bm-tf12", tema="forretningsmodell",
-    q="<p>In Porter's matrix shown in lecture 6, a firm that targets one segment of the market with a distinctive product "
-      "follows a cost focus strategy.</p>",
+    q="<p>In Porter's matrix, a firm that targets one segment of the market with a distinctive product follows a cost focus strategy.</p>",
     sann=False,
     felle="<p>A segment plus a distinctive product is differentiation focus. Cost focus means competing on cost within a "
           "segment.</p>",
@@ -975,8 +965,7 @@ sant(
 
 sant(
     "bm-tf13", tema="forretningsmodell",
-    q="<p>Among the three impact criteria in lecture 6, \"intentional\" asks how relevant the impact is to the company's "
-      "value drivers.</p>",
+    q="<p>When assessing a company's impact, the \"intentional\" criterion asks how relevant the impact is to the company's value drivers.</p>",
     sann=False,
     felle="<p>Relevance to the value drivers is the \"material\" criterion. \"Intentional\" asks whether the impact is a "
           "deliberate part of strategy and purpose.</p>",
@@ -1022,8 +1011,7 @@ sant(
 
 sant(
     "bm-tf15", tema="forretningsmodell",
-    q="<p>In lecture 6's stakeholder analysis, stakeholders are prioritised with an interest-power matrix after they have "
-      "been identified and categorised.</p>",
+    q="<p>In stakeholder analysis, stakeholders are prioritised with an interest-power matrix after they have been identified and categorised.</p>",
     sann=True,
     felle="<p>The order on the slide is identify, categorise, prioritise and the tool for the last step is the "
           "interest-power matrix.</p>",
