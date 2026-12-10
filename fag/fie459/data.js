@@ -46,7 +46,12 @@ const _pakkedag = (x, temaer, runder, nesteX, nesteNavn, gårs) => [
   ...(gårs ? [{ t: "Start med gårsdagens feil", sub: "Bare det du bommet på i går. 20–40 minutter.", rute: `#/trening?temaer=${gårs}&modus=feil` }] : []),
   { t: `Eksamensstil · pakke ${x}`, sub: "Korte spørsmål som foreleserens eksempler: én linje, korte alternativer og ja/nei med nektelser. Ta dem først.", rute: `#/trening?sjekk=${x.toLowerCase()}-kort` },
   { t: `Sant/usant · pakke ${x}`, sub: x === "A" ? "Raskt gjennom alle påstandene. Merk med M det du blander sammen." : "20 påstander, likt fra hvert tema. Rundt 10 minutter. Merk med M det du blander sammen.", rute: `#/trening?sjekk=${x.toLowerCase()}-tf` },
-  ...runder.map(([id, navn]) => ({ t: navn, sub: "Alle flervalgene i temaet. Les den fulle gjennomgangen når du bommer.", rute: `#/trening?sjekk=${x.toLowerCase()}-${id}` })),
+  /* Et tredje felt (antall) korter runden: samme faste sjekk, men du stopper etter antallet.
+     Runden er stokket, så de første er et tilfeldig utvalg. Ikke et trekk fra temaet, for
+     det ville tatt med foreleserens åtte. */
+  ...runder.map(([id, navn, n]) => ({ t: navn,
+    sub: n ? `Kort i dag: stopp etter ${n} spørsmål. Under 80 % riktig? Ta 10 til.` : "Alle flervalgene i temaet. Les den fulle gjennomgangen når du bommer.",
+    rute: `#/trening?sjekk=${x.toLowerCase()}-${id}` })),
   { t: `Feilrunde · pakke ${x}`, sub: "Bare det du bommet på i dag. Bommer du igjen, slå opp i kapitlet.", rute: `#/trening?temaer=${temaer}&modus=feil` },
   ...(gårs ? [_rep(x)] : []),
   ...(nesteX ? [{ t: `Kveld: podkast om pakke ${nesteX} på turen`, sub: _kilde(nesteX, nesteNavn) }] : []),
@@ -123,7 +128,7 @@ window.EDU_DATA.plan = {
       ],
       keyConcepts: ["Double materiality", "EU taxonomy", "SFDR", "ESG integration", "Engagement", "Greenium"],
       review: [4, 5, 6],
-      tasks: _pakkedag("C", _C, [["rapportering", "F7 Rapportering"], ["investering", "F8 Investering for LTVC"], ["esg-priser", "F9 ESG og priser"]], "D", "lectures 10-13", _B),
+      tasks: _pakkedag("C", _C, [["rapportering", "F7 Rapportering"], ["investering", "F8 Investering for LTVC", 15], ["esg-priser", "F9 ESG og priser", 25]], "D", "lectures 10-13", _B),
       milestone: "Pakke C sitter",
       tip: "Rapporteringsrammeverkene er lette å blande. Spør hvem som rapporterer, til hvem og med hvilken materialitet." },
 
