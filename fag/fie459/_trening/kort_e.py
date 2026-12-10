@@ -2,10 +2,12 @@
 """Eksamensstil FIE459, pakke E: korte spørsmål etter foreleserens eksempler.
    Spesifikasjon: docs/fie459-eksempelstil-spek.md.
 
-   gjest (gst-k01 … gst-k14, gst-j01 … gst-j06): PwC, Folketrygdfondet,
+   gjest (gst-k01 … gst-k17, gst-j01 … gst-j07): PwC, Folketrygdfondet,
    Fondsfinans, DNB og Heidelberg Materials. Bare det lysbildeteksten selv sier.
-   artikler (art-k01 … art-k10, art-j01 … art-j04): Starks (2023) og Hart og
+   artikler (art-k01 … art-k14, art-j01 … art-j04): Starks (2023) og Hart og
    Zingales (2017). Alt er sjekket mot artikkelteksten.
+   gst-k15 … k17, gst-j07 og art-k11 … k14 kom til 9. desember 2026 for å tette
+   hull som kontrollen fant.
 """
 from trening_lib import *  # noqa: F401,F403
 
@@ -240,9 +242,9 @@ statisk(
     q="<p>Double materiality differs from financial materiality in that it also covers:</p>",
     alternativer=[
         R("The company's impact on environment and society"),
-        F("The company's cost of capital", "Cost of capital is a financial effect on the company, so it is already inside financial materiality."),
-        F("The company's ESG rating", "A rating is a score from a data provider, not a direction of materiality."),
-        F("Risks that the market has priced", "Whether a risk is priced is a separate question from which direction of materiality it belongs to."),
+        F("ESG effects on the company's cost of capital", "Cost of capital is a financial effect on the company, so it is already inside financial materiality."),
+        F("Ratings of the company by ESG data providers", "A rating is a score from a data provider, not a direction of materiality."),
+        F("ESG risks that the market has already priced", "Whether a risk is priced is a separate question from which direction of materiality it belongs to."),
     ],
     kort="<p><b>The company's impact on environment and society.</b> Double materiality adds the outward "
          "direction to the financial one.</p>",
@@ -335,9 +337,9 @@ statisk(
     q="<p>Avoided emissions compare a scenario where a solution is used with a:</p>",
     alternativer=[
         R("Reference scenario without the solution"),
-        F("Net zero scenario for 2050", "A net zero pathway is a target, not the comparison used in the definition."),
-        F("Drastic stress-test scenario", "Stress-testing asks how a firm fares when everything goes wrong. It is not part of this definition."),
-        F("Scenario with carbon offsets", "Offsets are purchased credits. The definition compares life-cycle emissions with and without the solution."),
+        F("Net zero pathway for the solution's sector", "A net zero pathway is a target, not the comparison used in the definition."),
+        F("Stress scenario in which the solution fails", "Stress-testing asks how a firm fares when everything goes wrong. It is not part of this definition."),
+        F("Base year of the firm's own emissions", "Comparing with a base year measures cuts in the firm's own emissions. Avoided emissions compare with a world without the solution."),
     ],
     kort="<p><b>A reference scenario without the solution.</b> Avoided emissions are the difference in life-cycle "
          "emissions between the two.</p>",
@@ -476,6 +478,109 @@ janei(
         "The Longship project and Brevik's place in it.",
         "Longship is a chain with three steps, from capture to transport to storage.",
         "<p>Ask where in the chain a cement plant fits.</p>",
+    ),
+)
+
+# ===========================================================================
+# GJEST: tillegg 9. desember 2026 (hull fra kontrollen)
+# ===========================================================================
+
+statisk(
+    "gst-k15", tema=G, type="begrep",
+    hjelp=hjelp3(
+        "The investor survey PwC cited on trust in corporate sustainability reporting.",
+        "PwC's slide said investors do not trust corporate sustainability reporting and gave the share of investors "
+        "who think reports contain unsupported sustainability claims.",
+        "<p>Ask which term means claiming more than you can support.</p>",
+    ),
+    q="<p>PwC cited a survey in which 94% of investors said corporate reporting contains unsupported sustainability "
+      "claims. This is:</p>",
+    alternativer=[
+        R("Greenwashing"),
+        F("Greenhushing", "Greenhushing is saying less about green efforts to avoid scrutiny, the opposite of overclaiming."),
+        F("Limited assurance", "Limited assurance is a level of attestation of a sustainability report. It is not a claim in the report."),
+        F("Rating divergence", "Rating divergence is about ESG raters disagreeing with each other (Berg, Koelbel and Rigobon), not about what companies claim."),
+    ],
+    kort="<p><b>Greenwashing.</b> PwC's slide: 94% of investors think corporate reporting contains unsupported "
+         "sustainability claims, «i.e., greenwashing».</p>",
+    full="<p>PwC's slide «Investors do not trust corporate sustainability reporting» cited PwC's Global Investor "
+         "Survey 2023: 94% of investors think corporate reporting contains unsupported sustainability claims, that "
+         "is greenwashing. PwC followed with Bruno Le Maire's line that «greenwashing is over» with the new EU "
+         "legislation. Greenhushing, also on the slide, is the opposite: saying less than you do.</p>"
+         "<p><b>Remember:</b> PwC: 94% of investors suspect greenwashing.</p>",
+)
+
+statisk(
+    "gst-k16", tema=G, type="begrep",
+    hjelp=hjelp3(
+        "The green premium in Fondsfinans' case on Prysmian and Vestas.",
+        "The case treated copper and steel as a margin and supply issue. Low-carbon products can earn a premium, "
+        "if someone pays for it. The slide asked who should pay.",
+        "<p>Ask what the customer, regulator or shareholder would be paying extra for.</p>",
+    ),
+    q="<p>In Fondsfinans' Prysmian and Vestas case, «the green premium» is the extra cost of:</p>",
+    alternativer=[
+        R("Lower-carbon materials and products"),
+        F("Emission allowances under the EU ETS", "Allowances are the price of emitting. The green premium is the higher cost of the low-carbon option."),
+        F("Holding green rather than brown stocks", "Lower expected returns on green stocks are a pricing effect for investors (lecture 9), not the cost of low-carbon materials."),
+        F("Obtaining a better ESG rating", "A rating is a score from a data provider. The case is about who pays for cleaner copper and steel."),
+    ],
+    kort="<p><b>Lower-carbon materials and products.</b> Fondsfinans asked who should pay that extra cost: "
+         "customer, regulator or shareholder.</p>",
+    full="<p>Fondsfinans' case «Prysmian & Vestas: built on copper and steel» treated material intensity as a "
+         "margin, supply and product issue. Low-carbon products «can earn a premium, if someone pays for it». On "
+         "Prysmian's EGL2 link, built with 100% recycled copper, Ofgem's innovation fund paid. Vestas offers "
+         "low-emission steel towers as a customer option. The discussion question: «Who should pay the green "
+         "premium: customer, regulator or shareholder?» Lecture 13 (Gates) uses the same term: a rising carbon "
+         "price encourages innovation that reduces Green Premiums.</p>"
+         "<p><b>Remember:</b> green premium = extra cost of the low-carbon option; someone must pay it.</p>",
+)
+
+statisk(
+    "gst-k17", tema=G, type="fakta",
+    hjelp=hjelp3(
+        "The myth Heidelberg Materials named on its slide «Main challenges».",
+        "Heidelberg's other slides state facts about concrete and cement: how much is produced, what causes the "
+        "emissions and where in concrete they sit. One belief it called a myth among all stakeholders.",
+        "<p>Rule out the statements that appear as facts on Heidelberg's own slides.</p>",
+    ),
+    q="<p>Under «Main challenges», Heidelberg Materials called which belief held by all stakeholders a myth?</p>",
+    alternativer=[
+        R("Low-carbon concrete is more expensive"),
+        F("Concrete is the world's most produced material", "This is a fact on Heidelberg's own slide: concrete is by far the most produced material."),
+        F("Calcination causes most of cement's CO<sub>2</sub>", "This is a fact on the slide: calcination gives 64% of the emissions from cement production."),
+        F("Cement causes most of concrete's CO<sub>2</sub>", "This is a fact on the slide: cement is 14% of concrete's weight but 91% of its CO<sub>2</sub>."),
+    ],
+    kort="<p><b>Low-carbon concrete is more expensive.</b> Heidelberg called this a myth and asked that solutions "
+         "be compared by euros per kilo of CO<sub>2</sub>.</p>",
+    full="<p>On the slide «Main challenges» Heidelberg Materials wrote: «All stakeholders: Myth: Low-Carbon "
+         "concrete is more expensive». Its chain of reasoning ran from political obligations (Paris Agreement and "
+         "EU) to reaching the targets in time for the least budget. The political actions it asked for: count "
+         "indirect emissions, compare cost efficiency in euros per CO<sub>2</sub> kilo, technology and competition "
+         "neutrality and a clear market signal. The SINTEF slide made the same point: CO<sub>2</sub>-reduced "
+         "concrete is one of the most cost-effective ways for society to cut emissions.</p>"
+         "<p><b>Remember:</b> Heidelberg's myth: low-carbon concrete costs more.</p>",
+)
+
+janei(
+    "gst-j07", tema=G,
+    q="<p>Did Heidelberg Materials put the cement industry's share of global CO<sub>2</sub>e emissions at about "
+      "25%?</p>",
+    ja=False,
+    felle="<p>This mixes up two slides. About 25% is concrete's share of the construction industry's "
+          "CO<sub>2</sub> footprint. The cement industry is about 8% of global emissions.</p>",
+    kort="<p><b>No.</b> The cement industry is about 8% of global emissions: 4.24 of 53 Gt CO<sub>2</sub>e in "
+         "2023.</p>",
+    full="<p>Heidelberg's slide «Our global footprint» showed 53 Gt CO<sub>2</sub>e in 2023, about 10 Gt from the "
+         "construction sector and 8% (4.24 Gt) from the cement industry. Heidelberg Materials' own share is 1.4% "
+         "of global emissions from cement. The figure of about 25% comes from another slide (SINTEF): concrete's "
+         "share of the construction industry's CO<sub>2</sub> footprint.</p>"
+         "<p><b>Remember:</b> cement about 8% of global emissions; concrete about 25% of construction's.</p>",
+    hjelp=hjelp3(
+        "The size of the cement industry's emissions, from the Heidelberg Materials lecture.",
+        "Heidelberg showed global emissions split into the construction sector and the cement industry. Another "
+        "slide showed concrete's share within construction.",
+        "<p>Ask which slide the 25% belongs to.</p>",
     ),
 )
 
@@ -798,4 +903,108 @@ janei(
         "shareholder's sense of responsibility differs between them.",
         "<p>Ask when a single vote changes anything.</p>",
     ),
+)
+
+# ===========================================================================
+# ARTIKLER: tillegg 9. desember 2026 (hull fra kontrollen)
+# ===========================================================================
+
+statisk(
+    "art-k11", tema=A, type="begrep",
+    hjelp=hjelp3(
+        "What the social returns of impact investing rest on, in Starks.",
+        "Starks' footnote to the spectrum of approaches says impact investing usually expects both financial and "
+        "social returns. The social returns rest on two concepts; one of them is intentionality.",
+        "<p>Rule out tools and financial motives; look for the second «-ality».</p>",
+    ),
+    q="<p>In Starks (2023), the social returns of impact investing are based on intentionality and:</p>",
+    alternativer=[
+        R("Additionality"),
+        F("Materiality", "Materiality is about which ESG issues matter. It is not one of the two bases Starks names for impact."),
+        F("Negative screening", "Negative screening is the primary tool of SRI investors, who want to avoid firms."),
+        F("Diversification", "Diversification is a financial concern, so it belongs to the value motive."),
+    ],
+    kort="<p><b>Additionality.</b> Starks: impact investing usually expects financial and social returns, «where "
+         "the social returns are based on both intentionality and additionality».</p>",
+    full="<p>In figure 1 impact investors sit at the values end of Starks' spectrum: they have an intentional focus "
+         "on environmental and social outcomes. Footnote 5 adds that the social returns rest on intentionality "
+         "and additionality. Starks does not define additionality further; in general use it means the outcome "
+         "would not have happened without the investment (background, not from the article).</p>"
+         "<p><b>Remember:</b> impact = intentionality + additionality.</p>",
+)
+
+statisk(
+    "art-k12", tema=A, type="fakta",
+    hjelp=hjelp3(
+        "Where the term ESG comes from, according to Starks.",
+        "Starks asks whether it makes sense to keep aggregating E, S and G. She notes that the terminology came "
+        "from a report from a meeting requested by a UN figure.",
+        "<p>Ask which of the four led the United Nations.</p>",
+    ),
+    q="<p>According to Starks (2023), the ESG terminology arose from a report from a meeting requested by:</p>",
+    alternativer=[
+        R("Kofi Annan"),
+        F("Milton Friedman", "Friedman (1970) argued that business should increase its profits. He did not coin ESG."),
+        F("Mark Carney", "Carney's 2015 speech made climate risk a finance issue on DNB's timeline, long after the ESG term."),
+        F("Larry Fink", "BlackRock's chief executive appears in lectures 4 and 8. He did not start the term."),
+    ],
+    kort="<p><b>Kofi Annan.</b> Starks: «the ESG terminology arose because of a report from a meeting requested by "
+         "Kofi Annan».</p>",
+    full="<p>Starks notes that academics and the media focus on aggregate ESG, although the term arose from a "
+         "report from a meeting requested by Kofi Annan, then UN Secretary-General (her footnote cites the 2004 "
+         "«Who Cares Wins» report). She asks whether to keep the term and suggests treating E, S and G as separate "
+         "risk factors or preference points.</p>"
+         "<p><b>Remember:</b> ESG came from a UN report, not from finance theory.</p>",
+)
+
+statisk(
+    "art-k13", tema=A, type="fakta",
+    hjelp=hjelp3(
+        "Hart and Zingales' reply to Friedman's argument that externalities should be left to government.",
+        "Hart and Zingales give three reasons to doubt that government will deal with externalities: one about the "
+        "political process, one about writing rules and one about US court rulings.",
+        "<p>Rule out claims that contradict their own assumptions.</p>",
+    ),
+    q="<p>Hart and Zingales (2017) doubt that externalities can simply be left to government, partly because:</p>",
+    alternativer=[
+        R("Political processes are often inefficient"),
+        F("Shareholders are not prosocial", "Their model assumes the opposite: shareholders care about money and social concerns."),
+        F("Charity can offset the damage", "That is Friedman's separability argument, which they accept only for separable cases such as charity."),
+        F("Regulation would lower market value", "Market value is not their yardstick. They argue that firms should maximize shareholder welfare."),
+    ],
+    kort="<p><b>Political processes are often inefficient.</b> They are «not that sanguine» about it, some goals are "
+         "hard to write into regulation and US Supreme Court rulings make some political action very difficult.</p>",
+    full="<p>Friedman's second argument is that externalities should be left to government. Hart and Zingales are "
+         "not sanguine about the efficiency of the political process. Even an efficient process may find it hard "
+         "to write a regulation that makes companies treat workers with dignity. In the US the Supreme Court has "
+         "made political intervention difficult, for example with the right to own a gun and corporations' right "
+         "to support political campaigns. If political change is hard, action at the corporate level is a "
+         "reasonable substitute, such as Walmart shareholders' proxy proposal on products that endanger public "
+         "safety.</p>"
+         "<p><b>Remember:</b> when government falls short, shareholders can act through the company.</p>",
+)
+
+statisk(
+    "art-k14", tema=A, type="begrep",
+    hjelp=hjelp3(
+        "Hart and Zingales' Walmart example: the sale of high-capacity magazines.",
+        "They test Friedman's claim that firms should make money and leave externalities to individuals. It holds "
+        "when shareholders can undo the damage themselves with the money.",
+        "<p>Ask whether gun control paid for by dividends undoes the damage as well as not selling.</p>",
+    ),
+    q="<p>Hart and Zingales (2017) use Walmart's sale of high-capacity magazines as an example of:</p>",
+    alternativer=[
+        R("Damage inseparable from money-making"),
+        F("Amoral drift in a takeover", "Amoral drift is about tender offers pushing clean firms to dirty. No takeover is involved here."),
+        F("Separable corporate charity", "Charity is their example of the separable case, where Friedman is right."),
+        F("Greenwashing by a retailer", "Greenwashing is about false sustainability claims. The case is about a product that causes harm."),
+    ],
+    kort="<p><b>Damage inseparable from money-making.</b> Paying out the profit for shareholders to spend on gun "
+         "control may be less efficient than not selling the magazines.</p>",
+    full="<p>Friedman says: let companies make money and let individuals and governments deal with externalities. "
+         "Hart and Zingales accept this when activities are separable, as with charity. Walmart is their "
+         "counterexample: if shareholders care about mass killings, transferring profit to them to spend on gun "
+         "control might not be as efficient as banning the sales in the first place. Profit and damage come from "
+         "the same sale. They also name this decision as the kind of issue to put to a shareholder vote.</p>"
+         "<p><b>Remember:</b> Walmart = non-separable, so shareholder welfare is not market value.</p>",
 )

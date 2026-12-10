@@ -262,12 +262,12 @@ statisk(
       "(2023) analysis of what this position implies?</p>",
     alternativer=[
         R("It would bar investing by one's values and bar using ESG data to assess risk"),
-        F("It affects only values investors, since value investors do not use ESG information",
+        F("It would hit values investors, while value investors carry on as before",
           "Value investors use ESG information to assess risks and returns. Starks says anti-ESG would stop that "
           "too."),
-        F("It targets only greenwashing, which both value and values investors oppose",
-          "Starks reads anti-ESG as opposing ESG investing itself, not only false claims."),
-        F("It has no cost, since banning ESG simply returns investors to traditional investing",
+        F("It would stop greenwashing, which harms value and values investors alike",
+          "Starks reads anti-ESG as opposing ESG investing itself, not false claims."),
+        F("It would save taxpayers money by returning investors to traditional investing",
           "Starks cites evidence that Texas anti-ESG legislation raised municipal borrowing costs, borne by "
           "taxpayers."),
     ],
@@ -371,14 +371,14 @@ statisk(
     q="<p>Which statement matches Starks' (2023) view of when a greenium arises?</p>",
     alternativer=[
         R("Values investors can create one, but enough value investors keep prices fair"),
-        F("It arises whenever firms improve ESG scores, whatever kind of investors hold them",
-          "Starks makes it depend on the investors: with enough value investors, securities should be priced "
-          "fairly."),
-        F("It arises only when value investors dominate, since they pay for lower risk",
-          "Starks links the greenium to firms courting values investors, not to value investors dominating."),
-        F("It cannot arise in bond markets, only in stock prices",
-          "Starks mentions evidence on a greenium for sovereign green bonds. She calls for more research on GSSS "
-          "bonds."),
+        F("Value investors create one, while values investors keep prices fair",
+          "This swaps the roles. Values investors bid up green securities; value investors trade on risk and "
+          "return and keep prices fair."),
+        F("It comes from subsidies that raise green firms' cash flows",
+          "Starks makes it depend on the investors and their motives, not on subsidies."),
+        F("It is the extra return green securities must offer value investors",
+          "A greenium is the opposite: green securities trade at higher prices and so lower returns, because "
+          "values investors pay up for them."),
     ],
     kort="<p><b>It depends on the investors.</b> If managers go green to lower their cost of capital and satisfy "
          "values investors, a greenium can arise. If enough investors are driven by value, prices should be "

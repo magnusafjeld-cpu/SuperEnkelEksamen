@@ -54,12 +54,13 @@ statisk(
     kort="<p><b>Adverse selection.</b> Screening before the loan narrows the information gap between the bank and "
          "the applicants, so weak projects are weeded out before any money is lent.</p>",
     full="<p><b>The bank's core skill.</b> A bank handles asymmetric information: the borrower knows more about the "
-         "project than the bank. Lecture 11 names three tools. Screening projects before a loan prevents adverse "
-         "selection. Monitoring after the loan is granted prevents moral hazard, opportunistic behaviour during "
-         "the project. Costly state verification means auditing borrowers who fail to pay.</p>"
+         "project than the bank. Lecture 11 (slide 7) lists four parts of the monitoring role. Screening projects "
+         "before a loan prevents adverse selection. Monitoring after the loan is granted prevents moral hazard, "
+         "opportunistic behaviour during the project. The bank also reduces information asymmetries by analysing "
+         "sector-wide sustainability trends. Costly state verification means auditing borrowers who fail to pay.</p>"
          "<p><b>The case.</b> No loan has been granted. The advisers compare applicants and reject the weakest: "
-         "screening against adverse selection. Analysing sector-wide sustainability trends is also part of the "
-         "bank's information role in the lecture.</p>"
+         "screening against adverse selection. Their look at sector-wide sustainability trends belongs to the "
+         "third part, reducing information asymmetries.</p>"
          "<p><b>The usual mix-up.</b> Swapping the timing. Adverse selection is a problem before the contract, "
          "moral hazard after it.</p>"
          "<p><b>Remember:</b> screen before, monitor during, verify after a failure to pay.</p>",
@@ -118,7 +119,7 @@ statisk(
       "business loans that cannot be sold quickly.</p>"
       "<p>Which of the bank's risks has now become acute?</p>",
     alternativer=[
-        R("Liquidity risk, since deposits are withdrawn while the loans they fund are long-term"),
+        R("Liquidity risk, since deposits leave faster than the loans can be sold"),
         F("Political risk, since governments may tighten rules on fossil fuel lending",
           "No rule has changed. The pressure comes from depositors."),
         F("Operational risk, since the bank's own systems and processes may fail",
@@ -173,8 +174,9 @@ statisk(
          "part of society's infrastructure. Freedom: no formal limits against a regulated capital structure, "
          "ownership and risk taking. ESG: products and processes against primarily the clients' activities.</p>"
          "<p><b>Why it matters.</b> This explains why the SASB map for commercial banks lists data security, "
-         "access and affordability, product design, business ethics and systemic risk management, but no "
-         "environmental issue. The bank's big ESG issues are its indirect material issues: its credits and "
+         "access and affordability, product design, business ethics and systemic risk management, with no "
+         "environmental category. The lecturer still said «of course, climate», but as an indirect exposure through "
+         "the bank's counterparties. The bank's big ESG issues are its indirect material issues: its credits and "
          "investments.</p>"
          "<p><b>The usual mix-up.</b> Concluding that climate is immaterial for banks because their own footprint "
          "is small.</p>"
@@ -855,7 +857,7 @@ statisk(
     ),
     q="<p>Lofotbank lends mostly to small local firms that fall outside the scope of the old Non-Financial "
       "Reporting Directive (NFRD). It wants to show how much of this lending finances taxonomy-aligned "
-      "activities. Which Pillar 3 measure extends taxonomy alignment to firms like these?</p>",
+      "activities. Which Pillar 3 measure is built for exposures to firms like these?</p>",
     alternativer=[
         R("The banking book taxonomy alignment ratio (BTAR)"),
         F("The green asset ratio (GAR)",
@@ -951,7 +953,8 @@ statisk(
          "<p><b>The case.</b> Warmer winters hurt the resorts' income. Lower income makes it harder for them to "
          "repay, so the climate risk sits in Fjellbank's loan book even though its own operations emit little.</p>"
          "<p><b>The usual mix-up.</b> Judging a bank's climate exposure by its own footprint. The SASB map for "
-         "commercial banks lists no environmental issue, but the clients' activities carry it. Schoenmaker &amp; "
+         "commercial banks has no environmental category. The lecturer said climate reaches a bank "
+         "indirectly, through how its counterparties are exposed. Schoenmaker &amp; "
          "Schramade make the same point: for a financial institution, ESG sits primarily in the clients' "
          "activities.</p>"
          "<p><b>Remember:</b> a borrower's climate risk is the bank's credit risk.</p>",
@@ -1119,8 +1122,7 @@ statisk(
         "<p><b>Step 3: name the dilemma that pairs those two outcomes.</b></p>",
     ),
     q="<p>A Norwegian company plans a mine for battery minerals and asks DNB for financing. Local groups oppose it. "
-      "Without the mine, the same minerals would be imported from a country with no human rights protection for "
-      "its miners.</p>"
+      "Without it, battery makers would keep buying the minerals from foreign mines where workers face abuse.</p>"
       "<p>Which of the dilemmas presented by the DNB speakers is this?</p>",
     alternativer=[
         R("Local mineral extraction or import from countries with no human rights protection"),

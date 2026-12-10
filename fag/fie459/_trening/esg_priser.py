@@ -1004,22 +1004,22 @@ statisk(
       "their access to capital. What does «The ESG-Innovation Disconnect» by Cohen, Gurun and Nguyen (2020) "
       "suggest?</p>",
     alternativer=[
-        R("It may starve key green innovators; rewards may work better"),
-        F("It helps, since these firms produce few and weak green patents",
-          "The finding is the opposite: these firms produce more and higher-quality green patents."),
+        R("It may cut capital from key green innovators"),
+        F("It helps, since these firms produce few green patents",
+          "The finding is the opposite: these firms are among the biggest filers of green patents."),
         F("It has no effect, since energy firms do not innovate at all",
           "The study finds that energy firms are key green innovators."),
         F("It helps, since low ESG scores reliably flag poor innovators",
           "The study's point is that low ESG scores and strong green innovation go together in these firms."),
     ],
     kort="<p><b>It may cut capital from key green innovators.</b> Oil, gas and energy firms, with low ESG scores and "
-         "often excluded, produce more and higher-quality green patents. Reward-based incentives may work "
-         "better.</p>",
+         "often excluded, are among the biggest filers of green patents.</p>",
     full="<p><b>The study.</b> Cohen, Gurun and Nguyen (2020), «The ESG-Innovation Disconnect», find that oil, gas and "
          "energy firms, which have low ESG scores and are often excluded from ESG funds, are key green innovators. "
-         "They produce more and higher-quality green patents.</p>"
-         "<p><b>The implication.</b> Blanket exclusion may cut capital from the firms that do the most green "
-         "innovation. Reward-based incentives may work better than exclusion.</p>"
+         "In lecture 9 she put it simply: the oil companies are the biggest filers of green patents.</p>"
+         "<p><b>The implication.</b> Blanket exclusion may cut capital from firms that do a lot of green "
+         "innovation. She did not give a verdict: should we exclude them completely? She left it to students to "
+         "form their own belief.</p>"
          "<p><b>The link.</b> This is the lecture's answer to «Divestment: does it work?». Voting with your feet "
          "raises a firm's cost of capital (Gollier and Pouget 2014). But if the firm is also a green innovator, "
          "that pressure can slow the very innovation the investor wants.</p>"
@@ -1082,12 +1082,13 @@ statisk(
       "outside engagement service. How does Schoenmaker and Schramade's table of methods judge this?</p>",
     alternativer=[
         R("Possible, but bought-in engagement comes with a loss of quality"),
-        F("Ideal, since the table rates active ownership high for passive funds",
-          "The table rates active ownership low for passive investors, because it needs fundamental analysis."),
-        F("Impossible, since passive funds hold no voting rights",
-          "Passive funds own shares and can vote."),
-        F("Unnecessary, since screening gives the same results as engagement",
-          "Screening decides what to hold. Engagement tries to change the firm. They are not substitutes."),
+        F("Medium to high, the same rating as screening",
+          "Medium to high is the rating for screening. Active ownership is rated low for passive investors, because "
+          "it needs fundamental analysis."),
+        F("Possible at the same quality as in-house engagement",
+          "The table's remark says the opposite: it can be bought externally, with loss of quality."),
+        F("Not needed, since passive funds can rely on exit instead",
+          "Passive funds cannot exit, since they must hold the index."),
     ],
     kort="<p><b>Possible, with a loss of quality.</b> Active ownership needs fundamental analysis. It can be bought "
          "externally, but the table notes that this comes with a loss of quality.</p>",
@@ -1097,11 +1098,12 @@ statisk(
          "<p><b>Here.</b> The index fund has no analysts, so it hires an engagement service. That is allowed. One "
          "reason for the loss of quality: an outside provider that engages for many clients knows each firm less "
          "well than an owner who analyses it.</p>"
-         "<p><b>The link to lecture 8.</b> Passive investors can vote, their room to engage is uncertain and they "
-         "cannot exit. Buying engagement in is one way to use voice without the tools a fundamental investor "
+         "<p><b>The link to lecture 8.</b> Passive investors can vote and cannot exit. Engagement has a question "
+         "mark on the slide and she said it is something only active investors can do. Buying engagement in is one way to use voice without the tools a fundamental investor "
          "has.</p>"
-         "<p><b>The traps.</b> Passive funds do vote, so «impossible» is wrong. Screening and engagement are "
-         "different tools: one picks holdings, the other changes them.</p>"
+         "<p><b>The traps.</b> «Medium to high» is the screening rating, not the one for active ownership. Bought-in "
+         "engagement does not match in-house quality. Exit is no fallback, since a passive fund must hold the "
+         "index.</p>"
          "<p><b>Remember:</b> passive funds can outsource engagement, but at a loss of quality.</p>",
 )
 

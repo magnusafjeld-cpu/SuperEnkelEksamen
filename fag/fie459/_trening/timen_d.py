@@ -1037,8 +1037,8 @@ statisk(
     ],
     kort="<p><b>Self-insurance and lost influence.</b> The mines can find a way to self-insure and the insurer "
          "gives up the leverage that comes with covering them: the washing machine argument.</p>",
-    full="<p><b>The case.</b> At the start of the insurance part of lecture 11, the class saw a video on insurers "
-         "and climate change. Some insurers said they would not insure coal mining companies.</p>"
+    full="<p><b>The case.</b> The insurance lecture began at the end of the 08.10 session, after banking. There "
+         "the class saw a video on insurers and climate change. Some insurers said they would not insure coal mining companies.</p>"
          "<p><b>What she said.</b> The lecturer pointed to one direct negative effect from the video: the coal "
          "companies may find a way to self-insure. She then linked it to the washing machine theory from the "
          "investing lectures (Gollier &amp; Pouget): by investing in and here insuring, such companies you may "
@@ -1728,8 +1728,7 @@ statisk(
     kort="<p><b>Frontrunners, visions, backcasting, experiments.</b> Loorbach brings the willing and able together, "
          "lets them envision futures, backcasts pathways and accelerates small experiments that can grow.</p>",
     full="<p><b>Transition management.</b> Lecture 13 presents it through Derk Loorbach, director of DRIFT at "
-         "Erasmus University Rotterdam. Manual chapter 13 notes that it works through frontrunners, "
-         "experiments and shared long-term visions.</p><p><b>The interview.</b> In the video shown in class "
+         "Erasmus University Rotterdam.</p><p><b>The interview.</b> In the video shown in class "
          "Loorbach said transitions are large-scale, radical changes over a long period. Transition management"
          " tries to organise small-scale interventions focused on that long-term change. New practices start "
          "as experiments, mature, build networks and may institutionalise and scale up, while the dominant "

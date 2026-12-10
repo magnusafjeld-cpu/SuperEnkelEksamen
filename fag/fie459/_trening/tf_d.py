@@ -1037,20 +1037,19 @@ sant(
 
 sant(
     "coa-tf07", tema=C,
-    q="<p>In Schoenmaker &amp; Schramade's Table 3.1, government has the strongest tools of the five players but is "
-      "the only one whose horizon is capped, at up to four years.</p>",
+    q="<p>In Schoenmaker &amp; Schramade's Table 3.1, government has a strong leadership role through taxation and "
+      "regulation but is the only one of the five players whose horizon is capped, at up to four years.</p>",
     sann=True,
     felle="<p>The table gives government a strong leadership role through taxation and regulation and a horizon of "
           "up to four years. Every other player has a horizon that reaches the medium or long term.</p>",
-    kort="<p><b>True.</b> Taxation and regulation are the strongest tools, yet elections cap government's horizon at "
+    kort="<p><b>True.</b> Government leads through taxation and regulation, yet the table caps its horizon at "
          "up to four years while climate change plays out over decades.</p>",
     full="<p><b>Table 3.1.</b> Government: up to four years, strong leadership through taxation and regulation, threats "
          "of shortfall of efforts, free riding and dealing with future generations. Civil society and corporates: "
          "medium to long term. Investors and households: short to long term.</p>"
-         "<p><b>Why it matters.</b> The player with the strongest tools is the only one held to an election cycle, "
-         "while climate change plays out over decades. That is why "
-         "supranational agreements, coalitions and the other players are needed.</p>"
-         "<p><b>Remember:</b> strongest tools, capped horizon.</p>",
+         "<p><b>Why it matters.</b> The player with the strong leadership role is the only one with a capped horizon, "
+         "while climate change plays out over decades.</p>"
+         "<p><b>Remember:</b> strong leadership role, capped horizon.</p>",
     hjelp=hjelp3("This is about government's place among the five players in the lecture's table.",
                  "The table gives each player a horizon, mechanisms, forums and threats.",
                  "<p><b>Step 1: what are government's mechanisms?</b></p>"

@@ -314,6 +314,61 @@ statisk(
          "<p><b>Remember:</b> &lt;IR&gt; beats two of the three other categories, not the stand-alone report.</p>",
 )
 
+statisk(
+    "rep-k13", tema="rapportering", type="fakta",
+    hjelp=hjelp3(
+        "The evidence on what happens when ESG disclosure becomes mandatory.",
+        "The study compares firms before and after their countries made ESG reporting "
+        "mandatory. They look at reporting, analysts, ESG incidents and stock prices.",
+        "<p>Ask whether the study finds good or bad effects of mandatory disclosure.</p>",
+    ),
+    q="<p>Krueger, Sautner, Tang and Zhong (2021) find that mandatory ESG disclosure leads to:</p>",
+    alternativer=[
+        R("Fewer negative ESG incidents"),
+        F("Higher stock price crash risk", "The study finds the opposite: crash risk declines after disclosure "
+          "becomes mandatory."),
+        F("Less accurate analyst forecasts", "The study finds the opposite: forecasts become more accurate and "
+          "less dispersed."),
+        F("Lower-quality ESG reporting", "The study finds the opposite: more and better ESG reporting, "
+          "especially among firms with low ESG performance."),
+    ],
+    kort="<p><b>Fewer negative ESG incidents.</b> Mandatory disclosure also brings more and better ESG reporting, "
+         "more accurate analyst forecasts and lower crash risk.</p>",
+    full="<p>Krueger, Sautner, Tang and Zhong (2021), «The Effects of Mandatory ESG Disclosure around the World», "
+         "use countries that made ESG reporting mandatory. Lecture 7, slides 27 to 29. Mandatory disclosure "
+         "increases the availability and quality of ESG reporting, especially among firms with low ESG "
+         "performance. Analysts' earnings forecasts become more accurate and less dispersed. Negative ESG incidents "
+         "become less likely and stock price crash risk declines. The lesson matches the greenwashing review: a "
+         "purely voluntary approach is not enough.</p>"
+         "<p><b>Remember:</b> mandatory disclosure has good effects on information and on the real side.</p>",
+)
+
+statisk(
+    "rep-k14", tema="rapportering", type="fakta",
+    hjelp=hjelp3(
+        "EY's survey of global investors on sources of nonfinancial information.",
+        "Investors rated how useful each source is when they make an investment decision. Two kinds of "
+        "company reports came out on top.",
+        "<p>Ask which source links financial and sustainability information in one place.</p>",
+    ),
+    q="<p>In EY's 2018 survey of 260 investors, which source of ESG information did most rate very useful?</p>",
+    alternativer=[
+        R("Integrated reports"),
+        F("ESG ratings from data providers", "Only 34% found ESG ratings very useful. Most called them somewhat "
+          "useful."),
+        F("Corporate websites", "Corporate websites scored low: 15% very useful."),
+        F("Third-party CSR index rankings", "These came last: 12% very useful."),
+    ],
+    kort="<p><b>Integrated reports.</b> 89% rated them very useful, ahead of annual reports at 82%. ESG ratings "
+         "scored far lower.</p>",
+    full="<p>Lecture 7, slides 14 and 15, shows EY's survey of 260 global investors from 2018. Integrated reports "
+         "(89% very useful) and annual reports (82%) emerge as the preferred sources of ESG information. CSR "
+         "reports and broker research follow at about half. ESG ratings from data providers score low (34%). Corporate "
+         "websites and third-party index rankings lower still. The second figure shows that investors "
+         "call for prescriptive accounting standards for nonfinancial information.</p>"
+         "<p><b>Remember:</b> investors prefer the integrated report and trust ESG ratings much less.</p>",
+)
+
 janei(
     "rep-j01", tema="rapportering",
     q="<p>Does an entirely voluntary CSR approach prevent greenwashing according to the research reviewed in "
@@ -397,14 +452,14 @@ janei(
 
 janei(
     "rep-j05", tema="rapportering",
-    q="<p>Did the Omnibus package adopted in February 2025 widen the group of companies covered by the CSRD?</p>",
+    q="<p>Did the Omnibus package proposed in February 2025 widen the group of companies covered by the CSRD?</p>",
     ja=False,
     felle="<p>The direction is reversed. PwC described the Omnibus as a drastic change in scope the other "
           "way.</p>",
     kort="<p><b>No.</b> The Omnibus narrowed the scope to firms with at least 1,000 employees and net turnover "
          "above EUR 450m.</p>",
     full="<p>The CSRD first widened reporting from about 12,000 companies under the NFRD to about 50,000. The "
-         "Omnibus simplification package of 26 February 2025 then narrowed it. After the Omnibus the rules "
+         "Omnibus simplification package, which the Commission proposed on 26 February 2025, then narrowed it. After the Omnibus the rules "
          "cover companies with at least 1,000 employees and net turnover above EUR 450m. The Commission "
          "estimates that 80% of the companies previously covered fall outside.</p>"
          "<p><b>Remember:</b> NFRD to CSRD widened, the Omnibus narrowed.</p>",
@@ -641,8 +696,8 @@ statisk(
          "hold the index.</p>",
     full="<p>Lecture 8 lists the governance mechanisms. Voice is voting and engagement. Exit is voting with the "
          "feet, the «Wall Street Walk»: selling the shares. Active investors have all of them. Passive "
-         "investors can vote, their room to engage is uncertain and they cannot exit, because they must hold "
-         "the index. This is one reason why the move from active to passive funds sidelines sustainability.</p>"
+         "investors can vote and cannot exit, because they must hold the index. Engagement has a question mark "
+         "on the slide, but she said it is something only active investors can do. This is one reason why the move from active to passive funds sidelines sustainability.</p>"
          "<p><b>Remember:</b> Wall Street Walk is exit and passive investors cannot walk.</p>",
 )
 
@@ -721,6 +776,33 @@ statisk(
          "of Amel-Zadeh and Serafeim (2018), 82.1% of investors consider ESG information. Together they show "
          "that demand is driven by values as well as value.</p>"
          "<p><b>Remember:</b> Riedl and Smeets means social preferences and signalling.</p>",
+)
+
+statisk(
+    "inv-k13", tema="investering", type="begrep",
+    hjelp=hjelp3(
+        "BlackRock's chart «Avoid and advance» comparing sustainable investing styles.",
+        "The chart splits four styles into two groups. One group removes companies. The other invests in "
+        "companies or outcomes it wants to support.",
+        "<p>Ask which style works by taking companies out of the portfolio.</p>",
+    ),
+    q="<p>In BlackRock's «avoid and advance» chart, which investing style falls under «avoid»?</p>",
+    alternativer=[
+        R("Screening"),
+        F("ESG integration", "ESG investing based on scores and rating systems is under «advance»."),
+        F("Thematic investing", "Thematic investing focuses on particular E, S or G issues and is under "
+          "«advance»."),
+        F("Impact investing", "Impact investing targets non-financial outcomes and is under «advance»."),
+    ],
+    kort="<p><b>Screening.</b> It removes companies or industries tied to objectionable activities. ESG, thematic "
+         "and impact investing are «advance».</p>",
+    full="<p>Lecture 8 ends the strategies with BlackRock's comparison (slide 65). «Avoid» is screening: remove "
+         "specific companies or industries associated with objectionable activities, such as producers of weapons, "
+         "fossil fuels or tobacco. «Advance» covers ESG investing on scores, thematic investing and impact "
+         "investing. She found it interesting that BlackRock, mainly a passive investor, argued against screening: "
+         "excluding stocks may not contribute much when not everyone excludes, which calls for more active "
+         "investing.</p>"
+         "<p><b>Remember:</b> avoid means screening out, advance means ESG, thematic and impact.</p>",
 )
 
 janei(
@@ -830,6 +912,27 @@ janei(
         "<p>Ask which asset class gives an investor concentrated ownership and patience.</p>",
     ),
 )
+
+janei(
+    "inv-j06", tema="investering",
+    q="<p>Did the lecturer find LGIM's claim of engaging over 2,800 companies more trustworthy than Schroders' 24?</p>",
+    ja=False,
+    felle="<p>She said the reverse. She found Schroders' figure of 24 more trustworthy, because engagement is "
+          "costly and time-consuming.</p>",
+    kort="<p><b>No.</b> She doubted the 2,800 because engagement is extremely costly and time-consuming and found "
+         "Schroders' 24 more trustworthy.</p>",
+    full="<p>In lecture 8 (recording of 22 September, 57:38 to 1:01:40) she showed LGIM's claim that it engaged over 2,800 "
+         "companies in the 2024 proxy season. She said she did not know how they could do that, since engagement "
+         "is extremely costly and time-consuming. A Schroders fund engaged with 24 companies by the end of 2025, a "
+         "number she found more trustworthy. She allowed that big firms may have procedures that cut the cost.</p>"
+         "<p><b>Remember:</b> engagement is costly, so very large engagement counts deserve scepticism.</p>",
+    hjelp=hjelp3(
+        "The stewardship examples from LGIM and Schroders in lecture 8.",
+        "Engagement means active dialogue with each company. Ask what that costs per company.",
+        "<p>Ask which number fits how costly engagement is.</p>",
+    ),
+)
+
 
 
 # ======================================================================
@@ -1107,13 +1210,12 @@ statisk(
         F("Article 9 funds", "Funds hold shares. They do not produce patents."),
         F("ESG rating agencies", "Rating agencies score firms. They do not produce green patents."),
     ],
-    kort="<p><b>Oil, gas and energy firms.</b> They have low ESG scores yet produce more and higher-quality "
-         "green patents.</p>",
+    kort="<p><b>Oil, gas and energy firms.</b> They have low ESG scores yet are among the biggest filers "
+         "of green patents.</p>",
     full="<p>Cohen, Gurun and Nguyen (2020), «The ESG-Innovation Disconnect», find that oil, gas and energy "
          "firms are key green innovators. These firms have low ESG scores and are often excluded from ESG "
-         "funds, yet they produce more and higher-quality green patents. The lesson in lecture 9 is that "
-         "blanket exclusion may cut capital from the firms doing the most green innovation and that "
-         "reward-based incentives may work better.</p>"
+         "funds, yet in lecture 9 she called them the biggest filers of green patents. She asked whether we "
+         "should then exclude them completely and left it to students to form their own belief.</p>"
          "<p><b>Remember:</b> low ESG score does not mean little green innovation.</p>",
 )
 
@@ -1125,7 +1227,7 @@ statisk(
         "method for each type. Most methods need fundamental analysis.",
         "<p>Ask which method can run on ESG scores alone.</p>",
     ),
-    q="<p>Which ESG method suits a passive investor best, since it can be done on scores?</p>",
+    q="<p>In Schoenmaker and Schramade's table, which ESG method suits a passive investor best?</p>",
     alternativer=[
         R("Exclusionary screening"),
         F("ESG integration", "ESG integration needs fundamental analysis and is rated «not at all» for "
@@ -1143,6 +1245,62 @@ statisk(
          "all need fundamental analysis and score low or lower for passive investors. ESG integration is "
          "«not at all» possible for a passive investor. This is from lecture 9.</p>"
          "<p><b>Remember:</b> the fundamental investor can use every method, the passive one mostly screening.</p>",
+)
+
+statisk(
+    "esg-k13", tema="esg-priser", type="fakta",
+    hjelp=hjelp3(
+        "What Pástor, Stambaugh and Taylor say happens after green stocks outperform.",
+        "Green outperformance came from unexpected shifts in investor and consumer demand. Ask what happens "
+        "when such shifts stop.",
+        "<p>Think of prices returning to equilibrium.</p>",
+    ),
+    q="<p>According to lecture 9, green stocks that outperform because of unexpected demand shifts will eventually:</p>",
+    alternativer=[
+        R("Face a correction"),
+        F("Earn a permanent risk premium", "Green assets are a hedge against climate risk, so the risk argument "
+          "points to lower expected returns, not a premium."),
+        F("Keep outperforming at the same pace", "The outperformance rests on surprises. Once demand stops "
+          "shifting, it cannot continue."),
+        F("Lift brown stocks with them", "Higher green demand makes green stocks beat brown ones, not lift "
+          "brown stocks."),
+    ],
+    kort="<p><b>A correction.</b> The slide says «eventually a correction will happen»: the "
+         "green outperformance came from rising prices, not from higher expected returns.</p>",
+    full="<p>Pástor, Stambaugh and Taylor explain why green stocks beat brown: green-minus-brown earned a cumulative "
+         "174% with a monthly Sharpe ratio of 0.33 against 0.30 for the market (lecture 9, slide 17). The cause was "
+         "unexpected shifts in investor and consumer demand towards green. Slide 16 adds: «eventually a correction "
+         "will happen». In class (39:12) she said green stocks are no longer outperforming the market.</p>"
+         "<p><b>Remember:</b> surprise-driven outperformance does not last.</p>",
+)
+
+statisk(
+    "esg-k14", tema="esg-priser", type="fakta",
+    hjelp=hjelp3(
+        "The studies on the cost of capital channel in lecture 9.",
+        "Four studies link better CSR or environmental performance to the cost of capital. One of them adds "
+        "a finding about how easily firms can raise funds.",
+        "<p>Ask what «superior CSR performance» does for a firm that needs money.</p>",
+    ),
+    q="<p>Cheng, Ioannou and Serafeim (2014) find that superior CSR performance leads to:</p>",
+    alternativer=[
+        R("Better access to finance"),
+        F("A higher implied cost of capital", "El Ghoul et al. (2011) find the opposite: better CSR scores go "
+          "with a lower implied cost of capital."),
+        F("Higher tax benefits from more debt", "That is Sharfman and Fernando (2008) on environmental risk "
+          "management."),
+        F("Fewer investors willing to lend", "The study finds the opposite: superior CSR performance makes "
+          "funding easier, not harder."),
+    ],
+    kort="<p><b>Better access to finance.</b> They also find a lower cost of capital, in line with El Ghoul et al. "
+         "(2011).</p>",
+    full="<p>Lecture 9, slide 12, lists four studies on the cost of capital channel. El Ghoul, Guedhami, Kwok and "
+         "Mishra (2011): firms with better CSR scores have a lower implied cost of capital. Dhaliwal, Li, Tsang and "
+         "Yang (2011): the cost of capital falls after firms start disclosing CSR. Cheng, Ioannou and Serafeim "
+         "(2014): superior CSR performance brings better access to finance and a lower cost of capital. Sharfman "
+         "and Fernando (2008): better environmental risk management, lower cost of capital and more debt. She "
+         "still advised against adjusting the WACC in valuations.</p>"
+         "<p><b>Remember:</b> Cheng and co-authors add access to finance.</p>",
 )
 
 janei(
@@ -1247,5 +1405,26 @@ janei(
         "The paper names a taste premium and a risk premium. One is about what "
         "investors like and one is about protection.",
         "<p>Match the word «hedge» with one of the two premiums.</p>",
+    ),
+)
+
+janei(
+    "esg-j06", tema="esg-priser",
+    q="<p>Did Pástor, Stambaugh and Taylor's green-minus-brown portfolio have a higher Sharpe ratio than the stock market?</p>",
+    ja=True,
+    felle="<p>It did: a monthly Sharpe ratio of 0.33 against 0.30 for the market during this bull-market "
+          "period.</p>",
+    kort="<p><b>Yes.</b> GMB had a monthly Sharpe ratio of 0.33, above the market's 0.30. Its cumulative return "
+         "was 174%.</p>",
+    full="<p>Lecture 9, slide 17: the green-minus-brown portfolio had a cumulative realised return difference of "
+         "174% and a monthly Sharpe ratio of 0.33, larger than the stock market's 0.30. Green stocks strongly "
+         "outperformed brown. This is the puzzle, since green assets should have lower expected returns. The "
+         "answer is unexpected shifts in green demand. Slide 16 warns that a correction will eventually "
+         "happen.</p>"
+         "<p><b>Remember:</b> 174% and 0.33 against 0.30, realised, not expected.</p>",
+    hjelp=hjelp3(
+        "The realised performance of green against brown stocks in Pástor, Stambaugh and Taylor.",
+        "The paper reports a cumulative return difference and a monthly Sharpe ratio, compared with the market.",
+        "<p>Recall whether green beat brown in the period studied.</p>",
     ),
 )

@@ -40,8 +40,8 @@ sant(
 
 sant(
     "gst-tf02", tema=G,
-    q="<p>PwC reported that most companies in its survey said both external and internal pressure to work on "
-      "sustainability had increased, while only a small minority said it had decreased.</p>",
+    q="<p>PwC reported that most companies in its survey said both external and internal pressure to provide "
+      "sustainability reporting and data had increased, while only a small minority said it had decreased.</p>",
     sann=True,
     felle="<p>The survey shows a majority reporting more pressure from both sides. Only a few per cent reported "
           "less.</p>",
@@ -54,7 +54,8 @@ sant(
          "<p><b>The link.</b> DNB made the same point from the bank side: ESG requirements reach small and "
          "medium-sized firms through the credit process, whatever the reporting law says.</p>"
          "<p><b>Remember:</b> less regulation did not mean less pressure.</p>",
-    hjelp=hjelp3("This is about PwC's survey of pressure on companies to work on sustainability.",
+    hjelp=hjelp3("This is about PwC's survey of pressure on companies to provide sustainability reporting and "
+                 "data.",
                  "PwC asked firms whether external and internal pressure had increased, stayed the same or "
                  "decreased, against the background of the Omnibus cuts.",
                  "<p>Recall the direction of the answers, not the exact figures.</p>"),
@@ -216,9 +217,10 @@ sant(
     full="<p><b>Why compliance is not enough.</b> DNB's assessment covers inherent ESG risk and how well the client "
          "mitigates it. A firm can follow the law and still miss its targets, lack a credible action plan or face "
          "serious controversies.</p>"
-         "<p><b>The cases.</b> In Fosen, the wind farm had a licence, yet the Supreme Court found that it violated "
-         "the reindeer herders' rights, with protests in Oslo in 2023. DNB's dilemmas (renewables against "
-         "biodiversity, democracy against pace) are exactly the cases the law does not settle.</p>"
+         "<p><b>The cases.</b> DNB showed Storheia wind park at Fosen and the protests in Oslo in 2023. Its "
+         "dilemmas (renewables against biodiversity, democracy against pace) are exactly the cases the law does "
+         "not settle. Background, not on DNB's slides: the wind farm had a licence, yet Norway's Supreme Court "
+         "found in 2021 that it violated the reindeer herders' rights.</p>"
          "<p><b>Remember:</b> legal is the floor, not the assessment.</p>",
     hjelp=hjelp3("This is about the role of legal compliance in DNB's ESG risk assessment.",
                  "DNB assesses clients under four subjects, of which compliance with laws and readiness for new "

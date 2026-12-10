@@ -291,10 +291,12 @@ statisk(
         R("On top of its own issues, it takes on the material issues of the firms it holds"),
         F("Its materiality is that of any office business, since it produces nothing physical",
           "Lecture 8 adds the issues of every portfolio company, so the office view leaves out the largest part."),
-        F("Only its fee levels are material, since its income comes from fees",
-          "Lecture 8 lists several material issues, from product labelling to systemic risk management."),
-        F("Its portfolio firms' issues matter only for passive index funds",
-          "The lecture applies the portfolio firms' issues to every asset manager or owner, active or passive."),
+        F("Fee levels top its list, since its income comes from fees",
+          "Lecture 8 lists several material issues, from product labelling to systemic risk management. Fees are "
+          "not singled out."),
+        F("Its portfolio firms' issues stay with those firms, not the manager",
+          "The lecture says any material issue of the companies the manager or owner has invested in becomes "
+          "material to it too."),
     ],
     kort="<p><b>It takes on the material issues of the firms it holds.</b> An asset manager's materiality depends on "
          "the composition of its portfolio, on top of its own issues such as product labelling.</p>",
@@ -306,8 +308,8 @@ statisk(
          "<p><b>An example.</b> A manager with large stakes in oil producers takes on their climate transition "
          "issues. A manager that holds apparel firms takes on their supply-chain labour issues. The lecture showed "
          "materiality matrices from UBS and Santander.</p>"
-         "<p><b>The traps.</b> «Office business» and «only fees» see only the first layer. «Only passive funds» "
-         "invents a limit the lecture does not set.</p>"
+         "<p><b>The traps.</b> «Office business» and «fees first» see only the first layer. Leaving the portfolio "
+         "firms' issues with those firms ignores the second layer.</p>"
          "<p><b>Remember:</b> an asset manager's materiality is its own issues plus its portfolio's.</p>",
 )
 
@@ -714,9 +716,9 @@ statisk(
         "the LGIM case?</p>",
     ),
     q="<p>Five pension funds agree to run one joint engagement campaign with a utility, with a lead investor "
-      "speaking for the group. Which research shown in lecture 8 studies engagement of this kind?</p>",
+      "speaking for the group. Which research shown in lecture 8 studies investor campaigns of this kind?</p>",
     alternativer=[
-        R("Dimson, Karakaş and Li, on active ownership and coordinated engagements"),
+        R("Dimson, Karakaş and Li on active ownership"),
         F("Hartzmark and Sussman on fund flows and ratings",
           "Their study is about how fund flows respond to sustainability ratings, not about engagement."),
         F("Pedersen, Fitzgibbons and Pomorski on the frontier",
@@ -938,8 +940,8 @@ statisk(
     hjelp=hjelp3(
         "This is about the governance tools that active and passive investors have, as lecture 8 compares them.",
         "Lecture 8 compares three tools: voting, engagement and exit (voting with your feet, the «Wall Street "
-        "Walk»). Active investors have all three. For passive investors one is a yes, one is uncertain and one is "
-        "a no.",
+        "Walk»). Active investors have all three. For passive investors one is a yes, one is a question mark on the "
+        "slide and one is a no.",
         "<p><b>Step 1: what must an index fund hold?</b></p>"
         "<p><b>Step 2: which tool does that rule out?</b></p>"
         "<p><b>Step 3: which tool comes with owning the shares at all?</b> Combine your verdicts.</p>",
@@ -957,10 +959,11 @@ statisk(
         F("Neither I nor II",
           "Statement II holds: passive investors can vote."),
     ],
-    kort="<p><b>Only II.</b> A passive fund can vote, but it cannot exit, because it must hold the index. Its room to "
-         "engage is uncertain.</p>",
+    kort="<p><b>Only II.</b> A passive fund can vote, but it cannot exit, because it must hold the index. The slide puts "
+         "a question mark on engagement.</p>",
     full="<p><b>Voice and exit.</b> Lecture 8 compares the governance tools of active and passive investors. Voting: "
-         "yes for both. Engagement: yes for active investors, uncertain for passive ones. Exit, voting with your "
+         "yes for both. Engagement: yes for active investors, a question mark for passive ones on the slide. In class she "
+         "said engagement is something only active investors can do. Exit, voting with your "
          "feet or the «Wall Street Walk»: yes for active investors, no for passive ones.</p>"
          "<p><b>Here.</b> Statement I fails: a fund that tracks an index must hold the company as long as it is in "
          "the index, so selling is not an option. Statement II holds: as a shareholder it can vote against the "
@@ -968,7 +971,8 @@ statisk(
          "<p><b>Why it matters.</b> Exit gives voice its force. A passive investor that can never sell has a weaker "
          "threat behind its engagement, which is one reason the lecture says passive investing sidelines "
          "sustainability. The shift of money from active to passive funds makes this more pressing.</p>"
-         "<p><b>Remember:</b> passive investors can vote, may engage, cannot exit.</p>",
+         "<p><b>Remember:</b> passive investors can vote, engagement is for active investors, passive investors cannot "
+         "exit.</p>",
 )
 
 # ---------------------------------------------------------------------------

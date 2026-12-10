@@ -1,6 +1,6 @@
 ---
 tags: [drift, fallgruver, viktig]
-oppdatert: 2026-12-08
+oppdatert: 2026-12-09
 ---
 
 # Fallgruver
@@ -121,6 +121,18 @@ m.forEach(q=>t[q.answer]++);console.log(t,"av",m.length)'
 >
 > Lærdommen er ikke om quizen, men om kontrollen: en feil som rettes i ett fag
 > må sjekkes i alle. `tools/sjekk-drill.js` gjør det nå automatisk.
+
+## 7c2. Nye treningsspørsmål stokket om de gamle
+
+`bygg-trening.py` plasserer fasiten der den har stått minst så langt (en global teller). Et nytt
+spørsmål tidlig i lasterekkefølgen flyttet derfor alternativene i hundrevis av spørsmål lenger
+ut, også i pakker studenten alt hadde tatt. Appen lagrer svaret som posisjon (`o.svar[id] === sp.answer`),
+så gamle resultater og feillister ville blitt feil. Oppdaget 9.12.2026 før publisering.
+
+Løsningen: `fag/<fag>/_trening/_laas.json` (id → fasitposisjon) låser alle publiserte spørsmål.
+Byggeren bruker den låste posisjonen og stokker de gale alternativene som før (seed per id).
+Nye id-er balanseres fritt. Legger du til spørsmål: ikke rør låsen. Ny lås for et nytt fag lages
+fra den publiserte `trening.js`. Kontroller etter bygg at `answer` er uendret for alle gamle id-er.
 
 ## 7d. Eksamenssettenes oppgavenummer er ikke papirets
 

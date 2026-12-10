@@ -541,8 +541,8 @@ sant(
       "engagement.</p>",
     sann=True,
     felle="<p>The study does find that firms with inferior governance are more likely to be engaged.</p>",
-    kort="<p><b>True.</b> Firms with inferior governance and socially conscious investors, are more likely to be "
-         "involved in engagements.</p>",
+    kort="<p><b>True.</b> Firms with inferior governance are more likely to be targeted and socially conscious "
+         "investors are more likely to engage.</p>",
     full="<p><b>The study.</b> Dimson, Karakaş and Li (2015), «Active ownership».</p>"
          "<p><b>What she said.</b> In lecture 8 she highlighted that successful engagements are followed by positive "
          "abnormal returns and unsuccessful ones by zero abnormal returns. Companies with inferior governance are more "
@@ -817,7 +817,7 @@ sant(
 
 sant(
     "esg-tf10", tema="esg-priser",
-    q="<p>In the US, a shareholder proposal that wins a majority of the votes always binds the managers to act on "
+    q="<p>In the US, a shareholder proposal that wins a majority of the votes binds the managers to act on "
       "it.</p>",
     sann=False,
     felle="<p>She pointed out that US shareholder proposal votes are not binding, even above 51%.</p>",
@@ -861,7 +861,7 @@ sant(
     sann=True,
     felle="<p>That is their finding: low-ESG energy firms are key green innovators, which questions blanket "
           "exclusion.</p>",
-    kort="<p><b>True.</b> Energy firms with low ESG scores produce more and higher-quality green patents.</p>",
+    kort="<p><b>True.</b> Energy firms with low ESG scores are among the biggest filers of green patents.</p>",
     full="<p><b>The study.</b> «The ESG-Innovation Disconnect». Oil, gas and energy firms, often with low ESG scores "
          "and excluded from ESG funds, are key innovators in the green patent landscape.</p>"
          "<p><b>What she said.</b> In lecture 9 she presented it as close to the washing machine idea: traditionally "

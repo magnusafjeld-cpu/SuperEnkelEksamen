@@ -655,7 +655,7 @@ statisk(
     ],
     kort="<p><b>It falls outside.</b> The post-Omnibus scope needs both enough employees and enough net turnover. The "
          "group passes the staff test but fails the turnover test.</p>",
-    full="<p><b>The Omnibus package.</b> On 26 February 2025 the European Commission adopted the Omnibus "
+    full="<p><b>The Omnibus package.</b> On 26 February 2025 the European Commission proposed the Omnibus "
          "simplification package. PwC called it a drastic change in the scope of CSRD. Before it, three waves were "
          "to bring in large public-interest companies first, then large companies meeting two of three size "
          "criteria, then listed SMEs. After it, a company or group reports only if it is large on both counts: at "
@@ -696,7 +696,7 @@ statisk(
          "remain.</p>",
     full="<p><b>The sequence.</b> The Non-Financial Reporting Directive (NFRD) covered about 12,000 companies. The "
          "Corporate Sustainability Reporting Directive (CSRD) replaced it and was to cover about 50,000, reporting "
-         "under ESRS with double materiality. In February 2025 the Omnibus package narrowed the scope again: from "
+         "under ESRS with double materiality. The Omnibus package, which the Commission proposed in February 2025, narrowed the scope again: from "
          "financial year 2027, only firms with at least 1,000 employees and net turnover above EUR 450 million. The "
          "Commission estimates that 80% of those previously covered fall out.</p>"
          "<p><b>The investor side.</b> SFDR is not a company directive. It sets disclosure rules for asset "
@@ -737,8 +737,8 @@ statisk(
         F("It is outside the article, which criticises only sustainable investors",
           "The article lists problems with reporting as well as with sustainable investing."),
     ],
-    kort="<p><b>It runs against the remedy.</b> The article's answer is «measure less, better»: fewer frameworks, "
-         "with reports mandated and audited by an empowered referee.</p>",
+    kort="<p><b>It runs against the remedy.</b> The article's answer is «measure less, better» with fewer frameworks. "
+         "It also lists the lack of mandates and auditing as a problem.</p>",
     full="<p><b>The article.</b> «Overselling Sustainability Reporting» (HBR) lists what goes wrong. For reporting: "
          "no mandates or auditing, specious targets, opaque supply chains, complexity, confusing information and "
          "inattention to developing countries. For sustainable investing: unhelpful definitions of «sustainable», "
@@ -881,13 +881,13 @@ statisk(
 statisk(
     "rep-s22", tema="rapportering", type="fakta",
     hjelp=hjelp3(
-        "This is about the trust gap PwC described and what in the new EU rules is meant to close it.",
+        "This is about the trust gap PwC described and which development in the new EU rules responds to it.",
         "Investors distrust claims that each firm words in its own way and that nobody has checked. Ask which two "
         "features of CSRD reporting would make a claim harder to fake.",
         "<p><b>Step 1: why would an investor distrust a claim?</b> Who wrote it, in what format and who checked it?</p>"
         "<p><b>Step 2: which features of CSRD answer each of those worries?</b></p>",
     ),
-    q="<p>PwC's Global Investor Survey found that a large majority of investors think corporate reporting contains unsupported sustainability claims. According to the PwC guest lecture, what is meant to close this trust "
+    q="<p>PwC's Global Investor Survey found that a large majority of investors think corporate reporting contains unsupported sustainability claims. Which development in the PwC guest lecture responds to this trust "
       "gap?</p>",
     alternativer=[
         R("Mandatory reporting under common standards, checked by an outside auditor"),
@@ -900,7 +900,7 @@ statisk(
           "CSRD puts more sustainability information into the management report, not less."),
     ],
     kort="<p><b>Mandatory, assured reporting.</b> CSRD replaces self-chosen claims with reporting under common "
-         "mandatory standards that an auditor checks, which is what the trust gap calls for.</p>",
+         "mandatory standards that an auditor checks. That responds to the trust gap.</p>",
     full="<p><b>The trust gap.</b> PwC opened with a striking number: 94% of investors in its Global Investor Survey "
          "2023 think corporate reporting contains unsupported sustainability claims, in other words greenwashing. "
          "Claims written in each firm's own format and checked by nobody are easy to make and hard to trust.</p>"

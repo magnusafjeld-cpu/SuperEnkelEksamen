@@ -1,6 +1,6 @@
 ---
 tags: [fag, fie459, innhold]
-oppdatert: 2026-12-09
+oppdatert: 2026-12-10
 ---
 
 # FIE459 Sustainable Finance
@@ -277,6 +277,28 @@ det nye laget kommer i tillegg. Spesifikasjonen er `docs/fie459-eksempelstil-spe
   begge uten et «begge», velg cash flow. Nye spørsmål har aldri begge kanalene som alternativer.
 - **Kontrollen**: fem skribenter. A, B og E ble blindtestet av en fersk løser hos skribenten,
   og C, D og de fem B-spørsmålene som ble skrevet om, av en egen løser uten fasit: 112 av 112.
+- **Kontroll av C, D, E og prøvene** (9. desember): seks blinde løsere, 745 spørsmål, 0 feil
+  fasit. ins-s04 påstand II ble låst (økningen er alt priset inn). Rundt 25 forklaringer rettet,
+  røpende ordlyd (absolutter bare i gale alternativer) fjernet i rundt 40 spørsmål, og 21 nye
+  eksamensstil-spørsmål på hullene: Krueger m.fl. (2021), EY-undersøkelsen, BlackRock avoid,
+  LGIM mot Schroders, PST-korreksjonen og Sharpe, Cheng m.fl. (2014), infrastruktur og blended
+  finance, Triodos, reassuranse i konsernet, forsikrerens to svar, VaR, PwC 94 %, Fondsfinans
+  green premium, Heidelberg (8 % og kostnadsmyten), Starks additionality og Kofi Annan, H&Z
+  myndighetene og Walmart. Fasitposisjonene er låst i `_trening/_laas.json` (se Fallgruver 7c2).
 - **Kapittel 0** har fått eksamensformatet (10/30/10) og hva eksemplene viser.
 - **Åpent**: de åtte eksempelspørsmålene ble ikke delt ut av foreleseren («will not be made
   available outside the lectures»). Repoet er offentlig, så de blir synlige når det publiseres.
+
+## Repetisjonseksamener for pakke A til C (10. desember 2026)
+
+- To sett i `/sett`: `abc1` og `abc2` (`fag/fie459/_prove/abc1.json`, `abc2.json`). Bare forelesning 1 til 9.
+  35 spørsmål hver i eksamens forhold: 7 sant/usant, 21 flervalg à 2 poeng og 7 à 3 poeng. 70 poeng, 126 minutter.
+- Skrevet etter foreleserens åtte eksempler (én linje, korte alternativer, skjult nektelse, forfatter og år)
+  og det hun flagget i timene (dobbel materialitet, kognitiv moralsk utvikling). Del III er korte scenarier
+  og skiller mellom nærliggende begreper.
+- Byggeren (`tools/fie459-bygg-prove.py`) tar nå feltet `deler` ([7, 21, 7]) og filer `abc*.json`.
+  Fasitplanen har nøklene `abc1` og `abc2`.
+- Kontroll: en uavhengig løser uten fasit tok begge. 35 av 35 og 35 av 35, ingen tvetydige.
+- Dag 4 i studieplanen lenker til begge før kveldens podkast.
+- Korte runder: sjekk-id `<runde>-topp<N>` gir de N første spørsmålene i en fast runde som egen runde
+  (`sjekkFor` i `js/bundle-trening.js`). Brukt for F8 (15) og F9 (25) på dag 4.

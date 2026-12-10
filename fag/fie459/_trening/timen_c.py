@@ -137,15 +137,15 @@ statisk(
     q="<p>The lecturer compared the materiality matrices of UBS and Santander. Which statement matches the lesson she "
       "drew?</p>",
     alternativer=[
-        F("Banks share one standard matrix, so either bank's version serves the whole sector",
+        F("Sector standards make the two banks' matrices nearly identical",
           "She showed the opposite: the two banks ranked issues quite differently."),
-        F("Santander ignored environmental issues entirely, unlike UBS",
+        F("Santander rated environmental issues low, unlike UBS",
           "It was UBS that rated environmental issues low; Santander listed several, such as biodiversity and "
           "pollution."),
-        F("Larger banks always rank digitalisation highest",
+        F("The largest banks rank digitalisation highest",
           "She said digitalisation mattered more for smaller banks competing with apps such as Revolut, not for "
           "the largest banks."),
-        R("Similar firms can weigh issues very differently, so specifics decide"),
+        R("Peers in one sector rank issues differently, so specifics decide"),
     ],
     kort="<p><b>It comes down to specifics.</b> Two banks gave the same kinds of issues very different weight, so "
          "materiality must be assessed firm by firm.</p>",
@@ -212,12 +212,14 @@ statisk(
       "The Commission fines it heavily and the case drags on for years. Why did the lecturer treat cases like this as "
       "a material issue?</p>",
     alternativer=[
-        F("They are material only to the clients who lost money",
-          "The fines and legal costs land on the bank itself, so the issue is financially material to the firm."),
-        F("They are immaterial, because they involve no environmental harm",
-          "Material issues are not only environmental; conduct and competition issues count too."),
-        F("They are material only if the bank is listed in the US",
-          "Nothing in the lecture tied this to a listing venue; the costs arise wherever the case is pursued."),
+        F("Clients lose money, which makes it an impact issue",
+          "Her point was the cost to the bank itself: fines, legal fees and long procedures. That is financial "
+          "materiality."),
+        F("Collusion lowers the bank's environmental score",
+          "Collusion is a conduct and competition issue, not an environmental one. Her point was the fines and "
+          "legal costs."),
+        F("SFDR requires banks to disclose cartel fines",
+          "She did not link the cases to SFDR. She pointed to the costs that land on the bank."),
         R("Fines, legal fees and long procedures hit the firm's results"),
     ],
     kort="<p><b>The costs hit the firm.</b> Fines, legal fees and procedures from cartel cases reduce the firm's "
@@ -385,13 +387,12 @@ statisk(
     q="<p>The lecturer showed the 20 largest Article 8 funds and the 20 largest Article 9 funds. Which statement "
       "matches what she pointed out?</p>",
     alternativer=[
-        R("The Article 9 funds were much smaller but committed to a far higher minimum share of sustainable "
-          "investments"),
+        R("The Article 9 funds were smaller but had much higher sustainable minimums"),
         F("The Article 9 funds were larger and almost all passively managed",
           "They were far smaller than the Article 8 funds and only a few described themselves as passive."),
         F("The Article 8 funds were mostly passive index trackers",
           "She stressed that most of the large Article 8 funds were actively managed."),
-        F("Both groups committed to roughly the same minimum share of sustainable investments",
+        F("Both groups had similar minimum shares of sustainable investments",
           "The Article 8 minimums were low, some even zero, while many Article 9 funds committed to very high "
           "shares."),
     ],
@@ -419,13 +420,14 @@ statisk(
     ),
     q="<p>Which statement about engagement in SFDR funds matches what the lecturer said?</p>",
     alternativer=[
-        F("Engagement is required by law for every Article 8 fund",
-          "Engagement is one strategy Article 8 funds may use, not a legal duty; she said it is less likely there."),
-        F("Article 9 funds avoid engagement because they only buy firms that are already sustainable",
+        F("Article 8 funds engage most, since engagement is cheap to run",
+          "She said the opposite: engagement is time-consuming and costly, so it is less likely in Article 8 "
+          "funds."),
+        F("Article 9 funds avoid engagement and rely on exclusion",
           "She said Article 9 funds often have an active engagement policy."),
         R("Article 8 funds engage less since it is costly; Article 9 funds often engage"),
-        F("Engagement is used equally in Article 6, 8 and 9 funds",
-          "Article 6 funds have no sustainability focus and she contrasted Article 8 and 9 on exactly this point."),
+        F("Engagement is about as common in Article 8 as in Article 9 funds",
+          "She contrasted Article 8 and 9 on exactly this point: less engagement in 8, more in 9."),
     ],
     kort="<p><b>Less in Article 8, more in Article 9.</b> Engagement needs active management and is time-consuming "
          "and costly, so Article 8 funds use it less; Article 9 funds often commit to it.</p>",
@@ -489,7 +491,7 @@ statisk(
     alternativer=[
         F("The company is aligned, because one activity passes all tests",
           "One aligned activity does not label the whole firm; the coal activity is judged separately."),
-        R("The Taxonomy judges activities, so the wind activity can be aligned while the coal activity is not"),
+        R("The wind farm can be aligned and the coal plant not"),
         F("The company is not aligned, because it fails do no significant harm overall",
           "Do no significant harm is checked per activity, not across a company's whole portfolio of activities."),
         F("The answer depends on the company's ESG rating",
@@ -682,12 +684,12 @@ statisk(
     kort="<p><b>Faith-based exclusion.</b> The roots go back to the early 1900s, when faith-based investors excluded "
          "sin stocks, much as many funds do today.</p>",
     full="<p><b>The chart.</b> In lecture 8 she walked through DNB's picture of how SRI developed.</p>"
-         "<ul><li>Roots in the early 1900s: faith-based investing that excluded sin stocks, which she noted is "
-         "essentially what many companies still do.</li>"
-         "<li>The 1970s: a switch from faith to awareness of the social responsibility of corporations.</li>"
-         "<li>The 1990s: more focus on the environment, as people realised pollution hurts everyone.</li>"
-         "<li>From 2000: expansion of sustainable investing companies; from 2010 to 2015 it became mainstream.</li>"
-         "<li>From 2018: incorporation into regulation, which she called the game changer.</li></ul>"
+         "<p>Roots in the early 1900s: faith-based investing that excluded sin stocks, which she noted is "
+         "essentially what many companies still do.<br>"
+         "The 1970s: a switch from faith to awareness of the social responsibility of corporations.<br>"
+         "The 1990s: more focus on the environment, as people realised pollution hurts everyone.<br>"
+         "From 2000: expansion of sustainable investing companies; from 2010 to 2015 it became mainstream.<br>"
+         "From 2018: incorporation into regulation, which she called the game changer.</p>"
          "<p><b>The common mistake.</b> Thinking SRI started with ESG scores or EU rules. Exclusion is the oldest "
          "strategy.</p>"
          "<p><b>Remember:</b> SRI began with excluding sin stocks; regulation came last.</p>",
@@ -786,7 +788,7 @@ statisk(
     ],
     kort="<p><b>Financial materiality.</b> The top reason was that ESG information is material to investment "
          "performance; client demand, product strategy and ethics came after.</p>",
-    full="<p><b>The survey.</b> Amel-Zadeh and Serafeim (2018) asked asset managers whether they consider ESG "
+    full="<p><b>The survey.</b> Amel-Zadeh and Serafeim (2018) asked professional investors whether they consider ESG "
          "information when making investment decisions. 82.1% said yes.</p>"
          "<p><b>What she said.</b> In lecture 8 she went through the ranked reasons. The top one: ESG information is "
          "material to investment performance. Then growing client or stakeholder demand, being part of the firm's "
@@ -823,12 +825,12 @@ statisk(
     kort="<p><b>ESG integration first, exclusion second.</b> Integration is the most widely used and growing; negative "
          "screening is second, most common in Europe and losing popularity; impact investing is the smallest.</p>",
     full="<p><b>The data.</b> In lecture 8 she showed Global Sustainable Investment Review figures on strategy use.</p>"
-         "<ul><li>ESG integration: the most widely used, with the highest share in the US and picking up "
-         "popularity over time.</li>"
-         "<li>Negative or exclusionary screening: second, most common in Europe, popular but losing ground.</li>"
-         "<li>Corporate engagement and shareholder action (stewardship): third, still very popular.</li>"
-         "<li>Norms-based screening, sustainability-themed investing and positive screening: less used.</li>"
-         "<li>Impact investing: the lowest share, as expected, since it requires extremely active investing.</li></ul>"
+         "<p>ESG integration: the most widely used, with the highest share in the US and picking up "
+         "popularity over time.<br>"
+         "Negative or exclusionary screening: second, most common in Europe, popular but losing ground.<br>"
+         "Corporate engagement and shareholder action (stewardship): third, still very popular.<br>"
+         "Norms-based screening, sustainability-themed investing and positive screening: less used.<br>"
+         "Impact investing: the lowest share, as expected, since it requires extremely active investing.</p>"
          "<p>She added that major asset managers are pushing for ESG integration.</p>"
          "<p><b>The common mistake.</b> Thinking exclusion is still the dominant approach. It is the oldest, not the "
          "most used.</p>"
@@ -951,13 +953,13 @@ statisk(
     q="<p>Two analysts dislike fossil fuels. Which of them is doing ESG integration in the sense the lecturer "
       "stressed?</p>",
     alternativer=[
-        F("The one who drops every fossil fuel company because burning fuel harms the planet",
+        F("The one who drops fossil fuel firms because burning fuel harms the planet",
           "Removing stocks because you dislike them is exclusionary screening, which she contrasted with "
           "integration."),
-        F("The one who keeps fossil fuel firms only if their ESG rating is above average",
+        F("The one who keeps fossil fuel firms with above-average ESG ratings",
           "A rating hurdle is best-in-class screening, not a change to the valuation."),
         R("The one who models how fuel exposure changes costs, risks and demand"),
-        F("The one who votes against fossil fuel boards at every general meeting",
+        F("The one who votes against fossil fuel boards at general meetings",
           "Voting is stewardship, using investor rights, not valuation."),
     ],
     kort="<p><b>The one who feeds it into the valuation.</b> Integration asks how an issue affects costs, risks and "
@@ -1001,8 +1003,8 @@ statisk(
     full="<p><b>The study.</b> Dimson, Karakaş and Li (2015) study ESG engagements by an institutional investor.</p>"
          "<p><b>What she said.</b> In lecture 8 she highlighted the main parts. Successful engagements are followed "
          "by positive abnormal returns. Unsuccessful engagements lead to zero abnormal returns. Companies with "
-         "inferior governance and socially conscious institutional investors, are more likely to be involved in "
-         "engagement. Collaboration among activists is instrumental in raising the success rate of environmental "
+         "inferior governance are more likely to be targeted and socially conscious institutional investors are "
+         "more likely to engage. Collaboration among activists is instrumental in raising the success rate of environmental "
          "and social engagements, because even a giant manager's stake in one firm may be small.</p>"
          "<p><b>The follow-up.</b> Their 2020 paper on coordinated engagements finds that a two-tier set-up, a lead "
          "investor with supporting investors, is effective.</p>"
@@ -1023,13 +1025,14 @@ statisk(
     q="<p>A student pitches an impact fund: «We only care about social impact. Returns don't matter and we can run at "
       "a loss for as long as it takes.» What would the lecturer say is wrong with this?</p>",
     alternativer=[
-        F("Impact funds must maximise financial return in exactly the same way as any other fund",
+        F("Impact funds should maximise financial return like other funds",
           "Maximising financial return is SF 1.0; in impact investing return is not the goal."),
-        F("Impact investing is only allowed in public equity",
+        F("Impact funds belong in public equity, not private markets",
           "She said impact investing is usually made through private equity."),
-        R("An impact fund is not a charity: it still needs some required financial return"),
-        F("Nothing, since impact investing ignores financial return by definition",
-          "The definition says impact alongside a financial return, so return cannot be ignored."),
+        R("It is not a charity; a minimum return is still required"),
+        F("Nothing: return matters in SF 1.0, not in SF 3.0",
+          "SF 3.0 maximises social and environmental value subject to a minimum financial value, so return still "
+          "matters as a constraint."),
     ],
     kort="<p><b>It is not a charity.</b> Impact investing still has a required financial return, though it is a "
          "constraint rather than the goal.</p>",
@@ -1070,7 +1073,8 @@ statisk(
          "the sale carries no governance message.</p>",
     full="<p><b>The concept.</b> Investors can influence firms through voice (voting and engagement) and exit (voting "
          "with their feet, the «Wall Street Walk»). Lecture 8's table: active investors have all three tools; "
-         "passive investors can vote, their engagement is uncertain and they cannot exit.</p>"
+         "passive investors can vote and cannot exit. Engagement has a question mark for them on the slide, but she said "
+         "engagement is something only active investors can do.</p>"
          "<p><b>What she said.</b> A student might ask: passive investors can also sell, so why can't they exit? She "
          "answered that passive investors track indices. When they sell a company, it is not driven by unhappiness "
          "with its corporate strategy but because the firm was dropped from an index, as happens every year when "
@@ -1202,12 +1206,13 @@ statisk(
       "drinks. The oat maker's key controversy is a disputed claim about water use. What problem did the lecturer "
       "raise with peer choices like this?</p>",
     alternativer=[
-        R("The two firms face different shocks and issues, so the multiple may not fit"),
-        F("Relative valuation cannot be used for listed firms",
-          "Relative valuation is widely used for listed firms; the issue is which peers to pick."),
-        F("The P/E ratio already includes all sustainability risk, so there is no problem",
-          "She argued the opposite: sustainability makes peer choice harder."),
-        F("Peers must always come from a different industry to avoid bias",
+        R("The peer faces different shocks and issues"),
+        F("EV/EBITDA would fit better than P/E here",
+          "She did not question the multiple itself. Her point was whether the peer is comparable."),
+        F("The peer's P/E already prices the water dispute",
+          "She argued the opposite: sustainability makes peer choice harder, since the water claim may not apply "
+          "to the peer."),
+        F("Peers should come from a different industry to avoid bias",
           "Peers should be similar firms; the question is how similar they really are."),
     ],
     kort="<p><b>Different exposures.</b> The peer is hit by shocks to soy and almond and the water claim may not "
@@ -1304,13 +1309,15 @@ statisk(
     ),
     q="<p>Which statement captures the puzzle the lecturer set up in lecture 9?</p>",
     alternativer=[
-        F("ESG firms have a higher cost of capital, yet they underperform",
-          "The studies she showed found a lower cost of capital and the headlines spoke of outperformance."),
+        F("Higher cost of capital but lower returns than the market",
+          "The studies she showed found a lower cost of capital for better ESG firms and the headlines spoke of "
+          "outperformance."),
         R("Lower cost of capital but higher returns than the market"),
-        F("ESG firms pay no interest, yet they still issue bonds",
-          "Interest payments were not the puzzle; the clash was between cost of capital and returns."),
-        F("ESG ratings are high, yet ESG firms have no cost of capital",
-          "Every firm has a cost of capital; the question was its level against realised returns."),
+        F("Higher cost of capital and higher returns than the market",
+          "The studies she showed found a lower cost of capital for better ESG firms. Higher returns would then be "
+          "no puzzle."),
+        F("Lower cost of capital and lower returns than the market",
+          "That would fit theory and be no puzzle. The headlines she showed spoke of outperformance."),
     ],
     kort="<p><b>Lower required return against higher realised return.</b> For investors the cost of capital is their "
          "expected return, so better ESG with lower cost of capital should mean lower returns, yet ESG stocks "
@@ -1371,12 +1378,12 @@ statisk(
     ),
     q="<p>Which ESG risk did the lecturer suggest might qualify as a systematic risk factor, unlike most others?</p>",
     alternativer=[
-        F("Child labour in a supplier's factory",
+        F("Child labour in supply chains",
           "She said social risks like child labour can be diversified away by building a portfolio without them."),
-        F("Corruption cases at individual firms",
+        F("Corruption at individual firms",
           "Corruption is firm specific and can be diversified away, so it is not a systematic factor."),
-        R("Climate change, since all firms are exposed and only the severity differs"),
-        F("High water use at one chemicals plant",
+        R("Climate change"),
+        F("High water use in production",
           "She said water use can be diversified away, since some firms have technology that cuts it."),
     ],
     kort="<p><b>Climate change.</b> Every firm is exposed, so it is hard or impossible to diversify away; social "
@@ -1563,8 +1570,8 @@ statisk(
          "investing.</p>"
          "<p><b>The suitability table.</b> Schoenmaker and Schramade rate active ownership, impact investing and ESG "
          "integration high only for fundamental investors; only screening can run on scores.</p>"
-         "<p><b>Link.</b> That is also why impact investing, which needs fundamental work, happens mostly in private "
-         "equity.</p>"
+         "<p><b>Link.</b> Impact investing also needs fundamental work. She said it is mainly made through private "
+         "equity, though it can use public equity and other asset classes too.</p>"
          "<p><b>Remember:</b> no price and little disclosure leave only fundamental analysis.</p>",
 )
 

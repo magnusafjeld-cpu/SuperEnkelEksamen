@@ -245,11 +245,14 @@ def valider(sp, hvor):
 
 
 TF_TELLER = [0, 0]
+LAAS = {}
 
 
-def ordne(sp, rng, teller):
+def ordne(sp, rng, teller, laast=None):
     """Returnerer (options, answer, traps). Tall stigende; tekst stokket mot den
-       posisjonen fasiten har stått minst på så langt."""
+       posisjonen fasiten har stått minst på så langt. `laast` er fasitposisjonen
+       fra _laas.json: et spørsmål som alt er publisert beholder rekkefølgen,
+       fordi appen lagrer svarene som posisjoner."""
     alt = list(sp["alternativer"])
     if er_sant_usant(alt):
         # Alltid «True» først og «False» etter. Teller ikke i A–D-balansen.
@@ -270,6 +273,8 @@ def ordne(sp, rng, teller):
         minst = min(teller)
         kandidater = [i for i in range(4) if teller[i] == minst]
         pos = rng.choice(kandidater)
+        if laast is not None and 0 <= laast < len(alt):
+            pos = laast
         alt = andre[:pos] + [riktig] + andre[pos:]
     elif modus != "fast":
         raise L.Avvis(f"ukjent rekkefolge «{modus}»")
@@ -290,6 +295,13 @@ def main():
     if "--vis" in args:
         vis = args[args.index("--vis") + 1]
     mappe = os.path.join(ROT, "fag", fag, "_trening")
+    # Låste fasitposisjoner (id → indeks). Nye spørsmål flytter ellers balansetelleren
+    # og stokker om alternativene i spørsmål studenten alt har svart på.
+    laasfil = os.path.join(mappe, "_laas.json")
+    LAAS.clear()
+    if os.path.exists(laasfil):
+        with open(laasfil, encoding="utf-8") as f:
+            LAAS.update(json.load(f))
     temaer, oppsett = last_moduler(mappe, bare)
     tema_ids = {t["id"] for t in temaer}
 
@@ -302,7 +314,7 @@ def main():
         if tema not in tema_ids:
             raise L.Avvis(f"{hvor}: ukjent tema «{tema}»")
         valider(sp, hvor)
-        alt, answer, modus = ordne(sp, rng, teller)
+        alt, answer, modus = ordne(sp, rng, teller, LAAS.get(id_))
         rad = {"id": id_, "tema": tema}
         if fam: rad["fam"] = fam
         rad.update({"type": typ, "q": sp["q"].strip(), "options": [a.tekst for a in alt], "answer": answer,

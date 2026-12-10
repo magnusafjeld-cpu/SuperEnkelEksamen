@@ -153,31 +153,34 @@ statisk(
         "Check each statement against the lecture's balance sheet of a typical insurer. Ask whether a change raises "
         "the expected claims or the unexpected ones.",
         "<p><b>Step 1: which buffer is sized for the claims the insurer expects?</b></p>"
-        "<p><b>Step 2: does more frequent heavy rain raise the average claim or only the rare extreme year?</b></p>"
+        "<p><b>Step 2: once a higher average is priced into premiums and provisions, what is left for equity?</b></p>"
         "<p><b>Step 3: judge each statement on its own.</b></p>",
     ),
     q="<p>Consider two statements from lecture 12.</p>"
       "<p>I. On a typical insurer's balance sheet, technical provisions cover expected claims while equity covers "
       "unexpected claims.<br>"
-      "II. A risk that raises average yearly claims, such as more frequent heavy rain, calls mainly for more "
-      "equity.</p>"
+      "II. More frequent heavy rain raises average yearly claims. Once the insurer has priced this rise into its "
+      "premiums and provisions, the higher average still calls mainly for more equity.</p>"
       "<p>Which statements are correct?</p>",
     alternativer=[
         R("Only I"),
-        F("Only II", "Statement II fails: a higher average is expected loss, which belongs in premiums and "
+        F("Only II", "Statement II fails: a higher average that is already priced in is covered by premiums and "
                      "provisions."),
         F("Both I and II", "Statement II fails: equity is the buffer for unexpected claims, not for a higher "
                            "average."),
         F("Neither I nor II", "Look again at statement I: which buffer is sized for the claims the insurer "
                               "expects?"),
     ],
-    kort="<p><b>Only I.</b> Provisions cover expected claims and equity unexpected ones. More frequent heavy rain "
-         "raises the average, so it calls for higher premiums and provisions, not mainly for equity.</p>",
+    kort="<p><b>Only I.</b> Provisions cover expected claims and equity unexpected ones. A higher average that is "
+         "already priced in sits in premiums and provisions. Equity is for the tail.</p>",
     full="<p><b>Statement I.</b> The funding side of a typical insurer's balance sheet has two buffers. Technical "
          "provisions cover expected claims. Equity covers unexpected claims. The statement is correct.</p>"
-         "<p><b>Statement II.</b> More frequent heavy rain raises the average claim. That is expected loss: the "
-         "insurer prices it into premiums and holds provisions for it. Equity is for the rare, extreme year that "
-         "pooling cannot remove. The statement is false.</p>"
+         "<p><b>Statement II.</b> More frequent heavy rain raises the average claim. That is expected loss. The "
+         "statement says the insurer has already priced it into premiums and provisions. Equity is for the rare, "
+         "extreme year that pooling cannot remove. The statement is false.</p>"
+         "<p><b>A nuance from the lecture.</b> If claims rise before premiums catch up, the insurer pays out more "
+         "than it priced for. That gap falls on equity. That is why the lecturer said insurers also need equity "
+         "requirements. The statement rules this case out by saying the rise is already priced in.</p>"
          "<p><b>How it maps onto VaR.</b> On the lecture's loss distribution, VaR = EL + UL. A higher average moves "
          "EL, the provisions' job. A fatter tail moves UL, the job of equity and risk sharing.</p>"
          "<p><b>Remember:</b> average up: premiums and provisions. Tail up: equity or risk sharing.</p>",
@@ -242,9 +245,10 @@ statisk(
       "<p>What is the best reply, following lecture 12?</p>",
     alternativer=[
         R("Climate risk sits on the asset side too: its investments carry material issues"),
-        F("The board member is right, since an insurer's climate risk sits only in its claims",
-          "Lecture 12 adds the material issues of the insurer's investments to the claims-side issues."),
-        F("The board member is right, since technical provisions are never invested",
+        F("The board member is right, since bond values depend on default risk, not on climate",
+          "Lecture 10 shows ESG reaching bonds through default risk. Lecture 12 adds the material issues of the "
+          "insurer's investments to the claims-side issues."),
+        F("The board member is right, since technical provisions are held as cash reserves",
           "The assets behind the provisions are invested. That is what makes insurers asset managers."),
         F("Climate risk sits mainly in the insurer's own offices and operations",
           "Lecture 12 locates the issues in claims and investments, not in the insurer's own operations."),
@@ -319,7 +323,7 @@ statisk(
         F("Data security", "Data security is on the banks' list, not the insurers'."),
     ],
     kort="<p><b>Physical impacts of climate change.</b> An insurer pays the claims when climate events hit, so the "
-         "issue is direct. A bank's list has no environmental issue; its climate exposure sits in its loans.</p>",
+         "issue is direct. A bank's map has no environmental category; its climate exposure sits in its loans.</p>",
     full="<p><b>The two lists.</b> SASB's map for commercial banks: data security, access and affordability, product "
          "design and lifecycle management, business ethics and systemic risk management. For insurers: selling "
          "practices and product labelling, product design and lifecycle management, physical impacts of climate "
@@ -327,7 +331,7 @@ statisk(
          "<p><b>Why the difference.</b> Climate events reach an insurer directly through the claims it pays. A "
          "bank's climate issues sit in its clients' activities, so they are indirect material issues: its credits "
          "and investments.</p>"
-         "<p><b>The usual mix-up.</b> Concluding that banks face no climate risk because SASB lists none for them. "
+         "<p><b>The usual mix-up.</b> Concluding that banks face no climate risk because their SASB map has no environmental category. "
          "Lecture 11 says the opposite: credit risk is indirectly all risks a counterparty faces.</p>"
          "<p><b>Remember:</b> insurers carry physical climate risk directly; banks carry it through their "
          "borrowers.</p>",
@@ -347,8 +351,8 @@ statisk(
         "<p><b>Step 3: strike options that share risk rather than assess it.</b></p>",
     ),
     q="<p>An insurer's risk team estimates its claims under several futures: one where warming stays near 1.5 °C, "
-      "one where it reaches 3.5 °C and one with faster adaptation that lowers damage. It compares the good and "
-      "bad outcomes for its risk exposure.</p>"
+      "one where it reaches 3.5 °C and one with faster adaptation that lowers damage. It then sets the three "
+      "results side by side.</p>"
       "<p>Which of the lecture's risk assessment tools is the team using?</p>",
     alternativer=[
         R("Scenario analysis"),
@@ -539,11 +543,11 @@ statisk(
       "<p>What is wrong with the actuary's reasoning?</p>",
     alternativer=[
         R("One flood year would cost many years of average losses at once, so the tail needs its own buffer"),
-        F("The average annual loss leaves out the rare flood, since it is computed from normal years only",
+        F("The average annual loss leaves out the flood, which belongs to the return period loss",
           "The average does include the flood, spread thinly over all the years."),
-        F("The average annual loss belongs in equity, while premiums must be set from the worst year",
+        F("The average annual loss belongs in equity, while premiums are set from the worst year",
           "This swaps the jobs of the buffers."),
-        F("The average annual loss suits only life insurance, whose claims are stable from year to year",
+        F("The average annual loss is a life insurance measure, not a catastrophe measure",
           "The measure is one of the lecture's tools for catastrophe risk, which sits on the non-life side."),
     ],
     kort="<p><b>The tail needs its own buffer.</b> One flood year can cost many years of expected losses. The average "
@@ -577,11 +581,11 @@ statisk(
       "<p>Following the loss distribution in lecture 12, what is wrong with this conclusion?</p>",
     alternativer=[
         R("Losses beyond the VaR still occur, with a probability of 100% minus the confidence level"),
-        F("Nothing, since VaR is defined as the largest loss the insurer can suffer",
+        F("Nothing, since VaR marks the right-hand end of the loss distribution",
           "VaR is a cut-off on the distribution at a chosen confidence level, not the end of it."),
-        F("VaR measures only the expected loss, so the worst case is twice as large",
+        F("VaR is the expected loss, so the worst case is about twice as large",
           "VaR includes the unexpected loss as well. No fixed multiple gives the worst case."),
-        F("VaR measures only the unexpected loss, so the expected loss must be added",
+        F("VaR leaves out the expected loss, so that has to be added on top",
           "On the lecture's figure, VaR already includes the expected loss."),
     ],
     kort="<p><b>VaR is not the worst case.</b> At 99.5%, losses exceed the VaR in about one year in two hundred. "
@@ -664,8 +668,8 @@ statisk(
          "sharing, next to reinsurance and government programmes.</p>"
          "<p><b>The comparison.</b> The ordinary bond stops paying only if the insurer defaults. The cat bond can "
          "stop or delay payments when a catastrophe hits, even if the insurer stays solvent. The bondholders "
-         "absorb part of the loss. In return they get a higher coupon (general background, not from the "
-         "lecture).</p>"
+         "absorb part of the loss. In return they get a higher coupon: the lecturer stressed that the higher "
+         "return comes with the risk of losing coupons or part of the principal.</p>"
          "<p><b>The usual mix-up.</b> Thinking investors gain from a disaster or must pay in after one. The issuer "
          "may skip or defer payments, so the investor carries part of the loss.</p>"
          "<p><b>Remember:</b> a cat bond lets the issuer skip or defer payments after a catastrophe.</p>",
@@ -684,12 +688,14 @@ statisk(
     q="<p>Which statement about how catastrophe risk is shared, as described in lecture 12, is correct?</p>",
     alternativer=[
         R("Government programmes may cover part of large catastrophes when insurance and reinsurance fall short"),
-        F("Government programmes such as the US NFIP replace reinsurance, so insurers no longer need reinsurers",
-          "The programmes are not a substitute for reinsurance in the lecture's layers."),
+        F("Government programmes such as the US NFIP are how insurers reinsure their catastrophe risk",
+          "Reinsurance is its own layer, bought from reinsurers. Government programmes back up insurance and "
+          "reinsurance with taxpayers' money."),
         F("Cat bond investors receive extra payments after a disaster, which is what attracts them to the bonds",
           "After a catastrophic loss the issuer may skip or defer payments. Investors carry part of the loss."),
-        F("A catastrophe too big for one insurer must stay with it, since such a risk cannot be divided up",
-          "The lecture's first layer is to divide such a risk among insurers and reinsurers."),
+        F("A catastrophe too big for one insurer is shared out under the Principles for Sustainable Insurance",
+          "The PSI are principles for embedding ESG issues, not a risk-sharing layer. The lecture's first layer is "
+          "to divide such a risk among insurers and reinsurers."),
     ],
     kort="<p><b>Government programmes are a backstop.</b> They may cover part of the risk in large catastrophes "
          "when insurance and reinsurance do not suffice, as the US NFIP does.</p>",
@@ -830,7 +836,7 @@ statisk(
         "<p><b>Step 3: match that to the principle.</b></p>",
     ),
     q="<p>A Norwegian insurer joins forces with the national building authority and several municipalities to push "
-      "for rules that stop new homes being built on flood plains across the country. Which of the four Principles "
+      "for building rules that keep new homes off flood plains. Which of the four Principles "
       "for Sustainable Insurance does this put into practice?</p>",
     alternativer=[
         R("Principle 3: working with governments and regulators to promote action across society"),
@@ -1057,12 +1063,12 @@ statisk(
       "selling her land. Which statement about this fits lecture 12?</p>",
     alternativer=[
         R("It is microinsurance: cover against shocks that helps poor people avoid the poverty trap"),
-        F("It is not microinsurance, since only commercial insurers can supply it",
-          "The lecture names three kinds of supplier. Commercial insurers are only one of them."),
+        F("It is not microinsurance, since a microfinance institution is a lender, not an insurer",
+          "The lecture names three kinds of supplier. Microfinance institutions are one of them."),
         F("It is microinsurance, which the lecture calls easy to sustain and make profitable",
           "The lecture says the opposite about the economic side."),
-        F("It is microinsurance, but only its crop cover counts, since it covers property risks only",
-          "Microinsurance covers health risks as well as property risks."),
+        F("It is microcredit, since the farmers already borrow from the same institution",
+          "Microcredit is lending. Here the farmers buy cover against shocks, which is microinsurance."),
     ],
     kort="<p><b>Microinsurance.</b> Financial protection of low-income people and micro-enterprises against health "
          "and property risks. Microfinance institutions are one of its three kinds of supplier.</p>",

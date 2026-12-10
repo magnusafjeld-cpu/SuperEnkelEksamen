@@ -186,8 +186,8 @@ statisk(
         F("Adding an ESG logo to fund marketing", "A label changes nothing in the analysis. That is closer to "
                                                   "greenwashing."),
     ],
-    kort="<p><b>ESG inside the valuation.</b> Material ESG issues go into the cash-flow forecasts and the cost "
-         "of capital, not next to them.</p>",
+    kort="<p><b>ESG inside the valuation.</b> Material ESG issues go into the cash-flow forecasts and possibly the "
+         "cost of capital, not next to them.</p>",
     full="<p>ESG integration means asking which value driver each material ESG issue moves: sales growth, "
          "margins, capital expenditures or the cost of capital. Each issue lands in a specific line of the DCF. "
          "That is the difference from an ESG score placed next to the valuation. It is also different from "

@@ -793,14 +793,14 @@ statisk(
     q="<p>Folketrygdfondet holds bonds issued by a listed Norwegian company but owns none of its shares. The company "
       "plans a new bond issue. Do Folketrygdfondet's expectations to companies apply to it?</p>",
     alternativer=[
-        R("Yes: the fund acts as a responsible creditor too and its expectations cover bond issuance"),
-        F("No: the expectations apply only where the fund owns shares and can vote",
+        R("Yes: the fund is a responsible creditor too and its expectations cover bond issuance"),
+        F("No: as a bondholder the fund leaves ESG questions to the company's shareholders",
           "The fund describes itself as a responsible owner and creditor and its expectations include a section on "
           "bond issuance."),
-        F("Only ethical exclusion applies to bonds, since dialogue needs voting rights",
+        F("Partly: bonds fall under ethical exclusion, while dialogue follows voting rights",
           "Its slide on instruments shows expectations and company dialogue in use for corporate bonds too."),
-        F("Yes, but only the section on climate, since creditors care only about climate risk",
-          "The bond section concerns the issuer's role and the lead manager's role in the issue."),
+        F("Yes, but the bond section is addressed to the lead manager, not to the issuer",
+          "The bond section covers both the issuer's role and the lead manager's role in the issue."),
     ],
     kort="<p><b>Yes.</b> Folketrygdfondet is a responsible owner and creditor. Its expectations cover bond "
          "issuance, both the issuer's role and the lead manager's role.</p>",
@@ -894,12 +894,12 @@ statisk(
     hjelp=hjelp3(
         "This is about what three guest speakers saw as the open questions after the ESG hype cycle.",
         "Folketrygdfondet, Fondsfinans and DNB each traced ESG from risk management through hype, greenwashing and "
-        "regulation to «End of ESG?». Each ended with questions for the next phase.",
+        "regulation down to «End of ESG?». Each ended with questions for the next phase.",
         "<p><b>Step 1: did any speaker suggest dropping ESG?</b></p>"
         "<p><b>Step 2: which questions recur across their slides?</b></p>",
     ),
-    q="<p>Folketrygdfondet, Fondsfinans and DNB all showed a version of the ESG hype cycle ending with «End of "
-      "ESG?». Which questions did they point to for the phase that follows?</p>",
+    q="<p>Folketrygdfondet, Fondsfinans and DNB all showed a version of the ESG hype cycle with a phase called "
+      "«End of ESG?». Which questions did they point to for the phase that follows?</p>",
     alternativer=[
         R("What is financially material and is there a credible transition plan?"),
         F("Should ESG be dropped from investment analysis now that it has underperformed?",
@@ -915,7 +915,8 @@ statisk(
          "material?» and «What is our transition plan?»; Folketrygdfondet added real-world outcomes.</p>",
     full="<p><b>The curves.</b> The hype cycle (DNB Carnegie) runs from a trigger and ESG as risk management, "
          "through outperformance claims and «sustainability is in our DNA», to greenwashing, underperformance and a "
-         "disclosure avalanche and then to «End of ESG?».</p>"
+         "disclosure avalanche and then down to «End of ESG?». That is the low point of the curve, not its end: "
+         "DNB and Fondsfinans let it climb again towards a «healthy recalibration».</p>"
          "<p><b>The questions.</b> Folketrygdfondet: financial materiality? Credible transition plans? Real world "
          "outcomes? DNB: what is financially material? What is our transition plan? Fondsfinans: healthy "
          "recalibration: what is financially material for our business, what does it mean commercially, what is "
@@ -1017,11 +1018,12 @@ statisk(
       "and the stock's valuation. Following the guide Fondsfinans presented, what is a legitimate outcome?</p>",
     alternativer=[
         R("Take no action, since management addresses the risk and it is priced in"),
-        F("Divest, since any financially material ESG risk must be removed from the portfolio",
-          "Reducing exposure or divesting is one option, not a rule. The guide also allows doing nothing."),
-        F("Engage until the water risk has been eliminated completely",
-          "Engagement is an option for making a difference. The guide does not require it when management already "
-          "handles the risk."),
+        F("Divest, since the water risk is financially material",
+          "Materiality is one step of the assessment. Reducing exposure or divesting is one option; the guide also "
+          "allows doing nothing when management handles the risk and it is priced in."),
+        F("Underweight the stock, since the market has yet to price the water risk",
+          "The case says the risk is already in consensus estimates and the valuation. A priced risk offers no "
+          "edge."),
         F("Reclassify the fund under a different SFDR article",
           "SFDR classification depends on the fund's objective, not on one holding's risk."),
     ],
@@ -1055,15 +1057,15 @@ statisk(
       "can report «engagement». Which conclusion fits the considerations Fondsfinans presented?</p>",
     alternativer=[
         R("It is close to box-checking; be honest about it and consider joining a group"),
-        F("Engagement is always better than exit, so the yearly letter is the right approach",
-          "Fondsfinans did not rank engagement above everything. It asked whether engagement can be meaningful in "
-          "each case."),
-        F("Stake size does not matter, since every shareholder letter carries the same weight",
-          "Access to management, alone or as part of a group, is one of the considerations. A tiny stake without "
-          "access has little weight."),
-        F("The fund must divest at once, since engagement in such markets is forbidden",
-          "Nothing forbids engagement. The considerations help judge whether it is meaningful, not set an "
-          "automatic exit."),
+        F("It is meaningful engagement, since the letter is documented and sent each year",
+          "Fondsfinans asked whether you are honest about your ability to effect change. A letter without access "
+          "or follow-up does not pass that test."),
+        F("It counts as collaborative engagement, since other owners also write to the board",
+          "Collaborative engagement means acting as part of a group, which gives access and weight. Separate "
+          "letters are not that."),
+        F("The fund should divest, since the market has little tradition of engagement",
+          "The market setting is one consideration among seven. They help judge whether engagement is meaningful, "
+          "not set an automatic exit."),
     ],
     kort="<p><b>Box-checking, so be honest and consider a group.</b> No access, a market that does not favour "
          "engagement and no follow-up make the letter aspirational at best.</p>",

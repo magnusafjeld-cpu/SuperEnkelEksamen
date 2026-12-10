@@ -508,14 +508,14 @@ statisk(
       "with the board of one of the largest holdings. According to the Fondsfinans guest lecture, what can the "
       "manager still do?</p>",
     alternativer=[
-        R("Vote at the general meeting and engage with the company, although the fund cannot sell"),
-        F("Nothing, since a passive fund has no tools to influence the companies it holds",
-          "Passive describes how the portfolio is built, not how the fund behaves as an owner."),
-        F("Sell the stake to send a signal, since exit is the main tool of every investor",
+        R("Vote at the general meeting and engage with the board"),
+        F("Leave governance to the active funds, which set the share price",
+          "Passive describes how the portfolio is built, not how the fund behaves as an owner. Fondsfinans: "
+          "«you can be a passive investor but active owner»."),
+        F("Sell part of the stake to send a signal to the board",
           "An index fund must hold the stock at its benchmark weight. Exit is the tool it gives up."),
-        F("Tilt the portfolio weights towards better-run firms, since a tilt is a passive fund's only ESG tool",
-          "The fund must hold the benchmark weights, so a tilt is ruled out here. Nor is it the only tool open to "
-          "passive investors."),
+        F("Tilt the weights towards better-run firms in the same sector",
+          "The fund must hold the benchmark weights, so a tilt is ruled out here."),
     ],
     kort="<p><b>Vote and engage.</b> «You can be a passive investor but active owner»: the fund cannot sell, but "
          "it can still use its voice.</p>",
@@ -840,44 +840,40 @@ statisk(
 statisk(
     "gst-s20", tema=T, type="tolkning",
     hjelp=hjelp3(
-        "This is about how private and public action relate in lecture 13, applied to Heidelberg Materials' "
-        "policy work in Germany.",
-        "Lecture 13 says private and public action reinforce each other. It describes one direction where "
-        "private action comes first and one where public action comes first.",
-        "<p><b>Step 1: what came first, the company's input or the law?</b></p>"
-        "<p><b>Step 2: which direction of the link does that order show?</b></p>",
+        "This is about which idea from lecture 13 fits Heidelberg Materials' policy work in Germany.",
+        "Lecture 13 lists motives for joining a coalition, from lobbying on policy to reputation and peer "
+        "pressure. It also covers planning methods such as backcasting. Heidelberg's own slide named its work.",
+        "<p><b>Step 1: what did the company do and towards whom?</b></p>"
+        "<p><b>Step 2: which term from lecture 13 describes that activity?</b></p>",
     ),
     q="<p>Heidelberg Materials told the class that it had given input to carbon capture and storage policy in "
       "Germany for many years. The German government then adopted a carbon management strategy and a draft law "
       "on CO<sub>2</sub> storage meant to facilitate such projects. Which idea from lecture 13 does this "
       "illustrate?</p>",
     alternativer=[
-        R("Private action can pave the way for public rules"),
+        R("Advocacy: lobbying on policy-related issues"),
         F("Free riding on the policy work of other firms",
           "Heidelberg Materials did the policy work itself. A free rider enjoys a benefit without "
           "contributing."),
         F("Backcasting from a long-term vision to actions for now",
-          "Backcasting is a planning method. The case is about how a firm's input relates to new public "
-          "rules."),
+          "Backcasting is a planning method. The case is about a firm giving input to lawmakers."),
         F("The peer effect among cement producers",
           "The peer effect explains joining a coalition because rivals have joined. No coalition or rival is "
           "involved here."),
     ],
-    kort="<p><b>Private action paved the way.</b> Years of input from the company preceded the German law. Private "
-         "and public action reinforce each other.</p>",
-    full="<p><b>The idea.</b> Lecture 13 says private and public action reinforce each other. Private action can "
-         "pave the way for public rules and taxes, while public endorsement can strengthen private "
-         "initiatives.</p>"
-         "<p><b>Here.</b> Heidelberg Materials presented «9 years of intensive advocacy in Germany» that paid off "
-         "when the government adopted its carbon management strategy and a draft law on CO<sub>2</sub> storage. The "
-         "company's input came first. The public rules followed.</p>"
-         "<p><b>Why a firm does this.</b> A capture project needs rules for storage and transport and a stable "
-         "carbon price to be worth building. Clearer policy reduces uncertainty about future asset values, the "
-         "same logic as the collective advocacy motive for joining a coalition.</p>"
-         "<p><b>The usual mix-up.</b> The two directions are easy to swap. If the firm or coalition acts first "
-         "and the law follows, private action paved the way. If government backs an existing initiative, public "
-         "endorsement strengthens it.</p>"
-         "<p><b>Remember:</b> private input first, public rule later: private action paves the way.</p>",
+    kort="<p><b>Advocacy.</b> Heidelberg called its years of input to German CCS policy «intensive advocacy». "
+         "Lecture 13 lists lobbying for policy-related issues as the collective advocacy motive.</p>",
+    full="<p><b>The idea.</b> Lecture 13, slide 4, lists motives for joining a coalition. The first is "
+         "«collective advocacy: lobby for policy-related issues». Slide 18 also asks employers to «engage in the "
+         "policy-making process».</p>"
+         "<p><b>Here.</b> Heidelberg Materials' slide was titled «9 years of intensive advocacy in Germany pay "
+         "off»: after years of input to CCS policy, the government adopted its carbon management strategy and a "
+         "draft law on CO<sub>2</sub> storage. That is advocacy, done by the firm itself.</p>"
+         "<p><b>Why a firm does this.</b> A capture project needs rules for storage and transport to be worth "
+         "building. Policy shapes the value of the investment, so the firm lobbies for it.</p>"
+         "<p><b>The other options.</b> Peer effect is joining because rivals have joined. Backcasting is a "
+         "planning method. A free rider gains without contributing, while Heidelberg did the work.</p>"
+         "<p><b>Remember:</b> lobbying for policy-related issues is advocacy.</p>",
 )
 
 statisk(

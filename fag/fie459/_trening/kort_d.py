@@ -239,6 +239,51 @@ statisk(
          "<p><b>Remember:</b> meet the target, pay a lower rate.</p>",
 )
 
+statisk(
+    "bnd-k11", tema=B, type="begrep",
+    hjelp=hjelp3(
+        "This is about why sustainable infrastructure gets too little private investment, from the infrastructure part of lecture 10.",
+        "The lecturer linked infrastructure to a kind of good from economics 101: the output is shared by everyone, but the cost is borne by the investor alone.",
+        "<p>Ask which kind of good gives a private investor little return of its own.</p>",
+    ),
+    q="<p>In lecture 10, sustainable infrastructure is underinvested in because it works like a:</p>",
+    alternativer=[
+        R("Public good"),
+        F("Private good", "A private good lets the investor keep the return. The problem here is that everyone shares the output."),
+        F("Stranded asset", "A stranded asset loses its value early in the transition. The lecture's point was about who gets the return."),
+        F("Commodity", "Commodities are the next asset class in lecture 10, traded raw materials such as cocoa."),
+    ],
+    kort="<p><b>Public good.</b> The output is shared by everyone, but the cost is borne by the firm alone, so firms have little incentive to invest.</p>",
+    full="<p>Lecture 10 covers infrastructure through a short video. Before it, the lecturer recalled public goods "
+         "from economics 101: firms have little incentive to invest because the output is shared by everyone while "
+         "the cost is borne by the firm itself. Sustainable infrastructure has the same issue. Building it "
+         "sustainably costs more. The result is underinvestment (lecture 10, [57:04] to [57:46]).</p>"
+         "<p><b>Remember:</b> shared output, private cost: underinvestment.</p>",
+)
+
+statisk(
+    "bnd-k12", tema=B, type="begrep",
+    hjelp=hjelp3(
+        "This is about the answer lecture 10 gives to the underinvestment in sustainable infrastructure.",
+        "Firms investing in developing countries face perceived physical, legal and institutional risk. Someone else steps in so that they still get some return if things go wrong.",
+        "<p>Ask who carries part of the risk so that private firms dare to invest.</p>",
+    ),
+    q="<p>Blended finance, as the lecturer described it in lecture 10, means:</p>",
+    alternativer=[
+        R("Governments backing projects so private investors face less risk"),
+        F("Mixing green and social projects in one bond", "That is a sustainability bond, a use-of-proceeds bond."),
+        F("Tying a bond's coupon to sustainability targets", "That is a sustainability-linked bond."),
+        F("Pooling many small loans into tradeable securities", "That is securitisation. It does not move risk from private investors to governments."),
+    ],
+    kort="<p><b>Government backing that lowers private risk.</b> If firms know they still get some return when things go wrong, they will invest in projects in developing countries.</p>",
+    full="<p>After the public-good argument, the lecturer said this is why we have blended finance: governments back "
+         "up the projects so firms can mitigate the risks. Firms investing in developing countries see a lot of "
+         "perceived risk, physical as well as legal and institutional. If the projects are backed by governments, "
+         "so that firms still get some return if everything goes wrong, the incentive to invest is high. That is "
+         "how the underinvestment is addressed in reality (lecture 10, [57:46] to [58:43]).</p>"
+         "<p><b>Remember:</b> blended finance: public backing, private investment.</p>",
+)
+
 janei(
     "bnd-j01", tema=B,
     q="<p>Are the proceeds of a sustainability-linked bond earmarked for green projects?</p>",
@@ -378,7 +423,7 @@ statisk(
     "bnk-k04", tema=K, type="begrep",
     hjelp=hjelp3(
         "This is about where the sustainability issues of a bank sit.",
-        "The SASB map for commercial banks lists no environmental issue. The lecture adds a second, indirect group of material issues.",
+        "The SASB map for commercial banks has no environmental category. The lecture adds a second, indirect group of material issues.",
         "<p>Ask through which activities a bank is tied to the ESG problems of other firms.</p>",
     ),
     q="<p>The lecture describes a bank's indirect material issues as its:</p>",
@@ -390,8 +435,9 @@ statisk(
     ],
     kort="<p><b>Credits and investments.</b> A bank's big ESG issues sit in the clients it finances, so they reach the bank only indirectly.</p>",
     full="<p>The SASB materiality map for commercial banks lists data security, access and affordability, product "
-         "design and lifecycle management, business ethics and systemic risk management. No environmental issue "
-         "appears. The lecture's point is that the bank's indirect material issues are its credits and investments. "
+         "design and lifecycle management, business ethics and systemic risk management. No environmental category "
+         "appears, but the lecturer said «of course, climate» and placed it among the indirect exposures through "
+         "the bank's counterparties. The lecture's point is that the bank's indirect material issues are its credits and investments. "
          "Schoenmaker and Schramade say ESG sits primarily in the clients' activities. Credit risk is «indirectly "
          "all risks a counterparty faces».</p>"
          "<p><b>Remember:</b> a bank's footprint is in its loan book.</p>",
@@ -531,6 +577,29 @@ statisk(
          "<p><b>Remember:</b> GAR measures taxonomy-aligned exposures.</p>",
 )
 
+statisk(
+    "bnk-k11", tema=K, type="fakta",
+    hjelp=hjelp3(
+        "This is about the example the lecturer showed in lecture 11 to contrast the two broad approaches to sustainable banking.",
+        "The textbook splits banks into a risk-based approach (sustainable finance 1.0 and 2.0) and a value-based approach (impact, 3.0). The lecturer said most banks use one of them.",
+        "<p>Ask which approach a famous Dutch bank was shown to illustrate.</p>",
+    ),
+    q="<p>In lecture 11, the Dutch Triodos Bank was shown as an example of:</p>",
+    alternativer=[
+        R("A value-based bank"),
+        F("A risk-based bank", "Most banks still use the risk-based approach. Triodos was shown as the contrast."),
+        F("A microfinance institution", "The lecturer said microfinance typically goes through specific institutions. Triodos was shown for another reason."),
+        F("A crowdfunding platform", "Crowdfunding came up as another way for small firms to raise money, not in the Triodos video."),
+    ],
+    kort="<p><b>A value-based bank.</b> The lecturer called Triodos one of the most famous value banks. Most banks still follow the risk-based approach.</p>",
+    full="<p>Lecture 11 splits sustainable banking into two approaches from the textbook. Risk-based banking (1.0 "
+         "and 2.0) builds sustainability into credit risk; value-based banking (3.0) lends to create positive "
+         "impact. The lecturer said most banks still do the risk-based one and microfinance typically goes "
+         "through specific institutions ([33:38] to [34:24]). She then showed a video on Triodos Bank, a Dutch "
+         "bank and one of the most famous value banks ([39:21] to [40:04]; slide 21).</p>"
+         "<p><b>Remember:</b> Triodos is value-based; most banks are still risk-based.</p>",
+)
+
 janei(
     "bnk-j01", tema=K,
     q="<p>Are the Equator Principles a benchmark for managing environmental and social risk in projects?</p>",
@@ -660,9 +729,9 @@ statisk(
     full="<p>SASB lists four material issues for insurers: selling practices and product labelling; product design "
          "and lifecycle management; physical impacts of climate change; systemic risk management. On top come the "
          "material issues of the insurer's investments. The bank list from lecture 11 is different: data security, "
-         "access and affordability, product design, business ethics and systemic risk management. No environmental "
-         "issue is on the bank list.</p>"
-         "<p><b>Remember:</b> insurers have climate on the SASB list, banks do not.</p>",
+         "access and affordability, product design, business ethics and systemic risk management. The bank map has no "
+         "environmental category: the lecturer said climate reaches a bank indirectly, through its counterparties.</p>"
+         "<p><b>Remember:</b> insurers have physical climate impacts as their own SASB issue; for banks climate is indirect.</p>",
 )
 
 statisk(
@@ -823,6 +892,75 @@ statisk(
          "firms are difficult to sustain and make profitable. Microfinance in lecture 11 is the lending "
          "counterpart.</p>"
          "<p><b>Remember:</b> microinsurance protects the poor, microfinance lends to them.</p>",
+)
+
+statisk(
+    "ins-k11", tema=I, type="fakta",
+    hjelp=hjelp3(
+        "This is about where reinsurance often takes place, as the lecturer explained it in the insurance lecture.",
+        "Reinsurance can come from a different insurance company or from an entity in the same insurance group. The lecturer linked the choice to Akerlof's lemons.",
+        "<p>Ask which information problem is smaller between entities of one group.</p>",
+    ),
+    q="<p>The lecturer said reinsurance often happens within one insurance group because:</p>",
+    alternativer=[
+        R("Information flows better, so adverse selection is smaller"),
+        F("It removes the systemic risk between insurers", "She said the opposite: reinsurance networks carry a domino effect when one company goes down."),
+        F("Taxpayers guarantee claims inside a group", "Taxpayers' money belongs to government programmes, a separate way to share catastrophe risk."),
+        F("It lets the group skip coupon payments", "Skipping or deferring payments after a catastrophe is the mark of a cat bond."),
+    ],
+    kort="<p><b>Better information, less adverse selection.</b> Inside one group there is less information asymmetry, so reinsurance is easier to provide.</p>",
+    full="<p>Insurers buy insurance for themselves, so they can pay out when a big incident hits. The reinsurer can "
+         "be a different company or an entity in the same group. The lecturer said that a lot of the time it "
+         "happens within one big group, because information flows better: less asymmetry and less of Akerlof's "
+         "lemons problem, adverse selection. She added that reinsurance is no cure for systemic risk: through "
+         "the network, one failure spreads like dominoes (insurance recording 20.10, [25:04] to [26:34]).</p>"
+         "<p><b>Remember:</b> in-group reinsurance: better information, less adverse selection.</p>",
+)
+
+statisk(
+    "ins-k12", tema=I, type="fakta",
+    hjelp=hjelp3(
+        "This is about what an insurer can do when more natural disasters push its claims up.",
+        "The lecturer named two typical ways to cover the higher cost. One changes the price. The other changes what is covered.",
+        "<p>Ask what an insurer can do besides charging more.</p>",
+    ),
+    q="<p>When claims rise with more natural disasters, the lecturer said insurers can raise premiums or:</p>",
+    alternativer=[
+        R("Stop insuring certain activities"),
+        F("Cut their technical provisions", "Provisions cover expected claims. Cutting them when claims rise widens the gap that equity must fill."),
+        F("Lower premiums to keep their clients", "That points the wrong way: higher claims call for more income, not less."),
+        F("Move their investments into government bonds", "She did not name this. Her two ways act on the insurance business itself."),
+    ],
+    kort="<p><b>Stop insuring certain activities.</b> Higher premiums or withdrawal of cover are the two typical responses. She added that society does not want the second.</p>",
+    full="<p>On the insurer's P&amp;L, more natural disasters mean more policyholder claims. The lecturer named two "
+         "typical ways to deal with it. First, raise the premiums: clients who want cover for certain activities "
+         "pay more. Second, simply stop insuring certain activities, which we have seen happen, but which is "
+         "what we as a society do not want to see (banking recording 08.10, [1:00:05] to [1:00:45]; again in the "
+         "insurance recording 20.10, [23:32] to [24:33]).</p>"
+         "<p><b>Remember:</b> raise premiums or stop insuring; society does not want the second.</p>",
+)
+
+statisk(
+    "ins-k13", tema=I, type="fakta",
+    hjelp=hjelp3(
+        "This is about the measures of catastrophe risk in lecture 12 and which one the lecturer singled out.",
+        "The slide lists average annual loss with its standard deviation, exceedance frequency, return period loss and value at risk.",
+        "<p>Ask which measure she linked to a confidence level and called really common among practitioners.</p>",
+    ),
+    q="<p>Which catastrophe risk measure did the lecturer call the most important one used by practitioners?</p>",
+    alternativer=[
+        R("Value at risk"),
+        F("Average annual loss", "This is the expected loss per year. She listed it first, but did not single it out."),
+        F("Exceedance frequency", "This is how often an event causing a given loss happens."),
+        F("Return period loss", "This is the loss tied to a given return period."),
+    ],
+    kort="<p><b>Value at risk.</b> She called VaR really common among practitioners and, out of all the measures, the most important one.</p>",
+    full="<p>Lecture 12 lists the measures insurers use for catastrophe risk: average annual loss and its standard "
+         "deviation, exceedance frequency, return period loss and value at risk. The lecturer said VaR is really "
+         "common among practitioners and, out of all of them, the most important one (insurance recording 20.10, "
+         "[17:14]). On the loss distribution, the average is the expected loss, anything above is unexpected loss "
+         "and VaR sits at a chosen confidence level.</p>"
+         "<p><b>Remember:</b> VaR is the measure she ranked first.</p>",
 )
 
 janei(
@@ -1086,12 +1224,12 @@ statisk(
         F("Short to long term", "This is the horizon of investors and households."),
         F("Several decades", "Climate change plays out over decades, but no player has this horizon in the table."),
     ],
-    kort="<p><b>Up to four years.</b> Government has the strongest tools, taxation and regulation, but the shortest horizon.</p>",
+    kort="<p><b>Up to four years.</b> Government has a strong leadership role through taxation and regulation, but it is the only player with a capped horizon.</p>",
     full="<p>Table 3.1 places government among five players. Government: horizon up to four years, a strong "
          "leadership role through taxation and regulation. Civil society and corporates: medium to long term. "
-         "Investors and households: short to long term. The point is the mismatch: the player with the strongest "
-         "tools is the only one with a capped horizon, while climate change plays out over decades.</p>"
-         "<p><b>Remember:</b> government: strong tools, short horizon.</p>",
+         "Investors and households: short to long term. The point is the mismatch: the player with the strong "
+         "leadership role is the only one with a capped horizon, while climate change plays out over decades.</p>"
+         "<p><b>Remember:</b> government: strong leadership role, horizon up to four years.</p>",
 )
 
 statisk(

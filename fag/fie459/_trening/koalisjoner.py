@@ -626,7 +626,7 @@ statisk(
         "This is about how Table 4.3 assesses the Equator Principles on monitoring and sanctions. Then ask what "
         "that means for free riding.",
         "Monitoring asks whether progress is reported and assessed. Sanctions ask how violations are punished. "
-        "The lecture adds that reporting alone already gives some incentive, even without sanctions.",
+        "Then ask what a member can still do when nobody checks the content or punishes.",
         "<p><b>Step 1: is there monitoring in the lecture's sense?</b> Reporting that is checked, even if the "
         "content is not verified?</p>"
         "<p><b>Step 2: are there sanctions?</b> Then ask what that leaves room for.</p>",
@@ -635,24 +635,22 @@ statisk(
       "does not verify what the reports say. Compliance is left to each member's own responsibility. Which "
       "reading is correct?</p>",
     alternativer=[
-        R("It has a form of monitoring but no sanctions, so reporting gives some incentive and free riding "
-          "remains possible"),
-        F("It has no monitoring at all, because a report whose content is not verified does not count",
+        R("Monitoring yes, sanctions no, so a member can report and still shirk"),
+        F("No monitoring, since the Association does not verify what the reports say",
           "Table 4.3 counts the Equator Principles as monitored: members must report and their reporting is "
           "assessed, even though the content is not verified."),
-        F("It has strong sanctions, because a bank that stops reporting is expelled at once",
+        F("Sanctions yes, since a bank that stops reporting loses its membership",
           "The table records no sanctions: compliance is left to the members' own responsibility."),
-        F("Free riding is ruled out, because every member must file a report each year",
-          "Filing a report is not the same as following the principles. Without sanctions, a member can report "
-          "and still shirk."),
+        F("The yearly report works as the sanction, so members follow the principles",
+          "Reporting is monitoring, not a sanction. Filing a report is not the same as following the principles."),
     ],
-    kort="<p><b>Monitoring without sanctions.</b> Reporting is required and checked, which gives some incentive. "
-         "But content is not verified and there are no sanctions, so free riding is still possible.</p>",
+    kort="<p><b>Monitoring without sanctions.</b> Reporting is required and checked, but the content is not "
+         "verified and there are no sanctions, so free riding is still possible.</p>",
     full="<p><b>What Table 4.3 says.</b> For the Equator Principles: monitoring yes (members must report, "
          "compliance with reporting is assessed, the content is not verified), sanctions no (compliance is the "
          "members' own responsibility), conflict resolution no.</p>"
-         "<p><b>What follows.</b> The lecture notes that reporting alone already gives incentives, even without "
-         "sanctions: a bank that has to describe what it did is less likely to do nothing. But with no "
+         "<p><b>What follows.</b> Reporting makes some shirking visible, which may give some incentive (a reading, "
+         "not a line on the slide). But with no "
          "verification and no punishment, a bank can report and still not apply the principles. That gap is the "
          "free-rider risk.</p>"
          "<p><b>The usual mix-ups.</b> One is to treat unverified reporting as no monitoring at all. The table "
@@ -802,7 +800,7 @@ statisk(
         "This is about Schoenmaker &amp; Schramade's Table 3.1 of the five players in sustainability and what "
         "limits government in particular.",
         "Table 3.1 gives each player a horizon, mechanisms, example forums and selected threats. Government has "
-        "the strongest tools, but one entry in its row is unlike any other player's.",
+        "a strong leadership role, but one entry in its row is unlike any other player's.",
         "<p><b>Step 1: what stops the minister?</b> Lack of tools, lack of information or something about "
         "time?</p>"
         "<p><b>Step 2: compare government's horizon with how long climate change plays out.</b></p>",
@@ -813,20 +811,20 @@ statisk(
     alternativer=[
         R("A horizon of up to four years, while climate change plays out over decades"),
         F("Weak tools, since government can only act through the media and through social capital",
-          "Media and social capital are civil society's mechanisms. Government has the strongest tools, "
+          "Media and social capital are civil society's mechanisms. Government's mechanism is a strong leadership role through "
           "taxation and regulation."),
         F("Single-issue focus and fragmentation across many separate campaigns",
           "Those are civil society's threats. The minister's problem is timing, not focus."),
         F("A long investment chain between the savers and the companies",
           "The long investment chain is a threat listed for investors, not for government."),
     ],
-    kort="<p><b>A horizon of up to four years.</b> Government has the strongest tools but the only capped horizon "
+    kort="<p><b>A horizon of up to four years.</b> Government has a strong leadership role but the only capped horizon "
          "of the five players, which makes dealing with future generations a threat.</p>",
     full="<p><b>Table 3.1.</b> Schoenmaker &amp; Schramade list five players: government, civil society, "
          "corporates, investors and households. For each they give a horizon, mechanisms, example forums and "
          "selected threats.</p>"
          "<p><b>Government's row.</b> Horizon up to four years. Mechanisms: a strong leadership role through "
-         "taxation and regulation. Forum: the UN (COP). Threats: shortfall of efforts, free-rider behaviour and "
+         "taxation and regulation. Forum: the UN (COP). Threats include shortfall of efforts, free-rider behaviour and "
          "dealing with future generations.</p>"
          "<p><b>Here.</b> The minister has the tool, a carbon price, but the electoral cycle is short while the "
          "benefits arrive over decades. That mismatch between horizon and problem is the point of the "
@@ -834,7 +832,7 @@ statisk(
          "<p><b>The usual mix-up.</b> It is tempting to think government, which must care for future generations, "
          "has the longest horizon. The table lists future generations as a threat, not a strength. The other "
          "players work over the medium or short to long term.</p>"
-         "<p><b>Remember:</b> government has the strongest tools and the shortest horizon.</p>",
+         "<p><b>Remember:</b> government has a strong leadership role and the only capped horizon: up to four years.</p>",
 )
 
 statisk(
@@ -963,15 +961,15 @@ statisk(
     hjelp=hjelp3(
         "This is about a threat that Table 3.1 lists for governments and what lecture 13 says is needed to deal "
         "with it.",
-        "Table 3.1 lists free-rider behaviour as a threat for two of the five players. The lecture draws a "
-        "conclusion from this about what kind of agreements and coalitions are needed.",
+        "Table 3.1 lists free-rider behaviour as a threat for two of the five players. The next slide lists what "
+        "governments can do, including forming supranational coalitions.",
         "<p><b>Step 1: who pays and who benefits in the case?</b> Name the behaviour of the country that does "
         "nothing.</p>"
         "<p><b>Step 2: what kind of arrangement binds countries to act together?</b></p>",
     ),
     q="<p>Country A cuts its emissions at a high cost. A more stable climate benefits every country, including "
       "Country B, which keeps its emissions unchanged and saves the cost. Which threat in Table 3.1 is this and "
-      "what does lecture 13 say it calls for?</p>",
+      "which response from lecture 13 fits it?</p>",
     alternativer=[
         R("Free-rider behaviour by governments, which calls for supranational agreements and coalitions"),
         F("Short-termism by governments, which calls for handing climate policy to investors",
@@ -984,15 +982,16 @@ statisk(
           "already acts."),
     ],
     kort="<p><b>Free riding by governments.</b> Country B shares the benefit without the cost. Free-rider "
-         "behaviour threatens governments and households, which is why supranational agreements are "
-         "needed.</p>",
+         "behaviour threatens governments and households. A binding response between countries fits: the "
+         "lecture lists supranational coalitions and agreements among the roles of government.</p>",
     full="<p><b>The threat.</b> Table 3.1 lists free-rider behaviour as a threat for both governments and "
          "households. A stable climate is a shared benefit: no country can be excluded from it. Each country "
          "bears its own cost of cutting emissions, so doing nothing while others act is individually "
          "rational.</p>"
-         "<p><b>The response.</b> The lecture concludes that free-rider behaviour is why supranational agreements "
-         "and coalitions are needed. Governments form supranational coalitions such as the IPCC and act via the "
-         "UN (COP), the OECD and initiatives such as the Paris Agreement.</p>"
+         "<p><b>The response.</b> Slide 8 of lecture 13 lists forming effective supranational coalitions among the "
+         "roles of government: the IPCC and action via the UN, the OECD and initiatives such as the Paris "
+         "Agreement. The slide does not name free riding as the reason. Linking the two is a reading of the "
+         "lecture: an agreement that binds every country removes the gain from sitting still.</p>"
          "<p><b>The link to coalitions.</b> The logic is the same as inside a private coalition: the cost is "
          "private, the benefit is shared, so rules, monitoring and sanctions are needed. Ostrom's principles "
          "apply to countries as well as firms.</p>"
@@ -1296,7 +1295,7 @@ statisk(
     hjelp=hjelp3(
         "This is about transition management as lecture 13 presents it, through Derk Loorbach.",
         "The lecture presents transition management through Loorbach, director of DRIFT at Erasmus University "
-        "Rotterdam, who co-founded the approach. It is paired with integrated thinking.",
+        "Rotterdam, who co-founded the approach. It shares a section with integrated thinking.",
         "<p><b>Step 1: is it a prediction method or a way of steering change?</b></p>"
         "<p><b>Step 2: who takes part?</b> One actor or several?</p>",
     ),
@@ -1322,8 +1321,7 @@ statisk(
          "society and science on concrete transitions.</p>"
          "<p><b>How it fits the lecture.</b> Backcasting (adapted from Loorbach 2010) gives the planning logic: "
          "vision, pathways, actions now. Transition management is about steering the actual change with many "
-         "actors. The lecture pairs it with integrated thinking, which ties back to integrated value "
-         "(I = F + S + E).</p>"
+         "actors. The lecture puts it in one section with integrated thinking.</p>"
          "<p><b>The usual mix-ups.</b> Transition management is not forecasting: it does not extrapolate trends. "
          "It is not a government monopoly either. The whole lecture argues that no single player can manage the "
          "transition, which is why coalitions and cooperation between the five players matter.</p>"

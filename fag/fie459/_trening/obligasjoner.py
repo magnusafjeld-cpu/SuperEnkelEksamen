@@ -254,8 +254,7 @@ statisk(
          "liquidity and management/governance. Last comes group or government influence. Governance is the only "
          "ESG pillar with a box.</p>"
          "<p><b>E and S still matter.</b> Attig, El Ghoul, Guedhami &amp; Suh (2013) find that agencies tend to "
-         "award relatively high ratings to firms with good social performance. The components tied to primary "
-         "stakeholders matter most. S&amp;P itself says the question is not if ESG factors affect ratings, but "
+         "award relatively high ratings to firms with good social performance. S&amp;P itself says the question is not if ESG factors affect ratings, but "
          "how.</p>"
          "<p><b>The usual mix-up.</b> Reading the missing boxes as proof that E and S do not count. The evidence "
          "and S&amp;P's own words say they do.</p>"
@@ -271,13 +270,13 @@ statisk(
         "<p><b>Step 1: recall the direction.</b> Do agencies tend to reward or penalise good social "
         "performance?</p>"
         "<p><b>Step 2: look at what the case varies.</b> Employee relations, community relations and product "
-        "quality. Does the study count such components, or does it look at one pillar only?</p>",
+        "quality. Are these part of social performance, or of one other pillar only?</p>",
     ),
     q="<p>Two firms are alike in size, leverage and industry. The first has strong employee relations, strong "
       "community relations and high product quality. The second is weak on all three. According to Attig et al. "
       "(2013), how are credit rating agencies likely to treat the two?</p>",
     alternativer=[
-        R("The first tends to get a higher rating, since CSR towards primary stakeholders matters most"),
+        R("The first tends to get a higher rating, since agencies reward good social performance"),
         F("Both get the same rating, since agencies rate only financial factors such as cash flow and leverage",
           "Attig et al. find that social performance does reach credit ratings."),
         F("The second tends to get a higher rating, since it spends less on CSR and keeps more cash for creditors",
@@ -289,11 +288,11 @@ statisk(
     kort="<p><b>The first firm tends to get a relatively higher rating.</b> Attig et al. (2013) find that "
          "agencies reward good social performance, most of all the components tied to primary stakeholders.</p>",
     full="<p><b>The finding.</b> Attig, El Ghoul, Guedhami &amp; Suh (2013) find that credit rating agencies tend "
-         "to award relatively high ratings to firms with good social performance. The CSR components tied to "
-         "primary stakeholders matter most: community relations, diversity, employee relations, environmental "
-         "performance and product characteristics.</p>"
+         "to award relatively high ratings to firms with good social performance. That one sentence is what slide 6 "
+         "of lecture 10 shows. (Background from the article, not the lecture: the components tied to primary "
+         "stakeholders, such as community and employee relations, matter most.)</p>"
          "<p><b>The case.</b> The two firms differ only in employee relations, community relations and product "
-         "quality. All three are primary-stakeholder components, so the first firm should tend to get the better "
+         "quality. All three are part of social performance, so the first firm should tend to get the better "
          "rating.</p>"
          "<p><b>The link to debt.</b> Lecture 10 argues that ESG reaches bonds through risk. S&amp;P says the "
          "question is not if ESG affects ratings, but how. Attig et al. give evidence that it does.</p>"
@@ -584,8 +583,8 @@ statisk(
          "<p><b>The case.</b> Petronord meets all four: the solar park is green, the terms say so, the money is "
          "tracked and Petronord reports. Its oil business does not change the classification of this bond.</p>"
          "<p><b>The usual mix-up.</b> Reading the label as a verdict on the issuer. A green bond says how one pool of "
-         "money is spent, not how green the firm is. Lecture 11 draws the same line for loans: a green loan can go "
-         "to a polluting firm for one clean project.</p>"
+         "money is spent, not how green the firm is. Loans work the same way: the UN PRI chart in lecture 11 "
+         "(slide 24) shows a small share of green loans going to oil and petroleum.</p>"
          "<p><b>Remember:</b> the label tells you what is tied, not how green the issuer is.</p>",
 )
 
@@ -1154,7 +1153,7 @@ statisk(
     q="<p>Lecture 10 shows global labelled sustainable bond issuance by category (World Bank, based on Environmental "
       "Finance data). What does the pattern say about the families of labelled bonds?</p>",
     alternativer=[
-        R("Use-of-proceeds bonds, led by green bonds, dominate; bonds tied to targets remain a small share"),
+        R("Use-of-proceeds bonds, led by green bonds, make up most of the issuance"),
         F("Bonds tied to targets have overtaken use-of-proceeds bonds since total issuance peaked",
           "Sustainability-linked bonds stayed a small category."),
         F("Social bonds lead the market, since investors prefer earmarked social projects",
