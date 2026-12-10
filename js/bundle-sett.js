@@ -1268,6 +1268,49 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
         el(".chip" + (riktige > 0 ? ".green" : ""), `${riktige} av ${rettet} riktige`)));
   }
 
+  /* Hurtigtaster i øving (10. desember 2026), som i eksamenstreningen. På en
+     flervalgsoppgave uten deloppgaver svarer 1–9 eller A–D og retter med én gang,
+     S retter uten svar, F viser eller skjuler fasiten, og W eller Enter går videre.
+     M merker usikker, og pilene blar i alle oppgaver. Gjelder bare mens øvingen vises. */
+  let øvTast = null;          // { set, exs, synlige } fra siste tegning av øvingen
+  let øvTasterKoblet = false;
+  const enkelMC = (ex) => !(ex.parts || []).length && !!leddFor(ex, "");
+  function kobleØvTaster() {
+    if (øvTasterKoblet) return;
+    øvTasterKoblet = true;
+    document.addEventListener("keydown", (e) => {
+      if (!øvTast || mode !== "practice" || !document.querySelector(".sett-øvkort")) return;
+      if (location.hash.replace(/^#/, "").split("?")[0] !== "/sett") return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const mål = e.target;
+      if (mål && (mål.tagName === "INPUT" || mål.tagName === "TEXTAREA" || mål.tagName === "SELECT" || mål.isContentEditable)) return;
+      const { set, exs, synlige } = øvTast;
+      const ex = exs[cursor];
+      if (!ex) return;
+      const k = e.key.toLowerCase();
+      const åpen = solutionOpen(set.id, ex.n);
+      const her = synlige.indexOf(cursor);
+      const gå = (i) => { e.preventDefault(); cursor = i; S.app.refresh(); window.scrollTo({ top: 0 }); };
+      const neste = her >= 0 && her < synlige.length - 1 ? synlige[her + 1] : null;
+      const rett = () => { e.preventDefault(); reveal(set.id, ex.n); mcLagreScore(set, ex); S.app.refresh(); };
+      if (enkelMC(ex) && !åpen) {
+        const ledd = leddFor(ex, "");
+        const i = /^[1-9]$/.test(k) ? Number(k) - 1 : "abcd".indexOf(k);
+        if (i > -1 && i < ledd.options.length) {
+          if ((exState(set.id, ex.n).valg || {})[""] !== i) velg(set.id, ex.n, "", i);
+          return rett();
+        }
+        if (k === "s" && (exState(set.id, ex.n).valg || {})[""] == null) return rett();
+        if (k === "enter" && (exState(set.id, ex.n).valg || {})[""] != null) return rett();
+      }
+      if (k === "m") { e.preventDefault(); merkUsikker(set.id, ex.n, "", !erUsikker(set.id, ex.n, "")); S.app.refresh(); return; }
+      if (åpen && k === "f") { const h = document.querySelector(".sett-øvkort .sol-h.kan-skjules"); if (h) { e.preventDefault(); h.click(); } return; }
+      if (åpen && (k === "enter" || k === "w") && neste != null) return gå(neste);
+      if (k === "arrowright" && neste != null) return gå(neste);
+      if (k === "arrowleft" && her > 0) return gå(synlige[her - 1]);
+    });
+  }
+
   function renderPractice(set) {
     stopTicker();
     const wrap = el(".fade-in");
@@ -1298,7 +1341,9 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
     }
 
     const ex = exs[cursor];
-    const card = el(".card.pad-lg");
+    øvTast = { set, exs, synlige };
+    kobleØvTaster();
+    const card = el(".card.pad-lg.sett-øvkort");
     card.appendChild(øvingTopp(set, exs, synlige));
     /* Flervalg får bare toppfeltet, som i eksamenstreningen. Skriftlige oppgaver
        beholder tittelen og poengene i eget hode. */
@@ -1395,8 +1440,11 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
     const move = el(".row", { style: { gap: "8px", marginTop: "18px" } },
       forrige != null ? el("button.btn.ghost.sm", { onclick: () => { cursor = forrige; S.app.refresh(); } }, bareUsikre ? "← Forrige usikre" : "← Forrige oppgave") : null,
       el(".spacer"),
-      neste != null ? el("button.btn.sm", { onclick: () => { cursor = neste; S.app.refresh(); } }, bareUsikre ? "Neste usikre →" : "Neste oppgave →") : null);
+      neste != null ? el("button.btn.sm", { title: open ? "W, Enter eller →" : "→", onclick: () => { cursor = neste; S.app.refresh(); } }, bareUsikre ? "Neste usikre →" : "Neste oppgave →") : null);
     wrap.appendChild(move);
+    wrap.appendChild(el("p.tiny.muted.tr-taster", enkelMC(ex)
+      ? `Tastatur: 1–${Math.min(9, leddFor(ex, "").options.length)} eller A–${"ABCD"[Math.min(4, leddFor(ex, "").options.length) - 1]} svarer, S retter uten svar, M merker som usikker, F viser eller skjuler fasiten, W eller Enter går videre, piltastene blar.`
+      : "Tastatur: M merker hele oppgaven som usikker, F viser eller skjuler fasiten, W eller Enter går videre når fasiten er åpen, piltastene blar."));
 
     /* Det du ikke kunne, samlet for hele settet, så snart noe er rettet feil eller merket. */
     const kopi = kopierRad([set]);

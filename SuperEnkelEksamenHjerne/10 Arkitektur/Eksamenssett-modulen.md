@@ -165,6 +165,12 @@ ha det per deloppgave samme dag: ofte er bare ett ledd flaks.
   ikke rettet), «Oppgave X av N», tema, usikker-knappen og «R av N riktige». Stripen erstatter
   nummerknappene (`øvingTopp` og `oppgFarge` i `js/bundle-sett.js`). Flervalg får bare toppfeltet;
   skriftlige oppgaver beholder hodet med tittel og poeng under stripen.
+- **Hurtigtaster i øving** (10. desember 2026, bygg 269), som i eksamenstreningen (`kobleØvTaster`).
+  På flervalg uten deloppgaver svarer 1–9 eller A–D og retter med én gang. S retter uten svar,
+  og Enter retter et valgt svar. Overalt: M merker oppgaven usikker, F viser eller skjuler fasiten,
+  W eller Enter går videre når fasiten er åpen og piltastene blar. Lytteren virker bare når
+  `.sett-øvkort` står i DOM-en og ikke i skrivefelt. Linjen `.tr-taster` under kortet lister tastene
+  og skjules på berøringsskjerm. Med mus velger et klikk fortsatt bare alternativet.
 - «↺ Prøv på nytt» i øving lukker fasiten og fjerner svar og poeng for én oppgave.
   Den vises ikke etter levering, for da ville den endret eksamensresultatet.
 - Merket ligger i en egen nøkkel, `<settId>-u<n>-<del>` = `{ u: 1 | 0, t }`,
