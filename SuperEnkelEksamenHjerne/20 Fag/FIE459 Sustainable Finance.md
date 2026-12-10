@@ -349,6 +349,10 @@ kan, og se hva som mangler. Det ble **Flyt**, et kort øverst i Eksamenstrening 
   runde (`trening:okt`) ikke overskriver den. En gammel Flyt-økt i `trening:okt` flyttes første gang en av
   sidene åpnes. Studieplanen lenker til `#/flyt?pakker=…`, og gamle lenker `#/trening?flyt=1…` sendes dit.
   Faget må ha `/flyt` i `modules` (subjects.js) for å få menypunktet.
+- **Hvor sikker var du (bygg 277):** etter et riktig svar i Flyt trykker Magnus 1 Gjettet, 2 Usikker eller
+  3 Sikker (taster eller knapper), og hver går videre. Gjettet: begrepet tilbake etter 4–6. Usikker: riktig,
+  men ikke mestret, og begrepet tilbake etter 8–12. Sikker: som før, pause én dag. Enter betyr sikker.
+  Etter feil svar vises ingen vurdering. Vanlige runder har fortsatt «Jeg gjettet» (G).
   Bommer han, tar Flyt et annet spørsmål om samme begrep, så han ikke bare husker svaret.
 - **Dekningskart og anslag** på Flyt-kortet: per tema sitter, hull, ikke sett, og anslått treff på
   eksamen (alle forsøk per tema, vektet).

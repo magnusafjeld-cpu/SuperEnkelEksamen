@@ -200,7 +200,7 @@ window.EDU = window.EDU || {};
     const k = sikker ? ((ny ? rekke(før) : 0) || 0) + 1 : 0;
     const fn = (ny ? flytForsøk(før) : 0) + 1, fr = (ny ? flytRiktige(før) : 0) + (s === 1 ? 1 : 0);
     const nå = S.u.nowTs();
-    S.store.setExam("tr:" + sp.id, { n: g.n + 1, r: g.r + (s === 1 ? 1 : 0), s, t: nå, h, k, f: nå + INTERVALL[Math.min(k, 3)], g: 0, fn, fr });
+    S.store.setExam("tr:" + sp.id, { n: g.n + 1, r: g.r + (s === 1 ? 1 : 0), s, t: nå, h, k, f: nå + INTERVALL[Math.min(k, 3)], g: 0, u: 0, fn, fr });
     /* Feil eller fasit vist: den fulle gjennomgangen åpnes med en gang. */
     visFull = s !== 1;
   }
@@ -214,7 +214,7 @@ window.EDU = window.EDU || {};
     /* Et angret tall står i feltet igjen, så en skrivefeil kan rettes. */
     const tt = (o.tall || {})[sp.id];
     if (tt) utkast = { id: sp.id, tekst: tt.tekst, feil: "" };
-    lagreØkt(Object.assign({}, o, { svar, angre: null, forsok: uten(o.forsok), losst: uten(o.losst), gitt: uten(o.gitt), tall: uten(o.tall), gjett: uten(o.gjett) },
+    lagreØkt(Object.assign({}, o, { svar, angre: null, forsok: uten(o.forsok), losst: uten(o.losst), gitt: uten(o.gitt), tall: uten(o.tall), gjett: uten(o.gjett), usikker: uten(o.usikker) },
       o.flyt && o.angre.flyt ? { flyt: o.angre.flyt } : {}));
   }
 
@@ -223,7 +223,7 @@ window.EDU = window.EDU || {};
      ville et hull se ut som noe du kan. */
   function gjett(sp) {
     const o = økt();
-    if (!o || o.svar[sp.id] !== sp.answer || (o.gjett || {})[sp.id]) return;
+    if (!o || o.svar[sp.id] !== sp.answer || vurdert(o, sp)) return;
     const før = logg(sp.id) || {};
     S.store.setExam("tr:" + sp.id, { k: 0, f: S.u.nowTs(), g: 1, fr: Math.max(0, (før.fr != null ? før.fr : 1) - 1) });
     /* Svaret ble telt som sikkert riktig da det ble gitt. Det trekkes fra igjen. */
@@ -237,6 +237,37 @@ window.EDU = window.EDU || {};
     }
     lagreØkt(Object.assign({}, o, { gjett: Object.assign({}, o.gjett, { [sp.id]: true }) }, flyt ? { flyt } : {}));
   }
+  const vurdert = (o, sp) => !!((o.gjett || {})[sp.id] || (o.usikker || {})[sp.id]);
+
+  /* «Usikker» etter et riktig svar: riktig, men ikke mestret. Rekken starter på
+     null, og begrepet kommer igjen senere i økta (etter 8–12 andre), ikke etter
+     4–6 som ved gjetning. Ett sikkert riktig svar på begrepet tar det ut av køen. */
+  function usikker(sp) {
+    const o = økt();
+    if (!o || o.svar[sp.id] !== sp.answer || vurdert(o, sp)) return;
+    S.store.setExam("tr:" + sp.id, { k: 0, f: S.u.nowTs() + DAG, u: 1 });
+    let flyt = null;
+    if (o.flyt) {
+      const per = Object.assign({}, o.flyt.per); const p = per[sp.tema];
+      if (p) per[sp.tema] = { n: p.n, r: Math.max(0, p.r - 1) };
+      const perDel = Object.assign({}, o.flyt.perDel); const pd = perDel[delKey(sp)];
+      if (pd) perDel[delKey(sp)] = { n: pd.n, r: Math.max(0, pd.r - 1) };
+      const f = Object.assign({}, o.flyt, { u: (o.flyt.u || 0) + 1, r: Math.max(0, (o.flyt.r || 0) - 1), per, perDel });
+      const key = nøkkel(sp), klar = (f.teller || 0) + tilfeldigMellom(KØ_USIKKER[0], KØ_USIKKER[1]);
+      f.ko = (f.ko || []).filter((x) => x.key !== key).concat({ key, id: sp.id, klar, rett: 1 });
+      flyt = f;
+    }
+    lagreØkt(Object.assign({}, o, { usikker: Object.assign({}, o.usikker, { [sp.id]: true }) }, flyt ? { flyt } : {}));
+  }
+  /* Flyt: 1 gjettet, 2 usikker, 3 sikker. Alle tre går videre til neste spørsmål. */
+  function vurder(sp, nivå) {
+    const o = økt();
+    if (!o || !o.flyt || !kanVurdere(o, sp)) return;
+    if (nivå === 1) gjett(sp); else if (nivå === 2) usikker(sp);
+    const ny = økt(); const a = aktivtSpørsmål(ny);
+    neste(ny, a.liste, a.pos);
+  }
+  const kanVurdere = (o, sp) => o.svar[sp.id] === sp.answer && !hjelpNivå(o, sp.id) && !vurdert(o, sp);
 
   const poengFor = (sp, v) => { const P = poengregel(); return v == null ? 0 : v === BLANK ? P.blank : v === sp.answer ? P.rett : P.feil; };
   const fmt = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n);
@@ -361,7 +392,7 @@ window.EDU = window.EDU || {};
   /* Riktig med hjelp teller som ikke mestret ennå. */
   function prio(sp) { const g = logg(sp.id); return !g ? 0 : ikkeMestret(g) ? 1 : 2; }
   /* Bommet, stått over, riktig med hjelp eller gjettet. */
-  const ikkeMestret = (g) => g.s !== 1 || !!g.h || !!g.g;
+  const ikkeMestret = (g) => g.s !== 1 || !!g.h || !!g.g || !!g.u;
   /* Ett trinn til av hjelpen. Riktig svar etter hjelp teller som ikke mestret. */
   function merHjelp(sp) {
     const o = økt();
@@ -529,7 +560,7 @@ window.EDU = window.EDU || {};
   const DAG = 86400000;
   const INTERVALL = [0, DAG, 3 * DAG, 7 * DAG];
   const STIL_MÅL = [0, 10, 30, 10];          // del I, II og III på eksamen
-  const KØ_FØRSTE = [4, 6], KØ_ANDRE = 20;
+  const KØ_FØRSTE = [4, 6], KØ_ANDRE = 20, KØ_USIKKER = [8, 12];
   const FLYT_MAKS = 40;                       // spørsmål som holdes i økta
   const FLYT = () => ((T() || {}).flyt || {});
   const harStil = () => ALLE().some((s) => s.stil != null);
@@ -554,7 +585,7 @@ window.EDU = window.EDU || {};
     const g = flytLogg(sp.id);
     if (!g) return "ny";
     if (g.s !== 1) return "bommet";
-    return rekke(g) >= 1 && !g.h && !g.g ? "mestret" : "usikker";
+    return rekke(g) >= 1 && !g.h && !g.g && !g.u ? "mestret" : "usikker";
   }
   /* Delemner (10. desember): ett hakk under temaet, fra fagdataene (flyt.deler og sp.del).
      Fokus er en liste «tema/del» når du øver på bestemte delemner. */
@@ -719,7 +750,7 @@ window.EDU = window.EDU || {};
       stil, hvorfor,
     });
     return Object.assign({}, o, { ids, pos: ids.length - 1, flyt, angre: null,
-      svar: uten(o.svar), forsok: uten(o.forsok), losst: uten(o.losst), gitt: uten(o.gitt), tall: uten(o.tall), hjelp: uten(o.hjelp), gjett: uten(o.gjett) });
+      svar: uten(o.svar), forsok: uten(o.forsok), losst: uten(o.losst), gitt: uten(o.gitt), tall: uten(o.tall), hjelp: uten(o.hjelp), gjett: uten(o.gjett), usikker: uten(o.usikker) });
   }
 
   const flytValg = () => Object.assign({ temaer: null }, exams()["trening:flyt"] || {});
@@ -902,7 +933,7 @@ window.EDU = window.EDU || {};
     kort.appendChild(el(".row.wrap", { style: { gap: "22px", alignItems: "center" } },
       S.u.ring(pct, 120, `${f.r}`, `av ${f.n}`),
       el("div",
-        el("div", { style: { fontSize: "20px", fontWeight: 680 } }, `${f.n} svar · ${f.r} sikre riktige` + (f.g ? ` · ${f.g} gjettet` : "")),
+        el("div", { style: { fontSize: "20px", fontWeight: 680 } }, `${f.n} svar · ${f.r} sikre riktige` + (f.u ? ` · ${f.u} usikre` : "") + (f.g ? ` · ${f.g} gjettet` : "")),
         el("p.tiny.muted", { style: { margin: "6px 0 0", maxWidth: "440px" } },
           `Nå sitter ${t.mestret} av ${t.antall}. ${t.bommet + t.usikker} hull igjen, ${t.ny} ikke sett. `
           + ((f.ko || []).length ? `${f.ko.length} spørsmål var fortsatt i køen. De kommer igjen tidlig i neste økt.` : "Køen av bommede er tom.")))));
@@ -1314,12 +1345,23 @@ window.EDU = window.EDU || {};
       el(".spacer"),
       el("button.btn.ghost.sm", { onclick: () => { lagreØkt(Object.assign({}, o, { slutt: S.u.nowTs() })); S.app.refresh(); } }, "Avslutt"),
       åpen && variant ? el("button.btn.ghost.sm", { title: "Samme regnestykke med nye tall, rett etter dette (V)", onclick: () => taVariant(o, pos, variant) }, "Ny variant") : null,
-      åpen ? el("button.btn.primary", { title: "W eller Enter", onclick: () => neste(o, liste, pos) }, pos + 1 < liste.length || f ? "Neste →" : "Se resultatet →") : null));
+      åpen && f && kanVurdere(o, sp) ? null
+        : åpen ? el("button.btn.primary", { title: "W eller Enter", onclick: () => neste(o, liste, pos) }, pos + 1 < liste.length || f ? "Neste →" : "Se resultatet →") : null));
+    /* Flyt etter et riktig svar: hvor sikker var du? Hver knapp går videre. */
+    if (åpen && f && kanVurdere(o, sp)) {
+      kortEl.appendChild(el(".tr-vurder", { style: { marginTop: "14px" } },
+        el(".tiny.muted", { style: { marginBottom: "6px" } }, "Hvor sikker var du?"),
+        el("div", { style: { display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "8px" } },
+        el("button.btn.sm", { title: "Traff på flaks. Begrepet kommer igjen etter 4–6 spørsmål (1)", onclick: () => vurder(sp, 1) }, el("span.tr-tast", "1"), " Gjettet"),
+        el("button.btn.sm", { title: "Riktig, men ikke sikker. Begrepet kommer igjen senere i økta (2)", onclick: () => vurder(sp, 2) }, el("span.tr-tast", "2"), " Usikker"),
+        el("button.btn.primary.sm", { title: "Kan det. Kommer igjen om en dag (3, W eller Enter)", onclick: () => vurder(sp, 3) }, el("span.tr-tast", "3"), " Sikker →"))));
+    }
     wrap.appendChild(kortEl);
     const s = minus ? "S står over" : "S viser fasiten";
     wrap.appendChild(el("p.tiny.muted.tr-taster", tallModus
       ? `Tastatur: skriv tallet og trykk Enter. Utenfor feltet gir H et trinn hjelp, ${s} og M merker for øving.`
-      : `Tastatur: 1–4 svarer, H gir et trinn hjelp, ${s}, G etter riktig svar betyr at du gjettet, M merker for øving, F åpner gjennomgangen, V gir en ny variant, W eller Enter går videre.`));
+      : f ? `Tastatur: 1–4 svarer. Etter riktig svar: 1 gjettet, 2 usikker, 3 sikker (går videre). H gir et trinn hjelp, ${s}, M merker for øving, F åpner gjennomgangen, W eller Enter går videre.`
+        : `Tastatur: 1–4 svarer, H gir et trinn hjelp, ${s}, G etter riktig svar betyr at du gjettet, M merker for øving, F åpner gjennomgangen, V gir en ny variant, W eller Enter går videre.`));
     return wrap;
   }
 
@@ -1343,7 +1385,10 @@ window.EDU = window.EDU || {};
       rett && o && !hjelpNivå(o, sp.id)
         ? ((o.gjett || {})[sp.id]
           ? el("span.chip.amber", { title: "Teller som ikke mestret, og kommer igjen" }, "Gjettet")
-          : el("button.btn.ghost.sm", { title: "Traff du på flaks? Da teller det som ikke mestret, og spørsmålet kommer igjen (G).", onclick: () => { gjett(sp); S.app.refresh(); } }, "Jeg gjettet"))
+          : (o.usikker || {})[sp.id]
+            ? el("span.chip.amber", { title: "Teller som ikke mestret, og kommer igjen senere i økta" }, "Usikker")
+            : o.flyt ? null
+              : el("button.btn.ghost.sm", { title: "Traff du på flaks? Da teller det som ikke mestret, og spørsmålet kommer igjen (G).", onclick: () => { gjett(sp); S.app.refresh(); } }, "Jeg gjettet"))
         : null,
       o && o.angre && o.angre.id === sp.id
         ? el("button.btn.ghost.sm", { title: "For bomtrykk. Har du lest fasiten, måler et nytt forsøk ingenting.", onclick: () => { angre(sp); S.app.refresh(); } }, "Angre svaret")
@@ -1594,6 +1639,8 @@ window.EDU = window.EDU || {};
       if (!åpen && k === "s" && o.svar[sp.id] == null) { e.preventDefault(); registrer(sp, BLANK); S.app.refresh(); return; }
       if (!åpen && k === "h") { e.preventDefault(); merHjelp(sp); S.app.refresh(); return; }
       if (k === "m") { e.preventDefault(); merk(sp, !erMerket(sp.id)); S.app.refresh(); return; }
+      /* Flyt: 1, 2 og 3 etter et riktig svar vurderer hvor sikker du var, og går videre. */
+      if (åpen && o.flyt && /^[123]$/.test(k) && kanVurdere(o, sp)) { e.preventDefault(); vurder(sp, Number(k)); return; }
       if (åpen && k === "g") { e.preventDefault(); gjett(sp); S.app.refresh(); return; }
       if (åpen && k === "v") { const v = nyVariant(o, sp); if (v) { e.preventDefault(); taVariant(o, pos, v); } return; }
       if (åpen && k === "f") { e.preventDefault(); visFull = !visFull; S.app.refresh(); return; }
