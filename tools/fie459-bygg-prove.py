@@ -46,21 +46,30 @@ def sjekk(sett, plan):
     ex = sett.get("exercises") or []
     if sett.get("kind") != "mock":
         feil.append(f"{sid}: kind skal være «mock»")
-    if len(ex) != 50:
-        feil.append(f"{sid}: skal ha 50 oppgaver, har {len(ex)}")
-    if sett.get("minutes") != 180 or sett.get("points") != 100:
-        feil.append(f"{sid}: minutes skal være 180 og points 100")
+    # «deler» (10. desember 2026): antall sant/usant, 2-poengs og 3-poengs flervalg. Uten
+    # feltet er settet en hel eksamen (10/30/10). Repetisjonseksamenene for pakke A til C
+    # (abc1, abc2) er kortet ned i samme forhold og oppgir delene og minuttene selv.
+    deler = sett.get("deler") or [10, 30, 10]
+    d0, d1, d2 = deler
+    if len(ex) != d0 + d1 + d2:
+        feil.append(f"{sid}: skal ha {d0 + d1 + d2} oppgaver, har {len(ex)}")
+    if sett.get("points") != d0 + 2 * d1 + 3 * d2:
+        feil.append(f"{sid}: points skal være {d0 + 2 * d1 + 3 * d2}")
+    if not sett.get("deler") and sett.get("minutes") != 180:
+        feil.append(f"{sid}: minutes skal være 180")
+    if not isinstance(sett.get("minutes"), int):
+        feil.append(f"{sid}: minutes mangler")
     if (sett.get("mc") or {}).get("wrongFactor") != 0:
         feil.append(f"{sid}: mc.wrongFactor skal være 0")
-    pl = plan.get("p" + re.sub(r"\D", "", sid))
+    pl = plan.get(sid) or plan.get("p" + re.sub(r"\D", "", sid))
     sett_q = set()
     for i, e in enumerate(ex):
         n = i + 1
         hvor = f"{sid} oppgave {n}"
         if e.get("n") != n:
             feil.append(f"{hvor}: n skal være {n}")
-        tf = n <= 10
-        poeng = 1 if tf else (2 if n <= 40 else 3)
+        tf = n <= d0
+        poeng = 1 if tf else (2 if n <= d0 + d1 else 3)
         if e.get("points") != poeng:
             feil.append(f"{hvor}: points skal være {poeng}")
         opt = e.get("options") or []
@@ -104,7 +113,7 @@ def sjekk(sett, plan):
         if TANKESTREK.search(t) or KOMMA_OG.search(t):
             feil.append(f"{sid}.{felt}: tankestrek eller komma foran «og»")
     # Fasiten skal ikke være det lengste alternativet for ofte.
-    mc = [e for e in ex[10:] if len(e.get("options") or []) == 4 and isinstance(e.get("answer"), int)]
+    mc = [e for e in ex[d0:] if len(e.get("options") or []) == 4 and isinstance(e.get("answer"), int)]
     lengst = sum(1 for e in mc if (lambda l: l[e["answer"]] == max(l) and l.count(max(l)) == 1)([len(ren(o)) for o in e["options"]]))
     if mc and lengst / len(mc) > 0.4:
         feil.append(f"{sid}: fasiten er det lengste alternativet i {lengst} av {len(mc)} flervalg (høyst 40 %)")
@@ -115,7 +124,8 @@ def main():
     args = sys.argv[1:]
     bare = args[args.index("--bare") + 1] if "--bare" in args else None
     plan = json.load(open(os.path.join(MAPPE, "fasitplan.json"), encoding="utf-8"))
-    filer = sorted(glob.glob(os.path.join(MAPPE, "prove*.json")), key=lambda f: int(re.sub(r"\D", "", os.path.basename(f)) or 0))
+    nr = lambda f: int(re.sub(r"\D", "", os.path.basename(f)) or 0)
+    filer = sorted(glob.glob(os.path.join(MAPPE, "prove*.json")), key=nr) + sorted(glob.glob(os.path.join(MAPPE, "abc*.json")), key=nr)
     if bare:
         filer = [f for f in filer if os.path.basename(f) == bare + ".json"]
         if not filer:

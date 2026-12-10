@@ -72,7 +72,7 @@ prøver.forEach((s, k) => {
   }
   const L = ledd(s);
   const svar = L.map(({ p }) => p.answer);
-  const pl = plan["p" + String(s.id).replace(/\D/g, "")];  // prove5 → p5, uavhengig av rekkefølgen
+  const pl = plan[s.id] || plan["p" + String(s.id).replace(/\D/g, "")];  // prove5 → p5, uavhengig av rekkefølgen
   const avvik = pl ? svar.map((a, i) => (a !== pl[i] ? i + 1 : null)).filter(Boolean) : [];
   let lengst = 0, tekst = 0, maks = 0, min = 0, midt = 0, tallLedd = 0;
   const funn = [];

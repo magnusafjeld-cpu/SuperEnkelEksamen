@@ -31,7 +31,7 @@
     "False"
    ],
    "answer": 0,
-   "solution": "<p><b>True.</b> Pástor, Stambaugh and Taylor (2022) separate expected from realised returns. Green assets have lower expected returns because investors like them (a taste premium) and because they hedge climate risk. But an unexpected shift in demand towards green pushes green prices up, so the realised return over the shift is high. Once the shift is in the price, the same cash flows cost more, so the expected return from then on is lower. Their green-minus-brown portfolio earned 174% cumulatively, yet the counterfactual return purged of climate-concern shocks is essentially flat. The statement describes exactly this mechanism: high realised return from a surprise, lower expected return afterwards. The common mistake is to read high past returns as high expected returns, or to think the two cannot move in opposite directions.</p><p><b>Remember:</b> realised return = expected return + surprise; a green repricing raises the first and lowers the second.</p>"
+   "solution": "<p><b>True.</b> Pástor, Stambaugh and Taylor (2022) separate expected from realised returns. Green assets have lower expected returns because investors like them (a taste premium) and because they hedge climate risk. But an unexpected shift in demand towards green pushes green prices up, so the realised return over the shift is high. Once the shift is in the price, the same cash flows cost more, so the expected return from then on is lower. Their green-minus-brown portfolio earned 174% cumulatively, yet the counterfactual return purged of climate-concern shocks is essentially flat. The statement describes exactly this mechanism: high realised return from a surprise, lower expected return afterwards. The common mistake is to read high past returns as high expected returns, or to think the two cannot move in opposite directions.</p><p><b>Remember:</b> realised return = expected return + surprise; a green repricing raises the realised return and lowers the expected return.</p>"
   },
   {
    "n": 2,
@@ -331,7 +331,7 @@
     "Reputation"
    ],
    "answer": 0,
-   "solution": "<p><b>Collective advocacy.</b> Lecture 13 lists six motives for joining a coalition. Collective advocacy means that a coalition lobbies governments better than one firm can; clearer policy reduces uncertainty about future asset values (Skancke 2016). The secretariat presenting a common position to ministers and parliament is exactly that. Collective engagement is also joint action, but it is aimed at companies: investors coordinate engagements to raise their success rate (Dimson, Karakaş and Li). Here the target is the government. The peer effect is joining because peers are members and staying out would be a competitive disadvantage; nothing in the case says the utilities followed rivals. Reputation is being identified as a sustainability leader, which the utilities do not mention.</p><p><b>Remember:</b> joint action towards government is collective advocacy; joint action towards companies is collective engagement.</p>"
+   "solution": "<p><b>Collective advocacy.</b> Lecture 13 lists six motives for joining a coalition. Collective advocacy means that a coalition lobbies governments better than one firm can; clearer policy reduces uncertainty about future asset values. The secretariat presenting a common position to ministers and parliament is exactly that. Collective engagement is also joint action, but it is aimed at companies: investors coordinate engagements to raise their success rate (Dimson, Karakaş and Li). Here the target is the government. The peer effect is joining because peers are members and staying out would be a competitive disadvantage; nothing in the case says the utilities followed rivals. Reputation is being identified as a sustainability leader, which the utilities do not mention.</p><p><b>Remember:</b> joint action towards government is collective advocacy; joint action towards companies is collective engagement.</p>"
   },
   {
    "n": 20,
@@ -501,13 +501,13 @@
    ],
    "body": "<p>Two investors have the same return and risk forecasts for the same stocks. Investor A has no constraint. Investor B adds a cap on the portfolio's weighted emissions. Which statement about the highest Sharpe ratio B can reach is correct?</p>",
    "options": [
-    "It is at most A's: the same if the cap does not bind, lower if it binds",
+    "It is no higher than A's and lower if the cap binds",
     "It is higher than A's, since low-emission stocks carry less risk",
-    "It is always lower than A's, since every constraint costs return",
-    "It equals A's, since the cap changes only the portfolio's emissions"
+    "It is lower than A's, since the cap shrinks the set of portfolios B can choose from",
+    "It equals A's, since the cap acts on emissions and leaves risk and return as they were"
    ],
    "answer": 0,
-   "solution": "<p><b>At most A's.</b> Lecture 8 adds an emission constraint to Markowitz's problem. Pedersen, Fitzgibbons and Pomorski (2021) trace out the ESG-efficient frontier: the best attainable Sharpe ratio for each level of portfolio ESG. A constrained investor chooses from a smaller menu. The best item on a smaller menu cannot beat the best on the full menu. If the cap does not bind, the optimal portfolio already meets it and nothing is lost. If it binds, it costs return or adds risk. Claiming a higher Sharpe ratio confuses the constraint with a return forecast: if ESG predicts returns, that belongs in the forecasts (ESG integration), which A and B share here. \"Always lower\" ignores the non-binding case. \"Always equal\" ignores that a binding cap changes the weights and so the risk and return.</p><p><b>Remember:</b> a constraint can never raise the best Sharpe ratio; it costs nothing only if it does not bind.</p>"
+   "solution": "<p><b>At most A's.</b> Lecture 8 adds an emission constraint to Markowitz's problem. Pedersen, Fitzgibbons and Pomorski (2021) trace out the ESG-efficient frontier: the best attainable Sharpe ratio for each level of portfolio ESG. A constrained investor chooses from a smaller menu. The best item on a smaller menu cannot beat the best on the full menu. If the cap does not bind, the optimal portfolio already meets it and nothing is lost. If it binds, it costs return or adds risk. Claiming a higher Sharpe ratio confuses the constraint with a return forecast: if ESG predicts returns, that belongs in the forecasts (ESG integration), which A and B share here. Saying it is lower ignores the non-binding case: a smaller menu need not exclude the best item. Saying it is equal ignores that a binding cap changes the weights and so the risk and return.</p><p><b>Remember:</b> a constraint can never raise the best Sharpe ratio; it costs nothing only if it does not bind.</p>"
   },
   {
    "n": 30,
@@ -519,9 +519,9 @@
    ],
    "body": "<p>Fjordbank lends to a shipping company and holds its older vessels as collateral. New emission rules will cut the company's earnings and make the older vessels harder to sell. Following lecture 11, how does this reach the bank's credit risk?</p>",
    "options": [
-    "Only through the bank's own emissions, which rise with the vessels' emissions",
-    "Through the client's creditworthiness and through the value of the vessels pledged as collateral",
-    "Only through the green asset ratio, which falls when the vessels lose value",
+    "Through the bank's own emissions, which rise with the vessels' emissions",
+    "Through the client's creditworthiness and the value of the collateral",
+    "Through the green asset ratio, which falls when the vessels lose value",
     "It does not, since emission rules are a transition risk for the client, not for its bank"
    ],
    "answer": 1,
@@ -659,10 +659,10 @@
    ],
    "body": "<p>A climate campaigner says that investors can influence companies only through their shares, so bonds hardly matter for sustainability. Which point from lecture 10 is correct?</p>",
    "options": [
-    "Only shareholders can engage with issuers; bondholders can act only by selling",
-    "Issuing a green bond carries no signal, since any firm can label its debt green",
-    "Investors cannot short bonds, so they can act against a bad issuer only by not buying",
-    "The bond market is larger than the equity market; refinancing gives investors repeated chances to set terms"
+    "Bondholders have no vote, so engaging with issuers is a tool for shareholders",
+    "A green bond signals little, since the issuer chooses the label itself",
+    "Shorting is a stock-market tool; in bonds, investors act against a bad issuer by not buying",
+    "The bond market is larger than the equity market and refinancing lets investors set terms again"
    ],
    "answer": 3,
    "solution": "<p><b>Size and refinancing.</b> Lecture 10 gives five reasons bonds matter: maturity (bonds expire, so issuers must refinance and investors can set terms each time), market size (the bond market is larger than the equity market), shorting bad bonds (investors can short the bonds of firms they see as bad, as in the FT case where Adani cut capex and bought back bonds after a short-seller attack), engagement (bondholders can engage with issuers, not only shareholders) and signaling (issuing a green bond can signal commitment). The wrong statements each deny one of these: bondholders can engage, green bonds can signal (Flammer 2021 finds positive announcement returns and better environmental performance after issuance) and bonds can be shorted.</p><p><b>Remember:</b> maturity, market size, shorting, engagement and signaling.</p>"

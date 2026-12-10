@@ -243,7 +243,7 @@
     "(1) green bond, (2) sustainability-linked loan, (3) transition loan"
    ],
    "answer": 3,
-   "solution": "<p>Labels describe what is tied, not how green the borrower is. A green bond earmarks the proceeds for projects with environmental benefits; who the issuer is does not matter, so an oil producer can issue one for a solar park. A sustainability-linked loan has no requirement on the use of proceeds; its margin rises or falls with pre-agreed sustainability targets. A transition loan, as DNB presented it, earmarks the proceeds for investments that aim to cut emissions and follows the LMA guide for transition loans. Swapping (1) and (2) confuses use of proceeds with a price linked to targets. Calling (2) a transition loan ignores that its money is not earmarked. Rejecting (1) because of the issuer repeats the trap from lecture 11: a green label can go to a polluting firm for one clean project.</p><p><b>Remember:</b> earmarked proceeds make green, social or transition labels; a price tied to targets makes a sustainability-linked label.</p>"
+   "solution": "<p>Labels describe what is tied, not how green the borrower is. A green bond earmarks the proceeds for projects with environmental benefits; who the issuer is does not matter, so an oil producer can issue one for a solar park. A sustainability-linked loan has no requirement on the use of proceeds; its margin rises or falls with pre-agreed sustainability targets. A transition loan, as DNB presented it, earmarks the proceeds for investments that aim to cut emissions and follows the LMA guide for transition loans. Swapping (1) and (2) confuses use of proceeds with a price linked to targets. Calling (2) a transition loan ignores that its money is not earmarked. Rejecting (1) because of the issuer repeats the trap from lecture 10: a green label can go to a polluting firm for one clean project.</p><p><b>Remember:</b> earmarked proceeds make green, social or transition labels; a price tied to targets makes a sustainability-linked label.</p>"
   },
   {
    "n": 15,
@@ -559,13 +559,13 @@
    "chapters": [],
    "body": "<p>A small Nordic equity fund holds 0.01% of a large overseas conglomerate with poor labour standards. It has no access to management, no specialist knowledge of the issue and no other investors to work with, yet its marketing promises «active ownership on every holding». Which concern from the Fondsfinans guest lecture applies most directly?</p>",
    "options": [
-    "Article 9 obliges every fund to engage with every holding, so the promise is only a legal minimum",
-    "A fund this small is in effect a passive investor and passive investors cannot be active owners",
+    "SFDR Article 9 makes engagement a legal duty, so the promise is a compliance matter",
+    "Its tiny stake makes it a passive investor, so active ownership lies outside its role",
     "Without access, knowledge or partners, the engagement risks being box-checking",
-    "Engagement is only for collecting information, so bringing about change was never its purpose"
+    "Engagement is meant for collecting information, so promising change misreads its purpose"
    ],
    "answer": 2,
-   "solution": "<p>Fondsfinans listed questions to ask before choosing active ownership: are you engaging for information or to promote change? Does the market allow meaningful engagement? Do you have access to management, alone or as part of a group? Are you honest and realistic about your ability to bring about change, or is it aspirational or box-checking? Do you have the company- and issue-specific knowledge? Is the company receptive? What marks success and can you follow up? This fund fails the access, knowledge and partner questions, so its promise risks being box-checking. Article 9 adds hard constraints on what a fund holds, not a duty to engage with every holding. The lecture stressed that you can be a passive investor but an active owner. And engagement can aim at information or at change.</p><p><b>Remember:</b> engagement needs access, knowledge and realism; otherwise it is a label, not ownership.</p>"
+   "solution": "<p>Fondsfinans listed questions to ask before choosing active ownership: are you engaging for information or to promote change? Does the market allow meaningful engagement? Do you have access to management, alone or as part of a group? Are you honest and realistic about your ability to bring about change, or is it aspirational or box-checking? Do you have the company- and issue-specific knowledge? Is the company receptive? What marks success and can you follow up? This fund fails the access, knowledge and partner questions, so its promise risks being box-checking. Article 9 adds hard constraints on what a fund holds, not a duty to engage. The lecture stressed that you can be a passive investor but an active owner. And engagement can aim at information or at change.</p><p><b>Remember:</b> engagement needs access, knowledge and realism; otherwise it is a label, not ownership.</p>"
   },
   {
    "n": 33,
@@ -577,10 +577,10 @@
    ],
    "body": "<p>Nordsikring sells home insurance along an exposed coast and invests its premiums partly in bonds of coal-heavy utilities. Its board says: «Climate is our only sustainability issue and it sits only in our underwriting.» Which statement corrects the board in line with lecture 12?</p>",
    "options": [
-    "Only life insurers face sustainability risk on the asset side, since only they invest premiums",
-    "The board is right, since SASB's material issues for insurers concern underwriting alone",
-    "Asset-side risks belong to the asset managers the insurer hires, so they are not the insurer's own problem to manage",
-    "Risks hit the asset side as well as the liability side; climate matters but is far from the only factor"
+    "Asset-side risk is a matter for life insurers, since they invest premiums for decades",
+    "The board is right, since SASB's material issues for insurers are about underwriting",
+    "Asset-side risks belong to the asset managers the insurer hires, so the managers carry them",
+    "Risks hit both sides of the balance sheet and climate is one of several factors"
    ],
    "answer": 3,
    "solution": "<p>Gatzert, Reichel &amp; Zitzmann (2020) map sustainability risks and opportunities in insurance on the asset side, the liability side and from a broader corporate perspective. Climate change is an important factor but by far not the only one, so insurers should take a broader approach; a key barrier is a lack of data and knowledge. Nordsikring is exposed on both sides: coastal claims on the liability side and coal-heavy bonds on the asset side. Every insurer invests its premiums before claims fall due, not only life insurers. SASB's list for insurers includes systemic risk management and selling practices beyond underwriting and lecture 12 adds the material issues of the insurer's investments, just as for an asset manager. Hiring a manager does not move the risk off the insurer's balance sheet.</p><p><b>Remember:</b> an insurer is also an asset owner; sustainability hits both sides of its balance sheet.</p>"
@@ -680,7 +680,7 @@
    "points": 2,
    "topic": "Guest lecture: DNB",
    "chapters": [],
-   "body": "<p>A DNB credit team reviews a regional ferry operator's ESG risk. The client has ambitious published targets, no controversies and full compliance with current rules. But the team finds that nobody in the firm has the skills or the budget to carry out its plan to switch to electric ferries. Under which of DNB's four subjects does this weakness fall?</p>",
+   "body": "<p>A DNB credit team reviews a regional ferry operator's ESG risk. The client has ambitious published targets, no controversies and full compliance with current rules. But the team finds that nobody in the firm has the skills or the budget to carry out the switch to electric ferries. Under which of DNB's four subjects does this weakness fall?</p>",
    "options": [
     "Action plans",
     "Goal achievement",

@@ -131,6 +131,8 @@ window.EDU_DATA.plan = {
       review: [4, 5, 6],
       /* To repetisjonseksamener fra pakke A til C (10. desember), lagt inn før kveldens podkast. */
       tasks: ((t) => [...t.slice(0, -1),
+        { t: "Repetisjonseksamen A til C · 1 på tid", sub: "35 spørsmål fra forelesning 1 til 9 i eksamensformatet: 7 sant/usant, 21 flervalg à 2 poeng og 7 à 3 poeng. Rundt to timer, trolig mindre.", rute: "#/sett?id=abc1&modus=exam" },
+        { t: "Repetisjonseksamen A til C · 2 på tid", sub: "Samme format, andre spørsmål. Les løsningen på alt du bommet på i den første før du starter.", rute: "#/sett?id=abc2&modus=exam" },
         t[t.length - 1]])(_pakkedag("C", _C, [["rapportering", "F7 Rapportering"], ["investering", "F8 Investering for LTVC", 15], ["esg-priser", "F9 ESG og priser", 25]], "D", "lectures 10-13", _B)),
       milestone: "Pakke C sitter",
       tip: "Rapporteringsrammeverkene er lette å blande. Spør hvem som rapporterer, til hvem og med hvilken materialitet." },

@@ -1,0 +1,642 @@
+{
+  "id": "abc1",
+  "kind": "mock",
+  "label": "Repetisjonseksamen A til C · 1",
+  "deler": [
+    7,
+    21,
+    7
+  ],
+  "minutes": 126,
+  "points": 70,
+  "format": "7 sant/usant à 1 poeng · 21 flervalg à 2 poeng · 7 flervalg à 3 poeng · ingen minuspoeng",
+  "note": "Settet følger stilen i foreleserens egne eksempelspørsmål: korte spørsmål på én linje, korte alternativer og vekt på teorier, rammeverk og hvem som sa hva. Del III har fire korte situasjoner der du skal kjenne igjen teorien og tre skillelinjer mellom begreper som er lette å blande. Dobbel vesentlighet, forventet mot realisert avkastning og trinnene SF 1.0 til 3.0 er med fordi hun selv pekte på dem.",
+  "facts": [
+    "35 oppgaver på 126 minutter, samme tempo som på eksamen (3,6 minutter per oppgave).",
+    "Forelesning 1 har tre oppgaver, forelesning 2 til 9 har fire hver.",
+    "Ett riktig alternativ per oppgave og ingen minuspoeng, så svar på alt.",
+    "Bare forelesning 1 til 9 (pakke A, B og C). Laget for trening. Det er ikke en ekte eksamen."
+  ],
+  "practiceNote": "Les spørsmålet to ganger før du ser på alternativene. De fleste feil kommer av en skjult nektelse eller to begreper som har byttet plass.",
+  "mc": {
+    "wrongFactor": 0
+  },
+  "exercises": [
+    {
+      "n": 1,
+      "title": "Debt overhang and asset substitution",
+      "points": 1,
+      "topic": "Governance",
+      "chapters": [
+        5
+      ],
+      "body": "<p>Debt overhang and asset substitution are examples of moral hazard, which arises after a transaction has taken place.</p>",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "solution": "<p><b>True.</b> Lecture 5 separates the two information problems by timing. Adverse selection occurs before the transaction: asymmetric information is exploited when the contract is entered, as in the lemons problem (Akerlof, 1970) or when the riskiest borrowers are the keenest to seek loans. Moral hazard occurs after the transaction: a party alters its behaviour because others bear the cost of its risk-taking. The slide gives debt overhang and asset substitution as the examples of moral hazard. Someone who answers False has usually mixed up the two labels, since information is asymmetric in both cases.</p><p><b>Remember:</b> adverse selection is before the deal (lemons), moral hazard is after the deal (debt overhang, asset substitution).</p>"
+    },
+    {
+      "n": 2,
+      "title": "Passive investors and governance",
+      "points": 1,
+      "topic": "Investing for long-term value creation",
+      "chapters": [
+        8
+      ],
+      "body": "<p>A passive investor can still vote at shareholder meetings but cannot use exit as a governance mechanism.</p>",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "solution": "<p><b>True.</b> Lecture 8 compares the governance mechanisms open to active and passive investors under the first barrier, overreliance on market metrics. Both can vote. Engagement is a clear yes for active investors and a question mark for passive ones. Exit, also called voting with the feet or the Wall Street Walk, is open to active investors only, because a passive investor must hold every stock in the index and cannot sell one company it dislikes. So a passive investor keeps voice but loses the threat of exit that disciplines managers through the share price (lecture 5).</p><p><b>Remember:</b> passive means vote yes, engage perhaps, exit no.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Cost curves with a negative externality",
+      "points": 1,
+      "topic": "Externalities",
+      "chapters": [
+        3
+      ],
+      "body": "<p>With a negative production externality, the marginal societal cost lies above the marginal production cost, so the free market produces too much.</p>",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "solution": "<p><b>True.</b> In the lecture 3 diagram, supply equals the marginal production cost, which is the only cost the producer prices. With a negative production externality such as pollution, part of the cost falls on outsiders, so the marginal societal cost curve lies above the supply curve. The market settles where demand meets the private cost, while the social optimum is where demand meets the societal cost. The market price is therefore too low and the market quantity too high. This is the market failure: the free market does not allocate resources at the socially optimal level.</p><p><b>Remember:</b> negative externality means societal cost above private cost, price too low, quantity too high.</p>"
+    },
+    {
+      "n": 4,
+      "title": "Order of the decision stages",
+      "points": 1,
+      "topic": "Business ethics",
+      "chapters": [
+        2
+      ],
+      "body": "<p>In the four-stage ethical decision-making framework, a person establishes moral intent before making a moral judgement.</p>",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "solution": "<p><b>False.</b> Two stages are swapped. The framework in lecture 2 (Crane et al., built on Rest and Jones) runs in this order: recognise the moral issue, make a moral judgement, establish moral intent and engage in moral behaviour. A person first decides what is right and only then forms the intention to act on it. The order matters because someone can fail at any link: see the issue but judge it wrongly, judge correctly but never intend to act or intend to act but not follow through. Individual and situational factors influence every stage.</p><p><b>Remember:</b> recognise, judge, intend, behave. Judgement comes before intent.</p>"
+    },
+    {
+      "n": 5,
+      "title": "Alignment under the EU Taxonomy",
+      "points": 1,
+      "topic": "Metrics and reporting",
+      "chapters": [
+        7
+      ],
+      "body": "<p>Under the EU Taxonomy, an activity that contributes substantially to one environmental objective is aligned even if it significantly harms another objective.</p>",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "solution": "<p><b>False.</b> Lecture 7 gives three tests for a taxonomy-aligned activity and it must pass all of them. First, a substantial contribution to at least one of the six environmental objectives. Second, do no significant harm to any of the other five. Third, minimum safeguards (the OECD Guidelines and the UN Guiding Principles). The statement keeps the first test and removes the second. A wind farm that helps climate change mitigation but destroys a protected wetland harms biodiversity and is not aligned. One strong contribution cannot buy off harm elsewhere.</p><p><b>Remember:</b> substantial contribution to at least one objective, no significant harm to the rest, plus minimum safeguards.</p>"
+    },
+    {
+      "n": 6,
+      "title": "The taste premium",
+      "points": 1,
+      "topic": "ESG integration and asset prices",
+      "chapters": [
+        9
+      ],
+      "body": "<p>In Pástor, Stambaugh and Taylor (2022), the taste premium means that investors' liking for green assets lowers their prices and raises their expected returns.</p>",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "solution": "<p><b>False.</b> The direction is reversed. In lecture 9, Pástor, Stambaugh and Taylor argue that green assets should have lower expected returns than brown assets for two reasons. The taste premium: investors like green assets, the higher demand pushes prices up and returns go down. The risk premium: greener assets are a better hedge against climate risk and safer assets earn less. Green assets can still earn higher realised returns for a while when demand shifts unexpectedly in the green direction, but that is a surprise and not a higher expected return.</p><p><b>Remember:</b> green tastes mean higher prices and lower expected returns.</p>"
+    },
+    {
+      "n": 7,
+      "title": "What Hart and Zingales propose",
+      "points": 1,
+      "topic": "Shareholder vs stakeholder theory",
+      "chapters": [
+        4
+      ],
+      "body": "<p>Hart and Zingales (2017) argue that companies should maximise the welfare of all stakeholders instead of serving their shareholders.</p>",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "solution": "<p><b>False.</b> Hart and Zingales are not stakeholder theorists. Their paper in lecture 4 is titled \"Companies should maximize shareholder welfare not market value\". They keep Friedman's premise that the firm serves its shareholders. What they reject is the step from shareholder welfare to market value: shareholders care about other things than money, so the firm should consider shareholders' preferences, social ones included, when it decides. Balancing the interests of all stakeholders is stakeholder theory, associated with Freeman and the 2019 Business Roundtable statement.</p><p><b>Remember:</b> Hart and Zingales widen what shareholders want. They do not replace shareholders with stakeholders.</p>"
+    },
+    {
+      "n": 8,
+      "title": "A normative theory",
+      "points": 2,
+      "topic": "Business ethics",
+      "chapters": [
+        2
+      ],
+      "body": "<p>Which normative theory asks which action gives the best total outcome for everyone affected?</p>",
+      "options": [
+        "Ethical egoism",
+        "Utilitarianism",
+        "Ethics of duty",
+        "Virtue ethics"
+      ],
+      "answer": 1,
+      "solution": "<p><b>Utilitarianism.</b> In lecture 2 utilitarianism is a consequentialist theory whose focus is outcomes and collective welfare: the right act is the one with the best total outcome for all affected. Ethical egoism is also consequentialist, but it counts only the decision maker's own interests, which is why it is the tempting wrong choice. Ethics of duty is non-consequentialist: Kant's categorical imperative tests the principle behind the act, not its results. Virtue ethics is about character and striving to be a good person, not about adding up outcomes.</p><p><b>Remember:</b> egoism counts my outcomes, utilitarianism counts everyone's outcomes, duty ethics does not count outcomes at all.</p>"
+    },
+    {
+      "n": 9,
+      "title": "The basis of the CSRD",
+      "points": 2,
+      "topic": "Metrics and reporting",
+      "chapters": [
+        7
+      ],
+      "body": "<p>The EU's Corporate Sustainability Reporting Directive (CSRD) requires reporting based on:</p>",
+      "options": [
+        "Financial materiality only",
+        "Impact materiality only",
+        "Carbon emissions only",
+        "Double materiality"
+      ],
+      "answer": 3,
+      "solution": "<p><b>Double materiality.</b> Lecture 7 sorts the frameworks by their reader. Frameworks for investors use financial materiality, how sustainability issues affect the firm: SASB, ISSB and TCFD. GRI serves all stakeholders and uses impact materiality, how the firm affects people and planet. The CSRD, with its European Sustainability Reporting Standards, requires both lenses at once, so neither single lens is correct. Carbon emissions are one topic among many in the standards and not the basis of the directive. The lecturer called double materiality one of the most important concepts in the course.</p><p><b>Remember:</b> ISSB and TCFD are financial, GRI is impact, CSRD is double.</p>"
+    },
+    {
+      "n": 10,
+      "title": "Author of a hypothesis",
+      "points": 2,
+      "topic": "Governance",
+      "chapters": [
+        5
+      ],
+      "body": "<p>Who proposed the adaptive markets hypothesis?</p>",
+      "options": [
+        "Fama (1970)",
+        "Akerlof (1970)",
+        "Lo (2017)",
+        "Markowitz (1952)"
+      ],
+      "answer": 2,
+      "solution": "<p><b>Lo (2017).</b> Lecture 5 sets two views of market efficiency against each other. The efficient markets hypothesis of Fama (1970) says stock prices incorporate all relevant information. The adaptive markets hypothesis of Lo (2017) says the degree of efficiency depends on how market participants adapt to a changing environment, so a newly recognised risk may not yet be fully priced. Schoenmaker and Schramade want to challenge the first with the second. Akerlof (1970) is the lemons problem, an example of adverse selection. Markowitz (1952) is portfolio theory and the efficient frontier in lecture 8.</p><p><b>Remember:</b> Fama is efficient markets, Lo is adaptive markets.</p>"
+    },
+    {
+      "n": 11,
+      "title": "Nonpecuniary preferences",
+      "points": 2,
+      "topic": "Introduction",
+      "chapters": [
+        1
+      ],
+      "body": "<p>In Starks (2023), nonpecuniary preferences correspond to which investor motive?</p>",
+      "options": [
+        "Values",
+        "Value",
+        "Return expectations",
+        "Diversification"
+      ],
+      "answer": 0,
+      "solution": "<p><b>Values.</b> Starks (2023), used in lecture 1, says most confusion about ESG comes from mixing two motives. Value means ESG matters because it is financially material: it informs about risks and return opportunities. Values means nonpecuniary preferences: the investor does not want to finance or profit from firms with objectionable products or conduct, whatever the effect on return. The two words differ by one letter, which is why Value is the tempting wrong choice. Return expectations are the value motive under another name. Diversification is a principle of traditional finance, not a motive for ESG.</p><p><b>Remember:</b> value is about money, values are about preferences beyond money.</p>"
+    },
+    {
+      "n": 12,
+      "title": "A component of the business model",
+      "points": 2,
+      "topic": "Business models",
+      "chapters": [
+        6
+      ],
+      "body": "<p>In Johnson et al. (2008), the part of a business model that helps customers get a 'job' done is the:</p>",
+      "options": [
+        "Profit formula",
+        "Key resources and processes",
+        "Customer value proposition",
+        "Competitive position"
+      ],
+      "answer": 2,
+      "solution": "<p><b>Customer value proposition.</b> Lecture 6 uses Johnson et al. (2008) for the three parts of a successful business model. The customer value proposition helps customers perform a job that alternative offerings do not address. The profit formula is how the company earns money for itself: revenue model, cost structure, margins and inventory turnover. Key resources and processes are the people, products, facilities, equipment and brand needed to deliver. Competitive position is a separate analysis associated with Porter (1985) and is not one of the three parts.</p><p><b>Remember:</b> value proposition is value for the customer, profit formula is value for the company.</p>"
+    },
+    {
+      "n": 13,
+      "title": "Greenwashing as a limitation",
+      "points": 2,
+      "topic": "Externalities",
+      "chapters": [
+        3
+      ],
+      "body": "<p>Which limitation of internalisation does greenwashing illustrate?</p>",
+      "options": [
+        "Territoriality of jurisdiction",
+        "Information asymmetry",
+        "Political frictions",
+        "Temporal immediacy"
+      ],
+      "answer": 1,
+      "solution": "<p><b>Information asymmetry.</b> Lecture 3 lists three limitations of internalisation. Territoriality of jurisdiction: firms can shift production to regions with weaker regulation. Information asymmetry: greenwashing, because outsiders cannot verify how green a firm really is. The examples were the banned Shell adverts and public firms that look greener after selling polluting assets to less monitored private firms. Political frictions: policy uncertainty and lobbying. Temporal immediacy is not a limitation of internalisation at all. It is one of the six moral intensity factors from lecture 2.</p><p><b>Remember:</b> territoriality is relocation, information asymmetry is greenwashing, political frictions are uncertainty and lobbying.</p>"
+    },
+    {
+      "n": 14,
+      "title": "Voting with their feet",
+      "points": 2,
+      "topic": "ESG integration and asset prices",
+      "chapters": [
+        9
+      ],
+      "body": "<p>In Gollier and Pouget (2014), responsible investors who 'vote with their feet':</p>",
+      "options": [
+        "Vote against management at annual meetings",
+        "Avoid polluters and raise their cost of capital",
+        "Buy polluters and reform them",
+        "Lobby for stricter climate regulation"
+      ],
+      "answer": 1,
+      "solution": "<p><b>Avoid polluters and raise their cost of capital.</b> Lecture 9 uses Gollier and Pouget (2014) to contrast two ways investors can change firms. Voting with the feet is exit: responsible investors stay away from polluters, which raises the polluters' cost of capital. The other way is activism. Their washing machine result is that a large activist investor can earn positive abnormal returns by buying non-responsible companies and turning them into responsible ones. Voting at annual meetings is voice, the opposite of walking away, even though the word vote makes it tempting. Lobbying is not part of their model.</p><p><b>Remember:</b> feet means exit, the washing machine means buy and reform.</p>"
+    },
+    {
+      "n": 15,
+      "title": "The limit on profit seeking",
+      "points": 2,
+      "topic": "Shareholder vs stakeholder theory",
+      "chapters": [
+        4
+      ],
+      "body": "<p>According to Friedman (1970), managers should increase profits while conforming to:</p>",
+      "options": [
+        "Stakeholders' prosocial preferences",
+        "The firm's ESG targets",
+        "Shareholder votes on social policy",
+        "The basic rules of society"
+      ],
+      "answer": 3,
+      "solution": "<p><b>The basic rules of society.</b> Friedman's shareholder view in lecture 4 is often read as profit at any price. It is not. Managers should make as much money as possible while conforming to the basic rules of the society, both those in law and those in ethical custom. So the shareholder view does not permit breaking the law. Following stakeholders' preferences is stakeholder theory or delegated philanthropy. Letting shareholders vote on the broad outlines of social policy is the remedy of Hart and Zingales (2017), not Friedman. ESG targets play no role in his argument.</p><p><b>Remember:</b> Friedman means maximum profit within law and ethical custom.</p>"
+    },
+    {
+      "n": 16,
+      "title": "What sets impact investing apart",
+      "points": 2,
+      "topic": "Investing for long-term value creation",
+      "chapters": [
+        8
+      ],
+      "body": "<p>Impact investing is distinguished by the intention to:</p>",
+      "options": [
+        "Exclude sin industries from the portfolio",
+        "Track a sustainability index at low cost",
+        "Generate measurable impact alongside a financial return",
+        "Select the top ESG firms per sector"
+      ],
+      "answer": 2,
+      "solution": "<p><b>Generate measurable impact alongside a financial return.</b> Lecture 8 defines impact investing as investing with the intention to generate positive, measurable social or environmental impact alongside a financial return. Intention and measurement are the two marks. It is mostly done through private equity, in concentrated holdings with a long horizon. Excluding sin industries is negative screening. Selecting the top ESG firms within each sector is positive or best-in-class screening. Tracking an index is passive investing, which lecture 9 rates as very poorly suited to impact investing.</p><p><b>Remember:</b> impact investing is intentional, measured and still earns a financial return.</p>"
+    },
+    {
+      "n": 17,
+      "title": "An economic view of CSR",
+      "points": 2,
+      "topic": "Business ethics",
+      "chapters": [
+        2
+      ],
+      "body": "<p>In Bénabou and Tirole (2010), a firm acting as the vehicle for its stakeholders' prosocial preferences is:</p>",
+      "options": [
+        "Delegated philanthropy",
+        "Win-win CSR",
+        "Insider-initiated corporate philanthropy",
+        "Moral muteness"
+      ],
+      "answer": 0,
+      "solution": "<p><b>Delegated philanthropy.</b> Lecture 2 ends with the three economic views of CSR in Bénabou and Tirole (2010). Under delegated philanthropy, customers, employees and shareholders have prosocial preferences and use the firm as the vehicle to act on them: the firm is an agent for others' values. Win-win means CSR pays for itself through reputation, retention and lower risk, so no one's values are needed. Insider-initiated corporate philanthropy is management spending other people's money on its own values, an agency problem. Moral muteness is managers avoiding moral talk and is not a view of CSR.</p><p><b>Remember:</b> ask whose values drive the CSR. None is win-win, stakeholders is delegated, managers is insider-initiated.</p>"
+    },
+    {
+      "n": 18,
+      "title": "Prioritising stakeholders",
+      "points": 2,
+      "topic": "Business models",
+      "chapters": [
+        6
+      ],
+      "body": "<p>Which tool is used to prioritise stakeholders in a stakeholder analysis?</p>",
+      "options": [
+        "Materiality matrix",
+        "DuPont formula",
+        "Interest-power matrix",
+        "SASB Materiality Map"
+      ],
+      "answer": 2,
+      "solution": "<p><b>Interest-power matrix.</b> The stakeholder analysis in lecture 6 has three steps: identify everyone affected, categorise them (internal versus external, by type) and prioritise them with an interest versus power matrix. The materiality matrix is the tempting wrong choice. It ranks sustainability issues, not stakeholders, by their importance to stakeholders and to the business (the lecture showed Unilever's). The SASB Materiality Map shows which issues are likely to be financially material in each industry. The DuPont formula splits return on equity into margin, turnover and leverage.</p><p><b>Remember:</b> stakeholders are ranked by interest and power, issues are ranked by materiality.</p>"
+    },
+    {
+      "n": 19,
+      "title": "The TCFD pillars",
+      "points": 2,
+      "topic": "Metrics and reporting",
+      "chapters": [
+        7
+      ],
+      "body": "<p>Which of these is not one of the four TCFD pillars?</p>",
+      "options": [
+        "Risk management",
+        "Minimum safeguards",
+        "Strategy",
+        "Metrics and targets"
+      ],
+      "answer": 1,
+      "solution": "<p><b>Minimum safeguards.</b> The Task Force on Climate-related Financial Disclosures in lecture 7 asks for disclosure in four pillars: governance, strategy, risk management and metrics and targets. Minimum safeguards belong to a different framework. They are the third test of the EU Taxonomy, next to substantial contribution and do no significant harm. They refer to the OECD Guidelines and the UN Guiding Principles on Business and Human Rights. The other three choices are real TCFD pillars. The fourth pillar, governance, is simply not listed here.</p><p><b>Remember:</b> TCFD is governance, strategy, risk management, metrics and targets. Safeguards are Taxonomy.</p>"
+    },
+    {
+      "n": 20,
+      "title": "Financial value in SF 3.0",
+      "points": 2,
+      "topic": "Introduction",
+      "chapters": [
+        1
+      ],
+      "body": "<p>In SF 3.0 of the Schoenmaker and Schramade framework, financial value is:</p>",
+      "options": [
+        "A constraint to be met",
+        "The value to be maximised",
+        "Weighted equally with social value",
+        "Ignored altogether"
+      ],
+      "answer": 0,
+      "solution": "<p><b>A constraint to be met.</b> The framework from lecture 1 is a shift in the objective. Finance as usual maximises financial value F. SF 1.0 still maximises F, subject to social and environmental constraints. SF 2.0 optimises integrated value I = F + S + E, so the three count equally. SF 3.0 reverses the ranking: it optimises S and E subject to F, creating common good value over a long horizon. Financial value is therefore neither the goal nor forgotten. The investor still needs enough of it, for example to preserve capital.</p><p><b>Remember:</b> from 1.0 to 3.0, S and E go from constraint to goal while F goes from goal to constraint.</p>"
+    },
+    {
+      "n": 21,
+      "title": "Taxes and fines on the spectrum",
+      "points": 2,
+      "topic": "Externalities",
+      "chapters": [
+        3
+      ],
+      "body": "<p>In Unerman, Bebbington and O'Dwyer (2018), taxes and fines are examples of:</p>",
+      "options": [
+        "Voluntary initiatives by the firm",
+        "Full internalisation through a ban",
+        "Mandatory partial internalisation",
+        "An unrecognised externality"
+      ],
+      "answer": 2,
+      "solution": "<p><b>Mandatory partial internalisation.</b> Lecture 3 shows internalisation as a spectrum and not a switch. It runs from an externality that is not recognised, through recognition of risks and opportunities, to voluntary initiatives by the firm, then mandatory internalisation of part of the impact through taxes and fines and finally full internalisation through a legislative ban. A tax or fine makes the firm pay for some of the harm but lets the activity continue, so it is not full internalisation. It is imposed by government, so it is not voluntary either.</p><p><b>Remember:</b> taxes and fines are mandatory but partial. Only a ban is full internalisation.</p>"
+    },
+    {
+      "n": 22,
+      "title": "Voice as a mechanism",
+      "points": 2,
+      "topic": "Governance",
+      "chapters": [
+        5
+      ],
+      "body": "<p>As a governance mechanism, 'voice' refers to:</p>",
+      "options": [
+        "Selling the shares",
+        "Paying managers in stock",
+        "Voting and engagement",
+        "Anonymous whistleblowing"
+      ],
+      "answer": 2,
+      "solution": "<p><b>Voting and engagement.</b> Lecture 5 gives shareholders two forms of direct action. Voice is voting at the annual meeting and engagement with the company, which the slide calls jawboning. Exit is selling the shares: the sale pushes the price down and hurts the manager ex post. The threat of it makes the manager maximise value ex ante. Paying managers in stock or options is a compensation practice that aligns interests and is not a shareholder action. Whistleblowing comes from employees and belongs to corporate culture.</p><p><b>Remember:</b> voice is to stay and speak (vote, engage). Exit is to sell.</p>"
+    },
+    {
+      "n": 23,
+      "title": "The Business Roundtable statement",
+      "points": 2,
+      "topic": "Shareholder vs stakeholder theory",
+      "chapters": [
+        4
+      ],
+      "body": "<p>The 2019 Business Roundtable statement declared that a corporation's purpose is to:</p>",
+      "options": [
+        "Maximise shareholder value",
+        "Serve all its stakeholders",
+        "Maximise shareholder welfare",
+        "Follow Delaware fiduciary law"
+      ],
+      "answer": 1,
+      "solution": "<p><b>Serve all its stakeholders.</b> In lecture 4, about 200 chief executives signed the Business Roundtable statement in 2019, moving away from the shareholder view towards serving customers, employees, suppliers, communities and shareholders. Maximising shareholder value is the older Friedman view that the statement left behind. Maximising shareholder welfare is the proposal of Hart and Zingales (2017). Delaware law was used against the statement: the Harvard Law School Forum argued it was legally incorrect because directors owe their fiduciary duty to shareholders. Other critics, such as Bebchuk and Tallarita (2020), said it reduces accountability.</p><p><b>Remember:</b> Business Roundtable 2019 means all stakeholders. The critics answered with accountability and Delaware law.</p>"
+    },
+    {
+      "n": 24,
+      "title": "APT and CAPM",
+      "points": 2,
+      "topic": "ESG integration and asset prices",
+      "chapters": [
+        9
+      ],
+      "body": "<p>The APT differs from the CAPM in that the APT:</p>",
+      "options": [
+        "Rewards diversifiable risk",
+        "Allows several systematic risk factors",
+        "Has no risk-free rate",
+        "Applies only to green assets"
+      ],
+      "answer": 1,
+      "solution": "<p><b>Allows several systematic risk factors.</b> Lecture 9 presents the CAPM, where expected return is the risk-free rate plus beta times the market risk premium, so the market is the only priced risk. The arbitrage pricing theory generalises this: expected return is the risk-free rate plus, for each systematic factor, the asset's sensitivity times that factor's premium. This is why the lecture can ask whether ESG is a separate systematic risk factor. Both models start from the risk-free rate. In both only undiversifiable risk earns a premium. Neither is limited to green assets.</p><p><b>Remember:</b> CAPM has one factor, the market. APT has several, all systematic.</p>"
+    },
+    {
+      "n": 25,
+      "title": "What drives an ESG ranking",
+      "points": 2,
+      "topic": "Metrics and reporting",
+      "chapters": [
+        7
+      ],
+      "body": "<p>According to Kotsantonis (2019), what is crucial in determining a company's ESG performance ranking?</p>",
+      "options": [
+        "Benchmarking against chosen peers",
+        "Its dividend policy",
+        "The length of its report",
+        "Its country of listing"
+      ],
+      "answer": 0,
+      "solution": "<p><b>Benchmarking against chosen peers.</b> Lecture 7 uses Kotsantonis (2019) to explain what goes wrong with ESG data. Companies report in varied and inconsistent ways. Benchmarking is crucial in determining a company's performance ranking: the same company can look strong or weak depending on the peer group it is compared with. And ESG data providers disagree a lot, with disagreement that increases with the quantity of publicly available information. Dividend policy, the length of the report and the country of listing are not among his points.</p><p><b>Remember:</b> an ESG ranking is relative, so the choice of peers decides much of it.</p>"
+    },
+    {
+      "n": 26,
+      "title": "An impact criterion",
+      "points": 2,
+      "topic": "Business models",
+      "chapters": [
+        6
+      ],
+      "body": "<p>An impact that is a deliberate part of the company's strategy and purpose meets which impact criterion?</p>",
+      "options": [
+        "Intentional",
+        "Material",
+        "Transformational",
+        "Additional"
+      ],
+      "answer": 0,
+      "solution": "<p><b>Intentional.</b> Lecture 6 scores a company's impact on three criteria. Material: how relevant the impact is to the company's value drivers, that is sales, profits, investment and cost of capital. Intentional: whether the impact is a deliberate choice, part of strategy and purpose. Transformational: whether the company drives major change for the better through its business model, technology, scale or standards. Deliberate choice is the mark of intentional. Additional is not one of the three criteria in the lecture.</p><p><b>Remember:</b> material is about value drivers, intentional is about deliberate strategy, transformational is about major change.</p>"
+    },
+    {
+      "n": 27,
+      "title": "A condition for LTVC investing",
+      "points": 2,
+      "topic": "Investing for long-term value creation",
+      "chapters": [
+        8
+      ],
+      "body": "<p>Which of these is a condition for investing for long-term value creation?</p>",
+      "options": [
+        "Active management in a concentrated portfolio",
+        "Extreme diversification across the whole market",
+        "Benchmarking against a broad market index",
+        "A performance horizon of twelve months"
+      ],
+      "answer": 0,
+      "solution": "<p><b>Active management in a concentrated portfolio.</b> Lecture 8 contrasts traditional investing (SF 1.0) with investing for long-term value creation (SF 2.0). The traditional profile rests on the efficient markets hypothesis: extreme diversification, benchmarking to a market index, limited dialogue with companies and a 12-month performance horizon. The three wrong choices all describe that profile. The conditions for long-term value creation are the opposite: long horizons, active management in a concentrated portfolio, effective engagement, performance analysis of value added in the real economy, an aligned mandate and a short investment chain.</p><p><b>Remember:</b> LTVC is concentrated, active, engaged and measured over years.</p>"
+    },
+    {
+      "n": 28,
+      "title": "A level of moral development",
+      "points": 2,
+      "topic": "Business ethics",
+      "chapters": [
+        2
+      ],
+      "body": "<p>In Kohlberg's theory, a manager who obeys rules only to avoid punishment reasons at which level?</p>",
+      "options": [
+        "Conventional",
+        "Post-conventional",
+        "Rationalist",
+        "Pre-conventional"
+      ],
+      "answer": 3,
+      "solution": "<p><b>Pre-conventional.</b> Cognitive moral development in lecture 2 has three levels of two stages each. What changes is what defines right. At the pre-conventional level it is rewards and punishment: stage 1 is obedience and punishment, stage 2 is instrumental purpose and exchange. At the conventional level it is the expectations of others: immediate peers at stage 3 and society more broadly at stage 4. At the post-conventional level it is principles: the social contract and universal ethical principles. Rationalist is not a level. It is a perspective on how ethical decisions are made.</p><p><b>Remember:</b> pre-conventional is punishment and reward, conventional is what others expect, post-conventional is principles.</p>"
+    },
+    {
+      "n": 29,
+      "title": "The keenest borrowers",
+      "points": 3,
+      "topic": "Governance",
+      "chapters": [
+        5
+      ],
+      "body": "<p>A bank offers every applicant the same loan rate. The borrowers who privately know that their projects are most likely to fail are the keenest to apply. This illustrates:</p>",
+      "options": [
+        "Moral hazard",
+        "Asset substitution",
+        "Debt overhang",
+        "Adverse selection"
+      ],
+      "answer": 3,
+      "solution": "<p><b>Adverse selection.</b> The test in lecture 5 is timing. Here the problem exists before the loan is granted: the applicants hold private information about their own risk. Those most likely to produce bad outcomes are the most eager to borrow. That is the slide's own example of adverse selection, next to the lemons problem. Moral hazard arises after the transaction, when the borrower changes behaviour because the lender bears the risk. Asset substitution (switching to riskier assets once the loan is in place) and debt overhang are the lecture's examples of moral hazard, so both are wrong for the same reason.</p><p><b>Remember:</b> hidden information before the contract is adverse selection. Changed behaviour after it is moral hazard.</p>"
+    },
+    {
+      "n": 30,
+      "title": "SF 1.0 against SF 2.0",
+      "points": 3,
+      "topic": "Introduction",
+      "chapters": [
+        1
+      ],
+      "body": "<p>SF 1.0 differs from SF 2.0 in that SF 1.0:</p>",
+      "options": [
+        "Optimises integrated value",
+        "Puts social and environmental value above financial value",
+        "Ignores social and environmental value entirely",
+        "Maximises financial value subject to social and environmental constraints"
+      ],
+      "answer": 3,
+      "solution": "<p><b>Maximises financial value subject to social and environmental constraints.</b> The classic trap in the Schoenmaker and Schramade framework from lecture 1 is to think SF 1.0 has left profit maximisation. It has not. SF 1.0 creates refined shareholder value: F still ranks far above S and E, which enter only as constraints, for example by excluding the worst offenders. Optimising integrated value I = F + S + E is SF 2.0, where a unit of S or E counts like a unit of F. Putting S and E above F is SF 3.0. Ignoring S and E entirely is finance as usual.</p><p><b>Remember:</b> finance as usual is max F, SF 1.0 is max F with constraints, SF 2.0 is optimise F + S + E, SF 3.0 is S and E first.</p>"
+    },
+    {
+      "n": 31,
+      "title": "After the repricing",
+      "points": 3,
+      "topic": "ESG integration and asset prices",
+      "chapters": [
+        9
+      ],
+      "body": "<p>Climate concern rises unexpectedly and investors bid up the price of a green stock whose expected cash flows are unchanged. Going forward, the stock's expected return is:</p>",
+      "options": [
+        "Higher than before the repricing",
+        "Unchanged by the repricing",
+        "Lower than before the repricing",
+        "Equal to its realised return that year"
+      ],
+      "answer": 2,
+      "solution": "<p><b>Lower than before the repricing.</b> This is the central distinction in lecture 9 (Pástor, Stambaugh and Taylor, 2022). The unexpected shift in demand gives a high realised return in the period when the price jumps. But the same cash flows now cost more, so the return an investor can expect from here on is lower. Higher demand, higher price, lower return: that is the taste premium. Assuming that high past returns mean high expected returns is the popular mistake. The realised return of the repricing year contains a one-off surprise, so it cannot equal the expected return. The lecture adds that a correction eventually happens.</p><p><b>Remember:</b> realised return equals expected return plus surprise. A price jump today lowers the expected return tomorrow.</p>"
+    },
+    {
+      "n": 32,
+      "title": "Two kinds of materiality",
+      "points": 3,
+      "topic": "Business models",
+      "chapters": [
+        6
+      ],
+      "body": "<p>Financial materiality differs from impact materiality in that financial materiality:</p>",
+      "options": [
+        "Looks at how sustainability issues affect the firm",
+        "Looks at how the firm affects society and the environment",
+        "Addresses all stakeholders instead of investors",
+        "Is the definition used by the GRI"
+      ],
+      "answer": 0,
+      "solution": "<p><b>Looks at how sustainability issues affect the firm.</b> Lecture 6 sets the two lenses side by side. Financial materiality is the SASB definition: information reasonably likely to be important to investors in making investment decisions. It looks from the outside in, at how sustainability issues change the firm's cash flows and risk. Impact materiality is the GRI definition. It looks from the inside out, at how the firm affects the economy, the environment and people. It addresses all stakeholders. The three wrong choices all describe impact materiality. Double materiality means using both lenses.</p><p><b>Remember:</b> financial is the world's effect on the firm (SASB, investors). Impact is the firm's effect on the world (GRI, all stakeholders).</p>"
+    },
+    {
+      "n": 33,
+      "title": "Choosing between two processes",
+      "points": 3,
+      "topic": "Externalities",
+      "chapters": [
+        3
+      ],
+      "body": "<p>A firm's current process has financial value 15, social value -3 and environmental value -3. A new process has 14, -1 and -1. A firm optimising integrated value:</p>",
+      "options": [
+        "Keeps the current process because 15 exceeds 14",
+        "Is indifferent because both processes create value",
+        "Keeps the current process because integrated value is 15",
+        "Switches because integrated value rises from 9 to 12"
+      ],
+      "answer": 3,
+      "solution": "<p><b>Switches because integrated value rises from 9 to 12.</b> Lecture 3 uses these numbers from Schoenmaker and Schramade. Integrated value is I = F + S + E, where external costs enter S and E as negative numbers. Current process: 15 - 3 - 3 = 9. New process: 14 - 1 - 1 = 12. Financial value falls by 1 but integrated value rises by 3, so a firm that optimises I switches. Comparing 15 with 14 is the answer of a firm that maximises financial value only. Calling 15 the integrated value forgets to subtract the external costs. A firm may make this switch to avoid stranded assets once the externalities are internalised.</p><p><b>Remember:</b> I = F + S + E. A process with lower F can have higher I.</p>"
+    },
+    {
+      "n": 34,
+      "title": "Screening against screening",
+      "points": 3,
+      "topic": "Investing for long-term value creation",
+      "chapters": [
+        8
+      ],
+      "body": "<p>Best-in-class screening differs from negative screening in that best-in-class screening:</p>",
+      "options": [
+        "Excludes whole sectors on ethical grounds",
+        "Selects the top ESG performers within each sector",
+        "Adjusts cash flow forecasts for ESG issues",
+        "Requires measurable impact in private markets"
+      ],
+      "answer": 1,
+      "solution": "<p><b>Selects the top ESG performers within each sector.</b> Lecture 8 defines best-in-class investment as selecting only the companies that overcome a defined ranking hurdle, established using ESG criteria within each sector or industry. The comparison is with peers in the same sector, so the best oil producer can make the cut. Excluding investments that meet undesirable criteria, such as whole sin sectors, is negative screening itself. Adjusting cash flow forecasts and the cost of capital for material ESG issues is ESG integration. Intended and measured impact, mostly in private equity, is impact investing.</p><p><b>Remember:</b> negative screening removes the unwanted, best-in-class keeps the best of each sector.</p>"
+    },
+    {
+      "n": 35,
+      "title": "The separation argument",
+      "points": 3,
+      "topic": "Shareholder vs stakeholder theory",
+      "chapters": [
+        4
+      ],
+      "body": "<p>A retailer profits from a product that causes social harm. Shareholders could not undo the harm as efficiently by spending their dividends. According to Hart and Zingales (2017), Friedman's separation argument:</p>",
+      "options": [
+        "Holds, because shareholders can donate their dividends",
+        "Holds, because government always internalises externalities",
+        "Fails, because managers should serve all stakeholders",
+        "Fails, because profit and damage are non-separable"
+      ],
+      "answer": 3,
+      "solution": "<p><b>Fails, because profit and damage are non-separable.</b> Friedman's separation argument says: let the company make money and let individuals and governments deal with social goals. In lecture 4, Hart and Zingales accept this when the social activity is separable from money-making, as with charity, where a dividend that shareholders donate is as good as a corporate donation. It fails when the social implications are non-separable from the business decision, so that shareholders cannot repair the damage with the profit. Their example is a retailer selling high-capacity magazines. Their reason is not stakeholder theory: they keep shareholders as the principal and ask the firm to consider shareholders' preferences.</p><p><b>Remember:</b> separable (charity) means Friedman holds. Non-separable damage means maximise shareholder welfare, not market value.</p>"
+    }
+  ]
+}
