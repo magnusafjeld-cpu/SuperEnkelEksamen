@@ -354,6 +354,16 @@ kan, og se hva som mangler. Det ble **Flyt**, et kort øverst i Eksamenstrening 
   men ikke mestret, og begrepet tilbake etter 8–12. Sikker: som før, pause én dag. Enter betyr sikker.
   Etter feil svar vises ingen vurdering. Vanlige runder har fortsatt «Jeg gjettet» (G).
   Bommer han, tar Flyt et annet spørsmål om samme begrep, så han ikke bare husker svaret.
+- **Nye formuleringer (bygg 278):** Magnus ville ha flere måter å spørre om hvert begrep på, så det ikke
+  blir gjenkjenning. 965 nye spørsmål i `var_1.py` til `var_8.py` (id-er `-vjNN` ja/nei, `-vkNN` kort
+  flervalg, `-vdNN` del III), med begrep i `_begrep_var<n>.json`. Bare i Flyt: `_VARIANT` i `temaer.py`
+  holder dem utenfor alle runder, så studieplanen er uendret. Flyt har nå 1 808 spørsmål på 259
+  oppgavetyper (begreper), minst 6 og median 7 per oppgavetype. 37 nye begreper er flettet inn i
+  `_deler.json`. Flyt teller mestring per begrep og tar en annen formulering ved repetisjon og etter bom.
+  I appen heter begreper «oppgavetyper», og usikre heter «usikre», ikke «hull» (Magnus' ord).
+  Kontroll: hver skribent kjørte blind løser (alle likt fasit), ny blind løser på 99 (99/99, 13 skrevet om
+  fordi de røpet svaret), forvekslingstest 3 av 8 (tilfeldig 2). PRI-tallene og hvem som ansetter CEO
+  står i `UTENFOR_FLYT`.
 - **Dekningskart og anslag** på Flyt-kortet: per tema sitter, hull, ikke sett, og anslått treff på
   eksamen (alle forsøk per tema, vektet).
 - **Lenke:** `#/trening?flyt=1&pakker=a,b,c`. Studieplanen bruker den fra dag 5 i stedet for den

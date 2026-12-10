@@ -191,13 +191,16 @@ window.EDU = window.EDU || {};
     const h = Math.min(hjelpNivå(o, sp.id), hjelpeTrinn(sp).length);
     const sikker = s === 1 && !h;
     /* Flyt: telleren, læringskøen og statistikken oppdateres i samme slag som svaret. */
-    const flyt = o.flyt ? flytEtterSvar(o.flyt, sp, sikker) : null;
+    const flyt = o.flyt ? flytEtterSvar(o.flyt, sp, sikker, s === 1) : null;
     lagreØkt(Object.assign({}, o, ekstra || {}, flyt ? { flyt } : {},
       { svar, angre: { id: sp.id, logg: før ? Object.assign({}, før) : null, flyt: o.flyt || null } }));
     /* k: riktige på rad uten hjelp. f: når spørsmålet skal repeteres. g: gjettet. */
     /* Rekken og Flyt-tellerne (fn, fr) starter på null for svar fra før Flyt fantes. */
     const ny = nyttSvar(før);
-    const k = sikker ? ((ny ? rekke(før) : 0) || 0) + 1 : 0;
+    /* Rekken følger begrepet: sikkert riktig på en ny formulering bygger videre på
+       det siste svaret om samme begrep. */
+    const forrige = sp.begrep ? sisteSvar(sp) : null;
+    const k = sikker ? (forrige ? rekke(forrige.g) || 0 : (ny ? rekke(før) : 0) || 0) + 1 : 0;
     const fn = (ny ? flytForsøk(før) : 0) + 1, fr = (ny ? flytRiktige(før) : 0) + (s === 1 ? 1 : 0);
     const nå = S.u.nowTs();
     S.store.setExam("tr:" + sp.id, { n: g.n + 1, r: g.r + (s === 1 ? 1 : 0), s, t: nå, h, k, f: nå + INTERVALL[Math.min(k, 3)], g: 0, u: 0, fn, fr });
@@ -233,7 +236,7 @@ window.EDU = window.EDU || {};
       if (p) per[sp.tema] = { n: p.n, r: Math.max(0, p.r - 1) };
       const perDel = Object.assign({}, o.flyt.perDel); const pd = perDel[delKey(sp)];
       if (pd) perDel[delKey(sp)] = { n: pd.n, r: Math.max(0, pd.r - 1) };
-      flyt = flytBom(Object.assign({}, o.flyt, { g: (o.flyt.g || 0) + 1, r: Math.max(0, (o.flyt.r || 0) - 1), per, perDel }), sp);
+      flyt = flytBom(Object.assign({}, o.flyt, { g: (o.flyt.g || 0) + 1, r: Math.max(0, (o.flyt.r || 0) - 1), per, perDel }), sp, "gjettet");
     }
     lagreØkt(Object.assign({}, o, { gjett: Object.assign({}, o.gjett, { [sp.id]: true }) }, flyt ? { flyt } : {}));
   }
@@ -254,7 +257,7 @@ window.EDU = window.EDU || {};
       if (pd) perDel[delKey(sp)] = { n: pd.n, r: Math.max(0, pd.r - 1) };
       const f = Object.assign({}, o.flyt, { u: (o.flyt.u || 0) + 1, r: Math.max(0, (o.flyt.r || 0) - 1), per, perDel });
       const key = nøkkel(sp), klar = (f.teller || 0) + tilfeldigMellom(KØ_USIKKER[0], KØ_USIKKER[1]);
-      f.ko = (f.ko || []).filter((x) => x.key !== key).concat({ key, id: sp.id, klar, rett: 1 });
+      f.ko = (f.ko || []).filter((x) => x.key !== key).concat({ key, id: sp.id, klar, rett: 1, grunn: "usikker" });
       flyt = f;
     }
     lagreØkt(Object.assign({}, o, { usikker: Object.assign({}, o.usikker, { [sp.id]: true }) }, flyt ? { flyt } : {}));
@@ -587,6 +590,37 @@ window.EDU = window.EDU || {};
     if (g.s !== 1) return "bommet";
     return rekke(g) >= 1 && !g.h && !g.g && !g.u ? "mestret" : "usikker";
   }
+  /* Begrepet som enhet (10. desember, kveld). Banken har flere formuleringer av hvert
+     begrep. Flyt regner begrepet som mestret når det siste svaret på en av
+     formuleringene var sikkert riktig, holder de andre formuleringene unna så lenge,
+     og tar en annen formulering når begrepet skal repeteres. Begrepet gjelder innen
+     temaet. Uten begrep i fagdataene er hvert spørsmål sitt eget begrep. */
+  const bkey = (sp) => sp.tema + "|" + nøkkel(sp);
+  let begrepCache = null;
+  function begrepIndeks() {
+    const alle = ALLE();
+    if (begrepCache && begrepCache.alle === alle) return begrepCache.map;
+    const map = new Map();
+    alle.forEach((sp) => { if (!iFlyt(sp)) return; const k = bkey(sp); if (!map.has(k)) map.set(k, []); map.get(k).push(sp); });
+    begrepCache = { alle, map };
+    return map;
+  }
+  const variantene = (sp) => begrepIndeks().get(bkey(sp)) || [sp];
+  /* Siste besvarte formulering av begrepet siden Flyt kom: { sp, g } eller null. */
+  function sisteSvar(sp) {
+    let best = null, bg = null;
+    variantene(sp).forEach((v) => { const g = flytLogg(v.id); if (g && (!bg || (g.t || 0) > (bg.t || 0))) { best = v; bg = g; } });
+    return best ? { sp: best, g: bg } : null;
+  }
+  const begrepTilstand = (sp) => { const x = sisteSvar(sp); return x ? tilstand(x.sp) : "ny"; };
+  /* En formulering av begrepet: helst en du ikke har sett, ellers den du så lengst siden. */
+  function annenFormulering(sp, nylig, unngå) {
+    const v = variantene(sp).filter((x) => !nylig.has(x.id) && x.id !== unngå);
+    if (!v.length) return sp;
+    const usett = v.filter((x) => !flytLogg(x.id));
+    if (usett.length) return stokk(usett)[0];
+    return v.slice().sort((a, b) => (flytLogg(a.id).t || 0) - (flytLogg(b.id).t || 0))[0];
+  }
   /* Delemner (10. desember): ett hakk under temaet, fra fagdataene (flyt.deler og sp.del).
      Fokus er en liste «tema/del» når du øver på bestemte delemner. */
   const DELER = () => FLYT().deler || {};
@@ -616,18 +650,22 @@ window.EDU = window.EDU || {};
   /* Siste svar per spørsmål i temaet: sikre riktige mot resten. */
   function temaTreff(pool, tema) { return treffDer(pool, (sp) => sp.tema === tema); }
   function treffDer(pool, hvor) {
-    let r = 0, n = 0;
-    pool.forEach((sp) => { if (!hvor(sp)) return; const g = flytLogg(sp.id); if (!g) return; n++; if (!ikkeMestret(g)) r++; });
+    let r = 0, n = 0; const sett = new Set();
+    pool.forEach((sp) => {
+      if (!hvor(sp)) return;
+      const k = bkey(sp); if (sett.has(k)) return; sett.add(k);
+      const x = sisteSvar(sp); if (!x) return; n++; if (!ikkeMestret(x.g)) r++;
+    });
     return { r, n };
   }
 
   /* Etter et svar i Flyt: teller, statistikk og læringskø. */
-  function flytEtterSvar(f0, sp, sikker) {
+  function flytEtterSvar(f0, sp, sikker, riktig) {
     const f = Object.assign({}, f0, { teller: (f0.teller || 0) + 1, n: (f0.n || 0) + 1, r: (f0.r || 0) + (sikker ? 1 : 0) });
     const per = Object.assign({}, f.per); const p = per[sp.tema] || { n: 0, r: 0 };
     per[sp.tema] = { n: p.n + 1, r: p.r + (sikker ? 1 : 0) }; f.per = per;
     if (sp.del) { const pd = Object.assign({}, f.perDel); const x = pd[delKey(sp)] || { n: 0, r: 0 }; pd[delKey(sp)] = { n: x.n + 1, r: x.r + (sikker ? 1 : 0) }; f.perDel = pd; }
-    if (!sikker) return flytBom(f, sp);
+    if (!sikker) return flytBom(f, sp, riktig ? "hjelp" : "bommet");
     const key = nøkkel(sp);
     const e = (f.ko || []).find((x) => x.key === key);
     if (!e) return f;
@@ -636,11 +674,11 @@ window.EDU = window.EDU || {};
     return f;
   }
   /* Bom eller gjettet: begrepet inn i køen (eller tilbake til start i den). */
-  function flytBom(f0, sp) {
+  function flytBom(f0, sp, grunn) {
     const f = Object.assign({}, f0);
     const key = nøkkel(sp), klar = (f.teller || 0) + tilfeldigMellom(KØ_FØRSTE[0], KØ_FØRSTE[1]);
     const ko = (f.ko || []).filter((x) => x.key !== key);
-    ko.push({ key, id: sp.id, klar, rett: 0 });
+    ko.push({ key, id: sp.id, klar, rett: 0, grunn: grunn || "bommet" });
     f.ko = ko;
     return f;
   }
@@ -663,7 +701,7 @@ window.EDU = window.EDU || {};
       const andre = samme.filter((sp) => sp.id !== klar.id && !nylig.has(sp.id));
       const rang = { ny: 0, bommet: 1, usikker: 1, mestret: 2 };
       const sp = andre.length ? stokk(andre).sort((a, b) => rang[tilstand(a)] - rang[tilstand(b)])[0] : samme.find((s) => s.id === klar.id) || samme[0];
-      if (sp) return { sp, hvorfor: "igjen" };
+      if (sp) return { sp, hvorfor: klar.grunn === "usikker" ? "igjenUsikker" : klar.grunn === "gjettet" ? "igjenGjettet" : klar.grunn === "hjelp" ? "igjenHjelp" : "igjen" };
     }
 
     const treff = {};
@@ -672,15 +710,19 @@ window.EDU = window.EDU || {};
     const andel = (t) => (treff[t].r + 1) / (treff[t].n + 2);
 
     /* 2. Forfalte repetisjoner av det du kunne, høyst hvert tredje spørsmål. */
-    const forfalte = pool.filter((sp) => {
-      if (nylig.has(sp.id) || iKø.has(nøkkel(sp)) || tilstand(sp) !== "mestret") return false;
-      return forfall(flytLogg(sp.id)) <= nå;
+    /* Per begrep: det siste svaret avgjør. Repetisjonen tar en annen formulering. */
+    const forfalte = [], sett = new Set();
+    pool.forEach((sp) => {
+      const k = bkey(sp); if (sett.has(k)) return; sett.add(k);
+      if (iKø.has(nøkkel(sp)) || nyligeNøkler.has(nøkkel(sp))) return;
+      const x = sisteSvar(sp);
+      if (x && tilstand(x.sp) === "mestret" && forfall(x.g) <= nå) forfalte.push(x);
     });
-    /* Kandidater til nytt stoff: aldri sett, bommet eller usikre fra før. */
-    const nye = pool.filter((sp) => tilstand(sp) !== "mestret" && !nylig.has(sp.id) && !iKø.has(nøkkel(sp)));
+    /* Kandidater til nytt stoff: begreper du ikke har sett, har bommet på eller er usikker på. */
+    const nye = pool.filter((sp) => !nylig.has(sp.id) && !iKø.has(nøkkel(sp)) && begrepTilstand(sp) !== "mestret");
     if (forfalte.length && ((f.sidenRep || 0) >= 2 || !nye.length)) {
-      const sp = forfalte.sort((a, b) => andel(a.tema) - andel(b.tema) || forfall(flytLogg(a.id)) - forfall(flytLogg(b.id)))[0];
-      return { sp, hvorfor: "repetisjon" };
+      const x = forfalte.sort((a, b) => andel(a.sp.tema) - andel(b.sp.tema) || forfall(a.g) - forfall(b.g))[0];
+      return { sp: annenFormulering(x.sp, nylig, x.sp.id), hvorfor: "repetisjon" };
     }
 
     /* 3. Nytt eller usikkert: svakeste tema etter Thompson-trekning. */
@@ -721,16 +763,24 @@ window.EDU = window.EDU || {};
       const friske = iTema.filter((sp) => !nyligeNøkler.has(nøkkel(sp)));
       if (friske.length) iTema = friske;
       /* Like ofte et kjent hull som et ukjent spørsmål, når begge finnes. */
-      const hull = iTema.filter((sp) => tilstand(sp) !== "ny"), ukjent = iTema.filter((sp) => tilstand(sp) === "ny");
+      const hull = iTema.filter((sp) => begrepTilstand(sp) !== "ny"), ukjent = iTema.filter((sp) => begrepTilstand(sp) === "ny");
       const fra = hull.length && ukjent.length ? (Math.random() < 0.5 ? hull : ukjent) : iTema;
-      const sp = stokk(fra)[0];
-      return { sp, hvorfor: tilstand(sp) === "ny" ? "ny" : "hull" };
+      /* Likt per begrep, ikke per spørsmål, så et begrep med mange formuleringer ikke
+         trekkes oftere. Ved et hull: helst en formulering du ikke har sett. */
+      const nøkler = [...new Set(fra.map(bkey))];
+      const valgt = nøkler[Math.floor(Math.random() * nøkler.length)];
+      const iBegrep = fra.filter((sp) => bkey(sp) === valgt);
+      const usett = iBegrep.filter((sp) => !flytLogg(sp.id));
+      const sp = stokk(usett.length ? usett : iBegrep)[0];
+      const st = begrepTilstand(sp);
+      return { sp, hvorfor: st === "ny" ? "ny" : st === "usikker" ? "laerer" : "hull" };
     }
 
     /* 4. Alt er mestret og ingenting forfalt: det som forfaller først. */
     const rest = pool.filter((sp) => !nylig.has(sp.id));
-    const sp = (rest.length ? rest : pool).slice().sort((a, b) => (forfall(flytLogg(a.id)) || 0) - (forfall(flytLogg(b.id)) || 0))[0];
-    return { sp, hvorfor: "ajour" };
+    let først = null, ff = Infinity;
+    (rest.length ? rest : pool).forEach((sp) => { const x = sisteSvar(sp); const t = x ? forfall(x.g) || 0 : 0; if (t < ff) { ff = t; først = x || { sp }; } });
+    return { sp: først.g ? annenFormulering(først.sp, nylig, først.sp.id) : først.sp, hvorfor: "ajour" };
   }
 
   /* Legger spørsmålet sist i økta. Et spørsmål som kommer igjen, mister det gamle
@@ -789,10 +839,14 @@ window.EDU = window.EDU || {};
   /* Tallene øverst i Flyt og i dekningskartet. */
   function flytTall(temaer, fokus) {
     const nå = S.u.nowTs();
-    const t = { ny: 0, bommet: 0, usikker: 0, mestret: 0, forfalt: 0, antall: 0 };
+    /* Per begrep (antall er begreper, spørsmål er formuleringene til sammen). */
+    const t = { ny: 0, bommet: 0, usikker: 0, mestret: 0, forfalt: 0, antall: 0, spørsmål: 0 };
+    const sett = new Set();
     flytPool(temaer, fokus).forEach((sp) => {
-      const s = tilstand(sp); t[s]++; t.antall++;
-      if (s === "mestret" && forfall(flytLogg(sp.id)) <= nå) t.forfalt++;
+      t.spørsmål++;
+      const k = bkey(sp); if (sett.has(k)) return; sett.add(k);
+      const x = sisteSvar(sp); const s = x ? tilstand(x.sp) : "ny"; t[s]++; t.antall++;
+      if (s === "mestret" && forfall(x.g) <= nå) t.forfalt++;
     });
     return t;
   }
@@ -827,7 +881,7 @@ window.EDU = window.EDU || {};
   }
   /* Svakest først: andelen som sitter av det du har sett. Det du ikke har sett, teller som 50 %. */
   const svakhet = (t) => (t.mestret + 1) / (t.mestret + t.bommet + t.usikker + 2);
-  const tallTekst = (t) => `${t.mestret} av ${t.antall} sitter` + (t.bommet + t.usikker ? ` · ${t.bommet + t.usikker} hull` : "") + (t.ny ? ` · ${t.ny} ikke sett` : "");
+  const tallTekst = (t) => `${t.mestret} av ${t.antall} oppgavetyper sitter` + (t.usikker ? ` · ${t.usikker} usikre` : "") + (t.bommet ? ` · ${t.bommet} hull` : "") + (t.ny ? ` · ${t.ny} ikke sett` : "");
   /* Øverst de svakeste delemnene med en knapp for å øve bare på dem. Så hvert tema,
      svakeste først, med delemnene når du åpner det. */
   function dekningskart(temaer) {
@@ -871,7 +925,7 @@ window.EDU = window.EDU || {};
       boks.appendChild(det);
     });
     boks.appendChild(el(".row.wrap.tiny.muted", { style: { gap: "12px", marginTop: "10px" } },
-      ...[["mestret", "Sitter"], ["usikker", "Gjettet eller med hjelp"], ["bommet", "Bommet"], ["ny", "Ikke sett"]].map(([k, l]) =>
+      ...[["mestret", "Sitter"], ["usikker", "Usikre (usikker, gjettet eller med hjelp)"], ["bommet", "Hull (bommet)"], ["ny", "Ikke sett"]].map(([k, l]) =>
         el("span", el("span", { style: { display: "inline-block", width: "9px", height: "9px", borderRadius: "2px", background: FARGE[k], marginRight: "5px" } }), l))));
     return boks;
   }
@@ -889,7 +943,7 @@ window.EDU = window.EDU || {};
       S.u.mount(innhold,
         el("p.tiny.muted", { style: { margin: "0 0 12px", maxWidth: "560px" } },
           "Det du bommer på kommer tilbake etter noen få spørsmål, til du har det riktig to ganger på rad. Det du kan, holdes unna i dager. "
-          + "Nye spørsmål trekkes fra temaene der du er svakest. Trykk «Jeg gjettet» (G) når du traff på flaks. Bare spørsmål i eksamensstil er med."),
+          + "Nye spørsmål trekkes fra temaene der du er svakest. Hver oppgavetype har flere formuleringer, og repetisjonen tar en du ikke har sett. Etter et riktig svar trykker du 1 gjettet, 2 usikker eller 3 sikker."),
         pakker.length ? el(".row.wrap", { style: { gap: "8px", marginBottom: "12px" } }, ...pakker.map((p) => {
           const på = p.temaer.every((x) => temaer.includes(x));
           return el("button.chip" + (på ? ".on" : ""), { type: "button", "aria-pressed": String(på),
@@ -899,8 +953,8 @@ window.EDU = window.EDU || {};
         el(".row.wrap", { style: { gap: "18px", alignItems: "center" } },
           S.u.ring(t.antall ? 100 * t.mestret / t.antall : 0, 76, `${anslag(temaer)} %`, "anslag"),
           el("div", { style: { flex: "1 1 240px" } },
-            el("div", { style: { fontWeight: 620 } }, `${t.mestret} av ${t.antall} sitter`),
-            el(".tiny.muted", `${t.bommet + t.usikker} hull å tette · ${t.forfalt} til repetisjon · ${t.ny} ikke sett`),
+            el("div", { style: { fontWeight: 620 } }, `${t.mestret} av ${t.antall} oppgavetyper sitter`),
+            el(".tiny.muted", `${t.usikker} usikre · ${t.bommet} hull å tette · ${t.forfalt} til repetisjon · ${t.ny} ikke sett`),
             el(".tiny.muted", { style: { marginTop: "4px" } }, "Anslaget er treffprosenten din over alle forsøk i hvert tema, vektet med eksamensvekten. Temaer du ikke har prøvd, teller som 50 %.")),
           knapp),
         t.antall ? el("div", { style: { marginTop: "18px", paddingTop: "14px", borderTop: "1px solid var(--hairline)" } },
@@ -935,7 +989,7 @@ window.EDU = window.EDU || {};
       el("div",
         el("div", { style: { fontSize: "20px", fontWeight: 680 } }, `${f.n} svar · ${f.r} sikre riktige` + (f.u ? ` · ${f.u} usikre` : "") + (f.g ? ` · ${f.g} gjettet` : "")),
         el("p.tiny.muted", { style: { margin: "6px 0 0", maxWidth: "440px" } },
-          `Nå sitter ${t.mestret} av ${t.antall}. ${t.bommet + t.usikker} hull igjen, ${t.ny} ikke sett. `
+          `Nå sitter ${t.mestret} av ${t.antall} oppgavetyper. ${t.usikker} usikre, ${t.bommet} hull igjen, ${t.ny} ikke sett. `
           + ((f.ko || []).length ? `${f.ko.length} spørsmål var fortsatt i køen. De kommer igjen tidlig i neste økt.` : "Køen av bommede er tom.")))));
     const medDel = Object.keys(f.perDel || {}).length;
     const per = Object.entries(medDel ? f.perDel : f.per || {}).filter(([, r]) => r.n);
@@ -1239,15 +1293,17 @@ window.EDU = window.EDU || {};
     if (f) {
       /* Flyt: tre tall i stedet for prikkrekka. */
       const t = flytTall(o.temaer, o.fokus);
-      const hull = t.bommet + t.usikker, ko = (f.ko || []).length;
-      const HVORFOR = { igjen: "Kommer igjen fordi du bommet", repetisjon: "Repetisjon av noe du kunne", hull: "Et hull fra før", ny: "Nytt spørsmål", ajour: "Du er à jour. Repetisjon før tiden" };
+      const hull = t.bommet, lærer = t.usikker, ko = (f.ko || []).length;
+      const HVORFOR = { igjen: "Kommer igjen fordi du bommet", igjenUsikker: "Kommer igjen fordi du var usikker", igjenGjettet: "Kommer igjen fordi du gjettet", igjenHjelp: "Kommer igjen fordi du brukte hjelp",
+        repetisjon: "Repetisjon av noe du kunne", hull: "Et hull fra før", laerer: "Noe du var usikker på", ny: "Nytt spørsmål", ajour: "Du er à jour. Repetisjon før tiden" };
       kortEl.appendChild(el(".row.wrap", { style: { gap: "14px", alignItems: "baseline", marginBottom: "10px", paddingBottom: "10px", borderBottom: "1px solid var(--hairline)" } },
         el("span.tiny", el("b", String(ko)), " i køen"),
+        el("span.tiny", el("b", String(lærer)), " usikre"),
         el("span.tiny", el("b", String(hull)), " hull"),
         el("span.tiny", el("b", String(t.forfalt)), " til repetisjon"),
         el("span.tiny", el("b", String(t.ny)), " ikke sett"),
         el(".spacer"),
-        el("span.tiny.muted", !ko && !hull && !t.forfalt ? "Du er à jour. Resten er nytt stoff." : `${t.mestret} av ${t.antall} sitter`)));
+        el("span.tiny.muted", !ko && !hull && !lærer && !t.forfalt ? "Du er à jour. Resten er nytt stoff." : `${t.mestret} av ${t.antall} oppgavetyper sitter`)));
       if (svar == null && f.hvorfor) kortEl.appendChild(el(".tiny.muted", { style: { marginBottom: "4px" } }, HVORFOR[f.hvorfor] || ""));
     } else {
       const prog = el(".q-progress");
@@ -1817,8 +1873,8 @@ window.EDU = window.EDU || {};
     if (o && o.ids && o.ids.length && !o.slutt) return runde();
     if (o && o.ids && o.ids.length && o.slutt) return resultat();
     const wrap = el(".fade-in");
-    const antall = ALLE().filter(iFlyt).length;
-    wrap.appendChild(sh().pageHead("Flyt", `${antall} spørsmål i eksamensstil`,
+    const antall = ALLE().filter(iFlyt).length, begreper = begrepIndeks().size;
+    wrap.appendChild(sh().pageHead("Flyt", `${antall} spørsmål i eksamensstil, fordelt på ${begreper} oppgavetyper`,
       "Svar så lenge du vil. Appen velger neste spørsmål: først det du har bommet på, så de svakeste delemnene."));
     const fk = flytKort();
     wrap.appendChild(fk || sh().empty("📭", "Ingen spørsmål i eksamensstil", "Faget har ikke merket spørsmål for Flyt."));

@@ -282,3 +282,73 @@ skribentene som fyller hullene.
 6. **Distraktorene hennes er lettere enn våre.** Hun bruker åpenbart gale eller litt tullete
    alternativer («Adding an ESG logo», «Tax channel»). Vi beholder plausible distraktorer fra
    nabobegreper med vilje: det gjør øvingen strengere enn eksamen, ikke mildere.
+
+---
+
+## 9. Nye formuleringer: forståelse, ikke gjenkjenning (10. desember 2026, kveld)
+
+Magnus vil ha banken utvidet med flere formuleringer av de samme begrepene, så Flyt kan spørre om
+et begrep på en ny måte når det skal repeteres. Foreleseren på Canvas 8.12: «Memorising is not
+recommended, understanding the concepts is a must for the final exam.» Han skal ikke kunne svare
+ved å kjenne igjen stammen. Banken skal også dekke alt som med rimelig sannsynlighet kan komme.
+
+### 9.1 Filer og id-er
+
+- Én fil per skribent: `fag/fie459/_trening/var_<n>.py`, og begrepene i
+  `fag/fie459/_trening/_begrep_var<n>.json` (`{"rep-vk01": "TCFD pillars", …}`). Ikke rør andre filer.
+- Id-ene er et nytt navnerom, og nummereringen starter på 01 per prefiks:
+  `<prefiks>vjNN` ja/nei (`janei`, stil 1), `<prefiks>vkNN` kort flervalg (`statisk`, stil 2),
+  `<prefiks>vdNN` del III-stil (`statisk(..., type="tolkning")`, stil 3). For eksempel `rep-vk01`.
+  Disse id-ene er bare med i Flyt. Rundene i studieplanen endres ikke.
+- Nye begreper (ting som kan komme på eksamen og ikke har noe begrep i dag) skrives i
+  `fag/fie459/_trening/_deler_var<n>.json` som `{"<tema>": {"<delemne-id>": ["nytt begrep", …]}}`
+  med et delemne-id som finnes i `_deler.json`. Bruk ellers nøyaktig samme begrepsnavn som før.
+
+### 9.2 Mål per begrep
+
+- Se hva som finnes: `node <scratchpad>/vis-begrep.js <temaer>` lister alle eksamenslike spørsmål per
+  begrep med stamme og fasit.
+- Etter din runde skal **hvert begrep ha minst seks** eksamenslike spørsmål, fra **minst fire
+  ulike vinkler** (§ 9.3): minst to ja/nei (ett «Yes» og ett «No»), minst tre flervalg og, for
+  rammeverk, kategorier og skiller hun bruker tid på, minst ett i del III-stil. Viktige begreper
+  (dobbel materialitet, kognitiv moralsk utvikling, rammeverkene, kanalene, principal-agent) kan få
+  åtte til ti. Typisk legger du til to til fire per begrep.
+- Fordel ca. 30 % ja/nei, 50 % flervalg og 20 % del III, som i banken i dag.
+- **Nye begreper:** les foilteksten og Panopto-tekstingen for forelesningene dine. Alt hun
+  definerer, lister, sammenligner eller understreker («important», «exam», «remember», «key»),
+  og som ikke har et begrep i dag, får et nytt begrep med minst to ja/nei og tre flervalg.
+
+### 9.3 Vinklene
+
+Skriv et nytt spørsmål fra en vinkel begrepet ikke har fra før:
+
+1. **Definisjon til begrep:** beskrivelsen i stammen, begrepet blant alternativene.
+2. **Begrep til definisjon:** begrepet i stammen, beskrivelsen blant alternativene.
+3. **Kategori:** «Which of these is a …», «Which of these is not a …», hvilken gruppe noe hører til.
+4. **Skille:** hva som skiller begrepet fra nabobegrepet det oftest blandes med.
+5. **Anvendelse:** en anonym aktør gjør noe kort (del III-stil), hvilket begrep er dette.
+6. **Konsekvens eller retning:** hva skjer med X når Y øker, hvem bærer kostnaden, hva følger av funnet.
+7. **Nektelse og bytte (ja/nei):** samme skillelinje som et eksisterende spørsmål, men snudd: byttet
+   kategori, byttet rolle, feil retning. Halvparten «No».
+
+### 9.4 Ikke gjenkjenning
+
+- **Stammen og fasiten deler ikke nøkkelord.** Står «stewardship» i stammen, skal ikke fasiten
+  være det eneste alternativet med «steward». Gi heller distraktorene de samme overflateordene.
+- **Ikke samme stamme med nye ord.** En parafrase av et eksisterende spørsmål med samme fasit teller
+  ikke. Spør fra en annen vinkel, eller om en annen side av begrepet.
+- **Ingen lekkasje mellom spørsmål om samme begrep.** Flyt viser dem tett etter hverandre. Stammen
+  din skal ikke inneholde svaret på et annet spørsmål om begrepet, og omvendt. Sjekk mot lista.
+- **Svaret er aldri bare et navn** (forfatter, selskap, organisasjon). Forfatteren kan stå i stammen.
+- Ingen nye regneoppgaver. Ingen nære kopier av foreleserens åtte (§ 1).
+
+### 9.5 Kontroll før du leverer
+
+```bash
+cd "/Users/magnusfjeld/Documents/Magnus Fjeld/NHH/SuperEnkelEksamen"
+python3 tools/bygg-trening.py fie459 --bare var_<n>.py
+node tools/sjekk-trening.js fie459 --fil fag/fie459/_trening/_utkast-var_<n>.js
+node tools/sjekk-stil.js fie459 --fil fag/fie459/_trening/_utkast-var_<n>.js --temaer <dine>
+```
+
+Ingen FEIL fra noen av dem. Blindtest som i § 6. Slett utkastfila til slutt.

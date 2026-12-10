@@ -145,6 +145,9 @@ def _stokk(ider, seed):
 
 
 _REGN = _re.compile(r"-r\d+$")   # regneoppgaver (10. desember 2026), egen runde
+# Nye formuleringer av samme begrep (10. desember 2026): -vjNN ja/nei, -vkNN flervalg,
+# -vdNN del III-stil. Bare i Flyt, så rundene i studieplanen ikke endrer seg.
+_VARIANT = _re.compile(r"-v[jkd]\d+$")
 
 
 def SJEKKER(bank):
@@ -152,7 +155,7 @@ def SJEKKER(bank):
     # Regneoppgavene kom etter at pakkerundene var tatt. De holdes utenfor dem, så
     # rundene ikke endrer seg, og får sin egen runde sist.
     regn = [sp["id"] for sp in bank if _REGN.search(sp["id"])]
-    bank = [sp for sp in bank if not _REGN.search(sp["id"])]
+    bank = [sp for sp in bank if not _REGN.search(sp["id"]) and not _VARIANT.search(sp["id"])]
     temaet = {sp["id"]: sp["tema"] for sp in bank}
     tf_brukt = set()
     for kode, navn, temaer in PAKKER:
@@ -256,7 +259,8 @@ def SJEKKER(bank):
 #   0  casespørsmålene (-sNN, -lNN, -nNN), foreleserens egne åtte (-xNN) og UTENFOR_FLYT
 FLYT = dict(pakker=[dict(id=kode, navn=navn, temaer=[t for t, _ in temaer]) for kode, navn, temaer in PAKKER])
 
-_STIL = ((_re.compile(r"-x\d+$"), 0), (_re.compile(r"-(tf|j)\d+$"), 1), (_re.compile(r"-k\d+$"), 2), (_re.compile(r"-d\d+$"), 3), (_re.compile(r"-r\d+$"), 3))
+_STIL = ((_re.compile(r"-x\d+$"), 0), (_re.compile(r"-vj\d+$"), 1), (_re.compile(r"-vk\d+$"), 2), (_re.compile(r"-vd\d+$"), 3),
+         (_re.compile(r"-(tf|j)\d+$"), 1), (_re.compile(r"-k\d+$"), 2), (_re.compile(r"-d\d+$"), 3), (_re.compile(r"-r\d+$"), 3))
 
 # Holdt utenfor Flyt (10. desember 2026): spørsmål der svaret bare er et
 # forfatternavn. Foreleseren på Canvas 8.12: «Memorising is not recommended,
@@ -264,6 +268,9 @@ _STIL = ((_re.compile(r"-x\d+$"), 0), (_re.compile(r"-(tf|j)\d+$"), 1), (_re.com
 UTENFOR_FLYT = {
     "eti-k09", "eti-k20", "eti-k26", "ext-k23", "stk-k01", "stk-k03", "stk-k10", "stk-d01",
     "gov-k05", "bm-k03", "bm-k13", "bm-d05", "inv-k01", "coa-k06", "gst-k06", "art-k02",
+    # Nye formuleringer (10. desember, kveld) som er rene tall eller allmennkunnskap,
+    # ikke forståelse: PRI-tallene per aktivaklasse og hvem som ansetter CEO.
+    "bnd-vj16", "bnd-vj17", "bnd-vk24", "bnd-vk25", "bnd-vk26", "bnd-vd12", "gst-vj06",
 }
 
 
