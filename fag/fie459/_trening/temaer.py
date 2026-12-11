@@ -256,10 +256,12 @@ def SJEKKER(bank):
 #   2  korte flervalg i eksamensstil (-kNN): del II
 #   3  del III-stil (-dNN): kort scenario eller skille mellom nære begreper
 #   3  også regneoppgavene (-rNN): enkle utregninger med tall fra foilene
-#   0  casespørsmålene (-sNN, -lNN, -nNN), foreleserens egne åtte (-xNN) og UTENFOR_FLYT
+#   0  casespørsmålene (-sNN, -lNN, -nNN) og UTENFOR_FLYT
+#   1/2 foreleserens egne åtte (-xNN): ja/nei er stil 1, flervalg stil 2. Med i Flyt fra
+#       11. desember 2026 (Magnus ville ha dem der), koblet til begrepene i _begrep_x.json.
 FLYT = dict(pakker=[dict(id=kode, navn=navn, temaer=[t for t, _ in temaer]) for kode, navn, temaer in PAKKER])
 
-_STIL = ((_re.compile(r"-x\d+$"), 0), (_re.compile(r"-vj\d+$"), 1), (_re.compile(r"-vk\d+$"), 2), (_re.compile(r"-vd\d+$"), 3),
+_STIL = ((_re.compile(r"-vj\d+$"), 1), (_re.compile(r"-vk\d+$"), 2), (_re.compile(r"-vd\d+$"), 3),
          (_re.compile(r"-(tf|j)\d+$"), 1), (_re.compile(r"-k\d+$"), 2), (_re.compile(r"-d\d+$"), 3), (_re.compile(r"-r\d+$"), 3))
 
 # Holdt utenfor Flyt (10. desember 2026): spørsmål der svaret bare er et
@@ -277,6 +279,8 @@ UTENFOR_FLYT = {
 def STIL(sp):
     if sp["id"] in UTENFOR_FLYT:
         return 0
+    if _EKSEMPEL.search(sp["id"]):
+        return 1 if len(sp["options"]) == 2 else 2
     for mønster, st in _STIL:
         if mønster.search(sp["id"]):
             return st
