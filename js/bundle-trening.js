@@ -1152,6 +1152,10 @@ window.EDU = window.EDU || {};
     wrap.appendChild(sh().pageHead(fNavn(), "Økta er avsluttet", null));
     const kort = el(".card.pad-lg");
     const t = flytTall(o.temaer, o.fokus);
+    /* Knappene står øverst, så Fortsett er synlig uten å bla (Magnus, 11. des. 2026). */
+    kort.appendChild(el(".row.wrap", { style: { gap: "10px", marginBottom: "20px" } },
+      el("button.btn.primary", { onclick: () => { lagreØkt(Object.assign({}, o, { slutt: null })); flytVidere(økt()); } }, kjerne() ? "Fortsett" : "Fortsett Flyt"),
+      el("button.btn.ghost", { onclick: () => { forkastØkt(); S.app.refresh(); } }, "Tilbake til oppsettet")));
     kort.appendChild(el(".row.wrap", { style: { gap: "22px", alignItems: "center" } },
       S.u.ring(pct, 120, `${f.r}`, `av ${f.n}`),
       el("div",
@@ -1172,9 +1176,6 @@ window.EDU = window.EDU || {};
         kort.appendChild(el("div", { style: { marginTop: "4px" } }, S.u.bar(100 * r.r / r.n, { thin: true, green: r.r === r.n })));
       });
     }
-    kort.appendChild(el(".row.wrap", { style: { gap: "10px", marginTop: "22px" } },
-      el("button.btn.primary", { onclick: () => { lagreØkt(Object.assign({}, o, { slutt: null })); flytVidere(økt()); } }, kjerne() ? "Fortsett" : "Fortsett Flyt"),
-      el("button.btn.ghost", { onclick: () => { forkastØkt(); S.app.refresh(); } }, "Tilbake til oppsettet")));
     wrap.appendChild(kort);
     wrap.appendChild(el(".card", { style: { marginTop: "18px" } }, el("h3", { style: { margin: "0 0 4px", fontSize: "16px" } }, "Hva mangler jeg?"), dekningskart(o.temaer)));
     return wrap;
