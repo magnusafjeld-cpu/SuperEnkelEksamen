@@ -114,7 +114,15 @@ window.EDU = window.EDU || {};
 
   /* ---------- lagring ---------- */
   const exams = () => S.store.get().exams;
-  const logg = (id) => exams()["tr:" + id] || null;
+  /* Kjernespørsmål har egen svarlogg (kj:<id>, 11. desember 2026): det som gjøres i Flyt
+     og rundene, påvirker ikke Kjernespørsmål. Svar gitt i Kjernespørsmål speiles derimot
+     til tr:<id>, så Flyt tar dem med. */
+  const LP = () => (side === "kjerne" ? "kj:" : "tr:");
+  const logg = (id) => exams()[LP() + id] || null;
+  function skrivLogg(id, patch) {
+    S.store.setExam(LP() + id, patch);
+    if (side === "kjerne") S.store.setExam("tr:" + id, patch);
+  }
   /* Flyt har egen side (#/flyt, 10. desember 2026) og egen økt, så en vanlig runde ikke
      overskriver den. side settes av render() og renderFlyt(). */
   let side = "trening";
@@ -200,7 +208,8 @@ window.EDU = window.EDU || {};
     /* Flyt: telleren, læringskøen og statistikken oppdateres i samme slag som svaret. */
     const flyt = o.flyt ? flytEtterSvar(o.flyt, sp, sikker, s === 1) : null;
     lagreØkt(Object.assign({}, o, ekstra || {}, flyt ? { flyt } : {},
-      { svar, angre: { id: sp.id, logg: før ? Object.assign({}, før) : null, flyt: o.flyt || null } }));
+      { svar, angre: { id: sp.id, logg: før ? Object.assign({}, før) : null, flyt: o.flyt || null,
+        tr: side === "kjerne" && exams()["tr:" + sp.id] ? Object.assign({}, exams()["tr:" + sp.id]) : null } }));
     /* k: riktige på rad uten hjelp. f: når spørsmålet skal repeteres. g: gjettet. */
     /* Rekken og Flyt-tellerne (fn, fr) starter på null for svar fra før Flyt fantes. */
     const ny = nyttSvar(før);
@@ -210,7 +219,14 @@ window.EDU = window.EDU || {};
     const k = sikker ? (forrige ? rekke(forrige.g) || 0 : (ny ? rekke(før) : 0) || 0) + 1 : 0;
     const fn = (ny ? flytForsøk(før) : 0) + 1, fr = (ny ? flytRiktige(før) : 0) + (s === 1 ? 1 : 0);
     const nå = S.u.nowTs();
-    S.store.setExam("tr:" + sp.id, { n: g.n + 1, r: g.r + (s === 1 ? 1 : 0), s, t: nå, h, k, f: nå + INTERVALL[Math.min(k, 3)], g: 0, u: 0, fn, fr });
+    const ny1 = { n: g.n + 1, r: g.r + (s === 1 ? 1 : 0), s, t: nå, h, k, f: nå + INTERVALL[Math.min(k, 3)], g: 0, u: 0, fn, fr };
+    S.store.setExam(LP() + sp.id, ny1);
+    if (side === "kjerne") {
+      /* Speilet til Flyt: antall forsøk bygger på det Flyt-loggen hadde fra før. */
+      const tr = exams()["tr:" + sp.id] || { n: 0, r: 0 }, trNy = nyttSvar(tr);
+      S.store.setExam("tr:" + sp.id, Object.assign({}, ny1, { n: (tr.n || 0) + 1, r: (tr.r || 0) + (s === 1 ? 1 : 0),
+        fn: (trNy ? flytForsøk(tr) : 0) + 1, fr: (trNy ? flytRiktige(tr) : 0) + (s === 1 ? 1 : 0) }));
+    }
     /* Feil eller fasit vist: den fulle gjennomgangen åpnes med en gang. */
     visFull = s !== 1;
   }
@@ -219,7 +235,8 @@ window.EDU = window.EDU || {};
     if (!o || !o.angre || o.angre.id !== sp.id) return;
     const svar = Object.assign({}, o.svar); delete svar[sp.id];
     const uten = (m) => { const k = Object.assign({}, m || {}); delete k[sp.id]; return k; };
-    if (o.angre.logg) exams()["tr:" + sp.id] = o.angre.logg; else delete exams()["tr:" + sp.id];
+    if (o.angre.logg) exams()[LP() + sp.id] = o.angre.logg; else delete exams()[LP() + sp.id];
+    if (side === "kjerne") { if (o.angre.tr) exams()["tr:" + sp.id] = o.angre.tr; else delete exams()["tr:" + sp.id]; }
     visFull = false;
     /* Et angret tall står i feltet igjen, så en skrivefeil kan rettes. */
     const tt = (o.tall || {})[sp.id];
@@ -235,7 +252,7 @@ window.EDU = window.EDU || {};
     const o = økt();
     if (!o || o.svar[sp.id] !== sp.answer || vurdert(o, sp)) return;
     const før = logg(sp.id) || {};
-    S.store.setExam("tr:" + sp.id, { k: 0, f: S.u.nowTs(), g: 1, fr: Math.max(0, (før.fr != null ? før.fr : 1) - 1) });
+    skrivLogg(sp.id, { k: 0, f: S.u.nowTs(), g: 1, fr: Math.max(0, (før.fr != null ? før.fr : 1) - 1) });
     /* Svaret ble telt som sikkert riktig da det ble gitt. Det trekkes fra igjen. */
     let flyt = null;
     if (o.flyt) {
@@ -255,7 +272,7 @@ window.EDU = window.EDU || {};
   function usikker(sp) {
     const o = økt();
     if (!o || o.svar[sp.id] !== sp.answer || vurdert(o, sp)) return;
-    S.store.setExam("tr:" + sp.id, { k: 0, f: S.u.nowTs() + DAG, u: 1 });
+    skrivLogg(sp.id, { k: 0, f: S.u.nowTs() + DAG, u: 1 });
     let flyt = null;
     if (o.flyt) {
       const per = Object.assign({}, o.flyt.per); const p = per[sp.tema];
@@ -984,7 +1001,7 @@ window.EDU = window.EDU || {};
       /* Skrives rett i lagringen og meldes etter tegningen, så visningen ikke tegnes
          på nytt midt i seg selv. */
       const nå = S.u.nowTs(), ex = exams();
-      f.ko.forEach((e) => { if (ex["tr:" + e.id]) ex["tr:" + e.id] = Object.assign({}, ex["tr:" + e.id], { f: nå }); });
+      f.ko.forEach((e) => { if (ex[LP() + e.id]) ex[LP() + e.id] = Object.assign({}, ex[LP() + e.id], { f: nå }); });
       ex[OKT()] = Object.assign({}, o, { flyt: Object.assign({}, f, { koForfalt: true }) });
       setTimeout(() => S.store.emit(), 0);
     }
@@ -1707,7 +1724,7 @@ window.EDU = window.EDU || {};
     document.addEventListener("keydown", (e) => {
       /* Mens innføringen er åpen, skal 1–4 ikke svare på spørsmålet bak den. */
       if (modal) { if (e.key === "Escape") { e.preventDefault(); lukkIntro(); } return; }
-      if (!/^#\/(trening|flyt)/.test(location.hash || "")) return;
+      if (!/^#\/(trening|flyt|kjernesporsmal)/.test(location.hash || "")) return;
       /* Tastene gjelder spørsmålsbanken bare når den fanen vises. */
       if (side === "trening" && (MK() || (S.views.forstaelse && S.views.forstaelse.finnes())) && mkValg().fane !== "bank") return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -1882,13 +1899,23 @@ window.EDU = window.EDU || {};
   }
 
   /* Flyt som egen side: #/flyt, og #/flyt?pakker=a,b eller ?temaer=x,y fra studieplanen. */
+  /* Bygg 283 førte kjernesvarene i tr:<id>. Første gang etter bygg 284 kopieres svarene
+     gitt etter at den første kjerneøkta startet, over til kj:<id>. */
+  function flyttKjernelogg() {
+    const ex = exams();
+    if (ex["trening:kjernelogg"]) return;
+    const start = (ex["trening:kjerneokt"] || {}).start;
+    if (start) ALLE().forEach((sp) => { const g = ex["tr:" + sp.id]; if (sp.kjerne && g && (g.t || 0) >= start && !ex["kj:" + sp.id]) ex["kj:" + sp.id] = Object.assign({}, g); });
+    ex["trening:kjernelogg"] = 1;
+    setTimeout(() => S.store.emit(), 0);
+  }
   function renderFlyt() { side = "flyt"; return flytSide(); }
   function renderKjerne() { side = "kjerne"; return flytSide(); }
   function flytSide() {
     setTimeout(flytLås, 0);
     if (!T()) return lasteside();
     kobleTaster();
-    if (!kjerne()) flyttGammelFlyt();
+    if (!kjerne()) flyttGammelFlyt(); else flyttKjernelogg();
     const q = (S.router.getCurrent() || {}).query || {};
     if (!kjerne() && (q.pakker || q.temaer)) {
       history.replaceState(null, "", location.pathname + location.search + "#/flyt");
