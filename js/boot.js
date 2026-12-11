@@ -22,6 +22,7 @@ window.EDU = window.EDU || {};
       { route: "#/problemsett", match: "/problemsett", label: "Problem sets", ico: "book" },
       { route: "#/oppgavetyper", match: "/oppgavetyper", label: "Oppgavetyper", ico: "layers" },
       { route: "#/sjangre", match: "/sjangre", label: "Sjangertrening", ico: "chart" },
+      { route: "#/kjernesporsmal", match: "/kjernesporsmal", label: "Kjernespørsmål", ico: "star" },
       { route: "#/flyt", match: "/flyt", label: "Flyt", ico: "repeat" },
       { route: "#/trening", match: "/trening", label: "Eksamenstrening", ico: "target" },
       { route: "#/sjekkliste", match: "/sjekkliste", label: "Sjekkliste", ico: "check" },
@@ -47,6 +48,7 @@ window.EDU = window.EDU || {};
     { route: "#/lyn", match: "/lyn", label: "Lyn", ico: "bolt" },
     { route: "#/forelesninger", match: "/forelesninger", label: "Forelesning", ico: "play" },
     { route: "#/plan", match: "/plan", label: "Plan", ico: "calendar" },
+    { route: "#/kjernesporsmal", match: "/kjernesporsmal", label: "Kjerne", ico: "star" },
     { route: "#/flyt", match: "/flyt", label: "Flyt", ico: "repeat" },
     { route: "#/trening", match: "/trening", label: "Trening", ico: "target" },
     { route: "#/linjer", match: "/linjer", label: "Varianter", ico: "flag" },
@@ -101,6 +103,8 @@ window.EDU = window.EDU || {};
     /* Flyt (10. desember 2026) bruker spørsmålsbanken, men vises bare der faget har
        den med i modules: fagene uten stil-merking skal ikke få den. */
     "/flyt": () => !!(S.views.trening && S.views.trening.harFlyt()) && (sub().modules || []).indexOf("/flyt") > -1,
+    /* Kjernespørsmål (11. desember 2026): samme bank, bare spørsmålene merket kjerne. */
+    "/kjernesporsmal": () => !!(S.views.trening && S.views.trening.harKjerne()) && (sub().modules || []).indexOf("/kjernesporsmal") > -1,
     /* Øv uten stopp laster eksamensoppgavene og eksamenstreningen først når den åpnes. */
     "/ov": () => !!(S.views.ov && S.views.ov.finnes()),
     /* Sjekklisten lastes også først når den åpnes. */
@@ -152,6 +156,11 @@ window.EDU = window.EDU || {};
   function buildTopbar() {
     const tb = el(".topbar"); tb.appendChild(brand()); tb.appendChild(el(".spacer"));
     if (has("/search") && !flytApp()) tb.appendChild(el("button.iconbtn", { onclick: () => S.router.navigate("#/search"), html: icon("search"), title: "Søk" }));
+    /* I Flyt-appen finnes ingen meny, så byttet mellom Flyt og Kjernespørsmål står her. */
+    if (flytApp() && has("/kjernesporsmal")) {
+      tb.appendChild(el("button.btn.ghost.sm.app-bytt", { dataset: { match: "/flyt" }, onclick: () => S.router.navigate("#/flyt") }, "Flyt"));
+      tb.appendChild(el("button.btn.ghost.sm.app-bytt", { dataset: { match: "/kjernesporsmal" }, onclick: () => S.router.navigate("#/kjernesporsmal") }, "Kjerne"));
+    }
     tb.appendChild(el("button.iconbtn", { onclick: () => S.router.navigate("#/konto"), html: icon("user"), title: "Konto" }));
     return tb;
   }
@@ -178,6 +187,7 @@ window.EDU = window.EDU || {};
     const activeMatch = bestMatch(S.router.getCurrent().path);
     document.querySelectorAll(".nav-item").forEach((n) => n.classList.toggle("active", n.dataset.match === activeMatch));
     document.querySelectorAll(".mobile-nav button").forEach((n) => n.classList.toggle("active", n.dataset.match === activeMatch));
+    document.querySelectorAll(".app-bytt").forEach((n) => n.classList.toggle("primary", n.dataset.match === activeMatch));
     nav().forEach((g) => g.items.forEach((it) => { if (!it.badge) return; const b = document.querySelector(`[data-badge="${it.match}"]`); if (b) { const v = it.badge(); b.textContent = v || ""; b.style.display = v ? "" : "none"; } }));
   }
   function setView(thunk) { currentView = thunk; render(true); }
@@ -224,6 +234,7 @@ window.EDU = window.EDU || {};
     when("/notebooklm", "/notebooklm", () => setView(() => V.notebooklm.render()));
     when("/trening", "/trening", () => setView(() => V.trening.render()));
     when("/flyt", "/flyt", () => setView(() => V.trening.renderFlyt()));
+    when("/kjernesporsmal", "/kjernesporsmal", () => setView(() => V.trening.renderKjerne()));
     when("/ov", "/ov", () => setView(() => V.ov.render()));
     when("/sjekkliste", "/sjekkliste", () => setView(() => V.sjekkliste.render()));
     when("/forelesninger", "/forelesninger", () => setView(() => V.forelesninger.render()));

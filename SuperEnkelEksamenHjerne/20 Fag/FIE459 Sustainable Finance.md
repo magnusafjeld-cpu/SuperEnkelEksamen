@@ -354,6 +354,7 @@ kan, og se hva som mangler. Det ble **Flyt**, et kort øverst i Eksamenstrening 
   men ikke mestret, og begrepet tilbake etter 8–12. Sikker: som før, pause én dag. Enter betyr sikker.
   Etter feil svar vises ingen vurdering. Vanlige runder har fortsatt «Jeg gjettet» (G).
   Bommer han, tar Flyt et annet spørsmål om samme begrep, så han ikke bare husker svaret.
+- **Kjernespørsmål (bygg 283, 11. desember):** Magnus ville ha en egen del med bare de aller viktigste spørsmålene, som han må kunne før eksamen. 158 spørsmål i `_kjerne.json`, valgt fra 120 kjernebegreper (teoriene, rammeverkene og det foreleseren la vekt på). Egen side `/kjernesporsmal`, se Moduler og visninger.
 - **Pakke D kortet ned (bygg 282, 11. desember):** Magnus ville raskere over til Flyt. `d-kort` er ordnet med ett spørsmål per begrep først (i `temaer.py`), og dag 5 bruker `d-kort-topp51` (alle 51 begreper én gang) og temarundene med 10 hver. Resten av dagen er Flyt. Rundene beholder alle spørsmålene under Eksamenstrening.
 - **Nye formuleringer (bygg 278):** Magnus ville ha flere måter å spørre om hvert begrep på, så det ikke
   blir gjenkjenning. 965 nye spørsmål i `var_1.py` til `var_8.py` (id-er `-vjNN` ja/nei, `-vkNN` kort

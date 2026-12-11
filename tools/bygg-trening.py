@@ -74,7 +74,7 @@ sporsmal: [
 MAKS_FORSØK = 60
 
 
-OPPSETT = ("SPRAK", "POENG", "REGN_SELV", "SJEKKER", "FLYT", "STIL", "BEGREP", "DEL")
+OPPSETT = ("SPRAK", "POENG", "REGN_SELV", "SJEKKER", "FLYT", "STIL", "BEGREP", "DEL", "KJERNE")
 
 
 def last_moduler(mappe, bare):
@@ -429,7 +429,12 @@ def main():
         if callable(oppsett.get("DEL")):
             d = oppsett["DEL"](r)
             if d: r["del"] = d
-    oppsett.pop("STIL", None); oppsett.pop("BEGREP", None); oppsett.pop("DEL", None)
+        # Kjernespørsmål (11. desember 2026): de viktigste spørsmålene, egen side i appen.
+        if callable(oppsett.get("KJERNE")) and oppsett["KJERNE"](r):
+            if not r.get("stil"):
+                feil.append(f"{r['id']}: kjernespørsmål må ha stil 1–3")
+            r["kjerne"] = 1
+    oppsett.pop("STIL", None); oppsett.pop("BEGREP", None); oppsett.pop("DEL", None); oppsett.pop("KJERNE", None)
     if feil:
         print("\n".join("FEIL " + f for f in feil))
         sys.exit(1)

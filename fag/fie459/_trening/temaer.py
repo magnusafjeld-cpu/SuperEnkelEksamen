@@ -297,6 +297,17 @@ def STIL(sp):
     return 0
 
 
+# Kjernespørsmål (11. desember 2026): de aller viktigste, som Magnus må kunne før eksamen.
+# _kjerne.json er en liste med id-er: ett flervalg per kjernebegrep, ja/nei i tillegg der
+# foreleseren la mest vekt, hennes egne åtte og seks regneoppgaver. Egen side i appen.
+import json as _json0, os as _os0
+_KJERNE = set(_json0.load(open(_os0.path.join(_os0.path.dirname(_os0.path.abspath(__file__)), "_kjerne.json"), encoding="utf-8")))
+
+
+def KJERNE(sp):
+    return sp["id"] in _KJERNE
+
+
 # Begrepet hvert spørsmål tester (_begrep_<pakke>.json: id → begrep, én fil per
 # pakke så skribentene ikke skriver i samme fil). Flyt tar et annet spørsmål om
 # samme begrep når du har bommet, så du ikke bare husker svaret.

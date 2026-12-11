@@ -118,7 +118,14 @@ window.EDU = window.EDU || {};
   /* Flyt har egen side (#/flyt, 10. desember 2026) og egen økt, så en vanlig runde ikke
      overskriver den. side settes av render() og renderFlyt(). */
   let side = "trening";
-  const OKT = () => (side === "flyt" ? "trening:flytokt" : "trening:okt");
+  const OKT = () => (side === "flyt" ? "trening:flytokt" : side === "kjerne" ? "trening:kjerneokt" : "trening:okt");
+  /* Kjernespørsmål (#/kjernesporsmal, 11. desember 2026): samme motor som Flyt, men bare
+     spørsmålene fagdataene har merket kjerne, og hvert spørsmål teller for seg: alle skal
+     sitte. Egen økt, samme svarlogg som Flyt. */
+  const kjerne = () => side === "kjerne";
+  const fHash = () => (kjerne() ? "#/kjernesporsmal" : "#/flyt");
+  const fNavn = () => (kjerne() ? "Kjernespørsmål" : "Flyt");
+  const fEnhet = () => (kjerne() ? "kjernespørsmål" : "oppgavetyper");
   const økt = () => exams()[OKT()] || null;
   const valg = () => Object.assign({ temaer: [], antall: 20, modus: "nye", feil: "fasit", regn: !!(T() || {}).regnSelv }, exams()["trening:valg"] || {});
   function settValg(patch) { S.store.setExam("trening:valg", patch); }
@@ -567,7 +574,7 @@ window.EDU = window.EDU || {};
   const FLYT_MAKS = 40;                       // spørsmål som holdes i økta
   const FLYT = () => ((T() || {}).flyt || {});
   const harStil = () => ALLE().some((s) => s.stil != null);
-  const iFlyt = (sp) => (harStil() ? sp.stil >= 1 : true);
+  const iFlyt = (sp) => (kjerne() ? !!sp.kjerne : harStil() ? sp.stil >= 1 : true);
   const nøkkel = (sp) => sp.begrep || sp.fam || sp.id;
   /* Flyt ser bare svar fra og med publiseringen av Flyt (bygg 270, 10.12.2026 16.24).
      Eldre svar ligger igjen for de vanlige rundene og feillistene, men Flyt
@@ -595,14 +602,14 @@ window.EDU = window.EDU || {};
      formuleringene var sikkert riktig, holder de andre formuleringene unna så lenge,
      og tar en annen formulering når begrepet skal repeteres. Begrepet gjelder innen
      temaet. Uten begrep i fagdataene er hvert spørsmål sitt eget begrep. */
-  const bkey = (sp) => sp.tema + "|" + nøkkel(sp);
+  const bkey = (sp) => (kjerne() ? sp.tema + "|#" + sp.id : sp.tema + "|" + nøkkel(sp));
   let begrepCache = null;
   function begrepIndeks() {
     const alle = ALLE();
-    if (begrepCache && begrepCache.alle === alle) return begrepCache.map;
+    if (begrepCache && begrepCache.alle === alle && begrepCache.k === kjerne()) return begrepCache.map;
     const map = new Map();
     alle.forEach((sp) => { if (!iFlyt(sp)) return; const k = bkey(sp); if (!map.has(k)) map.set(k, []); map.get(k).push(sp); });
-    begrepCache = { alle, map };
+    begrepCache = { alle, map, k: kjerne() };
     return map;
   }
   const variantene = (sp) => begrepIndeks().get(bkey(sp)) || [sp];
@@ -806,6 +813,7 @@ window.EDU = window.EDU || {};
   const flytValg = () => Object.assign({ temaer: null }, exams()["trening:flyt"] || {});
   /* Standard: pakkene du har startet på. Ingen pakker i fagdataene: alle temaene. */
   function flytStandard() {
+    if (kjerne()) return TEMAER().map((x) => x.id);
     const lagret = (flytValg().temaer || []).filter((id) => temaFor(id));
     if (lagret.length) return lagret;
     const startet = (FLYT().pakker || []).filter((p) => p.temaer.some((t) => ALLE().some((sp) => sp.tema === t && logg(sp.id))));
@@ -817,9 +825,9 @@ window.EDU = window.EDU || {};
     fokus = fokus && fokus.length ? fokus : null;
     if (!temaer.length) { S.u.toast("Velg minst én pakke"); return; }
     if (!flytPool(temaer, fokus).length) { S.u.toast("Ingen eksamenslike spørsmål i dette utvalget"); return; }
-    if (!fokus) S.store.setExam("trening:flyt", { temaer });
-    side = "flyt";
-    if (!/^#\/flyt/.test(location.hash || "")) history.replaceState(null, "", location.pathname + location.search + "#/flyt");
+    if (!fokus && !kjerne()) S.store.setExam("trening:flyt", { temaer });
+    if (!kjerne()) side = "flyt";
+    if ((location.hash || "").indexOf(fHash()) !== 0) history.replaceState(null, "", location.pathname + location.search + fHash());
     utkast = { id: null, tekst: "", feil: "" };
     visFull = false;
     const o = { ids: [], svar: {}, temaer, fokus, modus: "flyt", igjen: valg().feil === "igjen", start: S.u.nowTs(), slutt: null, pos: 0,
@@ -881,7 +889,7 @@ window.EDU = window.EDU || {};
   }
   /* Svakest først: andelen som sitter av det du har sett. Det du ikke har sett, teller som 50 %. */
   const svakhet = (t) => (t.mestret + 1) / (t.mestret + t.bommet + t.usikker + 2);
-  const tallTekst = (t) => `${t.mestret} av ${t.antall} oppgavetyper sitter` + (t.usikker ? ` · ${t.usikker} usikre` : "") + (t.bommet ? ` · ${t.bommet} hull` : "") + (t.ny ? ` · ${t.ny} ikke sett` : "");
+  const tallTekst = (t) => `${t.mestret} av ${t.antall} ${fEnhet()} sitter` + (t.usikker ? ` · ${t.usikker} usikre` : "") + (t.bommet ? ` · ${t.bommet} hull` : "") + (t.ny ? ` · ${t.ny} ikke sett` : "");
   /* Øverst de svakeste delemnene med en knapp for å øve bare på dem. Så hvert tema,
      svakeste først, med delemnene når du åpner det. */
   function dekningskart(temaer) {
@@ -938,13 +946,14 @@ window.EDU = window.EDU || {};
     const innhold = el("div");
     function tegn() {
       const t = flytTall(temaer);
-      const knapp = el("button.btn.primary.lg", { onclick: () => startFlyt(temaer) }, "Start Flyt →");
+      const knapp = el("button.btn.primary.lg", { onclick: () => startFlyt(temaer) }, kjerne() ? "Start →" : "Start Flyt →");
       knapp.disabled = !t.antall;
       S.u.mount(innhold,
         el("p.tiny.muted", { style: { margin: "0 0 12px", maxWidth: "560px" } },
+          kjerne() ? "Hvert spørsmål teller for seg. Bommer du, kommer det samme spørsmålet tilbake etter noen få andre, til du har det riktig to ganger på rad. Det du svarer sikkert på, holdes unna til i morgen. Målet er at alle sitter før eksamen. Etter et riktig svar trykker du 1 gjettet, 2 usikker eller 3 sikker." :
           "Det du bommer på kommer tilbake etter noen få spørsmål, til du har det riktig to ganger på rad. Det du kan, holdes unna i dager. "
           + "Nye spørsmål trekkes fra temaene der du er svakest. Hver oppgavetype har flere formuleringer, og repetisjonen tar en du ikke har sett. Etter et riktig svar trykker du 1 gjettet, 2 usikker eller 3 sikker."),
-        pakker.length ? el(".row.wrap", { style: { gap: "8px", marginBottom: "12px" } }, ...pakker.map((p) => {
+        pakker.length && !kjerne() ? el(".row.wrap", { style: { gap: "8px", marginBottom: "12px" } }, ...pakker.map((p) => {
           const på = p.temaer.every((x) => temaer.includes(x));
           return el("button.chip" + (på ? ".on" : ""), { type: "button", "aria-pressed": String(på),
             style: på ? { background: "var(--accent)", color: "var(--accent-ink)", borderColor: "var(--accent)" } : {},
@@ -953,7 +962,7 @@ window.EDU = window.EDU || {};
         el(".row.wrap", { style: { gap: "18px", alignItems: "center" } },
           S.u.ring(t.antall ? 100 * t.mestret / t.antall : 0, 76, `${anslag(temaer)} %`, "anslag"),
           el("div", { style: { flex: "1 1 240px" } },
-            el("div", { style: { fontWeight: 620 } }, `${t.mestret} av ${t.antall} oppgavetyper sitter`),
+            el("div", { style: { fontWeight: 620 } }, `${t.mestret} av ${t.antall} ${fEnhet()} sitter`),
             el(".tiny.muted", `${t.usikker} usikre · ${t.bommet} hull å tette · ${t.forfalt} til repetisjon · ${t.ny} ikke sett`),
             el(".tiny.muted", { style: { marginTop: "4px" } }, "Anslaget er treffprosenten din over alle forsøk i hvert tema, vektet med eksamensvekten. Temaer du ikke har prøvd, teller som 50 %.")),
           knapp),
@@ -981,7 +990,7 @@ window.EDU = window.EDU || {};
     }
     const wrap = el(".fade-in");
     const pct = f.n ? Math.round(100 * f.r / f.n) : 0;
-    wrap.appendChild(sh().pageHead("Flyt", "Økta er avsluttet", null));
+    wrap.appendChild(sh().pageHead(fNavn(), "Økta er avsluttet", null));
     const kort = el(".card.pad-lg");
     const t = flytTall(o.temaer, o.fokus);
     kort.appendChild(el(".row.wrap", { style: { gap: "22px", alignItems: "center" } },
@@ -989,7 +998,7 @@ window.EDU = window.EDU || {};
       el("div",
         el("div", { style: { fontSize: "20px", fontWeight: 680 } }, `${f.n} svar · ${f.r} sikre riktige` + (f.u ? ` · ${f.u} usikre` : "") + (f.g ? ` · ${f.g} gjettet` : "")),
         el("p.tiny.muted", { style: { margin: "6px 0 0", maxWidth: "440px" } },
-          `Nå sitter ${t.mestret} av ${t.antall} oppgavetyper. ${t.usikker} usikre, ${t.bommet} hull igjen, ${t.ny} ikke sett. `
+          `Nå sitter ${t.mestret} av ${t.antall} ${fEnhet()}. ${t.usikker} usikre, ${t.bommet} hull igjen, ${t.ny} ikke sett. `
           + ((f.ko || []).length ? `${f.ko.length} spørsmål var fortsatt i køen. De kommer igjen tidlig i neste økt.` : "Køen av bommede er tom.")))));
     const medDel = Object.keys(f.perDel || {}).length;
     const per = Object.entries(medDel ? f.perDel : f.per || {}).filter(([, r]) => r.n);
@@ -1004,7 +1013,7 @@ window.EDU = window.EDU || {};
       });
     }
     kort.appendChild(el(".row.wrap", { style: { gap: "10px", marginTop: "22px" } },
-      el("button.btn.primary", { onclick: () => { lagreØkt(Object.assign({}, o, { slutt: null })); flytVidere(økt()); } }, "Fortsett Flyt"),
+      el("button.btn.primary", { onclick: () => { lagreØkt(Object.assign({}, o, { slutt: null })); flytVidere(økt()); } }, kjerne() ? "Fortsett" : "Fortsett Flyt"),
       el("button.btn.ghost", { onclick: () => { forkastØkt(); S.app.refresh(); } }, "Tilbake til oppsettet")));
     wrap.appendChild(kort);
     wrap.appendChild(el(".card", { style: { marginTop: "18px" } }, el("h3", { style: { margin: "0 0 4px", fontSize: "16px" } }, "Hva mangler jeg?"), dekningskart(o.temaer)));
@@ -1326,7 +1335,7 @@ window.EDU = window.EDU || {};
         el("span.tiny", el("b", String(t.forfalt)), " til repetisjon"),
         el("span.tiny", el("b", String(t.ny)), " ikke sett"),
         el(".spacer"),
-        el("span.tiny.muted", !ko && !hull && !lærer && !t.forfalt ? "Du er à jour. Resten er nytt stoff." : `${t.mestret} av ${t.antall} oppgavetyper sitter`)));
+        el("span.tiny.muted", !ko && !hull && !lærer && !t.forfalt ? "Du er à jour. Resten er nytt stoff." : `${t.mestret} av ${t.antall} ${fEnhet()} sitter`)));
       if (svar == null && f.hvorfor) kortEl.appendChild(el(".tiny.muted.tr-hvorfor", { style: { marginBottom: "4px" } }, HVORFOR[f.hvorfor] || ""));
     } else {
       const prog = el(".q-progress");
@@ -1873,14 +1882,15 @@ window.EDU = window.EDU || {};
   }
 
   /* Flyt som egen side: #/flyt, og #/flyt?pakker=a,b eller ?temaer=x,y fra studieplanen. */
-  function renderFlyt() {
-    side = "flyt";
+  function renderFlyt() { side = "flyt"; return flytSide(); }
+  function renderKjerne() { side = "kjerne"; return flytSide(); }
+  function flytSide() {
     setTimeout(flytLås, 0);
     if (!T()) return lasteside();
     kobleTaster();
-    flyttGammelFlyt();
+    if (!kjerne()) flyttGammelFlyt();
     const q = (S.router.getCurrent() || {}).query || {};
-    if (q.pakker || q.temaer) {
+    if (!kjerne() && (q.pakker || q.temaer)) {
       history.replaceState(null, "", location.pathname + location.search + "#/flyt");
       S.router.getCurrent().query = {};
       setTimeout(() => {
@@ -1899,10 +1909,13 @@ window.EDU = window.EDU || {};
     if (o && o.ids && o.ids.length && o.slutt) return resultat();
     const wrap = el(".fade-in");
     const antall = ALLE().filter(iFlyt).length, begreper = begrepIndeks().size;
-    wrap.appendChild(sh().pageHead("Flyt", `${antall} spørsmål i eksamensstil, fordelt på ${begreper} oppgavetyper`,
+    if (kjerne()) wrap.appendChild(sh().pageHead("Kjernespørsmål", `${antall} spørsmål du må kunne før eksamen`,
+      "De viktigste spørsmålene fra hele kurset: det foreleseren la mest vekt på, teoriene og rammeverkene. Hold på til alle sitter."));
+    else wrap.appendChild(sh().pageHead("Flyt", `${antall} spørsmål i eksamensstil, fordelt på ${begreper} oppgavetyper`,
       "Svar så lenge du vil. Appen velger neste spørsmål: først det du har bommet på, så de svakeste delemnene."));
     const fk = flytKort();
-    wrap.appendChild(fk || sh().empty("📭", "Ingen spørsmål i eksamensstil", "Faget har ikke merket spørsmål for Flyt."));
+    wrap.appendChild(fk || sh().empty("📭", kjerne() ? "Ingen kjernespørsmål" : "Ingen spørsmål i eksamensstil", kjerne() ? "Faget har ikke merket kjernespørsmål." : "Faget har ikke merket spørsmål for Flyt."));
+    if (kjerne()) return wrap;
     /* Flyt som egen app på telefonen: lenken åpner Flyt uten meny, og derfra legges den på hjemskjermen. */
     if (fk && !document.documentElement.classList.contains("flyt-app")) {
       const fag = (window.EDU_SUBJECT || {}).id || "";
@@ -1914,6 +1927,7 @@ window.EDU = window.EDU || {};
     return wrap;
   }
   const harFlyt = () => finnes();
+  const harKjerne = () => finnes();
 
   function render() {
     side = "trening";
@@ -2003,5 +2017,5 @@ window.EDU = window.EDU || {};
   }
 
   /* tolkTall brukes også av Øv uten stopp (js/bundle-ov.js), med fagets språk som tredje argument. */
-  S.views.trening = { render, renderFlyt, harFlyt, finnes, dashbordkort, tolkTall };
+  S.views.trening = { render, renderFlyt, renderKjerne, harFlyt, harKjerne, finnes, dashbordkort, tolkTall };
 })(window.EDU);
