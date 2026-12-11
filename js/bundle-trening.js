@@ -963,9 +963,29 @@ window.EDU = window.EDU || {};
      som 50 %), vektet med eksamensvekten. Alle forsøk, ikke siste svar: siste svar
      er nesten alltid riktig etter læringskøen og ville gitt et for høyt anslag. */
   function anslag(temaer) {
+    /* Bygg 292: nye svar teller mer enn gamle. For hver oppgavetype halveres vekten
+       av alt som ligger bak, for hvert nye svar. Formuleringene tas i den rekkefølgen
+       de sist ble besvart, så en gammel bom forsvinner når du senere svarer riktig
+       på samme oppgavetype. Innen ett spørsmål er bare det siste svaret tidfestet. */
     const pool = flytPool(temaer);
+    const typer = new Map();
+    pool.forEach((sp) => { const g = flytLogg(sp.id); if (!g) return; const k = bkey(sp); if (!typer.has(k)) typer.set(k, { tema: sp.tema, svar: [] }); typer.get(k).svar.push(g); });
     const per = {};
-    pool.forEach((sp) => { const g = flytLogg(sp.id); const x = per[sp.tema] || (per[sp.tema] = { r: 0, n: 0 }); if (g) { x.n += flytForsøk(g); x.r += flytRiktige(g); } });
+    pool.forEach((sp) => { if (!per[sp.tema]) per[sp.tema] = { r: 0, n: 0 }; });
+    typer.forEach((x) => {
+      let n = 0, r = 0;
+      const legg = (antall, andel) => { const d = Math.pow(0.5, antall), w = 2 * (1 - d); n = n * d + w; r = r * d + w * andel; };
+      /* De tidligere forsøkene på et spørsmål har ingen tid. De legges eldst, foran
+         alle siste svar, så de aldri skygger for et nyere riktig svar. */
+      const siste = (g) => (g.s === 1 && !g.g ? 1 : 0);
+      const ordnet = x.svar.sort((a, b) => (a.t || 0) - (b.t || 0));
+      ordnet.forEach((g) => {
+        const fn = Math.max(1, flytForsøk(g)), fr = Math.min(fn, flytRiktige(g));
+        if (fn > 1) legg(fn - 1, Math.max(0, Math.min(1, (fr - siste(g)) / (fn - 1))));
+      });
+      ordnet.forEach((g) => legg(1, siste(g)));
+      per[x.tema].n += n; per[x.tema].r += r;
+    });
     let sum = 0, vekt = 0;
     Object.entries(per).forEach(([t, x]) => { const w = (temaFor(t) || {}).vekt || 1; sum += w * (x.r + 1) / (x.n + 2); vekt += w; });
     return vekt ? Math.round(100 * sum / vekt) : 0;
@@ -1103,7 +1123,7 @@ window.EDU = window.EDU || {};
     }
     if (iØkta.length) ruter.push(rute(String(best), "riktige på rad", nå === best && nå > 0 ? "rekka er fortsatt i gang" : "lengste rekke i økta"));
     if (flere != null) ruter.push(rute((flere > 0 ? "+" : flere < 0 ? "−" : "") + Math.abs(flere), "oppgavetyper sitter", `${t.mestret} av ${t.antall} nå`, flere > 0 ? "var(--green)" : null));
-    ruter.push(rute(`${anslag(o.temaer)} %`, "anslag for eksamen", "treff over alle forsøk, vektet"));
+    ruter.push(rute(`${anslag(o.temaer)} %`, "anslag for eksamen", "nye svar teller mest"));
     const boks = el("div", { style: { marginTop: "18px" } },
       el("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "10px" } }, ...ruter));
     if (siste.length >= 5) {
