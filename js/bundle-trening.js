@@ -133,7 +133,7 @@ window.EDU = window.EDU || {};
   const kjerne = () => side === "kjerne";
   const fHash = () => (kjerne() ? "#/kjernesporsmal" : "#/flyt");
   const fNavn = () => (kjerne() ? "Kjernespørsmål" : "Flyt");
-  const fEnhet = () => (kjerne() ? "kjernespørsmål" : "oppgavetyper");
+  const fEnhet = () => "oppgavetyper";
   const økt = () => exams()[OKT()] || null;
   const valg = () => Object.assign({ temaer: [], antall: 20, modus: "nye", feil: "fasit", regn: !!(T() || {}).regnSelv }, exams()["trening:valg"] || {});
   function settValg(patch) { S.store.setExam("trening:valg", patch); }
@@ -607,8 +607,18 @@ window.EDU = window.EDU || {};
   const FLYT_MAKS = 40;                       // spørsmål som holdes i økta
   const FLYT = () => ((T() || {}).flyt || {});
   const harStil = () => ALLE().some((s) => s.stil != null);
-  const iFlyt = (sp) => (kjerne() ? !!sp.kjerne : harStil() ? sp.stil >= 1 : true);
   const nøkkel = (sp) => sp.begrep || sp.fam || sp.id;
+  /* Kjernespørsmål (bygg 290): oppgavetypene som har minst ett merket kjernespørsmål.
+     Alle formuleringene i eksamensstil av dem er med, så en repetisjon får ny ordlyd. */
+  let kjerneCache = null;
+  function kjerneTyper() {
+    const alle = ALLE();
+    if (!kjerneCache || kjerneCache.alle !== alle) kjerneCache = { alle, sett: new Set(alle.filter((sp) => sp.kjerne).map((sp) => sp.tema + "|" + nøkkel(sp))) };
+    return kjerneCache.sett;
+  }
+  const iFlyt = (sp) => (kjerne() ? !!sp.kjerne || (sp.stil >= 1 && kjerneTyper().has(sp.tema + "|" + nøkkel(sp))) : harStil() ? sp.stil >= 1 : true);
+  /* I Kjernespørsmål går det merkede spørsmålet foran de andre formuleringene. */
+  const kjerneFørst = (liste) => { if (!kjerne()) return liste; const m = liste.filter((sp) => sp.kjerne); return m.length ? m : liste; };
   /* Flyt ser bare svar fra og med publiseringen av Flyt (bygg 270, 10.12.2026 16.24).
      Eldre svar ligger igjen for de vanlige rundene og feillistene, men Flyt
      regner dem som ikke sett: alt skal vises på nytt og måles fra null.
@@ -658,7 +668,7 @@ window.EDU = window.EDU || {};
      formuleringene var sikkert riktig, holder de andre formuleringene unna så lenge,
      og tar en annen formulering når begrepet skal repeteres. Begrepet gjelder innen
      temaet. Uten begrep i fagdataene er hvert spørsmål sitt eget begrep. */
-  const bkey = (sp) => (kjerne() ? sp.tema + "|#" + sp.id : sp.tema + "|" + nøkkel(sp));
+  const bkey = (sp) => sp.tema + "|" + nøkkel(sp);
   let begrepCache = null;
   function begrepIndeks() {
     const alle = ALLE();
@@ -681,7 +691,7 @@ window.EDU = window.EDU || {};
     const v = variantene(sp).filter((x) => !nylig.has(x.id) && x.id !== unngå);
     if (!v.length) return sp;
     const usett = v.filter((x) => !flytLogg(x.id));
-    if (usett.length) return stokk(usett)[0];
+    if (usett.length) return stokk(kjerneFørst(usett))[0];
     return v.slice().sort((a, b) => (flytLogg(a.id).t || 0) - (flytLogg(b.id).t || 0))[0];
   }
   /* Delemner (10. desember): ett hakk under temaet, fra fagdataene (flyt.deler og sp.del).
@@ -838,7 +848,10 @@ window.EDU = window.EDU || {};
       const valgt = nøkler[Math.floor(Math.random() * nøkler.length)];
       const iBegrep = fra.filter((sp) => bkey(sp) === valgt);
       const usett = iBegrep.filter((sp) => !flytLogg(sp.id));
-      const sp = stokk(usett.length ? usett : iBegrep)[0];
+      /* Kjernespørsmål: første gang er det alltid det merkede spørsmålet, også når
+         stil- eller delemnefilteret over har silt det bort. */
+      const merket = kjerne() && iBegrep.length && begrepTilstand(iBegrep[0]) === "ny" ? variantene(iBegrep[0]).filter((x) => x.kjerne && !flytLogg(x.id)) : [];
+      const sp = stokk(merket.length ? merket : usett.length ? kjerneFørst(usett) : iBegrep)[0];
       const st = begrepTilstand(sp);
       return { sp, hvorfor: st === "ny" ? "ny" : st === "usikker" ? "laerer" : "hull" };
     }
@@ -1010,7 +1023,7 @@ window.EDU = window.EDU || {};
       knapp.disabled = !t.antall;
       S.u.mount(innhold,
         el("p.tiny.muted", { style: { margin: "0 0 12px", maxWidth: "560px" } },
-          kjerne() ? "Hvert spørsmål teller for seg. Bommer du, kommer det samme spørsmålet tilbake etter noen få andre, til du har det riktig to ganger på rad. Det du svarer sikkert på, holdes unna i 50 spørsmål, så 150. Målet er at alle sitter før eksamen. Etter et riktig svar trykker du 1 gjettet, 2 usikker, 3 ganske sikker eller 4 helt sikker." :
+          kjerne() ? "De viktigste oppgavetypene fra hele kurset. Første gang får du kjernespørsmålet. Bommer du, eller skal noe repeteres, får du en annen formulering av samme oppgavetype, så du må kunne begrepet og ikke bare kjenne igjen spørsmålet. Det du svarer helt sikkert på, holdes unna i 50 spørsmål, så 150. Målet er at alle sitter før eksamen. Etter et riktig svar trykker du 1 gjettet, 2 usikker, 3 ganske sikker eller 4 helt sikker." :
           "Det du bommer på kommer tilbake etter noen få spørsmål, til du har det riktig to ganger på rad. Det du kan, holdes unna i 50 spørsmål etter første sikre svar, så 150 og 400. "
           + "Nye spørsmål trekkes fra temaene der du er svakest. Hver oppgavetype har flere formuleringer, og repetisjonen tar en du ikke har sett. Etter et riktig svar trykker du 1 gjettet, 2 usikker, 3 ganske sikker eller 4 helt sikker."),
         pakker.length && !kjerne() ? el(".row.wrap", { style: { gap: "8px", marginBottom: "12px" } }, ...pakker.map((p) => {
@@ -1981,7 +1994,7 @@ window.EDU = window.EDU || {};
     if (o && o.ids && o.ids.length && o.slutt) return resultat();
     const wrap = el(".fade-in");
     const antall = ALLE().filter(iFlyt).length, begreper = begrepIndeks().size;
-    if (kjerne()) wrap.appendChild(sh().pageHead("Kjernespørsmål", `${antall} spørsmål du må kunne før eksamen`,
+    if (kjerne()) wrap.appendChild(sh().pageHead("Kjernespørsmål", `${begreper} oppgavetyper du må kunne før eksamen`,
       "De viktigste spørsmålene fra hele kurset: det foreleseren la mest vekt på, teoriene og rammeverkene. Hold på til alle sitter."));
     else wrap.appendChild(sh().pageHead("Flyt", `${antall} spørsmål i eksamensstil, fordelt på ${begreper} oppgavetyper`,
       "Svar så lenge du vil. Appen velger neste spørsmål: først det du har bommet på, så de svakeste delemnene."));
