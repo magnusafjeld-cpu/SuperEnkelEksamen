@@ -144,8 +144,8 @@ window.EDU_DATA.plan = {
       tip: "Rapporteringsrammeverkene er lette å blande. Spør hvem som rapporterer, til hvem og med hvilken materialitet." },
 
     { day: 5, date: "2026-12-11", weekday: "Fredag", phase: "Pakke D",
-      title: "Pakke D: forelesning 10–13",
-      chapters: [10, 11, 12, 13], estMinutes: 210,
+      title: "Pakke D og E: forelesning 10–13, gjestene og artiklene",
+      chapters: [10, 11, 12, 13], estMinutes: 250,
       goals: [
         "Skille grønne obligasjoner fra bærekraftskoblede, og vite hva Flammer (2021) fant",
         "Forklare risk-based mot value-based banking og de tre lånetypene hos DNB",
@@ -160,34 +160,40 @@ window.EDU_DATA.plan = {
         "rep-d", _flyt("a,b,c,d", "pakke A til D"))
         .map((x) => (x.rute === "#/trening?sjekk=d-kort"
           ? Object.assign({}, x, { sub: "Kort runde: 51 spørsmål, ett per oppgavetype i pakke D. Ta dem først. Rundt 25 minutter.", rute: "#/trening?sjekk=d-kort-topp51" })
-          : x)),
-      milestone: "Hele forelesningsrekka er gjennomgått",
-      tip: "Kort dag med pakke D: ett spørsmål per oppgavetype og 10 per tema. Så over til Flyt, som tar det du bommer på igjen med nye formuleringer." },
+          : x))
+        /* Pakke E lagt inn her 11. desember (Magnus: «Sett pakke E inn i pakke D. Kort. Så er det
+           fra i morgen kun oppgaveøving»): ett spørsmål per oppgavetype (30 av 38, resten finnes bare som Flyt-varianter) før Flyt, og Flyt tar
+           hele pensum. Podkasten om pakke E er tatt ut. */
+        .filter((x) => !/podkast om pakke E/.test(x.t))
+        .flatMap((x) => (/^#\/flyt/.test(x.rute || "")
+          ? [{ t: "Eksamensstil · pakke E", sub: "Kort runde: 30 spørsmål, ett per oppgavetype fra gjestene og artiklene. Rundt 15 minutter. Mye kjenner du igjen fra pakke A til D. De siste åtte oppgavetypene kommer i Flyt.", rute: "#/trening?sjekk=e-kort-topp30" },
+             { t: "Feilrunde · pakke E", sub: "Bare det du bommet på i pakke E.", rute: `#/trening?temaer=${_E}&modus=feil` },
+             _flyt("a,b,c,d,e", "hele pensum")]
+          : [x])),
+      milestone: "Alt pensum er øvd på minst én gang",
+      tip: "Kort dag med pakke D og E: ett spørsmål per oppgavetype. Så over til Flyt, som tar det du bommer på igjen med nye formuleringer. Fra i morgen er det bare oppgaveøving." },
 
-    { day: 6, date: "2026-12-12", weekday: "Lørdag", phase: "Pakke E",
-      title: "Pakke E: gjesteforelesningene og artiklene, og stor feilrunde",
-      chapters: [], estMinutes: 360,
+    /* Fra 12. desember er det bare oppgaveøving (Magnus 11. desember). Pakke E ble tatt kort på dag 5. */
+    { day: 6, date: "2026-12-12", weekday: "Lørdag", phase: "Oppgaveøving",
+      title: "Oppgaveøving: Kjernespørsmål, Flyt og regneoppgaver",
+      chapters: [], estMinutes: 300,
       goals: [
-        "Kunne hovedbudskapet fra PwC, Folketrygdfondet, Fondsfinans, DNB og Heidelberg Materials",
-        "Skille hva Starks (2023) og Hart og Zingales faktisk sier",
-        "Ta igjen alt du har bommet på i pakke A–D",
+        "Få alle kjernespørsmålene til å sitte",
+        "Tette hullene Flyt finner i hele pensum",
+        "Regne gjennom regneoppgavene én gang",
       ],
-      keyConcepts: ["Value vs values", "Shareholder welfare", "Active ownership", "Sustainability-linked loan", "CCS"],
+      keyConcepts: ["Kjernespørsmål", "Flyt", "Regneoppgaver"],
       review: [1, 4, 8, 11],
       tasks: [
-        { t: "Start med gårsdagens feil", sub: "Bare det du bommet på i pakke D.", rute: `#/trening?temaer=${_D}&modus=feil` },
-        { t: "Eksamensstil · pakke E", sub: "Korte spørsmål som foreleserens eksempler, om gjestene og artiklene. Ta dem først.", rute: "#/trening?sjekk=e-kort" },
-        { t: "Sant/usant · pakke E", sub: "20 påstander om gjesteforelesningene og artiklene. Rundt 10 minutter.", rute: "#/trening?sjekk=e-tf" },
-        { t: "Gjesteforelesningene", sub: "Alle flervalgene. De teller like mye som resten på eksamen.", rute: "#/trening?sjekk=e-gjest" },
-        { t: "Artiklene", sub: "Starks og Hart og Zingales.", rute: "#/trening?sjekk=e-artikler" },
+        { t: "Kjernespørsmål", sub: "Start her. Det du svarte sikkert på i går, kommer til repetisjon. Hold på til køen er tom.", rute: "#/kjernesporsmal" },
+        { t: "Gårsdagens feil · pakke D og E", sub: "Bare det du bommet på i går.", rute: `#/trening?temaer=${_D},${_E}&modus=feil` },
         /* Foreleseren på Canvas 8.12: «Simple calculation may be required, you are allowed to bring a calculator.» */
         { t: "Regneoppgaver fra hele kurset", sub: "Enkle utregninger med tall fra foilene, som foreleseren sa kan komme. Ta frem kalkulatoren og skriv tallet før du ser alternativene. 20–30 minutter.", rute: "#/trening?sjekk=regn" },
         _flyt("a,b,c,d,e", "hele pensum"),
         { t: "Stor feilrunde · pakke A–E", sub: "Alt du har bommet på hele uka. Ta så mange du rekker.", rute: `#/trening?temaer=${_ALLE}&modus=feil` },
-        { t: "Kveld: hør podkastene for pakke A og B på nytt", sub: "De er lengst siden. Gjerne i høyere fart." },
       ],
-      milestone: "Alt pensum er øvd på minst én gang",
-      tip: "Gjesteforelesningene ble ikke tatt opp. Har du fått notater fra en medstudent, les dem før du starter." },
+      milestone: "Kjernespørsmålene sitter",
+      tip: "Bare oppgaver i dag. Kjernespørsmål først, så Flyt. Bytt til regneoppgavene når du trenger en pause fra flervalg." },
 
     { day: 7, date: "2026-12-13", weekday: "Søndag", phase: "Prøveeksamen",
       title: "Prøveeksamen 1 på tid",

@@ -164,7 +164,7 @@ def SJEKKER(bank):
                 and not _EKSEMPEL.search(sp["id"])]
         if kort:
             rekke = _stokk(kort, f"{kode}-kort")
-            if kode == "d":
+            if kode in ("d", "e"):  # pakke E kortet på samme måte samme dag
                 # Pakke D kortes (11. desember 2026): Magnus vil raskere over til Flyt. Først ett
                 # spørsmål per begrep, så resten, så «d-kort-topp<N>» dekker hvert begrep én gang.
                 sett, først, resten = set(), [], []
