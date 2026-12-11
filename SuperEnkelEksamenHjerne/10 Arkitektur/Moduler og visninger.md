@@ -1197,3 +1197,7 @@ navigasjonen. Se [[SAM3 Makroøkonomi]] for bankene som finnes.
 ## Flashcards: kursets kort og formelkort i hver sin seksjon (10. november 2026)
 
 Oppsettsiden har to adskilte seksjoner. Øverst ligger kursets egne kort (`EDU_DATA.flashcards`, `kind: "konsept"`), med kategorivelger og egne knapper. Under ligger formelkortene fra referansekapitlet, som også har egne knapper. Det finnes ikke lenger én «Alle»-kø som blander dem. Filteret er `"konsept"`, et dekknavn eller `"formel"`. Faget kan sette `EDU_DATA.flashcardsMeta = { title, icon, sub, allLabel, order }` for å gi seksjonen navn og rekkefølgen på kategoriene. FIE432 bruker det til «🎯 Oppgavekort». Uten meta heter seksjonen «Kort fra kurset», og kategoriene sorteres alfabetisk.
+
+## Rekkefølgen på alternativene (bygg 296)
+
+Flervalg i treningsmotoren vises i ny rekkefølge hver gang spørsmålet kommer (`altRekke(o, sp)` i `js/bundle-trening.js`). Sant/usant og ja/nei står fast. Svar, feller og fasit lagres med den opprinnelige indeksen. Bare visningen, tastene 1-4 og numrene i fellelista går via rekkefølgen. Den regnes ut fra øktas starttid og antall tidligere forsøk, så ingenting lagres og den står stille ved omlasting. Spørsmål der teksten viser til plassen («option A», «all of the above») stokkes ikke (`stokkbar`).

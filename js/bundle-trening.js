@@ -434,6 +434,35 @@ window.EDU = window.EDU || {};
   }
 
   /* ---------- trekningen ---------- */
+  /* Rekkefølgen på alternativene (bygg 296, Magnus 11. des. 2026): flervalg vises i ny
+     rekkefølge hver gang spørsmålet kommer, så plassen ikke kan pugges. Sant/usant og
+     ja/nei står fast. Svar, feller og fasit lagres fortsatt med den opprinnelige
+     indeksen; bare visningen og tastene 1-4 går via rekkefølgen. Den regnes ut fra
+     økta og antall tidligere forsøk, så den står stille mens spørsmålet er oppe og
+     etter omlasting, uten at noe må lagres. Spørsmål der teksten viser til plassen
+     («option A», «all of the above»), stokkes ikke. */
+  const PLASS = /\b(all of the above|none of the above|both of the above|neither of the above|alle de over|ingen av de over|alternativ [a-d1-4]\b|option [a-d1-4]\b|of [a-d] and [a-d]\b|[a-d] og [a-d]\b)/i;
+  const stokkbarMinne = new Map();
+  function stokkbar(sp) {
+    if (!sp.options || sp.options.length < 3) return false;
+    if (!stokkbarMinne.has(sp.id)) {
+      const tekst = [sp.kort, sp.full, JSON.stringify(sp.hjelp || "")].concat(sp.options, sp.traps || []).join(" ").replace(/<[^>]+>/g, " ");
+      stokkbarMinne.set(sp.id, !PLASS.test(tekst));
+    }
+    return stokkbarMinne.get(sp.id);
+  }
+  function altRekke(o, sp) {
+    const n = sp.options.length, rek = Array.from({ length: n }, (_, i) => i);
+    if (!o || !stokkbar(sp)) return rek;
+    const g = logg(sp.id);
+    const før = Math.max(0, (g ? g.n || 0 : 0) - (o.svar && o.svar[sp.id] != null ? 1 : 0));
+    const nøkkel = `${sp.id}|${o.start || 0}|${før}`;
+    let h = 2166136261;
+    for (let i = 0; i < nøkkel.length; i++) { h ^= nøkkel.charCodeAt(i); h = Math.imul(h, 16777619); }
+    const tilf = () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    for (let i = n - 1; i > 0; i--) { const j = Math.floor(tilf() * (i + 1)); [rek[i], rek[j]] = [rek[j], rek[i]]; }
+    return rek;
+  }
   function stokk(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   /* Prioritet i «Nye først»: aldri sett, så bommet eller stått over sist, så
      resten. Lavest først. */
@@ -1525,13 +1554,14 @@ window.EDU = window.EDU || {};
     if (tallModus) kortEl.appendChild(tallfelt(sp));
     else {
       const alt = el("div", { style: { marginTop: "6px" } });
-      sp.options.forEach((tekst, i) => {
+      altRekke(o, sp).forEach((i, plass) => {
+        const tekst = sp.options[i];
         let kls = "button.opt";
         if (åpen) kls += i === sp.answer ? ".correct" : i === svar ? ".wrong" : ".dim";
         else if (prøvd.includes(i)) kls += ".wrong";
         const låst = åpen || prøvd.includes(i);
         alt.appendChild(el(kls, { disabled: låst, onclick: () => { if (!låst) { velg(sp, i); S.app.refresh(); } } },
-          el(".key", String(i + 1)), el("span", frag(String(tekst)))));
+          el(".key", String(plass + 1)), el("span", frag(String(tekst)))));
       });
       kortEl.appendChild(alt);
     }
@@ -1663,8 +1693,10 @@ window.EDU = window.EDU || {};
       full.appendChild(el(".tr-fellehode", "Hva de gale alternativene er laget av"));
       const ul = el("ul.tr-feller");
       const dine = new Set([svar].concat(((o && o.forsok) || {})[sp.id] || []));
-      feller.forEach((f) => ul.appendChild(el("li" + (dine.has(f.i) ? ".ditt" : ""),
-        el("b", String(f.i + 1) + (f.i === svar ? (tt ? " (ditt tall): " : " (ditt svar): ") : dine.has(f.i) ? " (prøvd): " : ": ")), frag(String(f.t)))));
+      /* Numrene følger rekkefølgen alternativene sto i på skjermen. */
+      const rek = altRekke(o, sp), plass = (i) => rek.indexOf(i);
+      feller.sort((x, y) => plass(x.i) - plass(y.i)).forEach((f) => ul.appendChild(el("li" + (dine.has(f.i) ? ".ditt" : ""),
+        el("b", String(plass(f.i) + 1) + (f.i === svar ? (tt ? " (ditt tall): " : " (ditt svar): ") : dine.has(f.i) ? " (prøvd): " : ": ")), frag(String(f.t)))));
       full.appendChild(ul);
     }
     full.appendChild(lesMer(sp));
@@ -1887,7 +1919,7 @@ window.EDU = window.EDU || {};
       /* Med «Regn selv først» er alternativene skjult til tallet er sjekket. Et
          siffer utenfor feltet flytter fokus dit, så tegnet havner i feltet. */
       if (!åpen && venterTall(o, sp) && /^[\d.,\-−]$/.test(e.key)) { const f = document.querySelector(".tr-tall-inn"); if (f) f.focus(); return; }
-      if (!åpen && i > -1 && i < sp.options.length) { if (venterTall(o, sp)) return; e.preventDefault(); velg(sp, i); S.app.refresh(); return; }
+      if (!åpen && i > -1 && i < sp.options.length) { if (venterTall(o, sp)) return; e.preventDefault(); velg(sp, altRekke(o, sp)[i]); S.app.refresh(); return; }
       if (!åpen && k === "s" && o.svar[sp.id] == null) { e.preventDefault(); registrer(sp, BLANK); S.app.refresh(); return; }
       if (!åpen && k === "h") { e.preventDefault(); merHjelp(sp); S.app.refresh(); return; }
       if (k === "m") { e.preventDefault(); merk(sp, !erMerket(sp.id)); S.app.refresh(); return; }
