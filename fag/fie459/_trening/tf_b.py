@@ -769,7 +769,8 @@ sant(
     felle="<p>Asset turnover contains no profit. It measures sales per dollar of assets; profitability enters through the "
           "net profit margin.</p>",
     kort="<p><b>False.</b> Asset turnover measures sales per dollar of assets. Return on assets is net profit / assets, "
-         "margin times turnover.</p>",
+         "margin times turnover. <b>On the exam:</b> she calls sales / assets «return on assets». Follow her label "
+         "if a question uses it.</p>",
     full="<p><b>The concept.</b> ROE = (net profit / sales) × (sales / assets) × (assets / equity): net profit margin, asset "
          "turnover and financial leverage.</p>"
          "<p><b>The slide error.</b> The lecture 6 slide labels Oatly's 0.58 \"return on assets\". It is asset turnover. "

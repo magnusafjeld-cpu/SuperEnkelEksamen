@@ -902,7 +902,9 @@ statisk(
         F("Return on equity", "ROE is the product of all three DuPont ratios, not a factor in ROA."),
         F("Gross margin", "Gross margin is gross profit over revenue. It is not a DuPont ratio."),
     ],
-    kort="<p><b>Asset turnover.</b> (Net profit / sales) x (sales / assets) = net profit / assets.</p>",
+    kort="<p><b>Asset turnover.</b> (Net profit / sales) x (sales / assets) = net profit / assets. "
+         "<b>On the exam:</b> she calls sales / assets «return on assets» and writes ROE = net profit margin x return "
+         "on assets x financial leverage. Follow her label if a question uses it.</p>",
     full="<p>The DuPont formula writes ROE as net profit margin x asset turnover x financial leverage. The first two terms together give return on assets: net profit / sales x sales / assets = net profit / assets. Asset turnover alone has no profit in it, so it is not a return. That is why the Oatly slide's label \"return on assets\" for 0.58 is a mistake: 0.58 is asset turnover.</p>"
          "<p><b>Remember:</b> ROA = margin x turnover. ROE = ROA x leverage.</p>",
 )

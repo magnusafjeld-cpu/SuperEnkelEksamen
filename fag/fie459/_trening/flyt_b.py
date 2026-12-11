@@ -849,7 +849,9 @@ statisk(
         F("Financial leverage", "Financial leverage is assets divided by equity."),
         F("Gross margin", "Gross margin is a profit measure relative to sales and is not one of the three DuPont ratios."),
     ],
-    kort="<p><b>Asset turnover.</b> Sales per unit of assets. For Oatly in 2022 it is 0.7/1.2 = 0.58.</p>",
+    kort="<p><b>Asset turnover.</b> Sales per unit of assets. For Oatly in 2022 it is 0.7/1.2 = 0.58. "
+         "<b>On the exam:</b> she calls this ratio «return on assets», on the slide and in class. If sales / assets "
+         "is labelled return on assets in a question, follow her label.</p>",
     full="<p>DuPont: ROE = net profit margin × asset turnover × financial leverage. Asset turnover is sales divided by assets: how much the firm sells per unit of assets. The lecture slide labels Oatly's 0.58 \"return on assets\", but it contains no profit, so it is asset turnover. Return on assets would be net profit divided by assets, which is negative for Oatly.</p>"
          "<p><b>Remember:</b> sales / assets = asset turnover, not a return.</p>",
 )

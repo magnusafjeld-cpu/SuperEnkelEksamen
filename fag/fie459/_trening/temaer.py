@@ -283,6 +283,16 @@ UTENFOR_FLYT = {
     # Nye formuleringer (10. desember, kveld) som er rene tall eller allmennkunnskap,
     # ikke forståelse: PRI-tallene per aktivaklasse og hvem som ansetter CEO.
     "bnd-vj16", "bnd-vj17", "bnd-vk24", "bnd-vk25", "bnd-vk26", "bnd-vd12", "gst-vj06",
+    # Dekningskontrollen 11. desember: foil 13 i forelesning 5 definerer moral hazard med
+    # «misleading information about ... credit capacity», mens hun i timen skiller på før
+    # og etter kontrakten. Spørsmålet kan forsvares begge veier.
+    "gov-vj06",
+    # Hullrunden 11. desember: rene tall (US$100 trillion, antall prinsipper) og ett
+    # spørsmål som bare bygger på en uklar passasje i opptaket (kakao).
+    "inv-vk82", "inv-vk83", "bnd-vk81",
+    # Blindløserne 11. desember: svaret røpes av ordlyden, bygger på en slutning som
+    # ikke står i kildene, eller kan forsvares på to måter.
+    "bm-vj82", "bm-vd81", "bm-vj83", "gst-vk88", "gst-vk89", "esg-vd81", "esg-vk85", "coa-vj81",
 }
 
 
