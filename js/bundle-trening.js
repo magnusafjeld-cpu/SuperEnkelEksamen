@@ -199,6 +199,7 @@ window.EDU = window.EDU || {};
   function registrer(sp, i, ekstra) {
     const o = økt();
     if (!o || o.svar[sp.id] != null) return;
+    sikreKort();
     const før = logg(sp.id);
     const svar = Object.assign({}, o.svar, { [sp.id]: i });
     const g = før || { n: 0, r: 0 };
@@ -219,12 +220,14 @@ window.EDU = window.EDU || {};
     const k = sikker ? (forrige ? rekke(forrige.g) || 0 : (ny ? rekke(før) : 0) || 0) + 1 : 0;
     const fn = (ny ? flytForsøk(før) : 0) + 1, fr = (ny ? flytRiktige(før) : 0) + (s === 1 ? 1 : 0);
     const nå = S.u.nowTs();
-    const ny1 = { n: g.n + 1, r: g.r + (s === 1 ? 1 : 0), s, t: nå, h, k, f: nå + INTERVALL[Math.min(k, 3)], g: 0, u: 0, fn, fr };
+    const kj = side === "kjerne", kc = kortNå(kj) + 1;
+    S.store.setExam(kortNøkkel(kj), { n: kc });
+    const ny1 = { n: g.n + 1, r: g.r + (s === 1 ? 1 : 0), s, t: nå, h, k, f: nå + INTERVALL[Math.min(k, 3)], c: kc + kortEtter(k), g: 0, u: 0, fn, fr };
     S.store.setExam(LP() + sp.id, ny1);
     if (side === "kjerne") {
       /* Speilet til Flyt: antall forsøk bygger på det Flyt-loggen hadde fra før. */
       const tr = exams()["tr:" + sp.id] || { n: 0, r: 0 }, trNy = nyttSvar(tr);
-      S.store.setExam("tr:" + sp.id, Object.assign({}, ny1, { n: (tr.n || 0) + 1, r: (tr.r || 0) + (s === 1 ? 1 : 0),
+      S.store.setExam("tr:" + sp.id, Object.assign({}, ny1, { c: kortNå(false) + kortEtter(k), n: (tr.n || 0) + 1, r: (tr.r || 0) + (s === 1 ? 1 : 0),
         fn: (trNy ? flytForsøk(tr) : 0) + 1, fr: (trNy ? flytRiktige(tr) : 0) + (s === 1 ? 1 : 0) }));
     }
     /* Feil eller fasit vist: den fulle gjennomgangen åpnes med en gang. */
@@ -252,7 +255,7 @@ window.EDU = window.EDU || {};
     const o = økt();
     if (!o || o.svar[sp.id] !== sp.answer || vurdert(o, sp)) return;
     const før = logg(sp.id) || {};
-    skrivLogg(sp.id, { k: 0, f: S.u.nowTs(), g: 1, fr: Math.max(0, (før.fr != null ? før.fr : 1) - 1) });
+    skrivLogg(sp.id, { k: 0, f: S.u.nowTs(), c: 0, g: 1, fr: Math.max(0, (før.fr != null ? før.fr : 1) - 1) });
     /* Svaret ble telt som sikkert riktig da det ble gitt. Det trekkes fra igjen. */
     let flyt = null;
     if (o.flyt) {
@@ -272,7 +275,7 @@ window.EDU = window.EDU || {};
   function usikker(sp) {
     const o = økt();
     if (!o || o.svar[sp.id] !== sp.answer || vurdert(o, sp)) return;
-    skrivLogg(sp.id, { k: 0, f: S.u.nowTs() + DAG, u: 1 });
+    skrivLogg(sp.id, { k: 0, f: S.u.nowTs() + DAG, c: 0, u: 1 });
     let flyt = null;
     if (o.flyt) {
       const per = Object.assign({}, o.flyt.per); const p = per[sp.tema];
@@ -577,7 +580,7 @@ window.EDU = window.EDU || {};
          andre spørsmål og igjen etter rundt 20. Ute av køen etter to riktige på rad
          uten hjelp. Finnes et annet spørsmål om samme begrep, kommer det i stedet,
          så du ikke bare husker svaret.
-       • Riktig uten hjelp skyver neste repetisjon ut: 1, 3 og 7 dager.
+       • Riktig uten hjelp skyver neste repetisjon ut: 50, 150 og 400 kort (se KORT).
        • Nye spørsmål trekkes fra temaet der du er svakest eller minst testet
          (Thompson-trekning fra Beta(riktige + 1, feil + 1)), vektet med
          eksamensvekten. Innen temaet holdes forholdet mellom del I, II og III.
@@ -606,7 +609,30 @@ window.EDU = window.EDU || {};
   const flytForsøk = (g) => (g.fn != null ? g.fn : 1);
   const flytRiktige = (g) => (g.fr != null ? g.fr : g.s === 1 && !g.g ? 1 : 0);
   function rekke(g) { if (!g) return null; if (g.k != null) return g.k; return g.s === 1 && !g.h ? 1 : 0; }
-  function forfall(g) { if (!g) return null; if (g.f != null) return g.f; return (g.t || 0) + INTERVALL[Math.min(rekke(g), 3)]; }
+  /* Repetisjonen går på antall kort, ikke dager (bygg 287): sikkert riktig én gang
+     holder kortet unna i 50 svar, to ganger 150 og tre ganger 400. Telleren er
+     trening:kort for Flyt og rundene, trening:kjernekort for Kjernespørsmål, og
+     c i loggen er tellerstanden kortet forfaller ved. */
+  const KORT = [0, 50, 150, 400];
+  const kortNøkkel = (kj) => (kj ? "trening:kjernekort" : "trening:kort");
+  const kortNå = (kj) => ((exams()[kortNøkkel(kj == null ? kjerne() : kj)] || {}).n || 0);
+  const kortEtter = (k) => KORT[Math.min(k || 0, 3)];
+  function forfall(g) { if (!g) return null; return g.c != null ? g.c : 0; }
+  /* Første gang: svar fra før bygg 287 får c ut fra rekken. Det som var forfalt i
+     tid, er forfalt nå. Resten kommer etter like mange kort som et nytt svar. */
+  function sikreKort() {
+    const ex = exams(), kj = kjerne(), nk = kortNøkkel(kj);
+    if (ex[nk]) return;
+    const pre = kj ? "kj:" : "tr:", nå = S.u.nowTs();
+    Object.keys(ex).forEach((key) => {
+      const g = ex[key];
+      if (key.indexOf(pre) !== 0 || !g || typeof g !== "object" || g.c != null) return;
+      const tid = g.f != null ? g.f : (g.t || 0) + INTERVALL[Math.min(rekke(g) || 0, 3)];
+      g.c = tid <= nå ? 0 : kortEtter(rekke(g));
+    });
+    ex[nk] = { n: 0 };
+    setTimeout(() => S.store.emit(), 0);
+  }
   /* ny, bommet (feil eller stått over sist), usikker (riktig med hjelp eller gjettet), mestret. */
   function tilstand(sp) {
     const g = flytLogg(sp.id);
@@ -740,7 +766,7 @@ window.EDU = window.EDU || {};
       const k = bkey(sp); if (sett.has(k)) return; sett.add(k);
       if (iKø.has(nøkkel(sp)) || nyligeNøkler.has(nøkkel(sp))) return;
       const x = sisteSvar(sp);
-      if (x && tilstand(x.sp) === "mestret" && forfall(x.g) <= nå) forfalte.push(x);
+      if (x && tilstand(x.sp) === "mestret" && forfall(x.g) <= kortNå()) forfalte.push(x);
     });
     /* Kandidater til nytt stoff: begreper du ikke har sett, har bommet på eller er usikker på. */
     const nye = pool.filter((sp) => !nylig.has(sp.id) && !iKø.has(nøkkel(sp)) && begrepTilstand(sp) !== "mestret");
@@ -871,7 +897,7 @@ window.EDU = window.EDU || {};
       t.spørsmål++;
       const k = bkey(sp); if (sett.has(k)) return; sett.add(k);
       const x = sisteSvar(sp); const s = x ? tilstand(x.sp) : "ny"; t[s]++; t.antall++;
-      if (s === "mestret" && forfall(x.g) <= nå) t.forfalt++;
+      if (s === "mestret" && forfall(x.g) <= kortNå()) t.forfalt++;
     });
     return t;
   }
@@ -967,8 +993,8 @@ window.EDU = window.EDU || {};
       knapp.disabled = !t.antall;
       S.u.mount(innhold,
         el("p.tiny.muted", { style: { margin: "0 0 12px", maxWidth: "560px" } },
-          kjerne() ? "Hvert spørsmål teller for seg. Bommer du, kommer det samme spørsmålet tilbake etter noen få andre, til du har det riktig to ganger på rad. Det du svarer sikkert på, holdes unna til i morgen. Målet er at alle sitter før eksamen. Etter et riktig svar trykker du 1 gjettet, 2 usikker eller 3 sikker." :
-          "Det du bommer på kommer tilbake etter noen få spørsmål, til du har det riktig to ganger på rad. Det du kan, holdes unna i dager. "
+          kjerne() ? "Hvert spørsmål teller for seg. Bommer du, kommer det samme spørsmålet tilbake etter noen få andre, til du har det riktig to ganger på rad. Det du svarer sikkert på, holdes unna i 50 spørsmål, så 150. Målet er at alle sitter før eksamen. Etter et riktig svar trykker du 1 gjettet, 2 usikker eller 3 sikker." :
+          "Det du bommer på kommer tilbake etter noen få spørsmål, til du har det riktig to ganger på rad. Det du kan, holdes unna i 50 spørsmål etter første sikre svar, så 150 og 400. "
           + "Nye spørsmål trekkes fra temaene der du er svakest. Hver oppgavetype har flere formuleringer, og repetisjonen tar en du ikke har sett. Etter et riktig svar trykker du 1 gjettet, 2 usikker eller 3 sikker."),
         pakker.length && !kjerne() ? el(".row.wrap", { style: { gap: "8px", marginBottom: "12px" } }, ...pakker.map((p) => {
           const på = p.temaer.every((x) => temaer.includes(x));
@@ -1916,6 +1942,7 @@ window.EDU = window.EDU || {};
     if (!T()) return lasteside();
     kobleTaster();
     if (!kjerne()) flyttGammelFlyt(); else flyttKjernelogg();
+    sikreKort();
     const q = (S.router.getCurrent() || {}).query || {};
     if (!kjerne() && (q.pakker || q.temaer)) {
       history.replaceState(null, "", location.pathname + location.search + "#/flyt");

@@ -317,7 +317,7 @@ kan, og se hva som mangler. Det ble **Flyt**, et kort øverst i Eksamenstrening 
   repetisjoner av det han kunne (høyst hvert tredje spørsmål), ellers nytt eller kjent hull fra det
   svakeste temaet (Thompson-trekning fra Beta(riktige + 1, feil + 1) ganger eksamensvekten).
   Innen temaet holdes forholdet 10/30/10 mellom stil 1, 2 og 3.
-- **Tilstand per spørsmål** i `tr:<id>`: `k` (riktige på rad uten hjelp), `f` (forfall: 0, 1, 3, 7 dager)
+- **Tilstand per spørsmål** i `tr:<id>`: `k` (riktige på rad uten hjelp), `c` (forfall i antall kort fra bygg 287: 50, 150 og 400 svar etter ett, to og tre sikre svar; tellerne er `trening:kort` og `trening:kjernekort`. Magnus ville ha kort, ikke dager, 11. des. 2026. `f` i dager skrives fortsatt, men brukes bare til å flytte gamle svar)
   og `g` (gjettet). Gamle svar uten `k` tolkes som `k = 1` hvis riktig uten hjelp.
 - **Flyt starter fra null (bygg 271).** Magnus ville ikke at svar fra før Flyt fantes skulle telle. Flyt
   ser bare svar med `t` etter `FLYT_FRA` (publiseringen av bygg 270, 10.12.2026 16.24), via `flytLogg`.
