@@ -1342,7 +1342,7 @@ window.EDU = window.EDU || {};
         repetisjon: "Repetisjon av noe du kunne", hull: "Et hull fra før", laerer: "Noe du var usikker på", ny: "Nytt spørsmål", ajour: "Du er à jour. Repetisjon før tiden" };
       /* Bare i appen: én tynn linje med grunnen og «Mer». */
       kortEl.appendChild(el(".tr-apphode",
-        el("span.tiny.muted", svar == null ? (HVORFOR[f.hvorfor] || "") : `${f.r} av ${f.n} riktige i økta`),
+        el("span.tiny.muted", HVORFOR[f.hvorfor] || ""),
         el(".spacer"),
         el("button.btn.ghost.sm", { type: "button", onclick: () => { visMer = !visMer; S.app.refresh(); } }, visMer ? "Mindre" : "Mer")));
       kortEl.appendChild(el(".row.wrap.tr-flyttall", { style: { gap: "14px", alignItems: "baseline", marginBottom: "10px", paddingBottom: "10px", borderBottom: "1px solid var(--hairline)" } },
@@ -1371,7 +1371,7 @@ window.EDU = window.EDU || {};
         : el(".chip.slate", tema.kort || tema.navn)) : null,
       f && sp.del && delNavn(delKey(sp)) ? el(".chip", { title: "Delemne" }, delNavn(delKey(sp))) : null,
       merkKnapp(sp),
-      f ? el(".chip" + (f.r > 0 ? ".green" : ""), `${f.r} av ${f.n} riktige`)
+      f ? null /* Flyt og Kjernespørsmål viser ikke treff underveis. */
         : minus
           ? el(".chip" + (poeng > 0 ? ".green" : poeng < 0 ? ".rose" : ""), `${fmt(poeng)} poeng`)
           : el(".chip" + (riktige > 0 ? ".green" : ""), `${riktige} av ${besvart} riktige`)));
