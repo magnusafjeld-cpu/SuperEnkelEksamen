@@ -232,6 +232,7 @@ window.EDU = window.EDU || {};
       S.store.setExam("tr:" + sp.id, Object.assign({}, ny1, { c: kortNå(false) + kortEtter(k), n: (tr.n || 0) + 1, r: (tr.r || 0) + (s === 1 ? 1 : 0),
         fn: (trNy ? flytForsøk(tr) : 0) + 1, fr: (trNy ? flytRiktige(tr) : 0) + (s === 1 ? 1 : 0) }));
     }
+    if (o.flyt) svarTegn(s !== 1 ? "0" : h ? "u" : "2");
     /* Feil eller fasit vist: den fulle gjennomgangen åpnes med en gang. */
     visFull = s !== 1;
   }
@@ -243,6 +244,7 @@ window.EDU = window.EDU || {};
     if (o.angre.logg) exams()[LP() + sp.id] = o.angre.logg; else delete exams()[LP() + sp.id];
     if (side === "kjerne") { if (o.angre.tr) exams()["tr:" + sp.id] = o.angre.tr; else delete exams()["tr:" + sp.id]; }
     visFull = false;
+    if (o.flyt) svarTegn("", "angre");
     /* Et angret tall står i feltet igjen, så en skrivefeil kan rettes. */
     const tt = (o.tall || {})[sp.id];
     if (tt) utkast = { id: sp.id, tekst: tt.tekst, feil: "" };
@@ -267,6 +269,7 @@ window.EDU = window.EDU || {};
       if (pd) perDel[delKey(sp)] = { n: pd.n, r: Math.max(0, pd.r - 1) };
       flyt = flytBom(Object.assign({}, o.flyt, { g: (o.flyt.g || 0) + 1, r: Math.max(0, (o.flyt.r || 0) - 1), per, perDel }), sp, "gjettet");
     }
+    if (o.flyt) svarTegn("g", true);
     lagreØkt(Object.assign({}, o, { gjett: Object.assign({}, o.gjett, { [sp.id]: true }) }, flyt ? { flyt } : {}));
   }
   const vurdert = (o, sp) => !!((o.gjett || {})[sp.id] || (o.usikker || {})[sp.id] || (o.ganske || {})[sp.id]);
@@ -289,6 +292,7 @@ window.EDU = window.EDU || {};
       f.ko = (f.ko || []).filter((x) => x.key !== key).concat({ key, id: sp.id, klar, rett: 1, grunn: "usikker" });
       flyt = f;
     }
+    if (o.flyt) svarTegn("u", true);
     lagreØkt(Object.assign({}, o, { usikker: Object.assign({}, o.usikker, { [sp.id]: true }) }, flyt ? { flyt } : {}));
   }
   /* «Ganske sikker» (bygg 289): riktig og mestret, men kortet kommer igjen etter
@@ -300,6 +304,7 @@ window.EDU = window.EDU || {};
     const kj = side === "kjerne";
     S.store.setExam(LP() + sp.id, { k: 1, q: 1, c: kortNå(kj) + KORT_GANSKE });
     if (kj) S.store.setExam("tr:" + sp.id, { k: 1, q: 1, c: kortNå(false) + KORT_GANSKE });
+    if (o.flyt) svarTegn("q", true);
     lagreØkt(Object.assign({}, o, { ganske: Object.assign({}, o.ganske, { [sp.id]: true }) }));
   }
   /* Flyt: 1 gjettet, 2 usikker, 3 ganske sikker, 4 helt sikker. Alle går videre. */
@@ -643,6 +648,26 @@ window.EDU = window.EDU || {};
   function forfall(g) { if (!g) return null; return g.c != null ? g.c : 0; }
   /* Første gang: svar fra før bygg 287 får c ut fra rekken. Det som var forfalt i
      tid, er forfalt nå. Resten kommer etter like mange kort som et nytt svar. */
+  /* Svarrekka (bygg 291): de siste 200 svarene som tegn, eldst først, i
+     trening:flytsvar og trening:kjernesvar. 2 helt sikker, q ganske sikker,
+     u usikker eller med hjelp, g gjettet, 0 feil. Brukes av resultatsiden. */
+  const svarNøkkel = (kj) => (kj ? "trening:kjernesvar" : "trening:flytsvar");
+  function svarRekke() {
+    const kj = kjerne(), ex = exams(), nk = svarNøkkel(kj);
+    if (ex[nk]) return ex[nk].s || "";
+    /* Første gang: bygges av loggen, ett tegn per spørsmål etter siste svar. */
+    const pre = kj ? "kj:" : "tr:";
+    const rader = Object.keys(ex).filter((k) => k.indexOf(pre) === 0 && ex[k] && typeof ex[k] === "object" && nyttSvar(ex[k])).map((k) => ex[k]);
+    const s = rader.sort((a, b) => (a.t || 0) - (b.t || 0)).map((g) => (g.s !== 1 ? "0" : g.g ? "g" : g.u || g.h ? "u" : g.q ? "q" : "2")).join("").slice(-200);
+    ex[nk] = { s };
+    setTimeout(() => S.store.emit(), 0);
+    return s;
+  }
+  function svarTegn(tegn, bytt) {
+    const før = svarRekke();
+    const s = bytt === "angre" ? før.slice(0, -1) : bytt ? før.slice(0, -1) + tegn : før + tegn;
+    S.store.setExam(svarNøkkel(kjerne()), { s: s.slice(-200) });
+  }
   function sikreKort() {
     const ex = exams(), kj = kjerne(), nk = kortNøkkel(kj);
     if (ex[nk]) return;
@@ -905,6 +930,8 @@ window.EDU = window.EDU || {};
     visFull = false;
     const o = { ids: [], svar: {}, temaer, fokus, modus: "flyt", igjen: valg().feil === "igjen", start: S.u.nowTs(), slutt: null, pos: 0,
       flyt: { teller: 0, n: 0, r: 0, g: 0, per: {}, ko: [], hist: [], siste: [], stil: [0, 0, 0, 0], sidenRep: 0 } };
+    o.flyt.m0 = flytTall(temaer, fokus).mestret;
+    svarRekke();
     const v = flytVelg(o);
     lagreØkt(flytLegg(o, v));
     S.app.refresh(); window.scrollTo({ top: 0 });
@@ -1049,6 +1076,45 @@ window.EDU = window.EDU || {};
   }
 
   /* Resultatsiden for Flyt. */
+  /* Nøkkeltall på resultatsiden: treff siste 50 med trend, andel helt sikre,
+     lengste rekke i økta, hvor mange flere som sitter og anslaget for eksamen. */
+  function flytNøkkeltall(o, t) {
+    const f = o.flyt, rekka = svarRekke();
+    const rett = (c) => c !== "0" && c !== "g";
+    const andel = (s, test) => (s.length ? Math.round(100 * s.split("").filter(test).length / s.length) : null);
+    const siste = rekka.slice(-50), før = rekka.slice(-100, -50);
+    const pSiste = andel(siste, rett), pFør = før.length >= 20 ? andel(før, rett) : null;
+    const sikre = andel(siste, (c) => c === "2");
+    const iØkta = rekka.slice(-Math.min(f.n || 0, rekka.length));
+    let best = 0, nå = 0;
+    iØkta.split("").forEach((c) => { nå = rett(c) ? nå + 1 : 0; if (nå > best) best = nå; });
+    const flere = f.m0 != null ? t.mestret - f.m0 : null;
+    const rute = (tall, tekst, under, farge) => el("div", { style: { padding: "12px 14px", border: "1px solid var(--hairline)", borderRadius: "12px", minWidth: 0 } },
+      el("div", { style: { fontSize: "26px", fontWeight: 700, lineHeight: 1.1, color: farge || "inherit" } }, tall),
+      el(".tiny", { style: { fontWeight: 560, marginTop: "4px" } }, tekst),
+      under ? el(".tiny.muted", { style: { marginTop: "2px" } }, under) : null);
+    const ruter = [];
+    if (pSiste != null) {
+      const d = pFør == null ? null : pSiste - pFør;
+      ruter.push(rute(`${pSiste} %`, `riktige siste ${siste.length}`,
+        d == null ? null : d > 0 ? `↑ ${d} poeng fra de ${før.length} før` : d < 0 ? `↓ ${-d} poeng fra de ${før.length} før` : `likt som de ${før.length} før`,
+        pSiste >= 80 ? "var(--green)" : pSiste < 60 ? "var(--rose)" : null));
+      ruter.push(rute(`${sikre} %`, `helt sikre siste ${siste.length}`, "trykket 4 uten hjelp"));
+    }
+    if (iØkta.length) ruter.push(rute(String(best), "riktige på rad", nå === best && nå > 0 ? "rekka er fortsatt i gang" : "lengste rekke i økta"));
+    if (flere != null) ruter.push(rute((flere > 0 ? "+" : flere < 0 ? "−" : "") + Math.abs(flere), "oppgavetyper sitter", `${t.mestret} av ${t.antall} nå`, flere > 0 ? "var(--green)" : null));
+    ruter.push(rute(`${anslag(o.temaer)} %`, "anslag for eksamen", "treff over alle forsøk, vektet"));
+    const boks = el("div", { style: { marginTop: "18px" } },
+      el("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "10px" } }, ...ruter));
+    if (siste.length >= 5) {
+      const FARGER = { 2: "var(--green)", q: "var(--green)", u: "var(--amber)", g: "var(--amber)", 0: "var(--rose)" };
+      const NAVN = { 2: "helt sikker", q: "ganske sikker", u: "usikker", g: "gjettet", 0: "feil" };
+      boks.appendChild(el(".tiny.muted", { style: { margin: "14px 0 6px" } }, `De siste ${siste.length} svarene, eldst til venstre`));
+      boks.appendChild(el("div", { style: { display: "flex", gap: "3px", flexWrap: "wrap" } },
+        ...siste.split("").map((c) => el("span", { title: NAVN[c], style: { width: "12px", height: "12px", borderRadius: "3px", background: FARGER[c], opacity: c === "q" ? 0.55 : 1 } }))));
+    }
+    return boks;
+  }
   function flytResultat(o) {
     const f = o.flyt;
     /* Det som fortsatt var i køen, er ikke lært ennå: det forfaller med en gang, så
@@ -1073,6 +1139,7 @@ window.EDU = window.EDU || {};
         el("p.tiny.muted", { style: { margin: "6px 0 0", maxWidth: "440px" } },
           `Nå sitter ${t.mestret} av ${t.antall} ${fEnhet()}. ${t.usikker} usikre, ${t.bommet} hull igjen, ${t.ny} ikke sett. `
           + ((f.ko || []).length ? `${f.ko.length} spørsmål var fortsatt i køen. De kommer igjen tidlig i neste økt.` : "Køen av bommede er tom.")))));
+    kort.appendChild(flytNøkkeltall(o, t));
     const medDel = Object.keys(f.perDel || {}).length;
     const per = Object.entries(medDel ? f.perDel : f.per || {}).filter(([, r]) => r.n);
     if (per.length) {
