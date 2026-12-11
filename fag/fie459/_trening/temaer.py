@@ -163,10 +163,20 @@ def SJEKKER(bank):
         kort = [sp["id"] for sp in bank if sp["tema"] in ids and _er_kort(sp)
                 and not _EKSEMPEL.search(sp["id"])]
         if kort:
+            rekke = _stokk(kort, f"{kode}-kort")
+            if kode == "d":
+                # Pakke D kortes (11. desember 2026): Magnus vil raskere over til Flyt. Først ett
+                # spørsmål per begrep, så resten, så «d-kort-topp<N>» dekker hvert begrep én gang.
+                sett, først, resten = set(), [], []
+                for i in rekke:
+                    b = (temaet[i], _BEGREPER.get(i))
+                    (resten if b in sett else først).append(i)
+                    sett.add(b)
+                rekke = først + resten
             liste.append(dict(id=f"{kode}-kort", navn=f"{navn} · eksamensstil", kort=f"{len(kort)} spørsmål",
                               tekst="Korte spørsmål som foreleserens eksempler: én linje, korte alternativer, "
                                     "ja/nei med nektelser. Ta denne først.",
-                              ids=_stokk(kort, f"{kode}-kort")))
+                              ids=rekke))
         tf = [sp["id"] for sp in bank if sp["tema"] in ids and _er_tf(sp) and not _er_kort(sp)]
         if tf and kode not in TF_HELE:
             køer = {t: _stokk([i for i in tf if temaet[i] == t], f"{kode}-tf-{t}") for t in ids}

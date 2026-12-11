@@ -145,7 +145,7 @@ window.EDU_DATA.plan = {
 
     { day: 5, date: "2026-12-11", weekday: "Fredag", phase: "Pakke D",
       title: "Pakke D: forelesning 10–13",
-      chapters: [10, 11, 12, 13], estMinutes: 400,
+      chapters: [10, 11, 12, 13], estMinutes: 210,
       goals: [
         "Skille grønne obligasjoner fra bærekraftskoblede, og vite hva Flammer (2021) fant",
         "Forklare risk-based mot value-based banking og de tre lånetypene hos DNB",
@@ -154,10 +154,15 @@ window.EDU_DATA.plan = {
       ],
       keyConcepts: ["Green bond", "Sustainability-linked bond", "Value-based banking", "Cat bond", "Free riding", "Backcasting"],
       review: [7, 8, 9],
-      tasks: _medFlyt(_pakkedag("D", _D, [["obligasjoner", "F10 Obligasjoner"], ["bank", "F11 Bank"], ["forsikring", "F12 Forsikring"], ["koalisjoner", "F13 Koalisjoner"]], "E", "guest lectures and articles", _C),
-        "rep-d", _flyt("a,b,c,d", "pakke A til D")),
+      /* Kortet ned 11. desember: Magnus vil raskere over til Flyt. Eksamensstil tar ett spørsmål per
+         begrep (51, ordnet slik i temaer.py), temarundene 10 hver, og resten av dagen er Flyt. */
+      tasks: _medFlyt(_pakkedag("D", _D, [["obligasjoner", "F10 Obligasjoner", 10], ["bank", "F11 Bank", 10], ["forsikring", "F12 Forsikring", 10], ["koalisjoner", "F13 Koalisjoner", 10]], "E", "guest lectures and articles", _C),
+        "rep-d", _flyt("a,b,c,d", "pakke A til D"))
+        .map((x) => (x.rute === "#/trening?sjekk=d-kort"
+          ? Object.assign({}, x, { sub: "Kort runde: 51 spørsmål, ett per oppgavetype i pakke D. Ta dem først. Rundt 25 minutter.", rute: "#/trening?sjekk=d-kort-topp51" })
+          : x)),
       milestone: "Hele forelesningsrekka er gjennomgått",
-      tip: "Fire temaer i dag, men lettere foiler. Er du sliten, ta koalisjoner i morgen sammen med pakke E." },
+      tip: "Kort dag med pakke D: ett spørsmål per oppgavetype og 10 per tema. Så over til Flyt, som tar det du bommer på igjen med nye formuleringer." },
 
     { day: 6, date: "2026-12-12", weekday: "Lørdag", phase: "Pakke E",
       title: "Pakke E: gjesteforelesningene og artiklene, og stor feilrunde",
