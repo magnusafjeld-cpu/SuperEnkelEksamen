@@ -1609,7 +1609,8 @@ window.EDU = window.EDU || {};
     wrap.appendChild(kortEl);
     if (f) setTimeout(flytLås, 0);
     const s = minus ? "S står over" : "S viser fasiten";
-    wrap.appendChild(el("p.tiny.muted.tr-taster", tallModus
+    /* Flyt og Kjernespørsmål viser ikke tastehjelpen (Magnus, 11. des. 2026). */
+    if (!f) wrap.appendChild(el("p.tiny.muted.tr-taster", tallModus
       ? `Tastatur: skriv tallet og trykk Enter. Utenfor feltet gir H et trinn hjelp, ${s} og M merker for øving.`
       : f ? `Tastatur: 1–4 svarer. Etter riktig svar: 1 gjettet, 2 usikker, 3 ganske sikker, 4 helt sikker (går videre). H gir et trinn hjelp, ${s}, M merker for øving, F åpner gjennomgangen, W eller Enter går videre.`
         : `Tastatur: 1–4 svarer, H gir et trinn hjelp, ${s}, G etter riktig svar betyr at du gjettet, M merker for øving, F åpner gjennomgangen, V gir en ny variant, W eller Enter går videre.`));
