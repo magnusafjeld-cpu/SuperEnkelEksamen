@@ -1408,6 +1408,51 @@ window.EDU = window.EDU || {};
      spørsmålet og et riktig svar får plass. Etter feil svar, med full gjennomgang eller
      «Mer» åpen, kan du skrolle. «Mer» viser tallene, temaet og Forrige/Avslutt. */
   let visMer = false;
+
+  /* Arbeidsøkt i Flyt og Kjernespørsmål: 50 minutter jobb, så 2 minutter pause, om og om igjen.
+     Ligger bare på denne enheten (ikke synket) og følger klokka, så den går videre om siden lastes på nytt. */
+  const JOBB_MIN = 50, PAUSE_MIN = 2, POMO_NØKKEL = "edu.arbeidsokt.v1";
+  let pomoTikk = null;
+  function pomo() { try { return JSON.parse(localStorage.getItem(POMO_NØKKEL) || "null"); } catch (e) { return null; } }
+  function settPomo(p) {
+    try { if (p) localStorage.setItem(POMO_NØKKEL, JSON.stringify(p)); else localStorage.removeItem(POMO_NØKKEL); } catch (e) {}
+  }
+  function startPomo(fase) { settPomo({ fase, slutt: Date.now() + (fase === "pause" ? PAUSE_MIN : JOBB_MIN) * 60000 }); pomoKlokke(); S.app.refresh(); }
+  function stoppPomo() { settPomo(null); S.app.refresh(); }
+  const pomoTid = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  /* Ett tikk i sekundet: oppdaterer tallene på skjermen og bytter fase når tiden er ute. */
+  function pomoKlokke() {
+    if (pomoTikk) return;
+    pomoTikk = setInterval(() => {
+      const p = pomo();
+      if (!p) { clearInterval(pomoTikk); pomoTikk = null; return; }
+      const igjen = p.slutt - Date.now();
+      if (igjen > 0) { document.querySelectorAll(".tr-pomotid").forEach((n) => { n.textContent = pomoTid(igjen); }); return; }
+      /* Var appen lukket lenge etter at fasen gikk ut, stoppes økta i stedet for å starte en pause for sent. */
+      if (igjen < -10 * 60000) { settPomo(null); S.app.refresh(); return; }
+      try { if (navigator.vibrate) navigator.vibrate(p.fase === "pause" ? [200, 100, 200] : 400); } catch (e) {}
+      settPomo({ fase: p.fase === "pause" ? "jobb" : "pause", slutt: Date.now() + (p.fase === "pause" ? JOBB_MIN : PAUSE_MIN) * 60000 });
+      S.app.refresh();
+    }, 1000);
+  }
+  /* Knappen i runden: starter en arbeidsøkt, eller viser tiden som er igjen (trykk for å stoppe). */
+  function pomoKnapp() {
+    const p = pomo();
+    if (p) pomoKlokke();
+    return p
+      ? el("button.btn.ghost.sm.tr-pomo", { type: "button", title: "Arbeidsøkt pågår. Trykk for å stoppe", onclick: stoppPomo }, "⏱ ", el("span.tr-pomotid", pomoTid(p.slutt - Date.now())))
+      : el("button.btn.ghost.sm.tr-pomo", { type: "button", title: `${JOBB_MIN} minutter jobb, så ${PAUSE_MIN} minutter pause`, onclick: () => startPomo("jobb") }, `⏱ ${JOBB_MIN} min`);
+  }
+  /* Pauseskjermen: spørsmålet skjules til pausen er over. */
+  function pomoPause(p) {
+    return el(".fade-in", el(".card.pad-lg.tr-kort", { style: { textAlign: "center" } },
+      el("p.tiny.muted", { style: { margin: "0 0 6px" } }, "Pause"),
+      el("div.tr-pomotid", { style: { fontSize: "56px", fontWeight: "700", lineHeight: "1.1", fontVariantNumeric: "tabular-nums" } }, pomoTid(p.slutt - Date.now())),
+      el("p.muted", { style: { margin: "10px auto 18px", maxWidth: "420px" } }, `Reis deg og se bort fra skjermen. Neste ${JOBB_MIN} minutter starter av seg selv.`),
+      el(".row.wrap", { style: { gap: "10px", justifyContent: "center" } },
+        el("button.btn.primary", { type: "button", onclick: () => startPomo("jobb") }, "Hopp over pausen"),
+        el("button.btn.ghost", { type: "button", onclick: stoppPomo }, "Stopp arbeidsøkta"))));
+  }
   const iApp = () => document.documentElement.classList.contains("flyt-app");
   function flytLås() {
     const h = document.documentElement;
@@ -1491,6 +1536,7 @@ window.EDU = window.EDU || {};
     const o = økt();
     const { liste, pos, sp } = aktivtSpørsmål(o);
     if (!sp) { forkastØkt(); return oppsett(); }
+    if (o.flyt) { const pp = pomo(); if (pp) { pomoKlokke(); if (pp.fase === "pause" && pp.slutt > Date.now()) return pomoPause(pp); } }
     const wrap = el(".fade-in");
     const svar = o.svar[sp.id];
     const åpen = erÅpen(o, sp);
@@ -1517,6 +1563,7 @@ window.EDU = window.EDU || {};
       kortEl.appendChild(el(".tr-apphode",
         el("span.tiny.muted", HVORFOR[f.hvorfor] || ""),
         el(".spacer"),
+        pomoKnapp(),
         el("button.btn.ghost.sm", { type: "button", onclick: () => { visMer = !visMer; S.app.refresh(); } }, visMer ? "Mindre" : "Mer")));
       kortEl.appendChild(el(".row.wrap.tr-flyttall", { style: { gap: "14px", alignItems: "baseline", marginBottom: "10px", paddingBottom: "10px", borderBottom: "1px solid var(--hairline)" } },
         el("span.tiny", el("b", String(ko)), " i køen"),
@@ -1525,6 +1572,7 @@ window.EDU = window.EDU || {};
         el("span.tiny", el("b", String(t.forfalt)), " til repetisjon"),
         el("span.tiny", el("b", String(t.ny)), " ikke sett"),
         el(".spacer"),
+        iApp() ? null : pomoKnapp(),
         el("span.tiny.muted", !ko && !hull && !lærer && !t.forfalt ? "Du er à jour. Resten er nytt stoff." : `${t.mestret} av ${t.antall} ${fEnhet()} sitter`)));
       if (svar == null && f.hvorfor) kortEl.appendChild(el(".tiny.muted.tr-hvorfor", { style: { marginBottom: "4px" } }, HVORFOR[f.hvorfor] || ""));
     } else {
@@ -1906,6 +1954,8 @@ window.EDU = window.EDU || {};
       /* Tastene gjelder spørsmålsbanken bare når den fanen vises. */
       if (side === "trening" && (MK() || (S.views.forstaelse && S.views.forstaelse.finnes())) && mkValg().fane !== "bank") return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      /* Under pausen skal tastene ikke svare på spørsmålet som er skjult. */
+      if (side !== "trening") { const pp = pomo(); if (pp && pp.fase === "pause" && pp.slutt > Date.now()) return; }
       const mål = e.target;
       if (mål && (mål.tagName === "INPUT" || mål.tagName === "TEXTAREA" || mål.isContentEditable)) return;
       const o = økt();

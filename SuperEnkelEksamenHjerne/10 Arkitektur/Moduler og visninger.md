@@ -1,6 +1,6 @@
 ---
 tags: [arkitektur, moduler, pedagogikk]
-oppdatert: 2026-12-11
+oppdatert: 2026-12-12
 ---
 
 # Moduler og visninger
@@ -1201,3 +1201,7 @@ Oppsettsiden har to adskilte seksjoner. Øverst ligger kursets egne kort (`EDU_D
 ## Rekkefølgen på alternativene (bygg 296)
 
 Flervalg i treningsmotoren vises i ny rekkefølge hver gang spørsmålet kommer (`altRekke(o, sp)` i `js/bundle-trening.js`). Sant/usant og ja/nei står fast. Svar, feller og fasit lagres med den opprinnelige indeksen. Bare visningen, tastene 1-4 og numrene i fellelista går via rekkefølgen. Den regnes ut fra øktas starttid og antall tidligere forsøk, så ingenting lagres og den står stille ved omlasting. Spørsmål der teksten viser til plassen («option A», «all of the above») stokkes ikke (`stokkbar`).
+
+## Arbeidsøkt i Flyt og Kjernespørsmål (bygg 297)
+
+Knappen «⏱ 50 min» i runden starter 50 minutter jobb og så 2 minutter pause, i sløyfe (`JOBB_MIN`, `PAUSE_MIN` i `js/bundle-trening.js`). Tilstanden ligger i `localStorage` under `edu.arbeidsokt.v1` og synkes ikke. Under pausen skjules spørsmålet og tastene er sperret. Var appen lukket mer enn ti minutter etter at en fase gikk ut, stoppes økta.
