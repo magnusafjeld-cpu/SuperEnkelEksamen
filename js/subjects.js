@@ -394,7 +394,7 @@ window.EDU_SUBJECTS = [
     blurb: "Etikk, eksternaliteter, eierstyring, rapportering og ESG-investering, kort og konsist, med quiz i eksamensformatet: flervalg og sant/usant.",
     /* Mosegrønn: gulgrønn, så den skilles fra FIE402s blågrønne smaragd i velgeren. */
     accent: "#5b7a19", accentInk: "#465f12", accentSoft: "#f2f6e6", accentSoft2: "#e0eac4",
-    scripts: ["fag/fie459/data.js", "fag/fie459/quiz.js", "fag/fie459/kjerne.js", "fag/fie459/sett.js"],
+    scripts: ["fag/fie459/data.js", "fag/fie459/quiz.js", "fag/fie459/kjerne.js", "fag/fie459/sett.js", "fag/fie459/sorter.js"],
     /* Ingenting i kildene sier at feil svar gir minuspoeng på eksamen. Flervalget
        i minicasene regnes derfor uten minus, og «stå over» vises ikke. */
     wrongFactor: 0,
@@ -434,7 +434,7 @@ window.EDU_SUBJECTS = [
        fag/fie459/_trening/ (419 flervalg i 14 temaer, ett per forelesning pluss
        gjesteforelesningene). */
     lazy: { "/forelesninger": ["fag/fie459/forelesninger.js"], "/trening": ["fag/fie459/trening.js"] },
-    modules: ["/plan", "/curriculum", "/kjerne", "/forelesninger", "/kjernesporsmal", "/flyt", "/trening", "/sett", "/quiz", "/flashcards", "/review", "/search", "/notebooklm"],
+    modules: ["/plan", "/curriculum", "/kjerne", "/forelesninger", "/kjernesporsmal", "/flyt", "/trening", "/sorter", "/sett", "/quiz", "/flashcards", "/review", "/search", "/notebooklm"],
   },
 ];
 

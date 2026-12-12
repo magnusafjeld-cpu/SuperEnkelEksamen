@@ -321,6 +321,13 @@ det nye laget kommer i tillegg. Spesifikasjonen er `docs/fie459-eksempelstil-spe
 - Fanen «Tidligere eksamener» vises ikke lenger i fag uten ekte eksamenssett (FIE459 er første år med formatet).
   `/sett` åpner da på «Prøveeksamener». Se [[Eksamenssett-modulen]].
 
+## Rammeverk-spillet (12. desember 2026, bygg 301)
+
+- Magnus slet med å huske hvilket rammeverk som er hva og ville ha «noe litt mer gøy» enn en tabell.
+  Menypunktet «Sortering» (`#/sorter`) gir 27 hint fordelt på ti rammeverk: TCFD, GRI, SASB, CSRD / ESRS,
+  EU Taxonomy, SFDR, PRI, Green Bond Principles, Equator Principles og PRB. Innholdet står i `fag/fie459/sorter.js`.
+- Hintene er skrevet fra banken og lysbildene, men ikke kontrollert av en uavhengig leser.
+
 ## Flyt: adaptiv, endeløs øving (10. desember 2026)
 
 Magnus ba om noe som Anki: sitte og svare om og om igjen, mer av det han ikke kan, lite av det han

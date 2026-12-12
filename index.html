@@ -141,6 +141,21 @@ button{font-family:inherit;}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.01em;padding:3px 10px;border-radius:var(--r-pill);background:var(--bg-sunken);color:var(--ink-2);}
 .chip.accent{background:var(--accent-soft);color:var(--accent-ink);}
 .chip.green{background:var(--green-soft);color:#1d7a47;}
+/* Sortering: hint inn, riktig gruppe ut */
+.sorter-topp{display:flex;gap:10px;margin-bottom:10px;}
+.sorter-rute{flex:1;background:var(--card,#fff);border:1px solid var(--line,#dde2e8);border-radius:12px;padding:8px 10px;text-align:center;}
+.sorter-rute b{display:block;font-size:22px;font-variant-numeric:tabular-nums;}
+.sorter-rute span{font-size:12px;opacity:.65;}
+.sorter-stolpe{height:6px;background:var(--line,#dde2e8);border-radius:3px;overflow:hidden;margin-bottom:10px;}
+.sorter-stolpe i{display:block;height:100%;background:var(--accent);transition:width .2s linear;}
+.sorter-hint{min-height:88px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:19px;font-weight:620;padding:4px;}
+.sorter-svar{min-height:22px;text-align:center;font-size:14px;margin:4px 0 10px;}
+.sorter-svar.rett{color:#1d7a47;}.sorter-svar.feil{color:#c0392b;}
+.sorter-valg{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.sorter-knapp{font:inherit;color:inherit;border:1px solid var(--line,#dde2e8);background:var(--card,#fff);border-radius:10px;padding:11px 8px;cursor:pointer;}
+.sorter-knapp small{opacity:.55;margin-right:6px;}
+.sorter-knapp.rett{background:#e3f5ea;border-color:#1d7a47;}
+.sorter-knapp.feil{background:#fbe6e3;border-color:#c0392b;}
 .chip.amber{background:var(--amber-soft);color:#9a630f;}
 .chip.rose{background:var(--rose-soft);color:#b8324b;}
 .chip.indigo{background:var(--indigo-soft);color:#4044c9;}
@@ -1452,8 +1467,8 @@ window.EDU_DATA = {};
 
 <!-- Fag + oppsett. Fagets egne datafiler (fag/<id>/*.js) lastes dynamisk når
      faget er valgt — derfor må motoren under aldri snapshotte EDU_DATA. -->
-<script src="js/subjects.js?v=300"></script>
-<script src="js/config.js?v=300"></script>
+<script src="js/subjects.js?v=301"></script>
+<script src="js/config.js?v=301"></script>
 
 <!-- Motoren. Hver bundle er internt organisert som IIFE-komponenter:
      bundle-core  = pensumparser + utils + store + srs + søk + repetisjon + metrics + router
@@ -1471,33 +1486,34 @@ window.EDU_DATA = {};
      privat       = private fag fra en privat Supabase-bøtte, bare for eieren
      picker       = fag-velger, tema og dynamisk lasting av fagdata
      boot         = app-skall, ruting og innholdslasting -->
-<script src="js/bundle-core.js?v=300"></script>
-<script src="js/bundle-views.js?v=300"></script>
-<script src="js/bundle-lyn.js?v=300"></script>
-<script src="js/bundle-dybde.js?v=300"></script>
-<script src="js/bundle-sett.js?v=300"></script>
-<script src="js/bundle-case.js?v=300"></script>
-<script src="js/bundle-mock.js?v=300"></script>
-<script src="js/bundle-historier.js?v=300"></script>
-<script src="js/bundle-kapitteloppgaver.js?v=300"></script>
-<script src="js/bundle-problemsett.js?v=300"></script>
-<script src="js/bundle-oppgavetyper.js?v=300"></script>
-<script src="js/bundle-sjangre.js?v=300"></script>
-<script src="js/bundle-notebooklm.js?v=300"></script>
-<script src="js/bundle-kjerne.js?v=300"></script>
-<script src="js/bundle-formelark.js?v=300"></script>
-<script src="js/bundle-symboler.js?v=300"></script>
-<script src="js/bundle-trening.js?v=300"></script>
-<script src="js/bundle-forstaelse.js?v=300"></script>
-<script src="js/bundle-ov.js?v=300"></script>
-<script src="js/bundle-sjekkliste.js?v=300"></script>
-<script src="js/bundle-forelesninger.js?v=300"></script>
-<script src="js/bundle-claude.js?v=300"></script>
-<script src="js/sjakk-kjerne.js?v=300"></script>
-<script src="js/bundle-sjakk.js?v=300"></script>
-<script src="js/account.js?v=300"></script>
-<script src="js/privat.js?v=300"></script>
-<script src="js/picker.js?v=300"></script>
-<script src="js/boot.js?v=300"></script>
+<script src="js/bundle-core.js?v=301"></script>
+<script src="js/bundle-views.js?v=301"></script>
+<script src="js/bundle-lyn.js?v=301"></script>
+<script src="js/bundle-dybde.js?v=301"></script>
+<script src="js/bundle-sett.js?v=301"></script>
+<script src="js/bundle-case.js?v=301"></script>
+<script src="js/bundle-mock.js?v=301"></script>
+<script src="js/bundle-historier.js?v=301"></script>
+<script src="js/bundle-kapitteloppgaver.js?v=301"></script>
+<script src="js/bundle-problemsett.js?v=301"></script>
+<script src="js/bundle-oppgavetyper.js?v=301"></script>
+<script src="js/bundle-sjangre.js?v=301"></script>
+<script src="js/bundle-notebooklm.js?v=301"></script>
+<script src="js/bundle-kjerne.js?v=301"></script>
+<script src="js/bundle-formelark.js?v=301"></script>
+<script src="js/bundle-symboler.js?v=301"></script>
+<script src="js/bundle-trening.js?v=301"></script>
+<script src="js/bundle-sorter.js?v=301"></script>
+<script src="js/bundle-forstaelse.js?v=301"></script>
+<script src="js/bundle-ov.js?v=301"></script>
+<script src="js/bundle-sjekkliste.js?v=301"></script>
+<script src="js/bundle-forelesninger.js?v=301"></script>
+<script src="js/bundle-claude.js?v=301"></script>
+<script src="js/sjakk-kjerne.js?v=301"></script>
+<script src="js/bundle-sjakk.js?v=301"></script>
+<script src="js/account.js?v=301"></script>
+<script src="js/privat.js?v=301"></script>
+<script src="js/picker.js?v=301"></script>
+<script src="js/boot.js?v=301"></script>
 </body>
 </html>

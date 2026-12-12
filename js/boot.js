@@ -25,6 +25,7 @@ window.EDU = window.EDU || {};
       { route: "#/kjernesporsmal", match: "/kjernesporsmal", label: "Kjernespørsmål", ico: "star" },
       { route: "#/flyt", match: "/flyt", label: "Flyt", ico: "repeat" },
       { route: "#/trening", match: "/trening", label: "Eksamenstrening", ico: "target" },
+      { route: "#/sorter", match: "/sorter", label: "Sortering", ico: "bolt" },
       { route: "#/sjekkliste", match: "/sjekkliste", label: "Sjekkliste", ico: "check" },
       { route: "#/linjer", match: "/linjer", label: "Varianter", ico: "flag", badge: () => (S.views.sjakk && S.views.sjakk.antallForfalt()) || null },
       { route: "#/flashcards", match: "/flashcards", label: "Flashcards", ico: "cards", badge: () => S.srs.stats().due || null },
@@ -50,6 +51,7 @@ window.EDU = window.EDU || {};
     { route: "#/plan", match: "/plan", label: "Plan", ico: "calendar" },
     { route: "#/kjernesporsmal", match: "/kjernesporsmal", label: "Kjerne", ico: "star" },
     { route: "#/flyt", match: "/flyt", label: "Flyt", ico: "repeat" },
+    { route: "#/sorter", match: "/sorter", label: "Spill", ico: "bolt" },
     { route: "#/trening", match: "/trening", label: "Trening", ico: "target" },
     { route: "#/linjer", match: "/linjer", label: "Varianter", ico: "flag" },
     { route: "#/quiz", match: "/quiz", label: "Quiz", ico: "quiz" },
@@ -97,6 +99,8 @@ window.EDU = window.EDU || {};
     "/oppgavetyper": () => !!(S.views.oppgavetyper && S.views.oppgavetyper.finnes()),
     "/sjangre": () => !!(S.views.sjangre && S.views.sjangre.finnes()),
     "/kjerne": () => (window.EDU_DATA.kjerne || []).length > 0,
+    /* Sortering (12. desember 2026): et raskt spill der faget gir grupper og hint. */
+    "/sorter": () => !!(S.views.sorter && S.views.sorter.finnes()),
     /* Spørsmålsbanken er stor og lastes først når modulen åpnes (manifest.lazy),
        så her holder det at faget har den. */
     "/trening": () => !!(S.views.trening && S.views.trening.finnes()),
@@ -223,6 +227,7 @@ window.EDU = window.EDU || {};
     if (flytApp() && has("/kjernesporsmal")) {
       tb.appendChild(el("button.btn.ghost.sm.app-bytt", { dataset: { match: "/flyt" }, onclick: () => S.router.navigate("#/flyt") }, "Flyt"));
       tb.appendChild(el("button.btn.ghost.sm.app-bytt", { dataset: { match: "/kjernesporsmal" }, onclick: () => S.router.navigate("#/kjernesporsmal") }, "Kjerne"));
+      if (has("/sorter")) tb.appendChild(el("button.btn.ghost.sm.app-bytt", { dataset: { match: "/sorter" }, onclick: () => S.router.navigate("#/sorter") }, "Spill"));
     }
     tb.appendChild(el("button.iconbtn", { onclick: () => S.router.navigate("#/konto"), html: icon("user"), title: "Konto" }));
     return tb;
@@ -297,6 +302,7 @@ window.EDU = window.EDU || {};
     when("/notebooklm", "/notebooklm", () => setView(() => V.notebooklm.render()));
     when("/trening", "/trening", () => setView(() => V.trening.render()));
     when("/flyt", "/flyt", () => setView(() => V.trening.renderFlyt()));
+    when("/sorter", "/sorter", () => setView(() => V.sorter.render()));
     when("/kjernesporsmal", "/kjernesporsmal", () => setView(() => V.trening.renderKjerne()));
     when("/ov", "/ov", () => setView(() => V.ov.render()));
     when("/sjekkliste", "/sjekkliste", () => setView(() => V.sjekkliste.render()));
