@@ -21,7 +21,7 @@ oppdatert: 2026-12-12
 | Dybdetrening | `/dybde` | Selvrettede spørsmålsbanker |
 | Oppgavebank | `/oppgaver` | Alle oppgaver med fasit, søk- og filtrerbare |
 | Eksamenstrening | `/exam` | Tidligere eksamensoppgaver koblet til temaer og repetisjon |
-| Sortering | `/sorter` | Raskt spill (bygg 301): et hint vises og spilleren trykker på gruppen det hører til. Motor i `js/bundle-sorter.js`, innhold i `EDU_DATA.sorter` (`{ tittel, intro, grupper, hint: [[gruppe, tekst]] }`). Tre runder: 60 sekunder, tre liv og alle hintene. Bommer kommer igjen etter tre hint. Rekorden lagres i `exams["sorter:<runde>"]`. I Flyt-appen står knappen «Spill» i topplinja. FIE459 bruker den til rammeverkene (`fag/fie459/sorter.js`). |
+| Sortering | `/sorter` | Raskt spill (bygg 301): et hint vises og spilleren trykker på gruppen det hører til. Motor i `js/bundle-sorter.js`, innhold i `EDU_DATA.sorter` (`{ tittel, intro, grupper, hint: [[gruppe, tekst]] }`). Tre runder: 60 sekunder, tre liv og alle hintene. Bommer kommer igjen etter tre hint. Fra bygg 302 vises fagets forklaring (tredje ledd i hintet) etter hvert svar til spilleren trykker «Neste», og klokka står imens. Rekorden lagres i `exams["sorter:<runde>"]`. I Flyt-appen står knappen «Spill» i topplinja. FIE459 bruker den til rammeverkene (`fag/fie459/sorter.js`). |
 | Eksamenssett | `/sett` | Hele sett, i øvingsmodus eller på tid. Fanen «Per del» har sett fra én del av pensum, i FIE402 sortert i «Mest forventet» og «Med vri». Se [[Eksamenssett-modulen]] |
 | Repetisjon | `/review` | Hva du bør repetere nå |
 | Søk | `/search` | På tvers av begreper, formler, figurer, økonomer, variabler |
