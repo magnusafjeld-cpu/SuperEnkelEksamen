@@ -811,6 +811,7 @@ window.EDU = window.EDU || {};
   }
 
   /* Neste spørsmål. Returnerer { sp, hvorfor }. */
+  const TILFELDIG_MARGIN = 15;
   function flytVelg(o) {
     const f = o.flyt;
     const pool = flytPool(o.temaer, o.fokus);
@@ -821,13 +822,35 @@ window.EDU = window.EDU || {};
     const nyligeNøkler = new Set(hist.slice(-12).map((id) => { const sp = pool.find((s) => s.id === id); return sp ? nøkkel(sp) : id; }));
     const iKø = new Set((f.ko || []).map((e) => e.key));
 
-    /* Så lenge det finnes noe du ikke har sett, kommer aldri to kjente på rad
-       (bygg 288): var forrige spørsmål kjent, er det neste nytt. Køen venter ett kort. */
-    const tvingNy = !!f.hvorfor && f.hvorfor !== "ny" && pool.some((sp) => !iKø.has(nøkkel(sp)) && begrepTilstand(sp) === "ny");
+    /* Annenhver oppgave er tilfeldig (bygg 299), så det ikke blir mange svake på rad.
+       Den trekkes likt blant oppgavetyper som ikke kommer snart av seg selv: de du
+       ikke har sett, og når alt er sett, de som sitter og har minst TILFELDIG_MARGIN
+       kort igjen til repetisjon. Køen og det svake venter ett kort. Slik kommer det
+       heller aldri to kjente på rad mens noe er usett (regelen fra bygg 288). */
+    if (f.hvorfor && f.hvorfor !== "tilfeldig") {
+      const usette = [], faste = [], tatt = new Set();
+      /* Ikke noe du har sett blant de siste 25 kortene. */
+      const settNylig = new Set(hist.slice(-25).map((id) => { const x = pool.find((q) => q.id === id); return x ? nøkkel(x) : id; }));
+      pool.forEach((sp) => {
+        const k = bkey(sp); if (tatt.has(k)) return; tatt.add(k);
+        if (iKø.has(nøkkel(sp)) || nyligeNøkler.has(nøkkel(sp))) return;
+        const st = begrepTilstand(sp);
+        if (st === "ny") usette.push(sp);
+        else if (st === "mestret" && !settNylig.has(nøkkel(sp))) { const x = sisteSvar(sp); if (x && forfall(x.g) > kortNå() + TILFELDIG_MARGIN) faste.push(x.sp); }
+      });
+      const fra = usette.length ? usette : faste;
+      if (fra.length) {
+        const v = fra[Math.floor(Math.random() * fra.length)];
+        if (!usette.length) return { sp: annenFormulering(v, nylig, v.id), hvorfor: "tilfeldig" };
+        const alle = variantene(v).filter((x) => !flytLogg(x.id));
+        const merket = kjerne() ? alle.filter((x) => x.kjerne) : [];
+        return { sp: stokk(merket.length ? merket : alle.length ? kjerneFørst(alle) : [v])[0], hvorfor: "tilfeldig" };
+      }
+    }
 
     /* 1. Læringskøen: det du bommet på i denne økta, når avstanden er nådd. */
     const klar = (f.ko || []).filter((e) => e.klar <= (f.teller || 0)).sort((a, b) => a.klar - b.klar)[0];
-    if (klar && !tvingNy) {
+    if (klar) {
       const samme = pool.filter((sp) => nøkkel(sp) === klar.key);
       const andre = samme.filter((sp) => sp.id !== klar.id && !nylig.has(sp.id));
       const rang = { ny: 0, bommet: 1, usikker: 1, mestret: 2 };
@@ -850,8 +873,8 @@ window.EDU = window.EDU || {};
       if (x && tilstand(x.sp) === "mestret" && forfall(x.g) <= kortNå()) forfalte.push(x);
     });
     /* Kandidater til nytt stoff: begreper du ikke har sett, har bommet på eller er usikker på. */
-    const nye = pool.filter((sp) => !nylig.has(sp.id) && !iKø.has(nøkkel(sp)) && (tvingNy ? begrepTilstand(sp) === "ny" : begrepTilstand(sp) !== "mestret"));
-    if (forfalte.length && !tvingNy && ((f.sidenRep || 0) >= 2 || !nye.length)) {
+    const nye = pool.filter((sp) => !nylig.has(sp.id) && !iKø.has(nøkkel(sp)) && begrepTilstand(sp) !== "mestret");
+    if (forfalte.length && ((f.sidenRep || 0) >= 2 || !nye.length)) {
       const x = forfalte.sort((a, b) => andel(a.sp.tema) - andel(b.sp.tema) || forfall(a.g) - forfall(b.g))[0];
       return { sp: annenFormulering(x.sp, nylig, x.sp.id), hvorfor: "repetisjon" };
     }
@@ -1513,7 +1536,7 @@ window.EDU = window.EDU || {};
       const t = flytTall(o.temaer, o.fokus);
       const hull = t.bommet, lærer = t.usikker, ko = (f.ko || []).length;
       const HVORFOR = { igjen: "Kommer igjen fordi du bommet", igjenUsikker: "Kommer igjen fordi du var usikker", igjenGjettet: "Kommer igjen fordi du gjettet", igjenHjelp: "Kommer igjen fordi du brukte hjelp",
-        repetisjon: "Repetisjon av noe du kunne", hull: "Et hull fra før", laerer: "Noe du var usikker på", ny: "Nytt spørsmål", ajour: "Du er à jour. Repetisjon før tiden" };
+        repetisjon: "Repetisjon av noe du kunne", hull: "Et hull fra før", laerer: "Noe du var usikker på", ny: "Nytt spørsmål", tilfeldig: "Tilfeldig oppgave", ajour: "Du er à jour. Repetisjon før tiden" };
       /* Bare i appen: én tynn linje med grunnen og «Mer». */
       kortEl.appendChild(el(".tr-apphode",
         el("span.tiny.muted", HVORFOR[f.hvorfor] || ""),

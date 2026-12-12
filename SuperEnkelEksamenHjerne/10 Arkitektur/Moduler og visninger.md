@@ -1205,3 +1205,7 @@ Flervalg i treningsmotoren vises i ny rekkefølge hver gang spørsmålet kommer 
 ## Arbeidsøkt for hele appen (bygg 298)
 
 Knappen «⏱» ved logoen (sidepanelet, og topplinja på mobil og i Flyt-appen) starter 50 minutter jobb og så 2 minutter pause, i sløyfe (`JOBB_MIN`, `PAUSE_MIN` i `js/boot.js`). Den er bevisst diskret: bare et ikon, og tiden som er igjen når den går. Tilstanden ligger i `localStorage` under `edu.arbeidsokt.v1` og synkes ikke. Pausen er et slør over hele appen (`.pomo-pause`), og en keydown-lytter i fangstfasen sperrer alle taster. Var appen lukket mer enn ti minutter etter at en fase gikk ut, stoppes økta. I bygg 297 lå knappen i Flyt-kortet.
+
+## Tilfeldig oppgave annenhver gang i Flyt og Kjernespørsmål (bygg 299)
+
+`flytVelg` gir annenhver gang en tilfeldig oppgavetype (`hvorfor: "tilfeldig"`), så det ikke blir mange svake på rad (Magnus' ønske 12. des. 2026). Den trekkes likt blant oppgavetyper som ikke kommer snart av seg selv: usette først, og når alt er sett, de som sitter, har mer enn `TILFELDIG_MARGIN` (15) kort igjen til repetisjon og ikke er sett blant de siste 25 kortene. Er gruppen tom, går valget som før. Dette erstatter `tvingNy` fra bygg 288, og regelen om aldri to kjente på rad mens noe er usett holder fortsatt.
