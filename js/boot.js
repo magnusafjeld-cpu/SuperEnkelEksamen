@@ -136,11 +136,74 @@ window.EDU = window.EDU || {};
      og Konto. Krever at faget har Flyt, ellers oppfører appen seg som vanlig. */
   const flytApp = () => document.documentElement.classList.contains("flyt-app") && has("/flyt");
 
+  /* Arbeidsøkt for hele appen: 50 minutter jobb, så 2 minutter pause, om og om igjen.
+     Knappen står diskret ved logoen (sidepanelet, og topplinja på mobil), så den følger
+     med når du bytter mellom funksjoner. Tilstanden ligger bare på denne enheten og
+     følger klokka, så den går videre om siden lastes på nytt. */
+  const JOBB_MIN = 50, PAUSE_MIN = 2, POMO_NØKKEL = "edu.arbeidsokt.v1";
+  let pomoTikk = null;
+  function pomo() { try { return JSON.parse(localStorage.getItem(POMO_NØKKEL) || "null"); } catch (e) { return null; } }
+  function settPomo(p) {
+    try { if (p) localStorage.setItem(POMO_NØKKEL, JSON.stringify(p)); else localStorage.removeItem(POMO_NØKKEL); } catch (e) {}
+    tegnPomo();
+  }
+  const iPause = () => { const p = pomo(); return !!(p && p.fase === "pause" && p.slutt > Date.now()); };
+  const pomoTid = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  function startPomo(fase) { settPomo({ fase, slutt: Date.now() + (fase === "pause" ? PAUSE_MIN : JOBB_MIN) * 60000 }); }
+  /* Tegner alle knappene og pauseskjermen ut fra lagret tilstand. */
+  function tegnPomo() {
+    const p = pomo();
+    if (p && !pomoTikk) pomoTikk = setInterval(pomoSekund, 1000);
+    if (!p && pomoTikk) { clearInterval(pomoTikk); pomoTikk = null; }
+    const tid = p ? pomoTid(p.slutt - Date.now()) : "";
+    document.querySelectorAll(".pomo").forEach((n) => {
+      n.classList.toggle("aktiv", !!p);
+      n.title = p ? "Arbeidsøkt pågår. Trykk for å stoppe" : `Start arbeidsøkt: ${JOBB_MIN} min jobb, ${PAUSE_MIN} min pause`;
+      n.textContent = p ? tid : "⏱";
+    });
+    let slør = document.querySelector(".pomo-pause");
+    if (p && p.fase === "pause") {
+      if (!slør) {
+        slør = el(".pomo-pause",
+          el("p.tiny.muted", { style: { margin: "0 0 6px" } }, "Pause"),
+          el(".pomo-stor"),
+          el("p.muted", { style: { margin: "10px auto 18px", maxWidth: "420px" } }, `Reis deg og se bort fra skjermen. Neste ${JOBB_MIN} minutter starter av seg selv.`),
+          el(".row.wrap", { style: { gap: "10px", justifyContent: "center" } },
+            el("button.btn.primary", { type: "button", onclick: () => startPomo("jobb") }, "Hopp over pausen"),
+            el("button.btn.ghost", { type: "button", onclick: () => settPomo(null) }, "Stopp arbeidsøkta")));
+        document.body.appendChild(slør);
+      }
+      slør.querySelector(".pomo-stor").textContent = tid;
+    } else if (slør) slør.remove();
+  }
+  function pomoSekund() {
+    const p = pomo();
+    if (!p) return tegnPomo();
+    const igjen = p.slutt - Date.now();
+    if (igjen > 0) return tegnPomo();
+    /* Var appen lukket lenge etter at fasen gikk ut, stoppes økta i stedet for å starte en pause for sent. */
+    if (igjen < -10 * 60000) return settPomo(null);
+    try { if (navigator.vibrate) navigator.vibrate(p.fase === "pause" ? [200, 100, 200] : 400); } catch (e) {}
+    startPomo(p.fase === "pause" ? "jobb" : "pause");
+  }
+  function pomoKnapp() {
+    const b = el("button.pomo", { type: "button", onclick: (e) => {
+      e.stopPropagation();
+      if (!pomo()) startPomo("jobb");
+      else if (confirm("Stoppe arbeidsøkta?")) settPomo(null);
+    } }, "⏱");
+    setTimeout(tegnPomo, 0);
+    return b;
+  }
+  /* Under pausen skal ingen taster nå funksjonene bak pauseskjermen. */
+  window.addEventListener("keydown", (e) => { if (iPause()) e.stopImmediatePropagation(); }, true);
+
   function brand() {
     const s = sub();
     return el(".brand", { onclick: () => S.router.navigate(flytApp() ? "#/flyt" : "#/"), style: { cursor: "pointer" } },
       el(".logo", s.logo || "?"),
-      el("div", el(".bt", s.short || s.name || "Læring"), el(".bs", flytApp() ? "Flyt" : s.tagline || "Eksamenstrening")));
+      el("div", el(".bt", s.short || s.name || "Læring"), el(".bs", flytApp() ? "Flyt" : s.tagline || "Eksamenstrening")),
+      pomoKnapp());
   }
   function navButton(it) { const btn = el("button.nav-item", { dataset: { match: it.match }, onclick: () => S.router.navigate(it.route) }); btn.innerHTML = icon(it.ico) + `<span>${it.label}</span>`; if (it.badge) btn.appendChild(el(".badge", { dataset: { badge: it.match } })); return btn; }
   function buildSidebar() {
