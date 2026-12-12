@@ -1,6 +1,6 @@
 ---
 tags: [arkitektur, moduler, eksamen]
-oppdatert: 2026-12-10
+oppdatert: 2026-12-12
 ---
 
 # Eksamenssett-modulen
@@ -280,6 +280,10 @@ Navn og tekst øverst kommer fra `EDU_DATA.mockFaner[<id>]` (`{ navn, intro }`),
 ikke vet noe om faget. Settet er fortsatt `kind: "mock"`, så planleggeren, `sjekk-prove.js`
 og alt annet som leser prøveeksamenene virker uendret. Et sett med en fane som ikke står i
 `mockFaner`, havner under «Prøveeksamener». `sjekk-sett.js` melder feil om fanen mangler.
+
+**Fag uten ekte eksamener (bygg 300).** Har faget ingen ekte sett, tegnes ikke fanen «Tidligere eksamener»,
+og `/sett` åpner på den første fanen som har sett (prøveeksamener, så egne `mockFaner`). Gjelder FIE459,
+som har fanene «Prøveeksamener» og «Prediksjon».
 
 Brukt til prediksjonseksamenene i [[FIE402 Corporate Finance]] (fanen «Prediksjon», id
 `pred`, sett `pred1`, `pred2` …). De står i `sett.js` mellom merkene PREDIKSJON og

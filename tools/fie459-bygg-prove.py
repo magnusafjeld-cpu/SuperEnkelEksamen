@@ -32,6 +32,9 @@ HODE = """/* ===================== FIE459 · PRØVEEKSAMENER ===================
 window.EDU_DATA = window.EDU_DATA || {};
 window.EDU_DATA.sets = """
 
+PRED_INTRO = ("Hele eksamener bygd på det som mest sannsynlig kommer 16. desember: foreleserens egne eksempelspørsmål, "
+              "det hun pekte på i timene og de mest sentrale begrepene på lysbildene. De er ikke gitt av kurset.")
+
 TANKESTREK = re.compile(r"[—–]")
 KOMMA_OG = re.compile(r",\s+(and|og)\b")
 
@@ -125,7 +128,7 @@ def main():
     bare = args[args.index("--bare") + 1] if "--bare" in args else None
     plan = json.load(open(os.path.join(MAPPE, "fasitplan.json"), encoding="utf-8"))
     nr = lambda f: int(re.sub(r"\D", "", os.path.basename(f)) or 0)
-    filer = sorted(glob.glob(os.path.join(MAPPE, "prove*.json")), key=nr) + sorted(glob.glob(os.path.join(MAPPE, "abc*.json")), key=nr)
+    filer = sorted(glob.glob(os.path.join(MAPPE, "prove*.json")), key=nr) + sorted(glob.glob(os.path.join(MAPPE, "abc*.json")), key=nr) + sorted(glob.glob(os.path.join(MAPPE, "pred*.json")), key=nr)
     if bare:
         filer = [f for f in filer if os.path.basename(f) == bare + ".json"]
         if not filer:
@@ -143,7 +146,12 @@ def main():
     if feil:
         print("\n".join("FEIL " + x for x in feil)); sys.exit(1)
     mål = os.path.join(ROT, "fag", "fie459", "sett.js") if not bare else os.path.join(MAPPE, f"_utkast-{bare}.js")
-    open(mål, "w", encoding="utf-8").write(HODE + json.dumps(alle, ensure_ascii=False, indent=1) + ";\n")
+    # Prediksjonseksamenene (12. desember 2026, pred<N>.json med "fane": "pred") får egen fane.
+    faner = ""
+    if any(x.get("fane") == "pred" for x in alle):
+        faner = ("window.EDU_DATA.mockFaner = Object.assign(window.EDU_DATA.mockFaner || {}, "
+                 + json.dumps({"pred": {"navn": "Prediksjon", "intro": PRED_INTRO}}, ensure_ascii=False) + ");\n")
+    open(mål, "w", encoding="utf-8").write(HODE + json.dumps(alle, ensure_ascii=False, indent=1) + ";\n" + faner)
     print(f"skrev {os.path.relpath(mål, ROT)}")
     print("Kjør så: node tools/sjekk-sett.js " + os.path.relpath(mål, ROT))
 

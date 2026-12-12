@@ -1,6 +1,6 @@
 ---
 tags: [fag, fie459, innhold]
-oppdatert: 2026-12-11
+oppdatert: 2026-12-12
 ---
 
 # FIE459 Sustainable Finance
@@ -302,6 +302,24 @@ det nye laget kommer i tillegg. Spesifikasjonen er `docs/fie459-eksempelstil-spe
 - Dag 4 i studieplanen lenker til begge før kveldens podkast.
 - Korte runder: sjekk-id `<runde>-topp<N>` gir de N første spørsmålene i en fast runde som egen runde
   (`sjekkFor` i `js/bundle-trening.js`). Brukt for F8 (15) og F9 (25) på dag 4.
+
+## Prediksjonseksamener (12. desember 2026, bygg 300)
+
+- Magnus ba om to fulle eksamener «predikert etter hva som er mest sannsynlig kommer». De ligger i `/sett`
+  under egen fane «Prediksjon»: `pred1` og `pred2` (`fag/fie459/_prove/pred1.json`, `pred2.json`, feltet `fane: "pred"`).
+  50 spørsmål hver, 10/30/10, 100 poeng, 180 minutter.
+- Fordeling som prøveeksamenene: tre spørsmål per forelesning (39), sju fra gjestene og fire fra artiklene.
+  `pred1` tar det mest sannsynlige begrepet per forelesning og det hun pekte på i timene (dobbel materialitet,
+  kognitiv moralsk utvikling). `pred2` tar de nest mest sannsynlige og de samme hintene fra en annen vinkel.
+- Byggeren (`tools/fie459-bygg-prove.py`) tar nå også `pred*.json` og skriver `EDU_DATA.mockFaner.pred` sist i
+  `sett.js` når et sett har `fane: "pred"`. Fasitplanen har nøklene `pred1` og `pred2`.
+- Kontroll: en uavhengig løser uten fasit tok begge. 50 av 50 og 50 av 50. Løserne flagget spørsmål der ordlyden
+  røpet svaret eller ett spørsmål røpet et annet. 10 spørsmål i `pred1` og 8 i `pred2` ble skrevet om og løst
+  blindt på nytt uten avvik. Sant/usant-blokka i `pred2` ble stokket.
+- Kjent: del I og II er rene gjenkjenningsspørsmål, del III er korte situasjoner. Noen stammer i `pred1` ligner
+  korte bankspørsmål (TCFD-pilarene, Green Bond Principles), fordi begge spør om samme liste.
+- Fanen «Tidligere eksamener» vises ikke lenger i fag uten ekte eksamenssett (FIE459 er første år med formatet).
+  `/sett` åpner da på «Prøveeksamener». Se [[Eksamenssett-modulen]].
 
 ## Flyt: adaptiv, endeløs øving (10. desember 2026)
 

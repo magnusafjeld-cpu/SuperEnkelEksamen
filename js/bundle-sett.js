@@ -423,7 +423,7 @@ window.EDU = window.EDU || {};
     const mockFaner = window.EDU_DATA.mockFaner || {};
     const mockGrupper = Object.keys(mockFaner).map((id) => ({ f: mockFaner[id], id: "mf:" + id,
       sett: alle.filter((x) => x.kind === "mock" && x.fane === id) })).filter((g) => g.sett.length);
-    const mockGruppe = mockGrupper.find((g) => g.id === del);
+    let mockGruppe = mockGrupper.find((g) => g.id === del);
     const prøver = alle.filter((x) => x.kind === "mock" && !(x.fane && mockFaner[x.fane]));
     const svake = alle.filter((x) => x.kind === "svak");
     const kart = alle.filter(erKart);
@@ -431,14 +431,18 @@ window.EDU = window.EDU || {};
     /* Arter med egen fane (perDel.faner) tas ut av «Per del» og får hver sin fane. */
     const egneFaner = (perDel().faner || []).map((f) => ({ f, id: "pd:" + f.art, sett: alle.filter((x) => x.kind === "del" && x.art === f.art) })).filter((g) => g.sett.length);
     const deler = alle.filter((x) => x.kind === "del" && !egneFaner.some((g) => g.f.art === x.art));
-    const egenFane = egneFaner.find((g) => g.id === del);
+    let egenFane = egneFaner.find((g) => g.id === del);
     const ekte = alle.filter((x) => x.kind !== "mock" && x.kind !== "svak" && x.kind !== "forelesning" && x.kind !== "del" && x.kind !== "must" && !erKart(x));
     if ((del === "prove" && !prøver.length) || (del === "pd" && !deler.length) || (del.startsWith("pd:") && !egenFane) || (del.startsWith("mf:") && !mockGruppe) || (del === "svak" && !svake.length) || (del === "fl" && !fl.length) || (del === "kart" && !kart.length)) del = "eksamen";
+    /* Fag uten ekte eksamenssett (FIE459: første år med formatet) har ingen fane for
+       tidligere eksamener. Da åpnes den første fanen som har sett. */
+    if (del === "eksamen" && !ekte.length) del = prøver.length ? "prove" : mockGrupper.length ? mockGrupper[0].id : deler.length ? "pd" : egneFaner.length ? egneFaner[0].id : fl.length ? "fl" : svake.length ? "svak" : kart.length ? "kart" : "eksamen";
+    mockGruppe = mockGrupper.find((g) => g.id === del); egenFane = egneFaner.find((g) => g.id === del);
     const prøveDel = del === "prove", svakDel = del === "svak", flDel = del === "fl";
     const sets = mockGruppe ? mockGruppe.sett : prøveDel ? prøver : svakDel ? svake : flDel ? fl : ekte;
     const faner = () => {
       const seg = el(".seg", { style: { marginBottom: "16px" } });
-      [["eksamen", `Tidligere eksamener (${ekte.length})`], prøver.length ? ["prove", `Prøveeksamener (${prøver.length})`] : null,
+      [ekte.length ? ["eksamen", `Tidligere eksamener (${ekte.length})`] : null, prøver.length ? ["prove", `Prøveeksamener (${prøver.length})`] : null,
        ...mockGrupper.map((g) => [g.id, `${g.f.navn} (${g.sett.length})`]),
        deler.length ? ["pd", `Per del (${deler.length})`] : null,
        ...egneFaner.map((g) => [g.id, `${g.f.navn} (${g.sett.length})`]),
