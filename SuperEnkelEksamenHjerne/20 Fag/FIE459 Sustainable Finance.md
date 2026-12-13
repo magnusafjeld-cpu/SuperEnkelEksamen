@@ -1,6 +1,6 @@
 ---
 tags: [fag, fie459, innhold]
-oppdatert: 2026-12-12
+oppdatert: 2026-12-13
 ---
 
 # FIE459 Sustainable Finance
@@ -413,3 +413,7 @@ kan, og se hva som mangler. Det ble **Flyt**, et kort øverst i Eksamenstrening 
 - Testet med en simulert student (svake temaer fikk tre ganger så mange spørsmål, bommet begrep tilbake
   etter 5 til 8 andre, ingen mestrede gjentatt samme dag) og i en lokal kopi (kø, gjettet, omlasting
   midt i økta, nytt spørsmål om samme begrep seks svar etter et bom).
+
+## Spørsmål uten kontekst (13. desember 2026, bygg 303)
+
+Magnus meldte at «In the two-firm example …» ikke kan komme på eksamen uten kontekst. `ext-k16` er holdt utenfor Flyt (`UTENFOR_FLYT`), og `ext-k15`, `ext-vj07` og `ext-vk05` har fått oppsettet skrevet inn i spørsmålet. Regel for nye spørsmål: aldri vis til «the example» eller et lysbilde uten å gjengi det som trengs.

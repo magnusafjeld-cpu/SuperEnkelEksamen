@@ -1578,7 +1578,7 @@ statisk(
         "counts the cost each firm imposes on the other.",
         "<p>Compare each firm's own profit under the two options.</p>",
     ),
-    q="<p>In the two-firm example, why do both firms choose the polluting technology?</p>",
+    q="<p>Two profit-maximising firms can each use a polluting technology that imposes a cost on the other. Why do both choose it?</p>",
     alternativer=[
         R("Each firm's profit is higher with it"),
         F("Social welfare is higher with it", "Welfare is higher when both choose the clean technology."),

@@ -306,7 +306,7 @@ D("ext-vd16",
 
 # --- two-firm example ---
 J("ext-vj07",
-  "In the two-firm example, would each firm be better off if both used the clean technology?",
+  "Two firms each pollute because it pays privately, but each bears the other's waste. Would both be better off if both used clean technology?",
   True,
   "When both pollute, each firm also bears the other's waste, so its net result is lower "
   "than with clean technology.",
@@ -322,8 +322,7 @@ J("ext-vj07",
    "Compare each firm's result when both pollute with its result when both are clean."))
 
 K("ext-vk05",
-  "In the two-firm example, if each firm had to pay for the damage it causes the other, it "
-  "would:",
+  "Two firms each save 5 by polluting but cost the other 10. If each had to pay that damage, it would:",
   "Switch to the clean technology",
   [("Keep polluting and pay the damage",
     "Paying the damage makes polluting earn less than the clean option."),

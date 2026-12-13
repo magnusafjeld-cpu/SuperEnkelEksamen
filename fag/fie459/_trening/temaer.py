@@ -292,6 +292,8 @@ UTENFOR_FLYT = {
     "inv-vk82", "inv-vk83", "bnd-vk81",
     # Blindløserne 11. desember: svaret røpes av ordlyden, bygger på en slutning som
     # ikke står i kildene, eller kan forsvares på to måter.
+    # 13. desember: viser til et lysbildeeksempel uten kontekst, og svaret er trivielt med kontekst.
+    "ext-k16",
     "bm-vj82", "bm-vd81", "bm-vj83", "gst-vk88", "gst-vk89", "esg-vd81", "esg-vk85", "coa-vj81",
 }
 
