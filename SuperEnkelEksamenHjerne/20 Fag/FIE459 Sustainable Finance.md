@@ -321,6 +321,16 @@ det nye laget kommer i tillegg. Spesifikasjonen er `docs/fie459-eksempelstil-spe
 - Fanen «Tidligere eksamener» vises ikke lenger i fag uten ekte eksamenssett (FIE459 er første år med formatet).
   `/sett` åpner da på «Prøveeksamener». Se [[Eksamenssett-modulen]].
 
+## Prediksjonseksamen 3 og 4 (13. desember 2026, bygg 304)
+
+- Magnus ba om to til, «absolutt mest sannsynlig», og sa at noen spørsmål gjerne kan ligne `pred1` og `pred2`. Realisme først.
+- `pred3` tar de mest sannsynlige begrepene en gang til fra ny vinkel. `pred4` tar de sikreste igjen og resten av det sentrale.
+  Listene han bommet på i `pred1` og `pred2` er med (Folketrygdfondets verktøy, DNBs lånetyper, DNBs fire vurderingspunkter).
+- Samme fordeling og kontroll som `pred1` og `pred2`: blind løser 50 av 50 på begge. 7 spørsmål i `pred3` og 8 i `pred4` ble skrevet om
+  og løst blindt på nytt uten avvik.
+- Kjent: lysbildene i forelesning 7 er bilder uten opptak, så TCFD-pilarene, taksonomitestene og katastrofemodellen bygger på manualen og banken.
+  Koblingen mellom green asset ratio og Pillar 3 står ikke ordrett i kildene.
+
 ## Rammeverk-spillet (12. desember 2026, bygg 301)
 
 - Magnus slet med å huske hvilket rammeverk som er hva og ville ha «noe litt mer gøy» enn en tabell.
