@@ -320,6 +320,26 @@ def KJERNE(sp):
     return sp["id"] in _KJERNE
 
 
+# Tyngst vekt i Flyts tilfeldige trekk (13. desember 2026, Magnus' ønske): det foreleseren
+# pekte på i timene (dobbel vesentlighet, kognitiv moralsk utvikling, obligasjonstypene) og
+# begrepene i hennes egne åtte eksempelspørsmål. Vekt 3, resten av kjernen 2, alt annet 1.
+_TOPP = {
+    ("sf", "double materiality"), ("forretningsmodell", "double materiality"),
+    ("rapportering", "double materiality"), ("gjest", "double materiality"),
+    ("etikk", "cognitive moral development"), ("etikk", "consequentialist vs non-consequentialist"),
+    ("obligasjoner", "use of proceeds vs sustainability-linked bonds"),
+    ("obligasjoner", "Green Bond Principles components"),
+    ("koalisjoner", "backcasting"), ("governance", "EMH vs AMH"), ("governance", "principal-agent problem"),
+    ("stakeholder", "Friedman (1970) shareholder theory"),
+    ("eksternaliteter", "scenario analysis and stress testing"),
+    ("esg-priser", "value drivers and DCF"), ("esg-priser", "cash flow channel"),
+}
+
+
+def TOPP(sp):
+    return (sp.get("tema"), sp.get("begrep")) in _TOPP
+
+
 # Begrepet hvert spørsmål tester (_begrep_<pakke>.json: id → begrep, én fil per
 # pakke så skribentene ikke skriver i samme fil). Flyt tar et annet spørsmål om
 # samme begrep når du har bommet, så du ikke bare husker svaret.

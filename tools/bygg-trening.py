@@ -74,7 +74,7 @@ sporsmal: [
 MAKS_FORSØK = 60
 
 
-OPPSETT = ("SPRAK", "POENG", "REGN_SELV", "SJEKKER", "FLYT", "STIL", "BEGREP", "DEL", "KJERNE")
+OPPSETT = ("SPRAK", "POENG", "REGN_SELV", "SJEKKER", "FLYT", "STIL", "BEGREP", "DEL", "KJERNE", "TOPP")
 
 
 def last_moduler(mappe, bare):
@@ -434,7 +434,10 @@ def main():
             if not r.get("stil"):
                 feil.append(f"{r['id']}: kjernespørsmål må ha stil 1–3")
             r["kjerne"] = 1
-    oppsett.pop("STIL", None); oppsett.pop("BEGREP", None); oppsett.pop("DEL", None); oppsett.pop("KJERNE", None)
+        # Tyngst vekt i Flyts tilfeldige trekk (13. desember 2026). Kjøres etter BEGREP.
+        if callable(oppsett.get("TOPP")) and r.get("stil") and oppsett["TOPP"](r):
+            r["topp"] = 1
+    oppsett.pop("STIL", None); oppsett.pop("BEGREP", None); oppsett.pop("DEL", None); oppsett.pop("KJERNE", None); oppsett.pop("TOPP", None)
     if feil:
         print("\n".join("FEIL " + f for f in feil))
         sys.exit(1)

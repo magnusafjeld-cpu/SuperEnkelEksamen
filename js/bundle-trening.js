@@ -840,7 +840,13 @@ window.EDU = window.EDU || {};
       });
       const fra = usette.length ? usette : faste;
       if (fra.length) {
-        const v = fra[Math.floor(Math.random() * fra.length)];
+        /* Vektet trekk (bygg 305): oppgavetyper fagdataene har merket `topp` teller 3,
+           resten av kjernen 2 og alt annet 1, så det viktigste kommer oftest. */
+        const vekt = (sp) => { const vs = variantene(sp); return vs.some((x) => x.topp) ? 3 : vs.some((x) => x.kjerne) ? 2 : 1; };
+        const vekter = fra.map(vekt);
+        let lodd = Math.random() * vekter.reduce((s, x) => s + x, 0), vi = 0;
+        while (vi < fra.length - 1 && (lodd -= vekter[vi]) >= 0) vi++;
+        const v = fra[vi];
         if (!usette.length) return { sp: annenFormulering(v, nylig, v.id), hvorfor: "tilfeldig" };
         const alle = variantene(v).filter((x) => !flytLogg(x.id));
         const merket = kjerne() ? alle.filter((x) => x.kjerne) : [];

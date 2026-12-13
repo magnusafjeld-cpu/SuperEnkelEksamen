@@ -427,3 +427,7 @@ kan, og se hva som mangler. Det ble **Flyt**, et kort øverst i Eksamenstrening 
 ## Spørsmål uten kontekst (13. desember 2026, bygg 303)
 
 Magnus meldte at «In the two-firm example …» ikke kan komme på eksamen uten kontekst. `ext-k16` er holdt utenfor Flyt (`UTENFOR_FLYT`), og `ext-k15`, `ext-vj07` og `ext-vk05` har fått oppsettet skrevet inn i spørsmålet. Regel for nye spørsmål: aldri vis til «the example» eller et lysbilde uten å gjengi det som trengs.
+
+## Vektet tilfeldig trekk i Flyt (13. desember 2026, bygg 305)
+
+Magnus ville at de tilfeldige oppgavene oftere skal være det viktigste. Tre nivåer: `topp` (15 oppgavetyper i `_TOPP` i `_trening/temaer.py`: det foreleseren pekte på og begrepene i de åtte eksemplene hennes) teller 3, resten av kjernen 2 og alt annet 1. Motoren leser feltene `topp` og `kjerne` i trekket i `flytNeste`. Gjelder både usette og repetisjon av det som sitter. Hvilke 15 som er `topp` er Claudes skjønn.
