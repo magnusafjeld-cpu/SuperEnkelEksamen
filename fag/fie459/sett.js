@@ -8354,6 +8354,1768 @@ window.EDU_DATA.sets = [
     "solution": "<p><b>A values investor relying on negative screening.</b> Starks (2023) separates value from values. Values investors act on nonpecuniary preferences: they do not want to support companies that conflict with their beliefs. Their primary technique is negative screening, which she notes leaves a smaller opportunity set. On her spectrum this is socially responsible investing.</p><p>A value investor uses ESG information to mitigate risk and enhance returns, which the foundation explicitly does not do. A traditional investor looks at risk and return alone and would not exclude on beliefs. An impact investor is also driven by values but intentionally seeks environmental and social outcomes. The foundation avoids companies; it does not seek to create outcomes.</p><p><b>Remember:</b> values = preferences and exclusion; value = ESG for risk and return.</p>"
    }
   ]
+ },
+ {
+  "id": "pred7",
+  "label": "Prediksjonseksamen 7",
+  "badge": "Mest sannsynlig, runde 5",
+  "kind": "mock",
+  "fane": "pred",
+  "minutes": 180,
+  "points": 100,
+  "format": "10 sant/usant à 1 poeng · 30 flervalg à 2 poeng · 10 flervalg à 3 poeng · ingen minuspoeng",
+  "mc": {
+   "wrongFactor": 0
+  },
+  "note": "De samme mest sannsynlige begrepene som prediksjonseksamen 6, spurt på en ny måte: en annen del av listen som fasit, motsatt retning eller sant/usant i stedet for flervalg. Flere spørsmål ligner spørsmål i de tidligere prediksjonseksamenene. Alle 13 forelesninger har tre spørsmål hver. Sju er fra gjesteforelesningene og fire fra artiklene. Del I og II er korte gjenkjenningsspørsmål, del III er korte situasjoner.",
+  "facts": [
+   "50 spørsmål på 3 timer, 100 poeng, lukket bok og på engelsk som eksamen 16. desember.",
+   "Del I: 10 sant/usant à 1 poeng. Del II: 30 flervalg à 2 poeng. Del III: 10 flervalg à 3 poeng.",
+   "Ett riktig alternativ per spørsmål og ingen minuspoeng, så svar på alt.",
+   "Noen spørsmål ligner spørsmål i prediksjonseksamen 1 og 2. Laget for trening. Det er ikke en ekte eksamen."
+  ],
+  "practiceNote": "Les løsningen på alt du bommet på eller var usikker på. Hver løsning sier hvorfor de gale alternativene er gale.",
+  "exercises": [
+   {
+    "n": 1,
+    "title": "Limits to carbon pricing",
+    "points": 1,
+    "topic": "Externalities",
+    "chapters": [
+     3
+    ],
+    "body": "<p>One limitation of internalising carbon emissions through the EU ETS is that firms can shift production to regions with weaker regulations.</p>",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 0,
+    "solution": "<p><b>True.</b> Lecture 3 presents the EU Emissions Trading System as a cap-and-trade system that makes firms bear the cost of their carbon emissions. The first limitation on the slides is territoriality of jurisdiction: a firm with plants in the EU can relocate or outsource to somewhere with weaker rules. The lecture's evidence is Bartram, Hou and Kim (2022), who find that firms shifted production and greenhouse gas emissions to other states after California adopted cap-and-trade in 2013.</p><p>A student who answers False assumes that a carbon price always reaches the polluter. It only does so inside the borders of the system. The other two limitations in the lecture are information asymmetry (greenwashing) and political frictions (policy uncertainty and lobbying).</p><p><b>Remember:</b> limits to internalisation = territoriality, greenwashing, political frictions.</p>"
+   },
+   {
+    "n": 2,
+    "title": "TCFD and CSRD materiality",
+    "points": 1,
+    "topic": "Metrics and reporting",
+    "chapters": [
+     7
+    ],
+    "body": "<p>The TCFD recommendations build on double materiality, whereas the CSRD asks companies to report on financial materiality alone.</p>",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "solution": "<p><b>False.</b> The statement swaps the two. In lecture 7 the TCFD is a voluntary framework for climate-related financial disclosure in annual financial filings, where materiality is determined in the same way as for other financial information. That is financial materiality. The CSRD is the mandatory EU directive and PwC's guest lecture places double materiality at its centre: a company reports both how sustainability matters affect its finances and how it affects people and the environment.</p><p>The statement would be true with the names exchanged. Both frameworks ask for disclosure, so the difference lies in the perspective: the TCFD looks from the outside in, the CSRD looks in both directions.</p><p><b>Remember:</b> TCFD = financial materiality (climate); CSRD = double materiality.</p>"
+   },
+   {
+    "n": 3,
+    "title": "Catastrophe bonds",
+    "points": 1,
+    "topic": "Sustainability in insurance",
+    "chapters": [
+     12
+    ],
+    "body": "<p>Catastrophe bonds require the issuer to pay bondholders a higher coupon if a catastrophic loss occurs.</p>",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "solution": "<p><b>False.</b> Lecture 12 defines catastrophe bonds (cat bonds) as corporate bonds that allow the issuer to skip or defer scheduled payments if a catastrophic loss occurs. The relief goes to the issuer, typically an insurer or reinsurer, at the moment it needs cash to pay claims. The investors carry the catastrophe risk and are paid for it in normal years.</p><p>A higher coupon after the catastrophe would make things worse for the issuer exactly when its losses are largest, so the bond would not share any risk. A coupon that steps up when something goes wrong belongs to sustainability-linked bonds, where the trigger is a missed sustainability target.</p><p><b>Remember:</b> cat bond = the issuer may skip or defer payments after a catastrophe.</p>"
+   },
+   {
+    "n": 4,
+    "title": "Levels of moral development",
+    "points": 1,
+    "topic": "Business ethics",
+    "chapters": [
+     2
+    ],
+    "body": "<p>In cognitive moral development, individuals at the pre-conventional level decide what is right based on the rewards and punishments they expect for themselves.</p>",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 0,
+    "solution": "<p><b>True.</b> Lecture 2 presents three levels of cognitive moral development, each with two stages. The pre-conventional level covers stage 1, obedience and punishment, as well as stage 2, instrumental purpose and exchange (you scratch my back and I scratch yours). At both stages the person looks at the consequences for himself or herself. The lecturer's example was a manager who joins a cartel because the chance of being caught is small.</p><p>The statement would be false if it described the expectations of peers or of society, which is the conventional level, or self-chosen universal principles, which is the post-conventional level. The lecturer called this a very important concept.</p><p><b>Remember:</b> pre-conventional = self; conventional = others' expectations; post-conventional = principles.</p>"
+   },
+   {
+    "n": 5,
+    "title": "Folketrygdfondet as owner",
+    "points": 1,
+    "topic": "Folketrygdfondet guest lecture",
+    "chapters": [],
+    "body": "<p>Folketrygdfondet regards active ownership as a contribution to long-term value creation and to its goal of the highest possible return over time.</p>",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 0,
+    "solution": "<p><b>True.</b> Folketrygdfondet's slides state that active ownership contributes to long-term value creation. The fund has one goal, the highest possible return over time, which it reaches through active management and by being a responsible owner and creditor. Its ownership tools are integrated into the management of the portfolio because the return depends on companies that deliver good results over time and on efficient and well-functioning markets.</p><p>A student who answers False may think of responsible ownership as an ethical add-on that costs return. Folketrygdfondet takes a financial approach to ESG: sustainability is integrated into the investment process because it is financially material.</p><p><b>Remember:</b> Folketrygdfondet = financial approach; active ownership serves return.</p>"
+   },
+   {
+    "n": 6,
+    "title": "Shareholder welfare",
+    "points": 1,
+    "topic": "Hart and Zingales (2017)",
+    "chapters": [],
+    "body": "<p>Hart and Zingales (2017) argue that companies should maximise shareholder welfare, which also reflects shareholders' social and ethical concerns, instead of market value.</p>",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 0,
+    "solution": "<p><b>True.</b> This is the title claim of the article: companies should maximise shareholder welfare not market value. Lecture 4 sums up the argument in three lines: social implications are often non-separable from the business decision, shareholders care about other things than money, so the company should consider shareholders' preferences when it makes decisions. Welfare and market value coincide only when shareholders care about money alone or when the social damage can be undone separately.</p><p>The statement would be false if it said stakeholder welfare. Hart and Zingales stay within shareholder primacy: the shareholders remain the principals. What changes is what the shareholders are assumed to want.</p><p><b>Remember:</b> Hart and Zingales = shareholder welfare, not market value and not stakeholder welfare.</p>"
+   },
+   {
+    "n": 7,
+    "title": "Friedman on social responsibility",
+    "points": 1,
+    "topic": "Shareholder vs stakeholder theory",
+    "chapters": [
+     4
+    ],
+    "body": "<p>According to Milton Friedman (1970), managers should use company resources for social causes even when this reduces shareholder value.</p>",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "solution": "<p><b>False.</b> Lecture 4 presents Friedman (1970) as the old view, shareholder theory: the social responsibility of business is to increase its profits. Managers should make decisions that maximise shareholder value. A manager who spends company resources on social causes at the owners' expense is spending other people's money.</p><p>The statement describes what Friedman argued against. Responsibility towards employees, customers, suppliers, the community and the environment is the new view, stakeholder theory. In class only 25 of 76 students answered the lecturer's sample question on Friedman correctly, so the name is worth learning.</p><p><b>Remember:</b> Friedman (1970) = the social responsibility of business is to increase its profits.</p>"
+   },
+   {
+    "n": 8,
+    "title": "SFDR fund categories",
+    "points": 1,
+    "topic": "Fondsfinans guest lecture",
+    "chapters": [],
+    "body": "<p>Under the SFDR, an Article 8 fund integrates sustainability risk and promotes environmental and social characteristics.</p>",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 0,
+    "solution": "<p><b>True.</b> Fondsfinans classified its own funds by SFDR article. Article 6 funds integrate sustainability risk without promoting environmental or social characteristics. Article 8 funds both integrate sustainability risk and promote environmental and social characteristics. Article 9 funds integrate sustainability risk and have sustainable investments as their objective. Lecture 8 uses the same definition of Article 8 and lists exclusions, ESG integration and engagement as typical strategies.</p><p>The statement would be false if it said that the fund has sustainable investments as its objective, which is Article 9, or that it promotes no such characteristics, which is Article 6. Most Fondsfinans funds are Article 8. Fondsfinans Fornybar Energi is Article 9.</p><p><b>Remember:</b> Article 6 integrates risk; Article 8 promotes characteristics; Article 9 has a sustainable objective.</p>"
+   },
+   {
+    "n": 9,
+    "title": "The Equator Principles",
+    "points": 1,
+    "topic": "Sustainability in banking",
+    "chapters": [
+     11
+    ],
+    "body": "<p>The Equator Principles are a mandatory regulation that the European Banking Authority imposes on banks.</p>",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "solution": "<p><b>False.</b> Lecture 11 presents the Equator Principles as a voluntary framework that financial institutions adopt: a financial industry benchmark for determining, assessing and managing environmental and social risk in projects. As of March 2021, 116 financial institutions in 37 countries had officially adopted them. The lecturer introduced them as the important voluntary principles in banking.</p><p>Mandatory rules come later in the same lecture, under banking regulation. There the European Banking Authority (EBA) appears with its Pillar 3 ESG disclosures. The statement mixes the voluntary part of the lecture with the regulatory part.</p><p><b>Remember:</b> Equator Principles = voluntary, adopted by banks; EBA Pillar 3 = mandatory.</p>"
+   },
+   {
+    "n": 10,
+    "title": "ESG integration and impact",
+    "points": 1,
+    "topic": "Investing for long-term value creation",
+    "chapters": [
+     8
+    ],
+    "body": "<p>ESG integration means investing with the intention to generate a positive, measurable social or environmental impact alongside a financial return.</p>",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "solution": "<p><b>False.</b> The statement gives the definition of impact investing from lecture 8: investing with the intention to generate positive, measurable social and/or environmental impact alongside a financial return, where the impact is actively measured. ESG integration is something else. It means seeking out ESG information, assessing its materiality and integrating the material information into investment analysis and decisions, for example as inputs to cash flow forecasts or cost of capital estimates.</p><p>Both strategies use ESG information, which is why they are confused. The difference is the aim. ESG integration improves the valuation. Impact investing aims for a measured effect in the real world.</p><p><b>Remember:</b> ESG integration = ESG into valuation; impact investing = intended and measured impact.</p>"
+   },
+   {
+    "n": 11,
+    "title": "Catastrophe model components",
+    "points": 2,
+    "topic": "Sustainability in insurance",
+    "chapters": [
+     12
+    ],
+    "body": "<p>In a catastrophe model, the building, contents and business interruption values make up the:</p>",
+    "options": [
+     "Hazard",
+     "Vulnerability",
+     "Exposure",
+     "Financial loss"
+    ],
+    "answer": 2,
+    "solution": "<p><b>Exposure.</b> Lecture 12 shows the catastrophe model from Schoenmaker and Schramade with its components. Exposure is what stands in the way of the catastrophe: the value of buildings, their contents and the business interruption that the insurer covers. More homes, more valuable contents or more costly shutdowns all raise exposure.</p><p>Hazard is the extent and intensity of the catastrophe itself, for example the wind speed of a storm. Vulnerability is the relative damage that a given hazard does to the assets. Financial loss is the monetary loss that results when hazard, vulnerability and exposure are combined, before insurance conditions are applied.</p><p><b>Remember:</b> hazard = the event; vulnerability = damage share; exposure = values at stake.</p>"
+   },
+   {
+    "n": 12,
+    "title": "Adaptive markets hypothesis",
+    "points": 2,
+    "topic": "Governance and behaviour",
+    "chapters": [
+     5
+    ],
+    "body": "<p>According to the adaptive markets hypothesis (Lo, 2017), the degree of market efficiency depends on:</p>",
+    "options": [
+     "Individuals adapting to a changing environment",
+     "Arbitrage keeping all prices correct",
+     "The slope of the security market line",
+     "Regulators' supervision of listed assets"
+    ],
+    "answer": 0,
+    "solution": "<p><b>Individuals adapting to a changing environment.</b> Lecture 5 sets the adaptive markets hypothesis (Lo, 2017) against the efficient markets hypothesis (Fama, 1970). Under the adaptive view the degree of market efficiency depends on an evolutionary model of individuals adapting to a changing environment. Prices reflect as much information as the number and nature of distinct groups of market participants allow. With few groups or a new risk the market is less efficient, which can explain why carbon risk is not yet fully priced.</p><p>Arbitrage that keeps prices correct is the mechanism of the efficient markets hypothesis. The security market line belongs to the CAPM. Supervision of listed assets appears in the guidelines for sustainable finance, not in the definition of the hypothesis.</p><p><b>Remember:</b> EMH = prices hold all information; AMH = efficiency varies as participants adapt.</p>"
+   },
+   {
+    "n": 13,
+    "title": "Values investors' focus",
+    "points": 2,
+    "topic": "Starks (2023)",
+    "chapters": [],
+    "body": "<p>According to Starks (2023), values investors often focus primarily on:</p>",
+    "options": [
+     "Firms' risk management processes",
+     "The effects of firms' processes on environment and communities",
+     "ESG ratings as a measure of firm risk",
+     "Risk and return alone"
+    ],
+    "answer": 1,
+    "solution": "<p><b>The effects of firms' processes on environment and communities.</b> Starks (2023) separates a company's processes from the outcomes of those processes. Value investors use ESG factors to understand firm risk, so they are most interested in business processes, in particular risk management processes. Values investors have nonpecuniary preferences. Their primary focus is often the effect of those processes on the environment and on the communities in which the firm operates.</p><p>Risk management processes are the interest of value investors. Starks notes that most ESG rating services are designed for them too, since the ratings mainly examine firm risk. Risk and return alone describes traditional investing at the far end of her spectrum.</p><p><b>Remember:</b> value investors look at processes (risk); values investors look at outcomes.</p>"
+   },
+   {
+    "n": 14,
+    "title": "Expected returns of green assets",
+    "points": 2,
+    "topic": "ESG integration and asset prices",
+    "chapters": [
+     9
+    ],
+    "body": "<p>Green assets should have lower expected returns than brown assets because:</p>",
+    "options": [
+     "Green firms face more climate risk than brown firms",
+     "Investors' green tastes push up green asset prices",
+     "Green assets are a worse hedge against climate risk",
+     "Green firms pay higher dividends than brown firms"
+    ],
+    "answer": 1,
+    "solution": "<p><b>Investors' green tastes push up green asset prices.</b> Lecture 9 gives two reasons why green assets should have lower expected returns than brown. The first is the taste premium: investors have green tastes, so demand for green assets is higher, prices increase and returns decrease. The second is the risk premium: greener assets are a better hedge against climate risk, so they are safer and investors accept a lower return.</p><p>The two risk options turn the second reason around. Green assets are the better hedge and carry less climate risk. Dividends are not part of the argument. High realised returns of green stocks in recent years came from unexpected shifts in demand in the green direction, which is a different thing from a high expected return.</p><p><b>Remember:</b> green = lower expected return (taste and hedge); realised return can still be high.</p>"
+   },
+   {
+    "n": 15,
+    "title": "Dealing with uncertainty",
+    "points": 2,
+    "topic": "Externalities",
+    "chapters": [
+     3
+    ],
+    "body": "<p>Which tool asks how a company would fare if everything goes wrong in a drastic scenario?</p>",
+    "options": [
+     "Scenario analysis",
+     "Stress-testing",
+     "Backcasting",
+     "Materiality analysis"
+    ],
+    "answer": 1,
+    "solution": "<p><b>Stress-testing.</b> Lecture 3 names two tools for dealing with uncertainty about internalisation. Stress-testing asks: what if everything goes wrong? How would the company fare in a drastic scenario? Scenario analysis has four steps: determine the most important uncertainties, elaborate scenarios, re-present the scenarios and weigh the probability of each scenario.</p><p>Scenario analysis compares several possible futures and weighs their probabilities. It does not single out the worst case. Backcasting starts from a desired future and works backwards to today's actions. Materiality analysis identifies the ESG issues that matter most for a company's business model.</p><p><b>Remember:</b> scenario analysis = several futures with probabilities; stress-testing = one drastic case.</p>"
+   },
+   {
+    "n": 16,
+    "title": "Funding carbon capture",
+    "points": 2,
+    "topic": "Heidelberg Materials guest lecture",
+    "chapters": [],
+    "body": "<p>According to Heidelberg Materials, the Longship project that includes Brevik CCS is supported by:</p>",
+    "options": [
+     "Private investors without any public support",
+     "Revenue from selling the plant's EU ETS allowances",
+     "A sustainability-linked bond issued by the cement plant",
+     "State funding for installation and operation"
+    ],
+    "answer": 3,
+    "solution": "<p><b>State funding for installation and operation.</b> Heidelberg Materials presented Longship as carbon capture from industrial sources including the Brevik cement plant, transport to Øygarden and a pipeline to storage in the North Sea. The slide adds that the project is supported by state funding for installation and ten years of operation. Brevik CCS captures about 400,000 tonnes of CO2 a year, around 50 % of the plant's emissions. It fits lecture 13: government financing is needed where new zero-carbon technologies must be invented.</p><p>The project is not carried by private investors alone, which is why the company spoke so much about policy and public procurement. Allowances and a sustainability-linked bond were not presented as its funding. Later Heidelberg projects have grants from the EU Innovation Fund, which is public money too.</p><p><b>Remember:</b> Longship = capture, transport and storage, made possible by state funding.</p>"
+   },
+   {
+    "n": 17,
+    "title": "CSRD reporting standards",
+    "points": 2,
+    "topic": "PwC guest lecture",
+    "chapters": [],
+    "body": "<p>According to PwC, companies in scope of the CSRD report according to:</p>",
+    "options": [
+     "GRI",
+     "TCFD",
+     "ESRS",
+     "SASB"
+    ],
+    "answer": 2,
+    "solution": "<p><b>ESRS.</b> PwC's guest lecture showed how the management report changed from loose statements to a standardised structure based on mandatory standards. The Corporate Sustainability Reporting Directive (CSRD) is the directive. The European Sustainability Reporting Standards (ESRS) are the standards that fill it with content: ESRS 2 general disclosures, then topical standards such as E1 climate change, S1 own workforce and G1 business conduct.</p><p>GRI, TCFD and SASB are voluntary frameworks from lectures 6 and 7. GRI addresses all stakeholders, SASB addresses investors and TCFD covers climate-related financial disclosure. None of them is the standard that the CSRD makes mandatory.</p><p><b>Remember:</b> CSRD = the directive; ESRS = the standards a company reports by.</p>"
+   },
+   {
+    "n": 18,
+    "title": "Two sustainable loan types",
+    "points": 2,
+    "topic": "Sustainability in banking",
+    "chapters": [
+     11
+    ],
+    "body": "<p>A sustainability-linked loan differs from a green loan in that it:</p>",
+    "options": [
+     "Has proceeds tracked and allocated to green projects",
+     "Links the interest rate to sustainability KPIs",
+     "Is reserved for borrowers in green sectors",
+     "Carries a fixed interest rate until maturity"
+    ],
+    "answer": 1,
+    "solution": "<p><b>Links the interest rate to sustainability KPIs.</b> Lecture 11 separates the two. A green loan has proceeds that are tracked and allocated to green projects. A sustainability-linked loan (SLL) links the interest rate to the improvement of the company's ESG score or to its improvement on sustainability KPIs. The money itself goes to improving the sustainability of the company as a whole.</p><p>Tracked and allocated proceeds are the mark of the green loan. An SLL is open to borrowers in any sector, which is its point: a brown firm can use it to improve. Its interest rate moves with performance on the agreed targets, so it is not fixed.</p><p><b>Remember:</b> green loan = what the money is used for; SLL = what the borrower achieves.</p>"
+   },
+   {
+    "n": 19,
+    "title": "Types of externalities",
+    "points": 2,
+    "topic": "Externalities",
+    "chapters": [
+     3
+    ],
+    "body": "<p>Vaccination is an example of a:</p>",
+    "options": [
+     "Negative production externality",
+     "Negative consumption externality",
+     "Positive consumption externality",
+     "Positive production externality"
+    ],
+    "answer": 2,
+    "solution": "<p><b>Positive consumption externality.</b> Lecture 3 sorts externalities in a two-by-two table: production or consumption, negative or positive. The four examples are pollution (negative production), smoking (negative consumption), R&amp;D (positive production) and vaccines (positive consumption). A person who takes a vaccine consumes a product. Others who are not part of the transaction benefit because the disease spreads less.</p><p>Vaccination is not negative, since third parties gain. It is not a production externality, since the benefit arises when the vaccine is used, not when it is made. The positive production example in the lecture is R&amp;D, where a firm's innovation spills over to the whole industry.</p><p><b>Remember:</b> pollution, smoking, R&amp;D, vaccines = the four corners of the externality table.</p>"
+   },
+   {
+    "n": 20,
+    "title": "Sharing catastrophe risk",
+    "points": 2,
+    "topic": "Sustainability in insurance",
+    "chapters": [
+     12
+    ],
+    "body": "<p>When insurance and reinsurance do not suffice to cover a large catastrophe, part of the risk may be covered by:</p>",
+    "options": [
+     "Microinsurance schemes",
+     "Government programmes",
+     "Credit rating agencies",
+     "Deposit guarantee funds"
+    ],
+    "answer": 1,
+    "solution": "<p><b>Government programmes.</b> Lecture 12 explains that the risk of a catastrophe is too big for one insurance company, so it is divided among insurance and reinsurance companies. Government programmes may cover part of the risk in case of large catastrophes, when insurance and reinsurance do not suffice. The example on the slide is the US National Flood Insurance Programme.</p><p>Microinsurance offers small policies to low-income households. It does not absorb large catastrophe losses. Credit rating agencies assess credit risk and carry none of it. Deposit guarantee funds protect bank depositors and have nothing to do with insurance claims.</p><p><b>Remember:</b> catastrophe risk: insurers, then reinsurers, then government programmes.</p>"
+   },
+   {
+    "n": 21,
+    "title": "Joining a coalition",
+    "points": 2,
+    "topic": "Coalitions, governments and transition management",
+    "chapters": [
+     13
+    ],
+    "body": "<p>Which motive to join a coalition is about being identified as a leader in sustainability?</p>",
+    "options": [
+     "Collective advocacy",
+     "Risk avoidance",
+     "Reputation",
+     "Collective engagement"
+    ],
+    "answer": 2,
+    "solution": "<p><b>Reputation.</b> Lecture 13 lists six motives to join a coalition. Reputation means being identified as a leader in sustainability. The other five are collective advocacy, peer effect, outside pressure, risk avoidance and collective engagement.</p><p>Collective advocacy is lobbying for policy-related issues. Risk avoidance is about avoiding the risk of stranded assets. Collective engagement means that coalitions increase the success rate of engagements with companies, as in the research of Dimson, Karakas and Li on coordinated engagements.</p><p><b>Remember:</b> reputation = seen as a leader; peer effect = avoid a competitive disadvantage.</p>"
+   },
+   {
+    "n": 22,
+    "title": "Green Bond Principles",
+    "points": 2,
+    "topic": "Non-equity asset classes",
+    "chapters": [
+     10
+    ],
+    "body": "<p>The four components of the Green Bond Principles are use of proceeds, process for project evaluation and selection, management of proceeds and:</p>",
+    "options": [
+     "Sustainability performance targets",
+     "Coupon step-up",
+     "Third-party credit rating",
+     "Reporting"
+    ],
+    "answer": 3,
+    "solution": "<p><b>Reporting.</b> Lecture 10 goes through the four components of the Green Bond Principles: use of proceeds, process for project evaluation and selection, management of proceeds and reporting. All four are about where the money goes and how investors are told about it. Reporting means that the issuer keeps investors informed about how the proceeds are used.</p><p>Sustainability performance targets and a coupon step-up belong to sustainability-linked bonds. There the issuer may use the money freely but must reach a target, or the financial terms of the bond change. A credit rating measures default risk and is not a component of the principles.</p><p><b>Remember:</b> Green Bond Principles = use, selection, management, reporting. Targets = sustainability-linked.</p>"
+   },
+   {
+    "n": 23,
+    "title": "ESG issue categories",
+    "points": 2,
+    "topic": "Sustainable finance and ESG",
+    "chapters": [
+     1
+    ],
+    "body": "<p>Among ESG issues, which of these belongs to the social (S) category?</p>",
+    "options": [
+     "Lobbying",
+     "Whistleblower schemes",
+     "Water scarcity",
+     "Customer satisfaction"
+    ],
+    "answer": 3,
+    "solution": "<p><b>Customer satisfaction.</b> Lecture 1 shows the CFA Institute's overview of ESG issues. The social issues are customer satisfaction, data protection and privacy, gender and diversity, employee engagement, community relations, human rights and labour standards. They concern the people the company deals with. The lecturer's point was that unhappy customers can backfire on future profit.</p><p>Lobbying and whistleblower schemes are governance issues, together with board composition, audit committee structure, bribery and corruption, executive compensation and political contributions. Whistleblowing involves employees, but the scheme is part of how the firm is run. Water scarcity is an environmental issue.</p><p><b>Remember:</b> E = nature; S = people (customers, employees, communities); G = how the firm is run.</p>"
+   },
+   {
+    "n": 24,
+    "title": "Screening strategies",
+    "points": 2,
+    "topic": "Investing for long-term value creation",
+    "chapters": [
+     8
+    ],
+    "body": "<p>Avoiding businesses in sin industries such as alcohol, tobacco and gambling is an example of:</p>",
+    "options": [
+     "Best-in-class screening",
+     "Thematic investing",
+     "Negative screening",
+     "Stewardship"
+    ],
+    "answer": 2,
+    "solution": "<p><b>Negative screening.</b> Lecture 8 defines negative screening as applying rules based on defined undesirable ESG criteria that determine whether an investment is not permitted. It imposes a set of exclusions based on ethical preferences to shape the investable universe. Avoiding the sin industries (alcohol, tobacco, gambling, weapons) is the classic case.</p><p>Best-in-class screening does the opposite: it selects the companies that overcome a ranking hurdle on ESG criteria within each sector. Thematic investing builds a portfolio around a medium- to long-term trend such as clean technology. Stewardship keeps the shares and uses investor rights and influence.</p><p><b>Remember:</b> negative screening = keep out; best-in-class = pick the best in each sector.</p>"
+   },
+   {
+    "n": 25,
+    "title": "An investor's approach",
+    "points": 2,
+    "topic": "Investing for long-term value creation",
+    "chapters": [
+     8
+    ],
+    "body": "<p>An investor that engages with a company, files a shareholder resolution and escalates when progress is insufficient is practising:</p>",
+    "options": [
+     "Negative screening",
+     "ESG integration",
+     "Thematic investing",
+     "Stewardship"
+    ],
+    "answer": 3,
+    "solution": "<p><b>Stewardship.</b> Lecture 8 defines stewardship as the use of investor rights and influence to protect and enhance overall long-term value for clients and beneficiaries. The example was LGIM and Glencore: engagement since 2016, a specific request for transparency on thermal coal, a shareholder resolution in 2023 and escalation when sufficient progress had not been made. Engagement and voting are the owner's rights put to use.</p><p>Negative screening keeps a company out of the portfolio from the start and involves no dialogue. ESG integration builds material ESG information into the analysis and valuation of a stock. Thematic investing selects companies that benefit from a sustainability-related trend.</p><p><b>Remember:</b> stewardship = voting and engagement, with escalation as the last step.</p>"
+   },
+   {
+    "n": 26,
+    "title": "Principles for Responsible Banking",
+    "points": 2,
+    "topic": "Sustainability in banking",
+    "chapters": [
+     11
+    ],
+    "body": "<p>The UN Principles for Responsible Banking are:</p>",
+    "options": [
+     "Capital requirements under the Solvency II directive",
+     "Mandatory ESG disclosures required by the European Banking Authority",
+     "Loan principles that earmark proceeds for green projects",
+     "A voluntary framework that signatory banks commit to"
+    ],
+    "answer": 3,
+    "solution": "<p><b>A voluntary framework that signatory banks commit to.</b> Lecture 11 places the UN Principles for Responsible Banking among the voluntary principles. They were launched by the UN Environment Programme Finance Initiative (UNEP FI) and banks sign up to them. The lecturer compared them with the PRI for investors: the number of signatories has grown from about 132 to more than 200. She said she would test awareness of the principles, not their details.</p><p>Solvency II is EU insurance regulation with a focus on capital requirements. The mandatory ESG disclosures of the European Banking Authority are the Pillar 3 rules under banking regulation. Earmarked proceeds describe green loans.</p><p><b>Remember:</b> PRB = voluntary, UNEP FI, signatory banks. Regulation is a separate part of the lecture.</p>"
+   },
+   {
+    "n": 27,
+    "title": "Active ownership tools",
+    "points": 2,
+    "topic": "Folketrygdfondet guest lecture",
+    "chapters": [],
+    "body": "<p>Folketrygdfondet's six active ownership tools are expectations, company dialogue, voting, nomination committees, contribution to well-functioning markets and:</p>",
+    "options": [
+     "Ethical exclusions",
+     "Thematic investing",
+     "Short selling",
+     "Impact investing"
+    ],
+    "answer": 0,
+    "solution": "<p><b>Ethical exclusions.</b> Folketrygdfondet's slide on the exercise of ownership names six tools that the fund uses actively: expectations, company dialogue, voting, nomination committees, ethical exclusions and contribution to well-functioning markets. The fund prioritises engagement because it knows the companies and they know the fund. It sits on 16 nomination committees and holds more than 600 meetings a year.</p><p>Thematic investing and impact investing are investment strategies from lecture 8. They decide what goes into a portfolio and are not ownership tools. Short selling is a way to bet against a company. A long-term owner that is among the three largest shareholders in 52 Norwegian companies does not list it as a tool.</p><p><b>Remember:</b> the six tools: expectations, dialogue, voting, nomination committees, exclusions, markets.</p>"
+   },
+   {
+    "n": 28,
+    "title": "Criticism of stakeholder orientation",
+    "points": 2,
+    "topic": "Shareholder vs stakeholder theory",
+    "chapters": [
+     4
+    ],
+    "body": "<p>According to Jensen (2002), a stakeholder orientation has the potential to increase:</p>",
+    "options": [
+     "Shareholder value",
+     "Agency costs",
+     "Managers' accountability",
+     "Dividend payouts"
+    ],
+    "answer": 1,
+    "solution": "<p><b>Agency costs.</b> Lecture 4 quotes Jensen (2002): stakeholder theory allows managers to design their own objective functions and run firms in their own interests. A stakeholder orientation therefore has the potential to increase agency costs, since it replaces a measurable objective (shareholder value) with a less measurable one (stakeholder value). Mehrotra and Morck (2017) as well as Bebchuk and Tallarita (2020) make related points.</p><p>Accountability falls in Jensen's argument, since a manager with many objectives can defend almost any decision. Higher shareholder value is what supporters of stakeholder theory hope for, not what Jensen predicts. Dividend payouts are not part of the argument.</p><p><b>Remember:</b> Jensen (2002): a less measurable objective gives managers more room, so agency costs rise.</p>"
+   },
+   {
+    "n": 29,
+    "title": "Freeman's view of business",
+    "points": 2,
+    "topic": "Shareholder vs stakeholder theory",
+    "chapters": [
+     4
+    ],
+    "body": "<p>Edward Freeman is associated with the view that businesses:</p>",
+    "options": [
+     "Have a social responsibility to increase their profits",
+     "Function best when they serve all their stakeholders",
+     "Should maximise shareholder welfare instead of market value",
+     "Can grow the pie to deliver purpose and profit"
+    ],
+    "answer": 1,
+    "solution": "<p><b>Function best when they serve all their stakeholders.</b> Lecture 4 presents stakeholder theory with Edward Freeman's words: businesses exist to do more than just make profits for shareholders. They function best and serve the greater good when their actions reflect what is best for all stakeholders: employees, suppliers, the community, partners and shareholders too. The lecture calls it the new view of the purpose of business.</p><p>The social responsibility to increase profits is Friedman (1970), the old view called shareholder theory. Maximising shareholder welfare instead of market value is the argument of Hart and Zingales (2017). Growing the pie to deliver both purpose and profit is Alex Edmans (2020).</p><p><b>Remember:</b> Friedman = profits; Freeman = stakeholders; Hart and Zingales = shareholder welfare; Edmans = grow the pie.</p>"
+   },
+   {
+    "n": 30,
+    "title": "The DuPont formula",
+    "points": 2,
+    "topic": "Business models and materiality",
+    "chapters": [
+     6
+    ],
+    "body": "<p>The DuPont formula breaks down which measure?</p>",
+    "options": [
+     "Free cash flow",
+     "Cost of capital",
+     "Net present value",
+     "Return on equity"
+    ],
+    "answer": 3,
+    "solution": "<p><b>Return on equity.</b> Lecture 6 uses the DuPont formula under value drivers. It splits return on equity (ROE) into net profit margin (net profit over revenues), asset turnover (revenues over assets, which the slide labels return on assets) and financial leverage (assets over equity). For Oatly in 2022 the slide shows -0.4/0.7 x 0.7/1.2 x 1.2/0.8 = -50 %.</p><p>Free cash flow is the cash left after investments and it is the aim of the whole analysis: to assess a company's ability to sustainably generate free cash flows. Cost of capital is the required return used for discounting. Net present value is the investment rule from lecture 1. None of them is what DuPont decomposes.</p><p><b>Remember:</b> DuPont: ROE = margin x asset turnover x leverage.</p>"
+   },
+   {
+    "n": 31,
+    "title": "The principal-agent problem",
+    "points": 2,
+    "topic": "Governance and behaviour",
+    "chapters": [
+     5
+    ],
+    "body": "<p>The principal-agent problem in a corporation arises from:</p>",
+    "options": [
+     "The separation of ownership and control",
+     "The separation of debt and equity",
+     "Diversification by the shareholders",
+     "Mandatory disclosure requirements"
+    ],
+    "answer": 0,
+    "solution": "<p><b>The separation of ownership and control.</b> Lecture 5 states that corporate governance issues arise from the separation of ownership and control, which is the principal-agent problem. The principal (the owners) delegates authority to the agent (the managers) to act on its behalf. The agent often has superior information, can choose its behaviour after the contract is made and cannot be monitored without cost.</p><p>Debt versus equity is a question of capital structure. Diversification spreads the shareholders' risk and is not the source of the conflict. Disclosure requirements are one of the solutions to the problem that lecture 1 lists, together with corporate governance, regulations, auditing and ratings.</p><p><b>Remember:</b> owners = principal, managers = agent; the problem comes from separating ownership and control.</p>"
+   },
+   {
+    "n": 32,
+    "title": "Sustainable Finance 3.0",
+    "points": 2,
+    "topic": "Sustainable finance and ESG",
+    "chapters": [
+     1
+    ],
+    "body": "<p>In the typology of sustainable finance, Sustainable Finance 3.0 optimises:</p>",
+    "options": [
+     "Social and environmental value, subject to financial value",
+     "Financial value, subject to social and environmental constraints",
+     "Integrated value: financial, social and environmental value together",
+     "Financial value alone"
+    ],
+    "answer": 0,
+    "solution": "<p><b>Social and environmental value, subject to financial value.</b> The typology of Schoenmaker and Schramade ranks the three values differently at each level. Sustainable Finance 3.0 puts social and environmental value first and treats financial value as a condition: max SEV subject to a minimum FV. Lecture 9 links it to impact investing.</p><p>Financial value alone is finance as usual (max FV). Financial value subject to social and environmental constraints is SF 1.0, the refined shareholder model, linked to exclusionary screening. Integrated value, the sum of financial, social and environmental value, is SF 2.0, the stakeholder model, linked to ESG integration.</p><p><b>Remember:</b> 1.0 = F first with limits; 2.0 = integrated value; 3.0 = S and E first.</p>"
+   },
+   {
+    "n": 33,
+    "title": "Alpha in the CAPM",
+    "points": 2,
+    "topic": "ESG integration and asset prices",
+    "chapters": [
+     9
+    ],
+    "body": "<p>In the CAPM, a stock with a positive alpha is:</p>",
+    "options": [
+     "Overpriced",
+     "Correctly priced",
+     "Underpriced",
+     "Free of systematic risk"
+    ],
+    "answer": 2,
+    "solution": "<p><b>Underpriced.</b> Lectures 8 and 9 show the security market line. An asset whose expected return is too low for its risk lies below the line. It is overpriced and has a negative alpha. The mirror case is a stock above the line: its expected return is higher than its beta justifies, so it is underpriced and has a positive alpha. Lecture 9 asks whether stocks with better ESG are underpriced (alpha above zero) or overpriced (alpha below zero).</p><p>Overpriced goes with a negative alpha. A correctly priced stock lies on the line and has an alpha of zero. Alpha says nothing about being free of systematic risk, which is measured by beta.</p><p><b>Remember:</b> positive alpha = underpriced; negative alpha = overpriced.</p>"
+   },
+   {
+    "n": 34,
+    "title": "Definitions of materiality",
+    "points": 2,
+    "topic": "Business models and materiality",
+    "chapters": [
+     6
+    ],
+    "body": "<p>Which standard defines material topics by their impact on economic, environmental and social value for the organisation, its stakeholders and society?</p>",
+    "options": [
+     "GRI",
+     "SASB",
+     "TCFD",
+     "CDP"
+    ],
+    "answer": 0,
+    "solution": "<p><b>GRI.</b> Lecture 6 puts two definitions side by side. The Global Reporting Initiative (GRI) defines material topics as those that have a direct or indirect impact on an organisation's ability to create, preserve or erode economic, environmental and social value for itself, its stakeholders and society at large. SASB uses a traditional, financially oriented definition: information that is reasonably likely to be important to investors in making investment decisions.</p><p>SASB therefore stands for financial materiality and GRI for impact materiality. Together they give double materiality, which the slide writes in capital letters. TCFD covers climate-related financial disclosure. CDP runs a platform for carbon, water and forest disclosure.</p><p><b>Remember:</b> SASB = investors, financial; GRI = all stakeholders and society, impact.</p>"
+   },
+   {
+    "n": 35,
+    "title": "Flammer on green bonds",
+    "points": 2,
+    "topic": "Non-equity asset classes",
+    "chapters": [
+     10
+    ],
+    "body": "<p>According to Flammer (2021), what happens to firms' environmental performance after they issue green bonds?</p>",
+    "options": [
+     "It worsens",
+     "It improves",
+     "It stays unchanged",
+     "It becomes impossible to measure"
+    ],
+    "answer": 1,
+    "solution": "<p><b>It improves.</b> Lecture 10 uses Flammer (2021) under the relevance of bonds to sustainability. She shows that green bond issuers improve their environmental performance after the issue. They also experience an increase in ownership by long-term and green investors. The lecturer read this as consistent with signalling: a green bond is a signal to the market that the company cares about sustainability.</p><p>Worse or unchanged environmental performance would point to greenwashing, where the label is only marketing. The study does not find that. Performance can be measured, since reporting is one of the four components of the Green Bond Principles.</p><p><b>Remember:</b> Flammer (2021): green bonds are a credible signal, followed by better environmental performance.</p>"
+   },
+   {
+    "n": 36,
+    "title": "Deciding corporate policy",
+    "points": 2,
+    "topic": "Hart and Zingales (2017)",
+    "chapters": [],
+    "body": "<p>Hart and Zingales (2017) propose that a company's choice between clean and dirty policies can be determined by:</p>",
+    "options": [
+     "Shareholder voting",
+     "The market for corporate control",
+     "Maximising the share price",
+     "The founder's private preferences"
+    ],
+    "answer": 0,
+    "solution": "<p><b>Shareholder voting.</b> Hart and Zingales (2017) argue that shareholders care about more than money, so the company should follow their preferences. Their proposal is to let shareholders vote on the broad outlines of corporate policy. A shareholder who votes on an issue feels responsible for the outcome, so prosocial shareholders will vote for the clean choice even when it costs some profit.</p><p>The market for corporate control does the opposite in their model. A bidder can push a clean firm to go dirty, since each small shareholder who tenders does not feel responsible. They call this amoral drift. Maximising the share price is the rule they argue against. The founder's own preferences do not bind the firm once she has sold her shares.</p><p><b>Remember:</b> Hart and Zingales: voting brings out shareholders' preferences; takeovers cause amoral drift.</p>"
+   },
+   {
+    "n": 37,
+    "title": "Consequentialist ethical theories",
+    "points": 2,
+    "topic": "Business ethics",
+    "chapters": [
+     2
+    ],
+    "body": "<p>Which ethical theory focuses on outcomes and collective welfare?</p>",
+    "options": [
+     "Utilitarianism",
+     "Ethics of duty",
+     "Virtue ethics",
+     "Ethical egoism"
+    ],
+    "answer": 0,
+    "solution": "<p><b>Utilitarianism.</b> Lecture 2 sorts the absolutist theories into consequentialist and non-consequentialist. Utilitarianism is consequentialist. Its focus is outcomes and collective welfare and its guiding tenet is act or rule utilitarianism. An action is right if it brings the greatest welfare for all affected.</p><p>Ethical egoism is consequentialist too, but it looks at the individual's own desires or interests. Ethics of duty is non-consequentialist: it judges by duties and the categorical imperative, which says to act according to principles that should become universal law. Virtue ethics belongs to ethical relativism and focuses on character.</p><p><b>Remember:</b> utilitarianism = outcomes for all; egoism = outcomes for me; duty = principles.</p>"
+   },
+   {
+    "n": 38,
+    "title": "The EU Taxonomy",
+    "points": 2,
+    "topic": "Metrics and reporting",
+    "chapters": [
+     7
+    ],
+    "body": "<p>Which of these is a goal of the EU Taxonomy?</p>",
+    "options": [
+     "Set capital requirements for insurers",
+     "Rate companies on their ESG performance",
+     "Replace the financial reporting standards",
+     "Protect investors from greenwashing"
+    ],
+    "answer": 3,
+    "solution": "<p><b>Protect investors from greenwashing.</b> Lecture 7 describes the EU Taxonomy as a set of definitions of which economic activities can be considered environmentally sustainable. Its goals are to meet the EU's climate and energy targets for 2030 and the objectives of the European Green Deal, to protect investors from greenwashing, to help companies become more climate-friendly as well as to mitigate market fragmentation and shift investments where they are most needed.</p><p>Capital requirements for insurers are set by Solvency II. ESG ratings come from private providers such as MSCI. The taxonomy classifies activities and does not rate companies. It adds to financial reporting and does not replace it.</p><p><b>Remember:</b> EU Taxonomy = common definitions of green activities, so green claims can be checked.</p>"
+   },
+   {
+    "n": 39,
+    "title": "DNB's sustainable loans",
+    "points": 2,
+    "topic": "DNB guest lecture",
+    "chapters": [],
+    "body": "<p>Besides green loans and sustainability-linked loans, DNB presented which third type of sustainable loan?</p>",
+    "options": [
+     "Transition loans",
+     "Social loans",
+     "Impact loans",
+     "Catastrophe loans"
+    ],
+    "answer": 0,
+    "solution": "<p><b>Transition loans.</b> DNB's slide on sustainable loans has three columns. Green loans and transition loans are financing earmarked for specific investments: green loans for investments with an environmental benefit, transition loans for investments that aim to cut emissions. Sustainability-linked loans are financing for general operations, where the margin is tied to pre-agreed sustainability targets and rises or falls with performance.</p><p>Social appears in DNB's overview of the bond market, as social bonds, but not among its three loan types. Impact loans and catastrophe loans are not products in the guest lecture. Catastrophe bonds come from the insurance lecture.</p><p><b>Remember:</b> DNB: green and transition loans are earmarked; sustainability-linked loans tie the margin to targets.</p>"
+   },
+   {
+    "n": 40,
+    "title": "Steps in backcasting",
+    "points": 2,
+    "topic": "Coalitions, governments and transition management",
+    "chapters": [
+     13
+    ],
+    "body": "<p>The first step in backcasting is to:</p>",
+    "options": [
+     "Define a long-term vision of the desired future",
+     "Design concrete actions for the current year",
+     "Create pathways with stepping stones",
+     "Extend past trends into the future"
+    ],
+    "answer": 0,
+    "solution": "<p><b>Define a long-term vision of the desired future.</b> Lecture 13 presents backcasting as a tool for transition management. You think far ahead and set the vision and ambitions for the long run. Then you work backwards: you create pathways with stepping stones and end with concrete actions today. The lecturer compared it with backward induction in game theory.</p><p>Concrete actions for the current year are the last step, since they follow from the pathway. Pathways with stepping stones are the middle step. Extending past trends into the future is forecasting, which starts from today and moves forward. Backcasting goes the other way.</p><p><b>Remember:</b> backcasting: vision first, then pathways, then actions today.</p>"
+   },
+   {
+    "n": 41,
+    "title": "Double materiality in practice",
+    "points": 3,
+    "topic": "Sustainable finance and ESG",
+    "chapters": [
+     1
+    ],
+    "body": "<p>A salmon farmer applies double materiality and lists four findings. Which finding reflects financial materiality, as opposed to environmental and social materiality?</p>",
+    "options": [
+     "Escaped fish weaken the wild salmon stocks in nearby rivers",
+     "Waste from its pens damages the seabed in the fjord",
+     "Noise from its feed barges disturbs the neighbours",
+     "Warmer seas may raise fish mortality and cut its revenue"
+    ],
+    "answer": 3,
+    "solution": "<p><b>Warmer seas may raise fish mortality and cut its revenue.</b> Lecture 1 shows double materiality as two directions. Environmental and social materiality is the company's impact on the environment and on people. Financial materiality is the opposite direction: how environmental and social issues affect the company's own financial performance. Warmer seas are something the environment does to the farmer's revenue. The lecturer said this concept will definitely be on the exam.</p><p>Escaped fish, waste on the seabed and noise are all effects that the farmer has on nature and on neighbours. They are environmental and social materiality, whether or not they ever cost the company money. They may become financially material later, through fines or lost licences, but as stated they describe impacts.</p><p><b>Remember:</b> financial materiality = the world's effect on the firm; impact materiality = the firm's effect on the world.</p>"
+   },
+   {
+    "n": 42,
+    "title": "Classifying a bond",
+    "points": 3,
+    "topic": "Non-equity asset classes",
+    "chapters": [
+     10
+    ],
+    "body": "<p>A property company issues a bond. The proceeds go into a separate account and may finance energy-efficient buildings and nothing else. The company has also announced a target to halve its emissions by 2030. The coupon is fixed and does not depend on that target. What type of bond is this?</p>",
+    "options": [
+     "A green bond",
+     "A sustainability-linked bond",
+     "A social bond",
+     "A sustainability bond"
+    ],
+    "answer": 0,
+    "solution": "<p><b>A green bond.</b> Lecture 10 separates bonds by what is promised. Green, social and sustainability bonds are use-of-proceeds bonds: the money must go to specific projects and the Green Bond Principles ask for a separate management of proceeds. Here the money is ring-fenced for energy-efficient buildings, which is an environmental purpose. The lecturer said these bond types will be on the exam.</p><p>A sustainability-linked bond lets the issuer spend freely but ties the financial terms to a target. The company has a target, but the coupon does not depend on it, so the bond is not linked. A social bond funds projects with social outcomes. A sustainability bond funds a mix of green and social projects, which is not the case here.</p><p><b>Remember:</b> use of proceeds = green, social or sustainability bond; coupon tied to a target = sustainability-linked.</p>"
+   },
+   {
+    "n": 43,
+    "title": "Factors in ethical decisions",
+    "points": 3,
+    "topic": "Business ethics",
+    "chapters": [
+     2
+    ],
+    "body": "<p>A trader believes that the outcomes in his life depend on his own choices and not on luck or on other people. He therefore feels personally responsible for the consequences of his trades. Which factor in ethical decision-making does this describe?</p>",
+    "options": [
+     "Moral imagination, an individual factor",
+     "Moral intensity, a situational factor",
+     "Locus of control, an individual factor",
+     "Moral framing, a situational factor"
+    ],
+    "answer": 2,
+    "solution": "<p><b>Locus of control, an individual factor.</b> Lecture 2 lists locus of control among the individual factors and defines it as the extent to which one believes to have control over events in life. The trader has an internal locus of control. The lecturer's example was the student who fails an exam: one blames the professor (external), another says I did not study hard enough (internal).</p><p>Moral imagination is an individual factor too, but it means a sense of the variety of possibilities and moral consequences of one's decisions. Moral intensity (Jones, 1991) and moral framing are situational factors. They belong to the issue and to how it is presented, not to the person.</p><p><b>Remember:</b> individual factors sit in the person (locus of control, moral imagination); situational factors sit in the issue and the context.</p>"
+   },
+   {
+    "n": 44,
+    "title": "Choosing a sustainability investment",
+    "points": 3,
+    "topic": "Business models and materiality",
+    "chapters": [
+     6
+    ],
+    "body": "<p>A non-life insurer covers homes along the coast against storms and floods. With a limited budget it can fund one sustainability initiative. According to Khan, Serafeim and Yoon (2016), which initiative should investors expect to pay off in better stock performance?</p>",
+    "options": [
+     "Cutting paper use across its head office",
+     "Switching its company cars to electric models",
+     "Integrating physical climate risk into its underwriting",
+     "Reducing food waste in its staff canteens"
+    ],
+    "answer": 2,
+    "solution": "<p><b>Integrating physical climate risk into its underwriting.</b> Khan, Serafeim and Yoon (2016) in lecture 6 find that firms with good ratings on material sustainability issues significantly outperform firms with poor ratings on those issues. They find no such difference for immaterial issues. For an insurer, the SASB materiality map in lecture 12 lists the physical impacts of climate change as a material issue. Storm and flood claims are the core of this insurer's business model.</p><p>Paper use, company cars and food waste are real sustainability topics, but they are immaterial for an insurer: they barely touch its revenues, claims or risk. The study suggests that the stock market does not reward good performance on such issues.</p><p><b>Remember:</b> materiality first: investments in material issues pay off, immaterial ones do not.</p>"
+   },
+   {
+    "n": 45,
+    "title": "Identifying a reporting framework",
+    "points": 3,
+    "topic": "Metrics and reporting",
+    "chapters": [
+     7
+    ],
+    "body": "<p>An EU retail group is required by law to report on sustainability in its management report. The report follows mandatory European standards with fixed disclosure requirements. An auditor provides limited assurance on it. Which framework is the group reporting under?</p>",
+    "options": [
+     "GRI",
+     "SASB",
+     "TCFD",
+     "CSRD"
+    ],
+    "answer": 3,
+    "solution": "<p><b>CSRD.</b> Three clues point to the Corporate Sustainability Reporting Directive. It is mandatory EU law, which lecture 7 places under mandatory reporting as the successor of the NFRD. PwC's guest lecture showed that the sustainability statement sits in the management report, follows a standardised structure based on mandatory standards (the ESRS) and is subject to limited assurance.</p><p>GRI, SASB and TCFD are voluntary. GRI looks at impacts for all stakeholders, so it covers one direction. SASB looks at financially material issues for investors, the other direction. TCFD covers climate-related financial disclosure under four headings: governance, strategy, risk management, metrics and targets.</p><p><b>Remember:</b> required by law + management report + assurance = CSRD; GRI, SASB and TCFD are voluntary.</p>"
+   },
+   {
+    "n": 46,
+    "title": "Information problems in lending",
+    "points": 3,
+    "topic": "Governance and behaviour",
+    "chapters": [
+     5
+    ],
+    "body": "<p>A company takes out a bank loan to renew its machinery. Once the money is paid out, the owners put it into a far riskier project instead, knowing that the bank bears most of the loss if the project fails. Which problem does this describe?</p>",
+    "options": [
+     "Adverse selection, since hidden information exists before the contract",
+     "Greenwashing, since the company overstates its sustainability",
+     "Moral hazard, since behaviour changes after the contract",
+     "The lemon problem, since bad borrowers drive out good ones"
+    ],
+    "answer": 2,
+    "solution": "<p><b>Moral hazard, since behaviour changes after the contract.</b> Lecture 5 places moral hazard after the transaction: individuals alter their behaviour when their risk-taking is borne by others. The examples on the slide are debt overhang and asset substitution. This case is asset substitution, since the borrower swaps a safe investment for a risky one with the lender's money. Lecture 11 adds that banks answer with monitoring after the loan is granted.</p><p>Adverse selection arises before the transaction, when the party with hidden information is the one most eager to sign. The lemon problem (Akerlof, 1970) is the classic example of adverse selection. Here the company changed its plan after it received the loan. Greenwashing concerns sustainability claims, which play no role in the case.</p><p><b>Remember:</b> adverse selection = before the contract; moral hazard = after the contract.</p>"
+   },
+   {
+    "n": 47,
+    "title": "Impacts, risks and opportunities",
+    "points": 3,
+    "topic": "PwC guest lecture",
+    "chapters": [],
+    "body": "<p>A brewery in a dry region prepares a double materiality assessment for its sustainability report. Its water use lowers the groundwater level for nearby farms. So far this has had no effect on the brewery's own costs or revenue. In terms of impacts, risks and opportunities, this matter is:</p>",
+    "options": [
+     "A risk, since it threatens the brewery's financial position",
+     "An impact, since the brewery affects people and the environment",
+     "An opportunity, since it may bring the brewery financial gains",
+     "Not material, since the brewery's finances are unaffected"
+    ],
+    "answer": 1,
+    "solution": "<p><b>An impact, since the brewery affects people and the environment.</b> PwC's guest lecture described the CSRD process as handling IRO: impacts, risks and opportunities. An impact is the inside-out direction of double materiality, the company's effect on people and the environment. Risks and opportunities are the outside-in direction, negative and positive effects on the company's finances. Lower groundwater for the farms is an effect that the brewery has on others.</p><p>It is not a risk or an opportunity as described, since the brewery's costs and revenue are unchanged. It is still material. Under double materiality a matter is reported if it is material from the impact side or from the financial side. A matter does not need both.</p><p><b>Remember:</b> impact = the firm's effect on the world; risk and opportunity = the world's effect on the firm.</p>"
+   },
+   {
+    "n": 48,
+    "title": "Channels to firm value",
+    "points": 3,
+    "topic": "ESG integration and asset prices",
+    "chapters": [
+     9
+    ],
+    "body": "<p>A utility publishes detailed climate data and strengthens its environmental risk management. Its revenues and costs stay the same, but banks and investors now see the firm as less risky and accept a lower required return. Through which channel does ESG affect the firm's value here?</p>",
+    "options": [
+     "The cash flow channel, since revenues rise",
+     "The tax channel, since green firms pay less tax",
+     "The dividend channel, since payouts increase",
+     "The cost of capital channel, since the discount rate falls"
+    ],
+    "answer": 3,
+    "solution": "<p><b>The cost of capital channel, since the discount rate falls.</b> Lecture 9 names two channels from ESG issues to firm value. The cash flow channel works through revenues, costs (including litigation), capital expenditures and stranded assets. The cost of capital channel works through the rate at which those cash flows are discounted. Here the cash flows are unchanged and the required return falls. The lecture cites Sharfman and Fernando (2008): firms with better environmental risk management have a lower cost of capital.</p><p>The cash flow channel is ruled out by the case, since revenues and costs stay the same. A tax channel and a dividend channel are not channels in the lecture. They were the distractors in the lecturer's own sample question.</p><p><b>Remember:</b> value = cash flows discounted: ESG moves either the cash flows or the discount rate.</p>"
+   },
+   {
+    "n": 49,
+    "title": "Designing a coalition",
+    "points": 3,
+    "topic": "Coalitions, governments and transition management",
+    "chapters": [
+     13
+    ],
+    "body": "<p>A coalition of asset managers has clear membership rules and can expel members that break its commitments. Members never report on their progress and nobody checks what they do, so breaches go unnoticed. Which of Ostrom's design principles is missing?</p>",
+    "options": [
+     "Clearly defined boundaries",
+     "Monitoring",
+     "Sanctions and rewards",
+     "Conflict-resolution mechanism"
+    ],
+    "answer": 1,
+    "solution": "<p><b>Monitoring.</b> Lecture 13 builds the design of coalitions on Ostrom (1990): clearly defined boundaries, membership rules restricting the use of the common good, collective-choice arrangements, monitoring, sanctions and rewards as well as a conflict-resolution mechanism. Monitoring is what makes free riding visible. Without reports and checks, a member can enjoy the reputation of membership without doing the work.</p><p>Boundaries are in place, since the membership rules are clear. Sanctions exist on paper, since the coalition can expel members. It lacks the information to use them. A conflict-resolution mechanism settles disputes between members, which is not the problem described. The lecturer noted that most coalitions have weak sanctions in practice.</p><p><b>Remember:</b> monitoring makes breaches visible; sanctions make them costly. A coalition needs both.</p>"
+   },
+   {
+    "n": 50,
+    "title": "Placing an investor",
+    "points": 3,
+    "topic": "Starks (2023)",
+    "chapters": [],
+    "body": "<p>A pension fund analyses firms' carbon emissions and labour practices because it believes they affect future cash flows and risk. It holds oil companies when the price is right and excludes no sector on ethical grounds. In the terms of Starks (2023), the fund is best described as:</p>",
+    "options": [
+     "A values investor",
+     "An impact investor",
+     "A value investor",
+     "An SRI investor"
+    ],
+    "answer": 2,
+    "solution": "<p><b>A value investor.</b> Starks (2023) separates value from values. A value motivation is pecuniary: the investor considers the ESG aspects of a firm to mitigate risk or to find opportunities, so ESG is information about risk and return. A values motivation rests on nonpecuniary preferences, such as not wanting to support firms with objectionable products or conduct. This fund uses ESG data only because it expects it to matter for cash flows and risk.</p><p>A values investor would let beliefs decide and would typically exclude sectors. That is the negative screening of the SRI investor, which this fund does not do. An impact investor has an intentional focus on the environmental and social outcomes of the investment, which the case does not mention.</p><p><b>Remember:</b> value = ESG for risk and return; values = ESG for what the investor believes in.</p>"
+   }
+  ]
+ },
+ {
+  "id": "pred8",
+  "label": "Prediksjonseksamen 8",
+  "badge": "Mest sannsynlig, runde 6",
+  "kind": "mock",
+  "fane": "pred",
+  "minutes": 180,
+  "points": 100,
+  "format": "10 sant/usant à 1 poeng · 30 flervalg à 2 poeng · 10 flervalg à 3 poeng · ingen minuspoeng",
+  "mc": {
+   "wrongFactor": 0
+  },
+  "note": "De samme mest sannsynlige begrepene som prediksjonseksamen 5, spurt på en ny måte: en annen del av listen som fasit, motsatt retning eller en annen situasjon. Flere spørsmål ligner spørsmål i de tidligere prediksjonseksamenene. Alle 13 forelesninger har tre spørsmål hver. Sju er fra gjesteforelesningene og fire fra artiklene. Del I og II er korte gjenkjenningsspørsmål, del III er korte situasjoner.",
+  "facts": [
+   "50 spørsmål på 3 timer, 100 poeng, lukket bok og på engelsk som eksamen 16. desember.",
+   "Del I: 10 sant/usant à 1 poeng. Del II: 30 flervalg à 2 poeng. Del III: 10 flervalg à 3 poeng.",
+   "Ett riktig alternativ per spørsmål og ingen minuspoeng, så svar på alt.",
+   "Noen spørsmål ligner spørsmål i prediksjonseksamen 1 og 2. Laget for trening. Det er ikke en ekte eksamen."
+  ],
+  "practiceNote": "Les løsningen på alt du bommet på eller var usikker på. Hver løsning sier hvorfor de gale alternativene er gale.",
+  "exercises": [
+   {
+    "n": 1,
+    "title": "Principal and agent",
+    "points": 1,
+    "topic": "Governance and behaviour",
+    "chapters": [
+     5
+    ],
+    "body": "<p>In the principal-agent problem within a corporation, the shareholders act as the agents and the managers act as their principals.</p>",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "solution": "<p><b>False.</b> Lecture 5 says that corporate governance issues arise from the separation of ownership and control. The principal delegates authority to another party, the agent, to act on his or her behalf. The shareholders own the firm and delegate, so they are the principals. The managers run the firm for them, so they are the agents.</p><p>The statement swaps the two roles, which is its one error. Agency costs are the costs that the principals, typically the owners, incur to make sure that their agents, the managers, take decisions in the owners' interest.</p><p><b>Remember:</b> the owner delegates (principal), the manager acts (agent).</p>"
+   },
+   {
+    "n": 2,
+    "title": "Omnibus and the CSRD",
+    "points": 1,
+    "topic": "PwC guest lecture",
+    "chapters": [],
+    "body": "<p>According to PwC, the EU's Omnibus package widens the scope of the CSRD, so that many more companies must report than before.</p>",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "solution": "<p><b>False.</b> PwC showed the scope before and after the Omnibus package. Before, the CSRD was rolled out in three waves that reached down to companies with 250 employees and to listed small and medium-sized companies. After, it covers companies or groups with at least 1,000 employees and a net turnover above 450 million euro. PwC wrote that the package drastically changes the scope and that the EU Commission estimates that 80 percent of the companies covered fall outside it.</p><p>The statement turns the direction around. The Omnibus package narrows the group of companies that must report. It does not widen it.</p><p><b>Remember:</b> Omnibus = fewer CSRD reporters (at least 1,000 employees), about 80 percent fall out.</p>"
+   },
+   {
+    "n": 3,
+    "title": "Ethics of duty",
+    "points": 1,
+    "topic": "Business ethics",
+    "chapters": [
+     2
+    ],
+    "body": "<p>Ethics of duty, with its categorical imperative, is classified as a non-consequentialist ethical theory.</p>",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 0,
+    "solution": "<p><b>True.</b> The table of normative ethical theories in lecture 2 splits ethical absolutism in two. The consequentialist theories look at outcomes: ethical egoism and utilitarianism. The non-consequentialist theories look at motivation and principles: ethics of duty and rights and justice. Ethics of duty focuses on duties and on the categorical imperative: act according to principles that should become a universal law.</p><p>Answering False would place ethics of duty next to utilitarianism, which judges an action by its outcomes for collective welfare. Kant's test is about the principle behind the action, whatever the outcome turns out to be.</p><p><b>Remember:</b> outcomes = egoism and utilitarianism; principles = ethics of duty and rights and justice.</p>"
+   },
+   {
+    "n": 4,
+    "title": "Double materiality",
+    "points": 1,
+    "topic": "Sustainable finance and ESG",
+    "chapters": [
+     1
+    ],
+    "body": "<p>Under double materiality, a firm's impact on the environment and society is one layer of materiality and the effect of these issues on the firm's financial performance is the other.</p>",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 0,
+    "solution": "<p><b>True.</b> The lecturer called double materiality one of the most important concepts in the course and said it will be on the exam. One layer is that a firm's economic activity has a real impact on the environment and society (environmental and social materiality). The other layer is that this influence comes back and affects the firm's financial performance (financial materiality). Together the two layers make double materiality.</p><p>Answering False would mean that materiality has one direction alone, for example the investor view of SASB. Double materiality needs both directions: from the firm to the world and from the world back to the firm.</p><p><b>Remember:</b> double materiality = impact on environment and society + effect on the firm's finances.</p>"
+   },
+   {
+    "n": 5,
+    "title": "Green Bond Principles",
+    "points": 1,
+    "topic": "Non-equity asset classes",
+    "chapters": [
+     10
+    ],
+    "body": "<p>The Green Bond Principles are binding rules that the European Union imposes on every issuer of a green bond.</p>",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "solution": "<p><b>False.</b> Lecture 10 lists the Green Bond Principles under voluntary principles from the International Capital Market Association (ICMA), next to the Social Bond Principles, the Sustainability Bond Guidelines and the Sustainability-Linked Bond Principles. The lecturer explained that the market came up with voluntary principles and certification because there was a lot of greenwashing in the bond market.</p><p>The statement gives the principles the status of a law. The regulation on the same slide is the European Green Bond Standard of the European Union. The Green Bond Principles themselves have four components: use of proceeds, process for project evaluation and selection, management of proceeds and reporting.</p><p><b>Remember:</b> Green Bond Principles = voluntary (ICMA); European Green Bond Standard = EU regulation.</p>"
+   },
+   {
+    "n": 6,
+    "title": "Stranded assets",
+    "points": 1,
+    "topic": "Externalities",
+    "chapters": [
+     3
+    ],
+    "body": "<p>A coal plant that must close after 20 years of an expected 40-year life because of a policy change is an example of a stranded asset.</p>",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 0,
+    "solution": "<p><b>True.</b> The lecturer defined a stranded asset as an asset the firm owns that has lost its value, even though it is still there, because the firm cannot use it any more. Her transition risk example was exactly this: a plant that was expected to run for 40 years and has to shut down after 20 because policy changes. A physical risk example was a site that is flooded and out of use.</p><p>Answering False overlooks that the asset loses value before the end of its expected life. This is what happens when an externality such as carbon emissions is internalised. It lowers free cash flow in the valuation.</p><p><b>Remember:</b> stranded asset = owned asset that has lost its value early, through transition or physical risk.</p>"
+   },
+   {
+    "n": 7,
+    "title": "Material sustainability issues",
+    "points": 1,
+    "topic": "Business models and materiality",
+    "chapters": [
+     6
+    ],
+    "body": "<p>Khan, Serafeim and Yoon (2016) find that firms with good ratings on material sustainability issues significantly outperform firms with poor ratings on those issues.</p>",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 0,
+    "solution": "<p><b>True.</b> Lecture 6 presents Khan, Serafeim and Yoon (2016) under materiality analysis. The lecturer summarised the finding: firms with good ratings on material sustainability issues significantly outperform firms with poor ratings on those issues. The same difference does not show up for immaterial sustainability issues. This is why a company should find its material issues before it spends money on sustainability.</p><p>Answering False would fit a claim that all sustainability spending pays off, or that none does. The study says neither. The outperformance is tied to the issues that are material for the industry of the firm.</p><p><b>Remember:</b> good on material issues = outperformance; good on immaterial issues = no such difference.</p>"
+   },
+   {
+    "n": 8,
+    "title": "The backcasting method",
+    "points": 1,
+    "topic": "Coalitions, governments and transition management",
+    "chapters": [
+     13
+    ],
+    "body": "<p>Backcasting starts from the current situation and extends present trends forward to predict the most likely future.</p>",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "solution": "<p><b>False.</b> Lecture 13 presents backcasting as the method for transition management. You think far ahead in time and describe the vision and ambitions for the end point. Then you work backwards: you create pathways with stepping stones towards that end point and finally design concrete actions for now. The lecturer compared it with backward induction in game theory.</p><p>The statement describes forecasting, which starts today and projects current trends forward. Backcasting runs in the opposite direction: from the desired future back to the present.</p><p><b>Remember:</b> backcasting = vision first, then pathways, then actions for now.</p>"
+   },
+   {
+    "n": 9,
+    "title": "Processes and outcomes",
+    "points": 1,
+    "topic": "Starks (2023)",
+    "chapters": [],
+    "body": "<p>In Starks (2023), value investors are often most interested in firms' business processes, while values investors are most interested in the effects of business decisions on the environment and communities.</p>",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 0,
+    "solution": "<p><b>True.</b> Starks (2023) points to a source of confusion about ESG: the difference between a company's processes and the outcomes of those processes. Value investors, who use ESG factors to understand firm risk, are often most interested in business processes such as risk management. Values investors are most interested in the effects of business decisions on the environment and on the firms' communities.</p><p>Answering False would swap the two groups. Starks adds that most ESG rating services are designed for the first group, since ratings mainly examine firm risks. Investors focused on outcomes care about negative environmental and social externalities.</p><p><b>Remember:</b> value investors = processes and risk; values investors = outcomes for environment and communities.</p>"
+   },
+   {
+    "n": 10,
+    "title": "ESG as risk factor",
+    "points": 1,
+    "topic": "ESG integration and asset prices",
+    "chapters": [
+     9
+    ],
+    "body": "<p>Academic research broadly agrees that ESG is a systematic risk factor that robustly earns investors a return premium.</p>",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "solution": "<p><b>False.</b> Lecture 9 asks whether ESG is a systematic risk factor. A factor should be grounded in a long academic literature and be robust across definitions and geographies. For ESG there is little agreement regarding its robustness in earning a return premium. Some studies find that ESG adds to returns, others that it detracts from returns. The slide ends: there is still an ongoing debate in academia.</p><p>The statement claims a consensus that does not exist. It would be right to say that some papers, such as Khan, Serafeim and Yoon (2016), find a positive effect. It is wrong to say that research broadly agrees.</p><p><b>Remember:</b> ESG as a priced risk factor = ongoing debate, no consensus.</p>"
+   },
+   {
+    "n": 11,
+    "title": "A sustainable investment strategy",
+    "points": 2,
+    "topic": "Investing for long-term value creation",
+    "chapters": [
+     8
+    ],
+    "body": "<p>Investing with the intention to generate a positive, measurable social or environmental effect alongside a financial return is:</p>",
+    "options": [
+     "Thematic investing",
+     "Best-in-class screening",
+     "ESG integration",
+     "Impact investing"
+    ],
+    "answer": 3,
+    "solution": "<p><b>Impact investing.</b> Lecture 8 defines impact investing as investing with the intention to generate positive, measurable social and/or environmental impact alongside a financial return. The social impact is actively measured. It is usually done through private equity, with concentrated ownership and a longer investment horizon.</p><p>Thematic investing builds a portfolio top-down from assets expected to benefit from medium- to long-term trends. Best-in-class screening selects the companies that pass a ranking hurdle on ESG criteria within each sector. ESG integration builds material ESG information into investment analysis and decisions. None of these three requires intended and measured impact.</p><p><b>Remember:</b> impact investing = intention + measurement + financial return.</p>"
+   },
+   {
+    "n": 12,
+    "title": "A borrower's behaviour",
+    "points": 2,
+    "topic": "Governance and behaviour",
+    "chapters": [
+     5
+    ],
+    "body": "<p>A borrower who takes on more risk after the loan is granted, because the lender bears the loss, is an example of:</p>",
+    "options": [
+     "Moral hazard",
+     "Adverse selection",
+     "The lemon problem",
+     "Free riding"
+    ],
+    "answer": 0,
+    "solution": "<p><b>Moral hazard.</b> Lecture 5 places moral hazard after the transaction occurs: individuals alter their behaviour when their risk-taking is borne by others. The examples on the slide are debt overhang and asset substitution. A borrower who switches to riskier behaviour once the money is paid out fits this exactly.</p><p>Adverse selection occurs before the transaction, when asymmetric information is exploited: the borrowers most likely to produce adverse outcomes are the ones most likely to seek loans. The lemon problem (Akerlof, 1970) is the classic case of adverse selection. Free riding is a coalition member enjoying benefits without observing the rules.</p><p><b>Remember:</b> before the contract = adverse selection; after the contract = moral hazard.</p>"
+   },
+   {
+    "n": 13,
+    "title": "A new carbon tax",
+    "points": 2,
+    "topic": "Coalitions, governments and transition management",
+    "chapters": [
+     13
+    ],
+    "body": "<p>A new carbon tax that forces coal-based power producers to change their strategy is an example of:</p>",
+    "options": [
+     "Transition risk",
+     "Physical risk",
+     "Liquidity risk",
+     "Operational risk"
+    ],
+    "answer": 0,
+    "solution": "<p><b>Transition risk.</b> The lecturer explained the two types of climate risk when she showed the climate change and energy transition chart. Transition risk arises when measures are taken now: new regulations, laws and policies mean that firms need to change their strategies and adapt. It comes from the adjustment towards a low-carbon economy. A carbon tax is such a policy.</p><p>Physical risk is what firms are exposed to if nothing is done and the climate keeps deteriorating, for example floods and extreme weather. Liquidity risk is depositors withdrawing their money from a bank. Operational risk is another bank risk type and has nothing to do with climate policy.</p><p><b>Remember:</b> policy and technology change = transition risk; climate and weather events = physical risk.</p>"
+   },
+   {
+    "n": 14,
+    "title": "The Longship project",
+    "points": 2,
+    "topic": "Heidelberg Materials guest lecture",
+    "chapters": [],
+    "body": "<p>In Norway's Longship project, the CO2 captured at Heidelberg Materials' cement plant in Brevik is:</p>",
+    "options": [
+     "Used to produce synthetic fuel at the plant",
+     "Shipped to Øygarden and stored under the North Sea",
+     "Stored in old limestone mines next to the plant",
+     "Sold as emission allowances in the EU ETS"
+    ],
+    "answer": 1,
+    "solution": "<p><b>Shipped to Øygarden and stored under the North Sea.</b> Heidelberg Materials showed the three steps of Longship: carbon capture from industrial sources, including the Brevik cement plant, transport to Øygarden and a pipeline to storage in the North Sea. Northern Lights runs the receiving terminal and the storage site. The project is supported by state funding for installation and ten years of operation.</p><p>Brevik CCS is carbon capture and storage, so the CO2 is not turned into fuel. It is not stored at the plant itself. Captured CO2 is not an allowance that can be sold. Brevik captures about 400,000 tonnes per year, around half of the plant's CO2.</p><p><b>Remember:</b> Longship = capture (Brevik), transport (Øygarden), storage (North Sea, Northern Lights).</p>"
+   },
+   {
+    "n": 15,
+    "title": "The objective of the firm",
+    "points": 2,
+    "topic": "Hart and Zingales (2017)",
+    "chapters": [],
+    "body": "<p>According to Hart and Zingales (2017), companies should maximise:</p>",
+    "options": [
+     "Market value",
+     "Stakeholder welfare",
+     "Integrated value",
+     "Shareholder welfare"
+    ],
+    "answer": 3,
+    "solution": "<p><b>Shareholder welfare.</b> The title of the article says it: companies should maximise shareholder welfare, not market value. Hart and Zingales (2017) argue that shareholders care about more than money. When shareholders are prosocial and externalities cannot be separated from production decisions, the two objectives differ. Lecture 4 sums it up: consider shareholders' preferences when making decisions.</p><p>Market value is Friedman's objective and the one the authors argue against. Stakeholder welfare is the objective of stakeholder theory, which Hart and Zingales do not adopt: they keep the shareholders as the group the firm is run for. Integrated value is the objective of Sustainable Finance 2.0 in the textbook.</p><p><b>Remember:</b> Hart and Zingales = shareholder welfare, which is wider than market value.</p>"
+   },
+   {
+    "n": 16,
+    "title": "Catastrophe bonds",
+    "points": 2,
+    "topic": "Sustainability in insurance",
+    "chapters": [
+     12
+    ],
+    "body": "<p>Catastrophe bonds are best described as:</p>",
+    "options": [
+     "Government programmes that cover large catastrophe losses",
+     "Policies that insurers buy from reinsurers",
+     "Bonds whose investors may lose payments after a catastrophe",
+     "Bonds whose proceeds are earmarked for catastrophe relief"
+    ],
+    "answer": 2,
+    "solution": "<p><b>Bonds whose investors may lose payments after a catastrophe.</b> The slide in lecture 12 defines catastrophe bonds (cat bonds) as corporate bonds that allow the issuer to skip or defer scheduled payments if a catastrophic loss occurs. The lecturer added that they pay a higher coupon than a plain bond. In return, the investor may lose coupon payments or part of the principal if a catastrophe happens. The risk is passed from the insurer to the bondholders.</p><p>Government programmes, such as the US National Flood Insurance Programme, are a separate layer that covers part of the risk when insurance and reinsurance do not suffice. A policy bought from a reinsurer is reinsurance. A bond with earmarked proceeds is a use-of-proceeds bond, like a green or social bond.</p><p><b>Remember:</b> cat bond = higher coupon, but payments can be skipped or lost after a catastrophe.</p>"
+   },
+   {
+    "n": 17,
+    "title": "Freeman's stakeholder theory",
+    "points": 2,
+    "topic": "Shareholder vs stakeholder theory",
+    "chapters": [
+     4
+    ],
+    "body": "<p>According to Edward Freeman's stakeholder theory, businesses function best when they:</p>",
+    "options": [
+     "Put shareholders ahead of other stakeholders",
+     "Follow one measurable objective function",
+     "Reflect what is best for all stakeholders",
+     "Leave stakeholder concerns to the government"
+    ],
+    "answer": 2,
+    "solution": "<p><b>Reflect what is best for all stakeholders.</b> Lecture 4 quotes Freeman's stakeholder theory: businesses exist to do more than just make profits and money for shareholders. They function best and serve the greater good when their actions reflect what is best for all stakeholders: employees, suppliers, the community, partners and shareholders.</p><p>Putting shareholders first is Friedman (1970), who says the social responsibility of business is to increase its profits. A single measurable objective is what Jensen (2002) defends when he criticises stakeholder theory for letting managers design their own objective functions. Leaving the concerns of other groups to the government is also part of Friedman's view.</p><p><b>Remember:</b> Freeman = all stakeholders; Friedman = profits for shareholders.</p>"
+   },
+   {
+    "n": 18,
+    "title": "Aggregate Confusion",
+    "points": 2,
+    "topic": "Fondsfinans guest lecture",
+    "chapters": [],
+    "body": "<p>The term \"Aggregate Confusion\", used in the Fondsfinans guest lecture, refers to:</p>",
+    "options": [
+     "The many overlapping sustainability reporting frameworks",
+     "Funds that overstate how sustainable they are",
+     "Investors who mix up value and values",
+     "The divergence of ESG ratings between providers"
+    ],
+    "answer": 3,
+    "solution": "<p><b>The divergence of ESG ratings between providers.</b> Fondsfinans used the term when asking how market participants assess ESG today. It comes from the paper Aggregate Confusion: The Divergence of ESG Ratings (Berg, Kölbel and Rigobon, 2022). Among the weaknesses of off-the-shelf ratings on the slide were low and inconsistent correlations between data providers, opaque methodologies and data that is mostly self-reported.</p><p>The many reporting frameworks are a problem raised in lecture 7, but the term is not about them. Funds overstating their sustainability is greenwashing. Value versus values is the distinction in Starks (2023).</p><p><b>Remember:</b> Aggregate Confusion = ESG raters disagree about the same company.</p>"
+   },
+   {
+    "n": 19,
+    "title": "Free riding",
+    "points": 2,
+    "topic": "Coalitions, governments and transition management",
+    "chapters": [
+     13
+    ],
+    "body": "<p>In a coalition for sustainable finance, free riding means that a member:</p>",
+    "options": [
+     "Lobbies for policy on behalf of the coalition",
+     "Joins because its peers have already joined",
+     "Is sanctioned for breaking the membership rules",
+     "Enjoys the benefits without observing the rules"
+    ],
+    "answer": 3,
+    "solution": "<p><b>Enjoys the benefits without observing the rules.</b> Lecture 13 builds on the textbook's design of coalitions, based on Ostrom (1990). The most obvious risk for a coalition is free riding: a member takes the benefits of membership, such as reputation, without observing the principles and rules. Monitoring and sanctions are the design principles meant to prevent it. The lecturer noted that most coalitions are voluntary and have no real sanction scheme.</p><p>Lobbying for policy is collective advocacy, a motive to join. Joining because peers have joined is the peer effect, another motive. Being sanctioned is what should happen to a free rider, not what free riding is.</p><p><b>Remember:</b> free riding = benefits of membership without following the rules.</p>"
+   },
+   {
+    "n": 20,
+    "title": "Two definitions of materiality",
+    "points": 2,
+    "topic": "Business models and materiality",
+    "chapters": [
+     6
+    ],
+    "body": "<p>Which organisation defines material topics by their impact on economic, environmental and social value for the organisation, its stakeholders and society?</p>",
+    "options": [
+     "SASB",
+     "TCFD",
+     "GRI",
+     "ICMA"
+    ],
+    "answer": 2,
+    "solution": "<p><b>GRI.</b> Lecture 6 sets two definitions side by side. The Global Reporting Initiative (GRI) defines material topics as those that have a direct or indirect impact on an organisation's ability to create, preserve or erode economic, environmental and social value for itself, its stakeholders and society at large. This is the wide view that includes impact on society.</p><p>SASB uses a traditional, financially oriented definition: information that is reasonably likely to be important to investors in making investment decisions. The TCFD is a framework for climate-related financial disclosures. ICMA publishes the voluntary bond principles.</p><p><b>Remember:</b> SASB = investors (financial materiality); GRI = stakeholders and society (impact).</p>"
+   },
+   {
+    "n": 21,
+    "title": "Classifying ethical theories",
+    "points": 2,
+    "topic": "Business ethics",
+    "chapters": [
+     2
+    ],
+    "body": "<p>Which of these is a consequentialist ethical theory?</p>",
+    "options": [
+     "Ethics of duty",
+     "Ethical egoism",
+     "Rights and justice",
+     "Virtue ethics"
+    ],
+    "answer": 1,
+    "solution": "<p><b>Ethical egoism.</b> In the table of normative ethical theories in lecture 2, the consequentialist theories are the ones that look at outcomes. There are two. One is ethical egoism, which focuses on individual desires or interests. The other is utilitarianism, which focuses on outcomes and collective welfare. Ethical egoism is easy to forget because utilitarianism is the usual example.</p><p>Ethics of duty and rights and justice are the two non-consequentialist theories: they look at motivation and principles. Virtue ethics belongs to ethical relativism and focuses on the character of the person.</p><p><b>Remember:</b> consequentialist = ethical egoism and utilitarianism.</p>"
+   },
+   {
+    "n": 22,
+    "title": "Business Roundtable 2019",
+    "points": 2,
+    "topic": "Shareholder vs stakeholder theory",
+    "chapters": [
+     4
+    ],
+    "body": "<p>With its 2019 statement on the purpose of a corporation, the Business Roundtable replaced which earlier goal?</p>",
+    "options": [
+     "Delivering value to customers",
+     "Investing in employees",
+     "Supporting communities",
+     "Maximising shareholder value"
+    ],
+    "answer": 3,
+    "solution": "<p><b>Maximising shareholder value.</b> The lecturer explained in lecture 4 that the Business Roundtable in 2019 for the first time changed its goal from maximising shareholder value to maximising stakeholder value. About 200 chief executives signed. The press wrote that they ditched the shareholder-first mantra.</p><p>The three other options are commitments in the new statement: delivering value to customers, investing in employees and supporting the communities in which the companies work. They are what the statement added, not what it replaced. Critics such as Senator Warren pointed out that the statement is not binding.</p><p><b>Remember:</b> Business Roundtable 2019 = from shareholder value to value for all stakeholders.</p>"
+   },
+   {
+    "n": 23,
+    "title": "CSR, SRI and ESG",
+    "points": 2,
+    "topic": "Sustainable finance and ESG",
+    "chapters": [
+     1
+    ],
+    "body": "<p>In the relation between CSR, SRI and ESG, ESG is best described as:</p>",
+    "options": [
+     "An action on the corporate side",
+     "An action on the investor side",
+     "A reporting regulation",
+     "Measurement of the outcomes"
+    ],
+    "answer": 3,
+    "solution": "<p><b>Measurement of the outcomes.</b> Lecture 1 explains how the concepts are related. Sustainability requires stakeholder management. Stakeholder management is put into practice through CSR (the corporate side) and SRI (the investor side). The outcomes of CSR and SRI, that is stakeholder welfare, are what ESG metrics attempt to measure. The slide says: CSR and SRI are actions, ESG is measurement.</p><p>The action on the corporate side is CSR. The action on the investor side is SRI. ESG is not a regulation: regulations such as the CSRD and the SFDR come later in the course.</p><p><b>Remember:</b> CSR and SRI = actions; ESG = measurement.</p>"
+   },
+   {
+    "n": 24,
+    "title": "Equator Principles",
+    "points": 2,
+    "topic": "Sustainability in banking",
+    "chapters": [
+     11
+    ],
+    "body": "<p>Which of these is one of the ten Equator Principles?</p>",
+    "options": [
+     "Management of proceeds",
+     "Sanctions and rewards",
+     "Review and categorisation",
+     "Customer value proposition"
+    ],
+    "answer": 2,
+    "solution": "<p><b>Review and categorisation.</b> Lecture 11 lists the ten Equator Principles. The first one is review and categorisation. The others are environmental and social assessment, applicable environmental and social standards, management system and action plan, stakeholder engagement, grievance mechanism, independent review, covenants, independent monitoring and reporting and reporting and transparency.</p><p>Management of proceeds is one of the four components of the Green Bond Principles. Sanctions and rewards is one of the design principles for coalitions based on Ostrom. A customer value proposition is one of the three components of a successful business model (Johnson et al., 2008).</p><p><b>Remember:</b> Equator Principles = ten principles for environmental and social risk, starting with review and categorisation.</p>"
+   },
+   {
+    "n": 25,
+    "title": "Folketrygdfondet's ownership tools",
+    "points": 2,
+    "topic": "Folketrygdfondet guest lecture",
+    "chapters": [],
+    "body": "<p>Which of these is one of the six active ownership tools presented by Folketrygdfondet?</p>",
+    "options": [
+     "Board seats",
+     "Ethical exclusions",
+     "Best-in-class screening",
+     "Impact investing"
+    ],
+    "answer": 1,
+    "solution": "<p><b>Ethical exclusions.</b> Folketrygdfondet presented six tools that it uses actively as an owner: expectations, company dialogue, voting, nomination committees, ethical exclusions and contribution to well-functioning markets. Exclusion is on the list even though the fund prioritises engagement.</p><p>Folketrygdfondet sits on nomination committees, which propose board members. It does not take board seats itself. Best-in-class screening and impact investing are investment strategies from lecture 8, not ownership tools on Folketrygdfondet's slide.</p><p><b>Remember:</b> six tools: expectations, dialogue, voting, nomination committees, ethical exclusions, well-functioning markets.</p>"
+   },
+   {
+    "n": 26,
+    "title": "DNB's ESG risk assessment",
+    "points": 2,
+    "topic": "DNB guest lecture",
+    "chapters": [],
+    "body": "<p>In DNB's ESG risk assessment of customers, the level of controversy around a client is assessed under:</p>",
+    "options": [
+     "Compliance",
+     "Responsible business conduct",
+     "Goal achievement",
+     "Action plans"
+    ],
+    "answer": 1,
+    "solution": "<p><b>Responsible business conduct.</b> DNB assesses its customers' inherent ESG risks and how well they mitigate them under four key subjects. Under responsible business conduct the bank asks what level of controversy can be observed and how the client works with and reports on ESG.</p><p>Compliance asks whether the client adheres to existing laws and regulations and is prepared for upcoming regulation. Goal achievement asks to what degree the client delivers on its ESG targets, compared with peers and industry best practice. Action plans asks which ESG-related plans exist and whether there is adequate knowledge and capacity to deliver on them.</p><p><b>Remember:</b> four subjects: goal achievement, action plans, responsible business conduct, compliance.</p>"
+   },
+   {
+    "n": 27,
+    "title": "Two screening approaches",
+    "points": 2,
+    "topic": "Investing for long-term value creation",
+    "chapters": [
+     8
+    ],
+    "body": "<p>Negative screening differs from best-in-class screening in that it:</p>",
+    "options": [
+     "Selects the highest-ranked companies in each sector",
+     "Chooses assets that benefit from long-term trends",
+     "Excludes investments that meet undesirable ESG criteria",
+     "Measures the social impact of each investment"
+    ],
+    "answer": 2,
+    "solution": "<p><b>Excludes investments that meet undesirable ESG criteria.</b> Lecture 8 defines negative screening as applying rules based on defined undesirable ESG criteria that determine whether an investment is not permitted. It imposes a set of exclusions, for example tobacco or fossil fuels, to shape the investable universe.</p><p>Selecting the highest-ranked companies within each sector is best-in-class screening itself, which uses desirable criteria to decide what is permitted. Choosing assets that benefit from long-term trends is thematic investing. Measuring social impact belongs to impact investing.</p><p><b>Remember:</b> negative screening = what is not permitted; best-in-class = the best within each sector.</p>"
+   },
+   {
+    "n": 28,
+    "title": "Business model",
+    "points": 2,
+    "topic": "Business models and materiality",
+    "chapters": [
+     6
+    ],
+    "body": "<p>According to Osterwalder and Pigneur (2010), a business model describes how an organisation:</p>",
+    "options": [
+     "Splits its profit among stakeholders",
+     "Creates, delivers and captures value",
+     "Reports on its material issues",
+     "Wins in the marketplace"
+    ],
+    "answer": 1,
+    "solution": "<p><b>Creates, delivers and captures value.</b> Lecture 6 opens with this definition: a business model describes the rationale of how an organisation creates, delivers and captures value (Osterwalder and Pigneur, 2010). Johnson et al. (2008) add that a successful business model has three components: a customer value proposition, a profit formula and key resources and processes.</p><p>Splitting profit among stakeholders is the pie-splitting view that Edmans argues against. Reporting on material issues belongs to materiality analysis and reporting. How the company can win in the marketplace is the question behind differentiators, one of the elements of a strategy (Hambrick and Fredrickson, 2001).</p><p><b>Remember:</b> business model = how value is created, delivered and captured.</p>"
+   },
+   {
+    "n": 29,
+    "title": "Risk premium of green assets",
+    "points": 2,
+    "topic": "ESG integration and asset prices",
+    "chapters": [
+     9
+    ],
+    "body": "<p>The risk premium argument holds that green assets have lower expected returns than brown assets because they:</p>",
+    "options": [
+     "Are a better hedge against climate risk",
+     "Attract investors with green tastes",
+     "Benefit from unexpected shifts in demand",
+     "Carry higher market betas"
+    ],
+    "answer": 0,
+    "solution": "<p><b>Are a better hedge against climate risk.</b> Lecture 9 gives two reasons why green assets should have lower expected returns than brown assets. The risk premium reason is that greener assets are a better hedge against climate risk: green assets should be safer, so returns decrease.</p><p>Investors with green tastes is the other reason, the taste premium: higher demand pushes prices up and returns down. Unexpected shifts in demand explain why green assets can have higher realised returns for a period, not lower expected returns. A higher market beta would mean a higher expected return in the CAPM.</p><p><b>Remember:</b> taste premium = investor preferences; risk premium = climate hedge. Both lower expected green returns.</p>"
+   },
+   {
+    "n": 30,
+    "title": "Green and sustainability-linked bonds",
+    "points": 2,
+    "topic": "Non-equity asset classes",
+    "chapters": [
+     10
+    ],
+    "body": "<p>A green bond differs from a sustainability-linked bond in that the green bond:</p>",
+    "options": [
+     "Earmarks its proceeds for specific projects",
+     "Has a coupon tied to sustainability targets",
+     "Can fund general corporate purposes",
+     "Lets the issuer set a performance target"
+    ],
+    "answer": 0,
+    "solution": "<p><b>Earmarks its proceeds for specific projects.</b> The lecturer explained in lecture 10 that for green, social and sustainability bonds the company must tell investors which specific projects the money will be used for and keep the money in a separate account. Use of proceeds is the first component of the Green Bond Principles.</p><p>The three other options describe the sustainability-linked bond. Its issuer does not need to name any project and can use the money in whichever way it wants. Instead it sets a performance target. The coupon is higher if the target is missed or lower if it is met.</p><p><b>Remember:</b> green bond = use of proceeds; sustainability-linked bond = target and coupon.</p>"
+   },
+   {
+    "n": 31,
+    "title": "Cash flow channel",
+    "points": 2,
+    "topic": "ESG integration and asset prices",
+    "chapters": [
+     9
+    ],
+    "body": "<p>Which of these does not belong to the cash flow channel through which ESG issues affect firm value?</p>",
+    "options": [
+     "Cost of capital",
+     "Revenues",
+     "Capital expenditures",
+     "Stranded assets"
+    ],
+    "answer": 0,
+    "solution": "<p><b>Cost of capital.</b> Lecture 9 shows two channels from externalities, intangibles and material ESG issues to firm value. The cash flow channel lists revenues, costs (including litigation), capital expenditures and stranded assets. The cost of capital is its own channel: it works through the discount rate in the DCF model, not through the cash flows.</p><p>Revenues can change when customers react to a firm's ESG profile. Capital expenditures enter the free cash flow formula directly. Stranded assets shorten the life of an asset and lower future free cash flow. All three are items on the cash flow channel.</p><p><b>Remember:</b> cash flow channel = revenues, costs, capex, stranded assets; discount rate = cost of capital channel.</p>"
+   },
+   {
+    "n": 32,
+    "title": "Types of externalities",
+    "points": 2,
+    "topic": "Externalities",
+    "chapters": [
+     3
+    ],
+    "body": "<p>Pollution from a factory that harms people living nearby is an example of a:</p>",
+    "options": [
+     "Positive consumption externality",
+     "Positive production externality",
+     "Negative consumption externality",
+     "Negative production externality"
+    ],
+    "answer": 3,
+    "solution": "<p><b>Negative production externality.</b> Lecture 3 defines an externality as a positive or negative effect on agents not involved in the production or consumption of the product. The two-by-two table gives one example of each type. Pollution is the example of a negative externality of production: the harm comes from making the product and falls on outsiders.</p><p>The positive consumption example is vaccines, which also protect others. The positive production example is research and development, which other firms can learn from. The negative consumption example is smoking, where the harm comes from using the product.</p><p><b>Remember:</b> pollution = negative production; smoking = negative consumption; R&amp;D = positive production; vaccines = positive consumption.</p>"
+   },
+   {
+    "n": 33,
+    "title": "Sustainable Finance 3.0",
+    "points": 2,
+    "topic": "Sustainable finance and ESG",
+    "chapters": [
+     1
+    ],
+    "body": "<p>In the sustainable finance typology, Sustainable Finance 3.0 aims to:</p>",
+    "options": [
+     "Maximise financial value alone",
+     "Maximise financial value subject to minimum social-environmental value",
+     "Maximise social-environmental value subject to minimum financial value",
+     "Maximise shareholder welfare instead of market value"
+    ],
+    "answer": 2,
+    "solution": "<p><b>Maximise social-environmental value subject to minimum financial value.</b> The framework from Schoenmaker and Schramade, shown in lecture 9, has four columns: Max FV, Max FV subject to SEV min, Max IV = FV + SEV and Max SEV subject to FV min. Sustainable Finance 3.0 is the last one. The strategy that goes with it is impact investing.</p><p>Maximising financial value alone is traditional finance. Maximising financial value subject to a minimum social-environmental value is Sustainable Finance 1.0, where exclusionary screening fits. Shareholder welfare instead of market value is the objective in Hart and Zingales (2017) and is not a stage in the typology. The stage in between, Sustainable Finance 2.0, maximises integrated value.</p><p><b>Remember:</b> 1.0 = financial value first; 2.0 = integrated value; 3.0 = social-environmental value first.</p>"
+   },
+   {
+    "n": 34,
+    "title": "Life and non-life insurance",
+    "points": 2,
+    "topic": "Sustainability in insurance",
+    "chapters": [
+     12
+    ],
+    "body": "<p>Compared with life insurance, non-life insurance is:</p>",
+    "options": [
+     "More diverse and more difficult to model",
+     "Fairly stable and easier to predict",
+     "Focused on death, disability and retirement",
+     "Free of exposure to natural catastrophes"
+    ],
+    "answer": 0,
+    "solution": "<p><b>More diverse and more difficult to model.</b> Lecture 12 presents two types of insurance. Non-life insurance covers natural catastrophes, accidents, fire and liability and is described as more diverse and more difficult to model. This is why catastrophe modelling and climate change matter so much for non-life insurers.</p><p>Fairly stable and easier to predict is the description of life insurance. Death, disability and retirement are the events that life insurance covers. Natural catastrophes are the first item on the list for non-life insurance, so the last option says the opposite of the slide.</p><p><b>Remember:</b> life = stable and predictable; non-life = diverse and hard to model.</p>"
+   },
+   {
+    "n": 35,
+    "title": "TCFD pillars",
+    "points": 2,
+    "topic": "Metrics and reporting",
+    "chapters": [
+     7
+    ],
+    "body": "<p>Which of these is one of the four pillars of the TCFD recommendations?</p>",
+    "options": [
+     "Use of proceeds",
+     "Strategy",
+     "Stakeholder engagement",
+     "Independent review"
+    ],
+    "answer": 1,
+    "solution": "<p><b>Strategy.</b> The TCFD recommendations in lecture 7 are organised around four pillars: governance, strategy, risk management and metrics and targets. Under strategy a company describes the climate-related risks and opportunities and how its strategy holds up under different climate scenarios. The disclosures are made in the annual financial filings.</p><p>Use of proceeds is the first component of the Green Bond Principles. Stakeholder engagement and independent review are two of the ten Equator Principles for project finance. None of them is a TCFD pillar.</p><p><b>Remember:</b> TCFD = governance, strategy, risk management, metrics and targets.</p>"
+   },
+   {
+    "n": 36,
+    "title": "Reporting under the CSRD",
+    "points": 2,
+    "topic": "Metrics and reporting",
+    "chapters": [
+     7
+    ],
+    "body": "<p>Under the CSRD, companies prepare their sustainability statements according to the:</p>",
+    "options": [
+     "GRI Standards",
+     "SASB Standards",
+     "ESRS",
+     "TCFD recommendations"
+    ],
+    "answer": 2,
+    "solution": "<p><b>ESRS.</b> The Corporate Sustainability Reporting Directive (CSRD) replaced the Non-financial Reporting Directive and is mandatory reporting in the EU. Companies in scope report according to the European Sustainability Reporting Standards (ESRS). PwC showed how the sustainability statement follows a standardised structure based on these mandatory standards, with general, environmental, social and governance information.</p><p>The GRI Standards, the SASB Standards and the TCFD recommendations are all voluntary reporting standards or frameworks from the first part of lecture 7. A company may use them, but they are not the standards the CSRD requires.</p><p><b>Remember:</b> CSRD = the directive; ESRS = the standards used to report under it.</p>"
+   },
+   {
+    "n": 37,
+    "title": "Values in Starks",
+    "points": 2,
+    "topic": "Starks (2023)",
+    "chapters": [],
+    "body": "<p>In Starks (2023), the \"values\" motivation for ESG investing refers to investors':</p>",
+    "options": [
+     "Expected risk-adjusted returns",
+     "Estimates of firm risk",
+     "Nonpecuniary preferences",
+     "Fiduciary duty to clients"
+    ],
+    "answer": 2,
+    "solution": "<p><b>Nonpecuniary preferences.</b> Starks (2023) separates two motivations. Value is about risk and return: ESG information is used because it may be financially material. Values is about preferences, in particular nonpecuniary preferences: the investor wants the portfolio to reflect beliefs, for example by leaving out sin stocks, whatever this does to returns.</p><p>Expected risk-adjusted returns and estimates of firm risk are the value motivation. Fiduciary duty is a reason why many institutional investors stay on the value side. The lecturer noted that demand for ESG is driven far more by values than by expected value.</p><p><b>Remember:</b> value = risk and return; values = nonpecuniary preferences.</p>"
+   },
+   {
+    "n": 38,
+    "title": "Efficient markets hypothesis",
+    "points": 2,
+    "topic": "Governance and behaviour",
+    "chapters": [
+     5
+    ],
+    "body": "<p>According to the efficient markets hypothesis (Fama, 1970), stock prices:</p>",
+    "options": [
+     "Incorporate all relevant information",
+     "Adapt slowly to new types of risk",
+     "Depend on the number of investor groups",
+     "Ignore long-term fundamental value"
+    ],
+    "answer": 0,
+    "solution": "<p><b>Incorporate all relevant information.</b> Lecture 5 summarises the efficient markets hypothesis (Fama, 1970): stock prices incorporate all relevant information and on average reflect the long-term fundamental value of the firm. The stock price is therefore an indicator for asset selection and investor performance.</p><p>Slow adaptation to new risks and dependence on the number and nature of groups of market participants belong to the adaptive markets hypothesis (Lo, 2017), which can explain why new risks such as carbon are not yet fully priced. The last option contradicts the slide, since prices reflect fundamental value under the efficient markets hypothesis.</p><p><b>Remember:</b> efficient markets = all information in prices; adaptive markets = efficiency depends on participants and on how new the risk is.</p>"
+   },
+   {
+    "n": 39,
+    "title": "Credit risk in banking",
+    "points": 2,
+    "topic": "Sustainability in banking",
+    "chapters": [
+     11
+    ],
+    "body": "<p>In banking, credit risk is best described as:</p>",
+    "options": [
+     "Counterparty default risk",
+     "Depositor withdrawal risk",
+     "Interest rate risk",
+     "Reputational risk"
+    ],
+    "answer": 0,
+    "solution": "<p><b>Counterparty default risk.</b> Lecture 11 lists the types of risk a bank faces. Credit risk is counterparty default risk and therefore indirectly all risks a counterparty faces. This is how sustainability enters the bank: if a borrower is hit by a carbon tax or a flood, its ability to repay falls and the bank's credit risk rises.</p><p>Depositor withdrawals are liquidity risk. The interest rate environment belongs to macroeconomic and market risk. Reputational risk is its own item on the list. All are real bank risks, but none of them is the definition of credit risk.</p><p><b>Remember:</b> credit risk = the borrower may default, so the borrower's risks become the bank's risks.</p>"
+   },
+   {
+    "n": 40,
+    "title": "Investor trust in reporting",
+    "points": 2,
+    "topic": "PwC guest lecture",
+    "chapters": [],
+    "body": "<p>In PwC's Global Investor Survey, 94% of investors think corporate reporting contains unsupported sustainability claims. PwC's word for this is:</p>",
+    "options": [
+     "Greenhushing",
+     "Double materiality",
+     "Limited assurance",
+     "Greenwashing"
+    ],
+    "answer": 3,
+    "solution": "<p><b>Greenwashing.</b> PwC's slide was headed: investors do not trust corporate sustainability reporting. In the PwC Global Investor Survey 2023, 94% of investors said they think corporate reporting contains unsupported sustainability claims. The slide adds in brackets: greenwashing. The next slides showed how the management report was transformed into a sustainability statement with a standardised structure based on mandatory standards.</p><p>Greenhushing is the opposite behaviour, a term from the Fondsfinans guest lecture: saying less about sustainability than the firm does. Double materiality is the basis for deciding what to report under the CSRD. Limited assurance is the level of external control of the statement.</p><p><b>Remember:</b> unsupported sustainability claims = greenwashing (94% of investors see it).</p>"
+   },
+   {
+    "n": 41,
+    "title": "A manager's reasoning",
+    "points": 3,
+    "topic": "Business ethics",
+    "chapters": [
+     2
+    ],
+    "body": "<p>A factory manager pays his workers more than the industry minimum. He does not fear any penalty, expects no favour in return and his closest colleagues pay less. He says that employers in general are expected to pay decently and that working life would break down if everyone ignored such norms. Which stage of cognitive moral development does his reasoning reflect?</p>",
+    "options": [
+     "Pre-conventional: obedience and punishment",
+     "Pre-conventional: instrumental purpose and exchange",
+     "Conventional: interpersonal accord and conformity",
+     "Conventional: social accord and system maintenance"
+    ],
+    "answer": 3,
+    "solution": "<p><b>Conventional: social accord and system maintenance.</b> Cognitive moral development has three levels and six stages. At stage 4 the person lives up to the expectations of the whole society or the larger group he belongs to and wants the system to keep working. The lecturer's own example in lecture 2 was a factory manager who pays more than the industry minimum because he thinks this is what is expected from him.</p><p>Stage 1 is ruled out because he does not fear a penalty. Stage 2 is you scratch my back and I scratch yours, but he expects no favour. Stage 3 is about the expectations of the people near him. His closest colleagues do the opposite, so he is not following them.</p><p><b>Remember:</b> stage 3 = what my peers expect; stage 4 = what society expects.</p>"
+   },
+   {
+    "n": 42,
+    "title": "Three funds under the SFDR",
+    "points": 3,
+    "topic": "Metrics and reporting",
+    "chapters": [
+     7
+    ],
+    "body": "<p>A manager runs three funds. Fund P has sustainable investment as its objective. Fund Q does not consider sustainability relevant to its strategy. Fund R promotes environmental and social characteristics through exclusions and ESG integration. Under the SFDR, funds P, Q and R are, in that order:</p>",
+    "options": [
+     "Article 9, Article 8, Article 6",
+     "Article 9, Article 6, Article 8",
+     "Article 8, Article 6, Article 9",
+     "Article 6, Article 9, Article 8"
+    ],
+    "answer": 1,
+    "solution": "<p><b>Article 9, Article 6, Article 8.</b> The lecturer divided funds under the SFDR into three groups. Article 6 funds do not consider sustainability as relevant. Article 8 funds, light green, promote environmental or social characteristics, typically through exclusions, ESG integration and engagement. Article 9 funds, dark green, have sustainable investment as their objective. So P is Article 9, Q is Article 6 and R is Article 8.</p><p>The first option swaps Q and R. The third option swaps P and R: promoting characteristics is less than having sustainable investment as the objective. The fourth option gives the fund with no sustainability focus the strictest label.</p><p><b>Remember:</b> Article 6 = no sustainability focus; Article 8 = promotes characteristics; Article 9 = sustainable objective.</p>"
+   },
+   {
+    "n": 43,
+    "title": "A shipping company's loan",
+    "points": 3,
+    "topic": "Sustainability in banking",
+    "chapters": [
+     11
+    ],
+    "body": "<p>A shipping company takes a five-year bank loan that it may use for general corporate purposes. Each year the interest rate falls slightly if the company has reached agreed targets for cutting the CO2 emissions of its fleet and rises if it has missed them. This loan is:</p>",
+    "options": [
+     "A green loan",
+     "A sustainability-linked loan",
+     "A project loan under the Equator Principles",
+     "A social loan"
+    ],
+    "answer": 1,
+    "solution": "<p><b>A sustainability-linked loan.</b> Lecture 11 says that sustainability-linked loans link the interest rate to the improvement of the company's ESG score or to improvement on sustainability KPIs. The money is not tied to a named project. Here the rate moves with emission targets and the loan funds general purposes, so both features fit.</p><p>A green loan has proceeds that are tracked and allocated to green projects, which is not the case here. The Equator Principles are a benchmark for managing environmental and social risk in projects. No project is financed. A social loan would have to fund something with a social benefit.</p><p><b>Remember:</b> green loan = where the money goes; sustainability-linked loan = the rate follows the KPIs.</p>"
+   },
+   {
+    "n": 44,
+    "title": "Updating a catastrophe model",
+    "points": 3,
+    "topic": "Sustainability in insurance",
+    "chapters": [
+     12
+    ],
+    "body": "<p>An insurer updates its catastrophe model for a coastal town. It adds 400 newly built homes and records for each the value of the building, the contents and the income lost if a business must close. Storm patterns and building standards are unchanged. Which component of the model takes this input?</p>",
+    "options": [
+     "Hazard",
+     "Vulnerability",
+     "Exposure",
+     "Financial loss"
+    ],
+    "answer": 2,
+    "solution": "<p><b>Exposure.</b> The catastrophe model in lecture 12 has four components. Exposure describes what is at risk: the building, contents and business interruption values of the insured assets. New homes with their values are new exposure. Nothing about the storms or about how easily buildings are damaged has changed.</p><p>Hazard is the extent and intensity of the catastrophe itself. The storm patterns are unchanged. Vulnerability is the relative damage to the assets for a given event. The building standards are unchanged. Financial loss is the output: the damage turned into money.</p><p><b>Remember:</b> hazard = the event; vulnerability = damage share; exposure = values at risk; financial loss = the result.</p>"
+   },
+   {
+    "n": 45,
+    "title": "Profit from a harmful product",
+    "points": 3,
+    "topic": "Shareholder vs stakeholder theory",
+    "chapters": [
+     4
+    ],
+    "body": "<p>A retailer earns part of its profit from selling a product that harms society. The damage is done at the moment of sale and shareholders cannot undo it afterwards by giving their dividends to a good cause. According to Hart and Zingales (2017), in this case:</p>",
+    "options": [
+     "Friedman's argument fails, because profit and harm are inseparable",
+     "Friedman's argument holds, because shareholders can donate their dividends",
+     "Friedman's argument fails, because shareholders care about profit alone",
+     "The decision should be left to the government"
+    ],
+    "answer": 0,
+    "solution": "<p><b>Friedman's argument fails, because profit and harm are inseparable.</b> Hart and Zingales (2017) are most interested in non-separable activities, where profit and damage are inextricably connected. Their example is Walmart selling high-capacity magazines. Shareholders cannot repair the damage with their dividends, so prosocial shareholders may prefer lower profit. Lecture 4 puts it this way: social implications are often non-separable from the business decision.</p><p>The second option describes the separable case, such as charity, where Friedman is right because each shareholder can give as much as he or she likes. The third option gets the reason wrong: if shareholders cared about profit alone, Friedman's rule would serve them well. Leaving externalities to the government is Friedman's own answer, not that of Hart and Zingales.</p><p><b>Remember:</b> separable (charity): Friedman holds. Non-separable (harm built into the sale): shareholder welfare decides.</p>"
+   },
+   {
+    "n": 46,
+    "title": "Passive or active",
+    "points": 3,
+    "topic": "Investing for long-term value creation",
+    "chapters": [
+     8
+    ],
+    "body": "<p>Four investors describe their strategies. On the scale from passive to active responsible investing, which investor is the most active?</p>",
+    "options": [
+     "One that removes tobacco producers from an index by a fixed rule",
+     "One that takes concentrated private stakes and measures their social impact",
+     "One that keeps the best ESG-rated companies in every sector",
+     "One that picks companies expected to gain from the clean-water trend"
+    ],
+    "answer": 1,
+    "solution": "<p><b>One that takes concentrated private stakes and measures their social impact.</b> This is impact investing. Lecture 8 compares the strategies: screening, negative or positive, is rule-based and can be done in a fairly passive way. Thematic investing is partly active. Impact investing is at the active end, with concentrated ownership, a longer horizon and impact that is actively measured.</p><p>Removing tobacco producers by a fixed rule is negative screening, the most passive of the four. Keeping the best-rated companies in every sector is best-in-class screening, which also follows a rule. Picking companies around the clean-water trend is thematic investing, more active than screening but less than impact investing.</p><p><b>Remember:</b> screening (passive), thematic (in between), impact investing (most active).</p>"
+   },
+   {
+    "n": 47,
+    "title": "A power company's exercise",
+    "points": 3,
+    "topic": "Externalities",
+    "chapters": [
+     3
+    ],
+    "body": "<p>A power company identifies its most important uncertainties: the carbon price and the pace of new technology. It works out three possible futures, describes how the company would do in each and weighs the probability of each one. This exercise is:</p>",
+    "options": [
+     "Stress-testing",
+     "Scenario analysis",
+     "Backcasting",
+     "Catastrophe modelling"
+    ],
+    "answer": 1,
+    "solution": "<p><b>Scenario analysis.</b> Lecture 3 gives the steps of scenario analysis: determine the most important uncertainties, elaborate scenarios, present the scenarios and weigh the probability of each scenario. The company does all of these. It looks at several possible futures side by side.</p><p>Stress-testing asks one question: what if everything goes wrong, how would the company fare in a drastic scenario? No probabilities are weighed. Backcasting starts from a desired end point and works backwards to actions for now. Catastrophe modelling is the insurers' tool for estimating losses from natural disasters.</p><p><b>Remember:</b> scenario analysis = several futures with probabilities; stress-testing = one drastic case.</p>"
+   },
+   {
+    "n": 48,
+    "title": "A loan from DNB",
+    "points": 3,
+    "topic": "DNB guest lecture",
+    "chapters": [],
+    "body": "<p>A cement producer borrows from DNB. The proceeds are earmarked for a kiln upgrade that will lower the plant's CO2 output by a fifth. The investment does not meet the LMA Green Loan Principles. The margin is not linked to company-wide targets. In DNB's labels for sustainable loans, this is:</p>",
+    "options": [
+     "A green loan",
+     "A sustainability-linked loan",
+     "A social loan",
+     "A transition loan"
+    ],
+    "answer": 3,
+    "solution": "<p><b>A transition loan.</b> DNB presented three labels. Transition loans have proceeds earmarked for investments that aim to cut emissions, in line with the LMA guide for transition loans. They are meant for activities that are on the way but do not yet meet the green loan criteria. The kiln upgrade is earmarked and reduces emissions, but it does not meet the Green Loan Principles.</p><p>A green loan requires an investment with an environmental benefit that meets the green loan criteria, which the stem rules out. A sustainability-linked loan has no specific requirements on the use of proceeds. Its margin rises or falls with pre-agreed sustainability targets. A social loan is not one of DNB's three loan labels.</p><p><b>Remember:</b> green and transition loans = earmarked proceeds; sustainability-linked loan = general purposes with a margin tied to targets.</p>"
+   },
+   {
+    "n": 49,
+    "title": "Classifying a bond",
+    "points": 3,
+    "topic": "Non-equity asset classes",
+    "chapters": [
+     10
+    ],
+    "body": "<p>A municipality issues a bond with a fixed coupon. It keeps the money in a separate account and tells investors that the proceeds will finance two things: a sewage treatment plant that cuts pollution and affordable housing for low-income families. This bond is:</p>",
+    "options": [
+     "A green bond",
+     "A social bond",
+     "A sustainability bond",
+     "A sustainability-linked bond"
+    ],
+    "answer": 2,
+    "solution": "<p><b>A sustainability bond.</b> Lecture 10 explains that green, social and sustainability bonds are all use-of-proceeds bonds: the issuer names the projects and keeps the money in a separate account. What separates them is the type of project. The treatment plant gives an environmental benefit and the housing gives a social benefit. A bond that finances both kinds of projects follows the Sustainability Bond Guidelines.</p><p>A green bond would finance environmental projects alone, which leaves out the housing. A social bond would finance social projects alone, which leaves out the treatment plant. A sustainability-linked bond has no earmarked proceeds. Its coupon depends on a performance target, whereas this coupon is fixed.</p><p><b>Remember:</b> green = environmental projects; social = social projects; sustainability = both; sustainability-linked = target and coupon.</p>"
+   },
+   {
+    "n": 50,
+    "title": "A takeover bid",
+    "points": 3,
+    "topic": "Hart and Zingales (2017)",
+    "chapters": [],
+    "body": "<p>A listed company is run in a clean way and most of its dispersed shareholders would vote to keep it so. A bidder who plans to make it dirty offers a premium for the shares. Each shareholder reasons that his own decision will hardly matter and tenders. The bid succeeds. Hart and Zingales (2017) call this:</p>",
+    "options": [
+     "Amoral drift",
+     "Moral hazard",
+     "Adverse selection",
+     "Greenwashing"
+    ],
+    "answer": 0,
+    "solution": "<p><b>Amoral drift.</b> In Hart and Zingales (2017) a prosocial shareholder would vote for clean, because when voting he feels responsible for the outcome. He still tenders to a bidder who will choose dirty, because his decision is almost certain not to be pivotal. The market for corporate control therefore pushes a board that wants clean into a choice of dirty. The authors call this an amoral drift.</p><p>Moral hazard is a change in behaviour after a contract when others bear the risk. Adverse selection is hidden information before a contract. Greenwashing is overstating how sustainable a firm or fund is. None of them describes prosocial shareholders selling to a dirty bidder.</p><p><b>Remember:</b> amoral drift = takeovers push clean firms towards dirty, because no single shareholder feels pivotal.</p>"
+   }
+  ]
  }
 ];
 window.EDU_DATA.mockFaner = Object.assign(window.EDU_DATA.mockFaner || {}, {"pred": {"navn": "Prediksjon", "intro": "Hele eksamener bygd på det som mest sannsynlig kommer 16. desember: foreleserens egne eksempelspørsmål, det hun pekte på i timene og de mest sentrale begrepene på lysbildene. De er ikke gitt av kurset."}});

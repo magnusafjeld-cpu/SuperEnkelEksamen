@@ -331,6 +331,12 @@ det nye laget kommer i tillegg. Spesifikasjonen er `docs/fie459-eksempelstil-spe
 - Kjent: lysbildene i forelesning 7 er bilder uten opptak, så TCFD-pilarene, taksonomitestene og katastrofemodellen bygger på manualen og banken.
   Koblingen mellom green asset ratio og Pillar 3 står ikke ordrett i kildene.
 
+## Prediksjonseksamen 7 og 8 (14. desember 2026, bygg 308)
+
+- Magnus ba om to til. `pred7` bruker begrepslisten til `pred6` og `pred8` listen til `pred5`, med ny vinkel på hvert begrep.
+- Blind løser 50 av 50 på begge. 5 spørsmål i `pred7` og 5 i `pred8` ble skrevet om og løst blindt på nytt uten avvik.
+- `pred8` spørsmål 48 ble omformulert etter siste blindløsing (til DNBs egen ordlyd om Green Loan Principles). Fasiten er uendret.
+
 ## Prediksjonseksamen 5 og 6 (14. desember 2026, bygg 306)
 
 - Magnus ba om to til som dekker de mest sannsynlige spørsmålene. Likhet med tidligere sett er greit.
