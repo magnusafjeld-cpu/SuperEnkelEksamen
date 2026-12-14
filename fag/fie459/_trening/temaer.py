@@ -364,3 +364,77 @@ FLYT["deler"] = {t: [dict(id=d["id"], navn=d["navn"]) for d in liste] for t, lis
 
 def DEL(sp):
     return _DEL_AV.get((sp["tema"], _BEGREPER.get(sp["id"])))
+
+
+# Forelesningsoppgaver (14. desember 2026, Magnus' ønske): foreleseren tar rundt fire
+# spørsmål fra hver forelesning, så de mest sannsynlige er få. Én runde per forelesning
+# med de 20 mest sannsynlige: ett spørsmål per begrep i Flyt (begrepene er det hun la
+# vekt på), de viktigste begrepene to eller tre ganger i et annet format til det er 20.
+# Viktigst er begrepene fra hennes egne åtte eksempelspørsmål, så TOPP, så kjernen.
+# Rekkefølgen følger delemnene, altså forelesningen. Kjøres etter STIL, BEGREP, DEL,
+# KJERNE og TOPP (se tools/bygg-trening.py).
+FORELESNING_ANTALL = 20
+
+
+def _format(sp):
+    i = sp["id"]
+    if _EKSEMPEL.search(i): return "x"
+    for f, m in (("tf", r"-tf\d+$"), ("j", r"-j\d+$"), ("k", r"-k\d+$"), ("d", r"-d\d+$"), ("r", r"-r\d+$"),
+                 ("vj", r"-vj\d+$"), ("vk", r"-vk\d+$"), ("vd", r"-vd\d+$")):
+        if _re.search(m, i): return f
+    return "?"
+
+
+# Rangering av formuleringene til ett begrep: kjernespørsmålet og hennes egne først,
+# så originale flervalg, del III-spørsmål og sant/usant, til slutt de nye formuleringene.
+_FORMAT_RANG = {"x": 0, "k": 1, "d": 2, "tf": 3, "j": 4, "r": 5, "vk": 6, "vd": 7, "vj": 8, "?": 9}
+_TO_VALG = {"tf", "j", "vj"}
+
+
+def FORELESNING(bank):
+    liste = []
+    for kode, navn, temaer in PAKKER:
+        for tema, tittel in temaer:
+            sp = [s for s in bank if s["tema"] == tema and s.get("stil") and s.get("begrep")]
+            per = {}
+            for s in sp: per.setdefault(s["begrep"], []).append(s)
+            delrekke = [b for d in _DELER.get(tema, []) for b in d["begreper"]]
+            orden = {b: i for i, b in enumerate(delrekke)}
+
+            def vekt(b):
+                l = per[b]
+                return (3 if any(_format(s) == "x" for s in l) else 0) + (2 if any(s.get("topp") for s in l) else 0) \
+                    + (1 if any(s.get("kjerne") for s in l) else 0)
+            # Viktigst først; likt: flest formuleringer (det forelesningen brukte mest tid på).
+            rang = sorted(per, key=lambda b: (-vekt(b), -len(per[b]), orden.get(b, 999), b))
+
+            def beste(l, unngå_to=None, brukt=()):
+                kand = [s for s in l if s["id"] not in brukt]
+                if unngå_to is not None:
+                    andre = [s for s in kand if (_format(s) in _TO_VALG) != unngå_to]
+                    kand = andre or kand
+                return sorted(kand, key=lambda s: (0 if s.get("kjerne") else 1, _FORMAT_RANG[_format(s)], s["id"]))[0] if kand else None
+
+            valgt = {b: [beste(per[b])] for b in rang[:FORELESNING_ANTALL]}
+            n = len(valgt)
+            runde = 0
+            while n < FORELESNING_ANTALL and runde < 3:
+                for b in rang:
+                    if n >= FORELESNING_ANTALL: break
+                    if b not in valgt or len(valgt[b]) != runde + 1: continue
+                    brukt = {s["id"] for s in valgt[b]}
+                    to = _format(valgt[b][-1]) in _TO_VALG
+                    s = beste(per[b], unngå_to=to, brukt=brukt)
+                    if s: valgt[b].append(s); n += 1
+                runde += 1
+            # Forelesningens rekkefølge; innen et begrep flervalg før sant/usant.
+            ids = [s["id"] for b in sorted(valgt, key=lambda b: (orden.get(b, 999), rang.index(b)))
+                   for s in sorted(valgt[b], key=lambda s: _format(s) in _TO_VALG)]
+            liste.append(dict(id=f"fo-{tema}", navn=tittel, kort=f"{len(ids)} spørsmål",
+                              tekst=f"De {len(ids)} mest sannsynlige spørsmålene, i forelesningens rekkefølge.",
+                              ids=ids))
+    return dict(tittel="Forelesningsoppgaver",
+                tekst="De mest sannsynlige spørsmålene fra hver forelesning. Hun tar rundt fire fra hver, og "
+                      "da er det dette hun velger blant: ett spørsmål per begrep hun la vekt på, de viktigste "
+                      "to ganger i et annet format. Hennes egne eksempelspørsmål er med.",
+                liste=liste)

@@ -74,7 +74,7 @@ sporsmal: [
 MAKS_FORSØK = 60
 
 
-OPPSETT = ("SPRAK", "POENG", "REGN_SELV", "SJEKKER", "FLYT", "STIL", "BEGREP", "DEL", "KJERNE", "TOPP")
+OPPSETT = ("SPRAK", "POENG", "REGN_SELV", "SJEKKER", "FLYT", "STIL", "BEGREP", "DEL", "KJERNE", "TOPP", "FORELESNING")
 
 
 def last_moduler(mappe, bare):
@@ -120,6 +120,8 @@ def oppsett_tekst(oppsett):
         ut += "flyt: " + json.dumps(oppsett["FLYT"], ensure_ascii=False, separators=(",", ":")) + ",\n"
     if oppsett.get("SJEKKER"):
         ut += "sjekker: " + json.dumps(oppsett["SJEKKER"], ensure_ascii=False, separators=(",", ":")) + ",\n"
+    if oppsett.get("FORELESNING"):
+        ut += "forelesning: " + json.dumps(oppsett["FORELESNING"], ensure_ascii=False, separators=(",", ":")) + ",\n"
     return ut
 
 
@@ -438,6 +440,14 @@ def main():
         if callable(oppsett.get("TOPP")) and r.get("stil") and oppsett["TOPP"](r):
             r["topp"] = 1
     oppsett.pop("STIL", None); oppsett.pop("BEGREP", None); oppsett.pop("DEL", None); oppsett.pop("KJERNE", None); oppsett.pop("TOPP", None)
+    # Forelesningsoppgaver (14. desember 2026): samme form som SJEKKER, men bygd etter at
+    # stil, begrep, del, kjerne og topp er satt, for utvalget bygger på dem.
+    if callable(oppsett.get("FORELESNING")):
+        if bare:
+            oppsett.pop("FORELESNING")
+        else:
+            oppsett["FORELESNING"] = oppsett["FORELESNING"]([dict(r) for r in ut])
+            feil += sjekk_sjekkene(oppsett["FORELESNING"], {r["id"] for r in ut})
     if feil:
         print("\n".join("FEIL " + f for f in feil))
         sys.exit(1)

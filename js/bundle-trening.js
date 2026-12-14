@@ -597,11 +597,13 @@ window.EDU = window.EDU || {};
 
   /* ---------- korte sjekker ---------- */
   const SJEKKER = () => ((T() || {}).sjekker || {});
+  /* Forelesningsoppgaver (14. desember 2026): samme form som sjekkene, eget kort øverst. */
+  const FORELESNING = () => ((T() || {}).forelesning || {});
   /* «<id>-topp<N>» (10. desember 2026) er de N første spørsmålene i runden <id>, som egen
      runde med egen lagring. Studieplanen bruker det til å korte ned en dag uten at
      banken må bygges på nytt. Runden er stokket, så de N første er et tilfeldig utvalg. */
   const sjekkFor = (id) => {
-    const liste = SJEKKER().liste || [];
+    const liste = (FORELESNING().liste || []).concat(SJEKKER().liste || []);
     const hel = liste.find((s) => s.id === id);
     if (hel) return hel;
     const m = /^(.+)-topp(\d+)$/.exec(id || "");
@@ -1248,8 +1250,7 @@ window.EDU = window.EDU || {};
     });
     return { rett, gjort, antall: s.ids.length };
   }
-  function sjekkKort() {
-    const cfg = SJEKKER();
+  function sjekkKort(cfg = SJEKKER()) {
     if (!(cfg.liste || []).length) return null;
     const kort = el(".card", { style: { marginBottom: "18px" } });
     kort.appendChild(el("h3", { style: { margin: "0 0 4px", fontSize: "16px" } }, cfg.tittel || "Korte sjekker"));
@@ -1309,6 +1310,8 @@ window.EDU = window.EDU || {};
           el("button.btn.primary.sm", { onclick: () => { S.app.refresh(); } }, "Fortsett →"))));
     }
 
+    const fo = sjekkKort(FORELESNING());
+    if (fo) wrap.appendChild(fo);
     const sk = sjekkKort();
     if (sk) wrap.appendChild(sk);
 
