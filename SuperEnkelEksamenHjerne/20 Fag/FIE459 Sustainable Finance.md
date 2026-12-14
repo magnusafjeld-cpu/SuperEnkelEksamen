@@ -1,6 +1,6 @@
 ---
 tags: [fag, fie459, innhold]
-oppdatert: 2026-12-13
+oppdatert: 2026-12-14
 ---
 
 # FIE459 Sustainable Finance
@@ -330,6 +330,15 @@ det nye laget kommer i tillegg. Spesifikasjonen er `docs/fie459-eksempelstil-spe
   og løst blindt på nytt uten avvik.
 - Kjent: lysbildene i forelesning 7 er bilder uten opptak, så TCFD-pilarene, taksonomitestene og katastrofemodellen bygger på manualen og banken.
   Koblingen mellom green asset ratio og Pillar 3 står ikke ordrett i kildene.
+
+## Prediksjonseksamen 5 og 6 (14. desember 2026, bygg 306)
+
+- Magnus ba om to til som dekker de mest sannsynlige spørsmålene. Likhet med tidligere sett er greit.
+- Begge går på de 15 `topp`-oppgavetypene, foreleserens eksempeltemaer og listene han har bommet på.
+- Blind løser 50 av 50 på begge. 3 spørsmål i `pred5` og 4 i `pred6` ble skrevet om og løst blindt på nytt uten avvik.
+  I `pred6` spørsmål 21 ble en distraktor byttet etterpå uten ny blindløsing (Equator-beskrivelsen kunne forsvares, fordi
+  lysbildet har Equator Principles under overskriften «Principles for Responsible Banking»).
+- Forfatterne stoppet på bruksgrensen 13. desember og ble startet igjen 14. desember.
 
 ## Rammeverk-spillet (12. desember 2026, bygg 301)
 
