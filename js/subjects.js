@@ -422,7 +422,7 @@ window.EDU_SUBJECTS = [
                     "ESG integration", "stewardship", "greenium", "integrated value", "SF 2.0"],
       kjerneIntro: "Det viktigste i FIE459 på et par timer, i åtte korte deler bygd rundt skillelinjene eksamen spør om. Etter hver del kommer raske sjekker og en minicase i eksamensformatet: to flervalg og ett sant/usant. Feil svar gir ingen minuspoeng, så svar på alt. Teksten er på engelsk, som eksamen.",
       planEyebrow: "Eksamensuka · 7.–15. desember",
-      planIntro: "Én pakke per dag fra tirsdag til lørdag, to prøveeksamener på tid søndag og mandag og en kort dag før eksamen. Hver linje under «Gjør dette» åpner runden direkte. Dagtid er spørsmål på sal, kvelden er tur med podkast om neste pakke.",
+      planIntro: "Én pakke per dag fra tirsdag til lørdag, to prøveeksamener på tid søndag og mandag og en kort dag før eksamen. Hver linje under «Gjør dette» åpner runden direkte.",
     },
     /* Ingen dybdetrening eller lynlæring: det finnes ingen tidligere eksamener,
        og faget skal være kort. Eksamenssettene (/sett) er to prøveeksamener i

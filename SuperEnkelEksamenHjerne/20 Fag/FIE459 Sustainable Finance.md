@@ -1,6 +1,6 @@
 ---
 tags: [fag, fie459, innhold]
-oppdatert: 2026-12-14
+oppdatert: 2026-12-22
 ---
 
 # FIE459 Sustainable Finance
@@ -405,6 +405,7 @@ kan, og se hva som mangler. Det ble **Flyt**, et kort øverst i Eksamenstrening 
   Etter feil svar vises ingen vurdering. Vanlige runder har fortsatt «Jeg gjettet» (G).
   Bommer han, tar Flyt et annet spørsmål om samme begrep, så han ikke bare husker svaret.
 - **Forelesningsoppgaver (bygg 307, 14. desember):** Magnus regner med at foreleseren tar rundt fire spørsmål per forelesning, så de sannsynlige er få. Eget kort øverst i Eksamenstrening med én runde per forelesning (`fo-<tema>`, også gjesteforelesningene og artiklene), 20 spørsmål hver. `FORELESNING()` i `temaer.py` tar ett spørsmål per Flyt-begrep, rangert etter hennes egne eksempelspørsmål, TOPP, kjernen og antall formuleringer. Er det færre enn 20 begreper, får de viktigste et spørsmål til i et annet format (sant/usant eller ja/nei mot flervalg). Rekkefølgen følger delemnene. Bygges etter STIL, BEGREP, DEL, KJERNE og TOPP i `tools/bygg-trening.py` og skrives som `forelesning:` i `trening.js`. Motoren viser den med samme `sjekkKort` som rundene i eksamensuka.
+- **Planen er gjort upersonlig (bygg 309, 22. desember):** hvile, kveldsturer, podkaster og andre eksamener er tatt ut av `plan` i `data.js` og `planIntro` i `subjects.js`. Dag 1 er nå eksamensformatet og kapittel 1–3. Rundene og rekkefølgen er uendret. Ikke legg inn personlige linjer igjen, for appen er åpen for alle.
 - **Pakke E inn i dag 5, og bare oppgaveøving fra dag 6 (bygg 285, 11. desember):** Magnus mente pakke E ikke trengte en egen dag. Dag 5 har fått `e-kort-topp30` (ett spørsmål per oppgavetype, `e-kort` er ordnet slik i `temaer.py`) og Flyt for hele pensum. Dag 6 er Kjernespørsmål, regneoppgaver, Flyt og feilrunde, uten podkast. Dag 7 til 9 er uendret.
 - **Kjernespørsmål (bygg 283, 11. desember):** Magnus ville ha en egen del med bare de aller viktigste spørsmålene, som han må kunne før eksamen. 158 spørsmål i `_kjerne.json`, valgt fra 120 kjernebegreper (teoriene, rammeverkene og det foreleseren la vekt på). Egen side `/kjernesporsmal`, se Moduler og visninger.
 - **Pakke D kortet ned (bygg 282, 11. desember):** Magnus ville raskere over til Flyt. `d-kort` er ordnet med ett spørsmål per begrep først (i `temaer.py`), og dag 5 bruker `d-kort-topp51` (alle 51 begreper én gang) og temarundene med 10 hver. Resten av dagen er Flyt. Rundene beholder alle spørsmålene under Eksamenstrening.

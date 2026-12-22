@@ -16,13 +16,14 @@
 window.EDU_DATA = window.EDU_DATA || {};
 
 /* ===================== STUDIEPLAN: EKSAMENSUKA =====================
-   Byttet ut 6. desember 2026 med gameplanen for eksamensuka (emnemappen:
-   «FIE459 Gameplan eksamen 16.12.md»). Datostyrt: dag 1 er mandag 7. desember,
-   etter Corp-eksamen, og dag 9 er tirsdag 15. desember. Eksamen er onsdag 16.
+   Datostyrt: dag 1 er mandag 7. desember og dag 9 er tirsdag 15. desember.
+   Eksamen er onsdag 16.
 
-   Dagsformen: opptil 8 timer på lesesal med spørsmål, så mat og pause, så en
-   lang tur med en NotebookLM-podkast om neste dags pakke. Pakkene er A (F1–3),
-   B (F4–6), C (F7–9), D (F10–13) og E (gjesteforelesningene og artiklene).
+   Planen er skrevet for alle som tar faget. Ingenting personlig her: ikke andre
+   eksamener, hvile, turer eller podkaster (22. desember 2026).
+
+   Pakkene er A (F1–3), B (F4–6), C (F7–9), D (F10–13) og E (gjesteforelesningene
+   og artiklene).
 
    Hver linje i «Gjør dette» lenker rett inn i arbeidet:
      #/trening?sjekk=<id>                 en fast runde (temaer.py, PAKKER)
@@ -31,14 +32,12 @@ window.EDU_DATA = window.EDU_DATA || {};
      #/trening?temaer=a,b&modus=feil      en feilrunde i de temaene
      #/sett?id=prove1&modus=exam          prøveeksamenen på tid
      #/sett?id=abc1&modus=exam            repetisjonseksamen fra pakke A til C (10. desember)
-   Podkastkildene ligger i emnemappen, i NotebookLM-kilder/.
 
    Den gamle planen med 8 moduler fra september ligger i git-historikken.
    ====================================================== */
 const _A = "sf,etikk,eksternaliteter", _B = "stakeholder,governance,forretningsmodell",
   _C = "rapportering,investering,esg-priser", _D = "obligasjoner,bank,forsikring,koalisjoner", _E = "gjest,artikler";
 const _ALLE = [_A, _B, _C, _D, _E].join(",");
-const _kilde = (x, navn) => `Last opp «FIE459 NotebookLM source package ${x} ${navn}.md» fra NotebookLM-kilder i emnemappen. Prompten står i «FIE459 NotebookLM prompt.md» i samme mappe.`;
 /* Repetisjon (8. desember): en blandet runde fra pakkene før, sist på hver pakkedag
    fra B. Rundene er faste (temaer.py, REPETISJON) og holder foreleserens åtte utenfor. */
 const _REP = { B: ["A", 20], C: ["A og B", 25], D: ["A, B og C", 30], E: ["A, B, C og D", 30] };
@@ -49,7 +48,7 @@ const _flyt = (pakker, navn) => ({ t: `Flyt · ${navn}`,
   sub: "Appen velger spørsmålene: først det du har bommet på, så de svakeste temaene. Det du kan, holdes unna. Trykk «Jeg gjettet» (G) når du traff på flaks. Hold på så lenge du orker, gjerne 30–60 minutter.",
   rute: `#/flyt?pakker=${pakker}` });
 const _medFlyt = (t, rep, f) => t.map((x) => (x.rute === `#/trening?sjekk=${rep}` ? f : x));
-const _pakkedag = (x, temaer, runder, nesteX, nesteNavn, gårs) => [
+const _pakkedag = (x, temaer, runder, gårs) => [
   ...(gårs ? [{ t: "Start med gårsdagens feil", sub: "Bare det du bommet på i går. 20–40 minutter.", rute: `#/trening?temaer=${gårs}&modus=feil` }] : []),
   { t: `Eksamensstil · pakke ${x}`, sub: "Korte spørsmål som foreleserens eksempler: én linje, korte alternativer og ja/nei med nektelser. Ta dem først.", rute: `#/trening?sjekk=${x.toLowerCase()}-kort` },
   { t: `Sant/usant · pakke ${x}`, sub: x === "A" ? "Raskt gjennom alle påstandene. Merk med M det du blander sammen." : "20 påstander, likt fra hvert tema. Rundt 10 minutter. Merk med M det du blander sammen.", rute: `#/trening?sjekk=${x.toLowerCase()}-tf` },
@@ -61,7 +60,6 @@ const _pakkedag = (x, temaer, runder, nesteX, nesteNavn, gårs) => [
     rute: `#/trening?sjekk=${x.toLowerCase()}-${id}${n ? "-topp" + n : ""}` })),
   { t: `Feilrunde · pakke ${x}`, sub: "Bare det du bommet på i dag. Bommer du igjen, slå opp i kapitlet.", rute: `#/trening?temaer=${temaer}&modus=feil` },
   ...(gårs ? [_rep(x)] : []),
-  ...(nesteX ? [{ t: `Kveld: podkast om pakke ${nesteX} på turen`, sub: _kilde(nesteX, nesteNavn) }] : []),
 ];
 window.EDU_DATA.plan = {
   mode: "dates",
@@ -80,22 +78,20 @@ window.EDU_DATA.plan = {
   },
   days: [
     { day: 1, date: "2026-12-07", weekday: "Mandag", phase: "Start",
-      title: "Etter Corp: hvil og første podkast",
+      title: "Kom i gang: eksamensformatet og forelesning 1–3",
       chapters: [], estMinutes: 60,
       goals: [
-        "Hvile etter Corp-eksamen",
-        "Høre historien i forelesning 1–3 på kveldsturen, så du kan gå rett på spørsmål i morgen",
+        "Vite hvordan eksamen er lagt opp",
+        "Få oversikt over forelesning 1–3, så du kan gå rett på spørsmål i morgen",
       ],
       keyConcepts: ["SF 1.0–3.0", "Value vs values", "CSR, SRI and ESG", "Ethical theories", "Externality", "Internalisation"],
       review: [],
       tasks: [
-        { t: "Hvil etter eksamen", sub: "Ingen FIE459 på dagtid i dag." },
-        { t: "Lag podkasten for pakke A i NotebookLM", sub: _kilde("A", "lectures 1-3") },
-        { t: "Hør den på kveldsturen", sub: "Forelesning 1–3: hva bærekraftig finans er, etikk og eksternaliteter." },
-        { t: "Har du overskudd: se eksamensformatet", sub: "Kapittel 0 og eksamensinfoen i emnemappen. Ti minutter.", rute: "#/chapter/0" },
+        { t: "Se eksamensformatet", sub: "Kapittel 0. Ti minutter.", rute: "#/chapter/0" },
+        { t: "Les kapittel 1 til 3", sub: "Hva bærekraftig finans er, etikk og eksternaliteter. Les raskt, detaljene kommer med spørsmålene.", rute: "#/chapter/1" },
       ],
       milestone: "Klar til å starte",
-      tip: "I morgen er det spørsmål fra første minutt. Podkasten i kveld gjør at du kjenner igjen stoffet." },
+      tip: "I morgen er det spørsmål fra første minutt. Leser du kapitlene i dag, kjenner du igjen stoffet." },
 
     { day: 2, date: "2026-12-08", weekday: "Tirsdag", phase: "Pakke A",
       title: "Pakke A: forelesning 1–3",
@@ -107,7 +103,7 @@ window.EDU_DATA.plan = {
       ],
       keyConcepts: ["SF 1.0–3.0", "Starks' spectrum", "Utilitarianism", "Moral intensity", "Externality", "Integrated value"],
       review: [],
-      tasks: [..._pakkedag("A", _A, [["sf", "F1 SF og ESG"], ["etikk", "F2 Etikk"], ["eksternaliteter", "F3 Eksternaliteter"]], "B", "lectures 4-6", null)],
+      tasks: [..._pakkedag("A", _A, [["sf", "F1 SF og ESG"], ["etikk", "F2 Etikk"], ["eksternaliteter", "F3 Eksternaliteter"]], null)],
       milestone: "Pakke A sitter",
       tip: "Eksamensstil er ren gjenkjenning: én linje og korte alternativer. Ja/nei-spørsmålene skjuler ofte en nektelse, som «non-consequentialist». Les hvert ord." },
 
@@ -121,7 +117,7 @@ window.EDU_DATA.plan = {
       ],
       keyConcepts: ["Shareholder welfare", "Stakeholder theory", "Agency", "Board", "Materiality", "Business model"],
       review: [1, 2, 3],
-      tasks: _pakkedag("B", _B, [["stakeholder", "F4 Shareholder og stakeholder"], ["governance", "F5 Governance"], ["forretningsmodell", "F6 Forretningsmodeller"]], "C", "lectures 7-9", _A),
+      tasks: _pakkedag("B", _B, [["stakeholder", "F4 Shareholder og stakeholder"], ["governance", "F5 Governance"], ["forretningsmodell", "F6 Forretningsmodeller"]], _A),
       milestone: "Pakke B sitter",
       tip: "Hart og Zingales og Friedman er ikke motpoler på alt. Vit nøyaktig hvor de er uenige." },
 
@@ -135,11 +131,11 @@ window.EDU_DATA.plan = {
       ],
       keyConcepts: ["Double materiality", "EU taxonomy", "SFDR", "ESG integration", "Engagement", "Greenium"],
       review: [4, 5, 6],
-      /* To repetisjonseksamener fra pakke A til C (10. desember), lagt inn før kveldens podkast. */
-      tasks: ((t) => [...t.slice(0, -1),
+      /* To repetisjonseksamener fra pakke A til C (10. desember), til slutt på dagen. */
+      tasks: [..._pakkedag("C", _C, [["rapportering", "F7 Rapportering"], ["investering", "F8 Investering for LTVC", 15], ["esg-priser", "F9 ESG og priser", 25]], _B),
         { t: "Repetisjonseksamen A til C · 1 på tid", sub: "35 spørsmål fra forelesning 1 til 9 i eksamensformatet: 7 sant/usant, 21 flervalg à 2 poeng og 7 à 3 poeng. Rundt to timer, trolig mindre.", rute: "#/sett?id=abc1&modus=exam" },
         { t: "Repetisjonseksamen A til C · 2 på tid", sub: "Samme format, andre spørsmål. Les løsningen på alt du bommet på i den første før du starter.", rute: "#/sett?id=abc2&modus=exam" },
-        t[t.length - 1]])(_pakkedag("C", _C, [["rapportering", "F7 Rapportering"], ["investering", "F8 Investering for LTVC", 15], ["esg-priser", "F9 ESG og priser", 25]], "D", "lectures 10-13", _B)),
+      ],
       milestone: "Pakke C sitter",
       tip: "Rapporteringsrammeverkene er lette å blande. Spør hvem som rapporterer, til hvem og med hvilken materialitet." },
 
@@ -154,17 +150,15 @@ window.EDU_DATA.plan = {
       ],
       keyConcepts: ["Green bond", "Sustainability-linked bond", "Value-based banking", "Cat bond", "Free riding", "Backcasting"],
       review: [7, 8, 9],
-      /* Kortet ned 11. desember: Magnus vil raskere over til Flyt. Eksamensstil tar ett spørsmål per
+      /* Kortet ned 11. desember: Eksamensstil tar ett spørsmål per
          begrep (51, ordnet slik i temaer.py), temarundene 10 hver, og resten av dagen er Flyt. */
-      tasks: _medFlyt(_pakkedag("D", _D, [["obligasjoner", "F10 Obligasjoner", 10], ["bank", "F11 Bank", 10], ["forsikring", "F12 Forsikring", 10], ["koalisjoner", "F13 Koalisjoner", 10]], "E", "guest lectures and articles", _C),
+      tasks: _medFlyt(_pakkedag("D", _D, [["obligasjoner", "F10 Obligasjoner", 10], ["bank", "F11 Bank", 10], ["forsikring", "F12 Forsikring", 10], ["koalisjoner", "F13 Koalisjoner", 10]], _C),
         "rep-d", _flyt("a,b,c,d", "pakke A til D"))
         .map((x) => (x.rute === "#/trening?sjekk=d-kort"
           ? Object.assign({}, x, { sub: "Kort runde: 51 spørsmål, ett per oppgavetype i pakke D. Ta dem først. Rundt 25 minutter.", rute: "#/trening?sjekk=d-kort-topp51" })
           : x))
-        /* Pakke E lagt inn her 11. desember (Magnus: «Sett pakke E inn i pakke D. Kort. Så er det
-           fra i morgen kun oppgaveøving»): ett spørsmål per oppgavetype (30 av 38, resten finnes bare som Flyt-varianter) før Flyt, og Flyt tar
-           hele pensum. Podkasten om pakke E er tatt ut. */
-        .filter((x) => !/podkast om pakke E/.test(x.t))
+        /* Pakke E lagt inn her 11. desember: ett spørsmål per oppgavetype (30 av 38, resten
+           finnes bare som Flyt-varianter) før Flyt, og Flyt tar hele pensum. */
         .flatMap((x) => (/^#\/flyt/.test(x.rute || "")
           ? [{ t: "Eksamensstil · pakke E", sub: "Kort runde: 30 spørsmål, ett per oppgavetype fra gjestene og artiklene. Rundt 15 minutter. Mye kjenner du igjen fra pakke A til D. De siste åtte oppgavetypene kommer i Flyt.", rute: "#/trening?sjekk=e-kort-topp30" },
              { t: "Feilrunde · pakke E", sub: "Bare det du bommet på i pakke E.", rute: `#/trening?temaer=${_E}&modus=feil` },
@@ -173,7 +167,7 @@ window.EDU_DATA.plan = {
       milestone: "Alt pensum er øvd på minst én gang",
       tip: "Kort dag med pakke D og E: ett spørsmål per oppgavetype. Så over til Flyt, som tar det du bommer på igjen med nye formuleringer. Fra i morgen er det bare oppgaveøving." },
 
-    /* Fra 12. desember er det bare oppgaveøving (Magnus 11. desember). Pakke E ble tatt kort på dag 5. */
+    /* Fra 12. desember er det bare oppgaveøving. Pakke E ble tatt kort på dag 5. */
     { day: 6, date: "2026-12-12", weekday: "Lørdag", phase: "Oppgaveøving",
       title: "Oppgaveøving: Kjernespørsmål, Flyt og regneoppgaver",
       chapters: [], estMinutes: 300,
@@ -209,7 +203,6 @@ window.EDU_DATA.plan = {
         { t: "Prøveeksamen 1 på tid", sub: "Tre timer, som eksamen. Svar på alt: feil gir ikke minuspoeng.", rute: "#/sett?id=prove1&modus=exam" },
         { t: "Gå gjennom hver feil", sub: "Åpne prøven i øvingsmodus og les løsningen på alt du bommet på eller var usikker på.", rute: "#/sett?id=prove1" },
         _flyt("a,b,c,d,e", "hele pensum"),
-        { t: "Kveld: podkast om feilene dine", sub: "Trykk «Kopier det jeg ikke kunne» i prøveeksamenen, lim det inn som kilde i NotebookLM og bruk feilprompten i «FIE459 NotebookLM prompt.md»." },
       ],
       milestone: "Første prøve tatt",
       tip: "Bruk ikke mer enn tre minutter på ett spørsmål første gang. Merk det og kom tilbake." },
@@ -227,7 +220,6 @@ window.EDU_DATA.plan = {
         { t: "Prøveeksamen 2 på tid", sub: "Litt vanskeligere enn eksamen. Tre timer.", rute: "#/sett?id=prove2&modus=exam" },
         { t: "Gå gjennom hver feil", sub: "Øvingsmodus, løsningen på alt du bommet på eller var usikker på.", rute: "#/sett?id=prove2" },
         _flyt("a,b,c,d,e", "hele pensum"),
-        { t: "Kveld: podkast om feilene dine", sub: "Samme framgangsmåte som i går, med feilene fra prøveeksamen 2." },
       ],
       milestone: "Begge prøvene tatt",
       tip: "Sammenlign med prøve 1: er det de samme temaene som går igjen? Da er det dem du øver på i morgen." },
@@ -238,7 +230,6 @@ window.EDU_DATA.plan = {
       goals: [
         "Gå gjennom det du har merket og det du fortsatt bommer på",
         "Varme opp med sant/usant fra hele kurset",
-        "Hvile og legge deg tidlig",
       ],
       keyConcepts: ["Skillelinjene", "Det du har merket"],
       review: [],
@@ -249,7 +240,6 @@ window.EDU_DATA.plan = {
         { t: "Ja/nei fra hele kurset", sub: "Alle ja/nei-spørsmålene i eksamensstil. Les hvert ord: nektelsene avgjør.", rute: "#/trening?sjekk=slutt-janei" },
         { t: "Sant/usant fra hele kurset", sub: "25 påstander, 10 minutter.", rute: "#/trening?sjekk=slutt-tf" },
         { t: "Les eksamensformatet en gang til", sub: "Kapittel 0. Onsdag kl. 09, NHH, ta med PC og lader.", rute: "#/chapter/0" },
-        { t: "Rolig tur og tidlig kveld", sub: "Ingen ny podkast. Søvn gir mer enn én time til." },
       ],
       milestone: "Klar for eksamen",
       tip: "Lukket bok: det som sitter er det du kan bruke. Les hvert ord i påstanden, særlig «always», «only» og «can»." },
