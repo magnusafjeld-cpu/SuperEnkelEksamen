@@ -48,7 +48,9 @@ Tema-id, familie-id, sjanger-id, del-id og sett-id er lagringsnøkler. De endres
 | der | `tre` | Binomial trees, exotic options and Black-Scholes | kj12 | k12 | `tre.py` | `tre`, `eksotisk` |
 | der | `forward` | Forwards, futures and currency | kj13 | k13 | `forward.py` | `termin` |
 
-`kj0` og `k0` er eksamen selv: hva som kommer og hvordan poengene tas.
+`kj0` og `k0` er eksamen selv: hva som kommer og hvordan poengene tas. `k14` er de fire store oppgavene samlet, skrevet for
+en som ikke har hatt faget. De fire løpene (deler, oppskrifter og hvilke oppgavetyper som hører til) står i `temakart.lop` i
+`fag/fie400/data.js`. Kontroll: `node tools/sjekk-lop.js fie400`.
 
 **Rør bare filene du har fått.** Ikke rør `js/`, `index.html`, `tools/`, `temaer.py`, de byggede filene
 (`trening.js`, `kjerne.js`, `sjangre.js`, `sett.js`, `svar.js`, `ov.js`) eller git.
@@ -111,7 +113,7 @@ Ett kapittel per tema. NotebookLM lager en lydsamtale av det, og han hører den 
 - `<section id="kN">`, `<h2 class="chap">N · Tittel</h2>`, `<p class="lead-in">`, så `<h3>N.1 …</h3>` osv.
   Tillatt: p, h3, ul, ol, li, b, i, sub, sup, `.formula` (`.eq`, `.where`), `.callout` (med `<span class="h">`),
   `.worked` (med `<span class="wh">`), `table.data`. Se `fag/fie459/_fragmenter/k1.html`.
-- **1 800 til 2 600 ord.** Dekk hele temaet slik det er på eksamen, i rekkefølgen en venn ville forklart det:
+- **1 800 til 2 600 ord** (`k14` dekker fire oppgaver og er rundt 7 500). Dekk hele temaet slik det er på eksamen, i rekkefølgen en venn ville forklart det:
   hvilket problem løser dette, intuisjonen, hva formelen sier med ord, et eksempel fortalt som en historie med
   få og pene tall, hva eksamen spør om, hvordan du går fram steg for steg, og hvor folk mister poeng.
 - Hver formel sies med ord i brødteksten («the excess return divided by risk aversion times variance») og står

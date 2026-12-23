@@ -1,6 +1,6 @@
 ---
 tags: [drift, fallgruver, viktig]
-oppdatert: 2026-12-09
+oppdatert: 2026-12-23
 ---
 
 # Fallgruver
@@ -794,3 +794,9 @@ avhukinger etter den seg til feil oppgave. Legg nye oppgaver sist, eller flytt h
 med. Oppgaver som lenker til en sjekk (`?sjekk=<id>`) hukes av av sammendraget i
 `trening:sjekk:<id>` og er ikke avhengige av plassen (8. desember 2026).
 
+## 20. Den lokale testserveren mister skript når flere sider lastes samtidig
+
+`python3 -m http.server` tar bare noen få forbindelser i kø. Laster tre testsider samtidig, faller tilfeldige skript ut, og
+siden viser feil som ikke finnes i appen: «Cannot destructure property 'el'», eller «Noe gikk galt» på forsiden i
+[[FIE400 Investments]] når `js/bundle-temakart.js` mangler. Kjør siden alene før du leter etter feilen i koden
+(23. desember 2026).

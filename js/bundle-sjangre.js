@@ -71,6 +71,13 @@ window.EDU = window.EDU || {};
   const flytKnapp = (g) => (S.hasModule("/flyt") && temaer(g).length
     ? el("a.btn.primary", { href: "#/flyt?temaer=" + temaer(g).map((t) => t.id).join(",") }, "Øv med nye tall i Flyt →") : null);
 
+  /* Løpet stigen hører til (temakart.lop), med det neste steget i det. null i andre fag. */
+  const løpet = (g) => (S.views.temakart && S.views.temakart.videre ? S.views.temakart.videre({ laer: g.id }) : null);
+  function videreKnapp(g) {
+    const l = løpet(g);
+    return l ? el("a.btn.primary", { href: l.neste ? l.neste.href : l.href }, (l.neste ? l.neste.tekst : "Tilbake til " + l.navn) + " →") : null;
+  }
+
   function statusChip(s) {
     if (riktig(s)) return el(".chip.green", el(".dot"), førsteRiktig(s) ? "Riktig" : "Riktig etter nytt forsøk");
     if (svart(s)) return el(".chip.rose", el(".dot"), "Galt");
@@ -156,7 +163,7 @@ window.EDU = window.EDU || {};
     const igjen = svart(s) && !riktig(s)
       ? el("button.btn", { onclick: () => { prøvIgjen(s); S.app.refresh(); } }, "Prøv igjen") : null;
     /* Er hele stigen riktig, er neste skritt øving med nye tall. */
-    const flyt = i === steg.length - 1 && nesteSteg(g) === null ? flytKnapp(g) : null;
+    const flyt = i === steg.length - 1 && nesteSteg(g) === null ? videreKnapp(g) || flytKnapp(g) : null;
     const neste = i < steg.length - 1
       ? el("a.btn" + (svart(s) ? ".primary" : ".ghost"), { href: `#/sjangre/${g.id}/${i + 2}` }, "Neste steg →")
       : el("a.btn" + (svart(s) && !flyt ? ".primary" : ".ghost"), { href: "#/sjangre/" + g.id }, "Tilbake til stigen");
@@ -185,7 +192,8 @@ window.EDU = window.EDU || {};
     const steg = g.steps || [];
     const wrap = el(".fade-in");
     wrap.appendChild(el(".row.wrap", { style: { gap: "10px", marginBottom: "16px" } },
-      el("a.btn.ghost.sm", { href: "#/sjangre" }, "← Alle sjangre")));
+      løpet(g) ? el("a.btn.ghost.sm", { href: løpet(g).href }, "← " + løpet(g).navn) : null,
+      el("a.btn.ghost.sm", { href: "#/sjangre" }, løpet(g) ? "Alle sjangre" : "← Alle sjangre")));
     const sek = seksjonAv(g);
     wrap.appendChild(sh().pageHead(sek ? "Sjangertrening · " + sek.tittel : "Sjangertrening", g.title, g.summary || ""));
 
@@ -204,7 +212,7 @@ window.EDU = window.EDU || {};
       el(".sg-framdrift", S.u.bar(steg.length ? r / steg.length * 100 : 0, { green: r === steg.length }),
         el("span.tiny.muted", `${r} av ${steg.length} steg riktig`)),
       el(".spacer"),
-      neste === null ? flytKnapp(g) : null,
+      neste === null ? videreKnapp(g) || flytKnapp(g) : null,
       neste === null
         ? el("a.btn.ghost", { href: `#/sjangre/${g.id}/1` }, "Gå gjennom på nytt")
         : el("a.btn.primary", { href: `#/sjangre/${g.id}/${neste + 1}` }, påbegynt(g) ? `Fortsett med steg ${neste + 1}` : "Start på steg 1")));

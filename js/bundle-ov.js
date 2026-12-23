@@ -53,6 +53,13 @@
      "ovdag:<dato>"   { n, r, nye }  dagens tall
      "tr:<id>"        eksamenstreningens logg oppdateres også når du svarer på
                       et spørsmål derfra, så «Bare de jeg bommet på» stemmer.
+
+   Hele oppgaver (23. desember 2026): #/ov?lop=<id> åpner en hel eksamensoppgave fra det
+   løpet i temaoversikten (temakart.lop). &oppgave=<id> velger hvilken. Økta har da
+   bare = [<oppgave-id>, …]. Alle deloppgavene kommer samlet, som på eksamen. Når den
+   siste er vurdert, får du en oppsummering. Neste starter først når du ber om den.
+     "ovhel:<oppgave-id>"   { n, p, maks, t }  ganger tatt og siste resultat
+     "ovpause:<oppgave-id>" økta du gikk fra midt i, til du kommer tilbake til den
    ============================================================================ */
 window.EDU = window.EDU || {};
 (function (S) {
@@ -361,7 +368,74 @@ window.EDU = window.EDU || {};
     lagreØkt(Object.assign({}, o, { hel: true, kort: k.o.deler.map((d) => k.o.id + ":" + d.l) }));
     S.app.refresh();
   }
+  /* ================= hele oppgaver ================= */
+  const helLogg = (id) => exams()["ovhel:" + id] || {};
+  const erFerdig = (o) => !!o && !!o.kort && o.kort.every((id) => (o.vurdert || {})[id]);
+  const harSvar = (o) => !!o && (Object.keys(o.svar || {}).length > 0 || Object.keys(o.rett || {}).length > 0);
+  const løpet = (o) => (o && o.lop && S.views.temakart && S.views.temakart.løp ? S.views.temakart.løp(o.lop) : null);
+  /* Legger vekk en hel oppgave du er midt i, så du kan ta den opp igjen. */
+  function pause(o) { if (o && o.bare && !erFerdig(o) && harSvar(o)) exams()["ovpause:" + o.fam] = o; }
+  /* Neste hele oppgave blant `bare`: den du ba om, ellers den du har tatt færrest ganger.
+     Ikke den samme to ganger på rad når det finnes en annen. */
+  function nyHel(bare, lop, valgtId) {
+    const gml = økt(), alle = ((OV() || {}).oppgaver || []).filter((x) => bare.includes(x.id));
+    if (!alle.length) return null;
+    const sist = gml && gml.bare ? gml.fam : null, nr = (x) => bare.indexOf(x.id);
+    const x = alle.find((y) => y.id === valgtId) || alle.slice().sort((a, b) => (a.id === sist) - (b.id === sist)
+      || (helLogg(a.id).n || 0) - (helLogg(b.id).n || 0) || nr(a) - nr(b))[0];
+    const lagt = exams()["ovpause:" + x.id];
+    if (lagt && lagt.kort && !erFerdig(lagt) && lagt.kort.every((id) => kortById(id))) {
+      exams()["ovpause:" + x.id] = { kort: null };   // null, ikke tomt: synken fletter felt for felt
+      lagreØkt(Object.assign({}, lagt, { bare, lop }));
+      return økt();
+    }
+    const nå = Date.now(), kort = x.deler.map((d) => x.id + ":" + d.l);
+    lagreØkt({ id: nå, kort, fam: x.id, v: velgVariant(kortById(kort[0])), hel: true, grunn: "hel", bare, lop, svar: {}, rett: {}, vurdert: {}, start: nå, likTema: null,
+      hist: ((gml && gml.hist) || []).slice(-8), hoppet: (gml && gml.hoppet) || {} });
+    return økt();
+  }
+  /* Lenken: fortsett det du holder på med i dette løpet, ellers en ny. */
+  function åpneHel(q) {
+    const l = q.lop && S.views.temakart && S.views.temakart.løp ? S.views.temakart.løp(q.lop) : null;
+    const bare = l ? (l.oppgaver || []).map((x) => x.id) : q.oppgave ? [q.oppgave] : [];
+    const lop = l ? l.id : null, gml = økt();
+    if (gml && gml.bare && (gml.lop || null) === lop && bare.includes(gml.fam) && !erFerdig(gml) && (!q.oppgave || q.oppgave === gml.fam)) return;
+    pause(gml);
+    if (!nyHel(bare, lop, q.oppgave)) S.u.toast("Fant ikke oppgaven");
+  }
+  /* Poengene på én del. En tekst du vurderte selv, har ingen fasitpoeng og anslås. */
+  const SELV = { misforstått: 0, slurv: 0.5, usikker: 0.75, greit: 1, lett: 1 };
+  function delpoeng(o, id) {
+    const k = kortById(id), d = innhold(k, o.v).del, f = brøk(o, k, d), r = o.rett[id] || {};
+    if (f != null) return { l: k.l, p: f * d.poeng, maks: d.poeng };
+    const tp = d.type === "blandet" ? d.tallPoeng : 0;
+    const tall = tp ? tp * (r.tall || []).filter((x) => x.ok).length / d.svar.length : 0;
+    return { l: k.l, p: tall + (d.poeng - tp) * (SELV[o.vurdert[id]] || 0), maks: d.poeng, selv: true };
+  }
+  const helSum = (o) => o.kort.map((id) => delpoeng(o, id)).reduce((a, x) => ({ p: a.p + x.p, maks: a.maks + x.maks }), { p: 0, maks: 0 });
+  function loggHel(o) {
+    const s = helSum(o);
+    S.store.setExam("ovhel:" + o.fam, { n: (helLogg(o.fam).n || 0) + 1, p: Math.round(s.p * 2) / 2, maks: s.maks, t: Date.now() });
+  }
+  function helKort(o) {
+    const deler = o.kort.map((id) => delpoeng(o, id)), s = helSum(o), l = løpet(o);
+    const p = (x) => String(Math.round(x * 2) / 2).replace(".", ",");
+    return el(".card.pad-lg.ov-ferdig",
+      el(".row.wrap", { style: { gap: "10px", marginBottom: "18px" } },
+        el("button.btn.primary", { type: "button", onclick: () => { nyHel(o.bare, o.lop); S.app.refresh(); tilToppen(); } }, "En til med nye tall →"),
+        l ? el("a.btn", { href: "#/lop/" + l.id }, "Tilbake til " + l.navn) : null),
+      el(".row.wrap", { style: { gap: "20px", alignItems: "center" } },
+        S.u.ring(s.maks ? 100 * s.p / s.maks : 0, 92, p(s.p), "av " + p(s.maks)),
+        el("div", { style: { flex: "1 1 220px", minWidth: 0 } },
+          el("div", { style: { fontWeight: 650, marginBottom: "8px" } }, "Oppgaven er ferdig"),
+          el(".row.wrap", { style: { gap: "6px" } }, ...deler.map((x) => el(".chip." + (x.p >= RIKTIG * x.maks ? "green" : x.p >= 0.5 * x.maks ? "amber" : "rose"), `${x.l}) ${p(x.p)} av ${p(x.maks)}`))),
+          deler.some((x) => x.selv) ? el(".tiny.muted", { style: { marginTop: "8px" } }, "Tekstene du vurderte selv, er anslått ut fra vurderingen din.") : null)));
+  }
+
   function hoppOver(o) {
+    /* En hel oppgave du har svart på, blir lagt vekk og kommer igjen. Finnes det bare én
+       i løpet, betyr «hopp over» nye tall. */
+    if (o.bare) { if (o.bare.length > 1) pause(o); nyHel(o.bare, o.lop); S.app.refresh(); tilToppen(); return; }
     const nå = Date.now(), hoppet = Object.assign({}, o.hoppet || {});
     o.kort.forEach((id) => {
       if (o.vurdert[id]) return;
@@ -592,7 +666,8 @@ FEILTYPE: INGEN, SLURV eller MISFORSTÅELSE`;
     const vurdert = Object.assign({}, cur.vurdert, { [k.id]: valgt });
     const alle = cur.kort.every((id) => vurdert[id]);
     lagreØkt(Object.assign({}, cur, { vurdert, hist: alle ? histMed(cur) : cur.hist, likTema: likTema || cur.likTema || null }));
-    if (alle) nyOppgave(Date.now());
+    if (alle && cur.bare) loggHel(økt());
+    else if (alle) nyOppgave(Date.now());
     S.app.refresh();
     if (alle) tilToppen();
   }
@@ -810,7 +885,7 @@ FEILTYPE: INGEN, SLURV eller MISFORSTÅELSE`;
   }
 
   /* ================= siden ================= */
-  const GRUNN = { lik: ["Lik oppgave", "rose"], lær: ["Lærer", "amber"], rep: ["Repetisjon", "slate"], ny: ["Ny", "green"], ekstra: ["Ekstra øving", "slate"] };
+  const GRUNN = { lik: ["Lik oppgave", "rose"], lær: ["Lærer", "amber"], rep: ["Repetisjon", "slate"], ny: ["Ny", "green"], ekstra: ["Ekstra øving", "slate"], hel: ["Hel oppgave", "accent"] };
 
   function statistikk(nå) {
     const alle = alleKort().filter(iFokus());
@@ -868,17 +943,30 @@ FEILTYPE: INGEN, SLURV eller MISFORSTÅELSE`;
      og da ville hele siden glidd inn igjen hver gang. */
   let sistTegnet = null;
   function render() {
-    const wrap = el(".ov");
-    wrap.appendChild(sh().pageHead("Øving", S.modulnavn("/ov", "Øv uten stopp"), sh().copy("ovIntro", "Oppgave etter oppgave i eksamensformat. Appen husker hva du kan og velger det som er best å øve på nå.")));
+    const wrap = el(".ov"), q = (S.router.getCurrent() || {}).query || {}, lenke = q.lop || q.oppgave;
+    const hel = lenke ? null : økt(), bare = !!(hel && hel.bare), l = bare ? løpet(hel) : null;
+    if (bare) wrap.appendChild(el(".row.wrap", { style: { gap: "10px", marginBottom: "14px" } },
+      l ? el("a.btn.ghost.sm", { href: "#/lop/" + l.id }, "← " + l.navn) : null,
+      el("button.btn.ghost.sm", { type: "button", onclick: () => { pause(økt()); nyOppgave(Date.now()); S.app.refresh(); tilToppen(); } }, "Alle eksamensoppgavene")));
+    wrap.appendChild(bare ? sh().pageHead(l ? l.navn : "Øving", "Hel eksamensoppgave", "Som på eksamen, med nye tall hver gang. Regn på papir og i Excel. Skriv svarene her.")
+      : sh().pageHead("Øving", S.modulnavn("/ov", "Øv uten stopp"), sh().copy("ovIntro", "Oppgave etter oppgave i eksamensformat. Appen husker hva du kan og velger det som er best å øve på nå.")));
     if (!klar()) {
       sikreData();
       wrap.appendChild(el(".card", lastefeil ? el("p", "Fikk ikke lastet oppgavene: " + lastefeil.message) : el("p.muted", "Laster oppgavene …")));
       return wrap;
     }
+    /* Lenken byttes ut med #/ov før oppgaven hentes, så en omlasting fortsetter den. */
+    if (lenke) {
+      history.replaceState(null, "", location.pathname + location.search + "#/ov");
+      S.router.getCurrent().query = {};
+      setTimeout(() => { åpneHel(q); S.app.refresh(); tilToppen(); }, 0);
+      wrap.appendChild(el(".card", el("p.muted", "Henter oppgaven …")));
+      return wrap;
+    }
     const nå = Date.now();
-    wrap.appendChild(hode(nå));
+    if (!bare) wrap.appendChild(hode(nå));
     let o = økt();
-    if (!o || !o.kort || !o.kort.every((id) => kortById(id))) o = nyOppgave(nå);
+    if (!o || !o.kort || !o.kort.every((id) => kortById(id))) o = (bare && nyHel(o.bare, o.lop)) || nyOppgave(nå);
     if (!o) { wrap.appendChild(el(".card", el("p", "Ingen oppgaver med dette fokuset."))); return wrap; }
     const k0 = kortById(o.kort[0]);
     const tema = ((OV().temaer || []).find((t) => t.id === k0.tema)) || {};
@@ -897,7 +985,8 @@ FEILTYPE: INGEN, SLURV eller MISFORSTÅELSE`;
       kortEl.appendChild(kortVisning(o, k, i === 0));
     });
     const alleVurdert = o.kort.every((id) => o.vurdert[id]);
-    kortEl.appendChild(el(".row.wrap", { style: { gap: "10px", alignItems: "center", marginTop: "18px" } },
+    if (bare && alleVurdert) wrap.appendChild(helKort(o));
+    else kortEl.appendChild(el(".row.wrap", { style: { gap: "10px", alignItems: "center", marginTop: "18px" } },
       el("button.btn.ghost.sm", { type: "button", title: "Kommer tilbake senere", onclick: () => hoppOver(økt() || o) }, "Hopp over"),
       !o.hel && k0.kilde === "ov" && k0.o.deler.length > 1 && !o.rett[k0.id] ? el("button.btn.ghost.sm", { type: "button", title: "Alle deloppgavene i samme variant, som på eksamen", onclick: () => taHele(økt() || o) }, "Ta hele oppgaven") : null,
       el(".spacer"),

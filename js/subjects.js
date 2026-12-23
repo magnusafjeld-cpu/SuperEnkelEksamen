@@ -65,10 +65,11 @@ window.EDU_SUBJECTS = [
       hint: "podkastkildene lastes inn og lagres lokalt (du slipper å velge igjen)",
       refSections: {},                      // ingen formelsamling i manualen; arket ligger bak knappen
     },
-    /* Manualen er podkastkildene, ett kapittel per tema. k0 er eksamen selv. */
-    coreChapters: { from: 0, to: 13 },
+    /* Manualen er podkastkildene, ett kapittel per tema. k0 er eksamen selv. k14 går
+       gjennom de fire store oppgavene samlet (lop i fag/fie400/data.js). */
+    coreChapters: { from: 0, to: 14 },
     parts: [
-      { id: 0, tag: "Part 0", name: "The exam", chapters: [0] },
+      { id: 0, tag: "Part 0", name: "The exam", chapters: [14, 0] },
       { id: 1, tag: "Part I", name: "Portfolio choice", chapters: [1, 2, 3] },
       { id: 2, tag: "Part II", name: "Equilibrium and efficiency", chapters: [4, 5, 6] },
       { id: 3, tag: "Part III", name: "Fixed income", chapters: [7, 8, 9] },
@@ -94,6 +95,8 @@ window.EDU_SUBJECTS = [
       notebooklmIntro: "Én podkastkilde per tema, skrevet for å høres. Trykk «Kopier», lim inn som kilde i NotebookLM og lag en lydoversikt. Hver kilde går gjennom ideen, oppskriften, hva eksamen spør om og hvor folk mister poeng, med spørsmål og svar til slutt.",
       /* Lydoversikten: format «Dybdedykk», lengde «Lengre», språk engelsk. {tema} byttes med tittelen. */
       notebooklmPrompt: "Make a long and thorough conversation about {tema} for a master's student in finance who listens on a walk without a screen and has an exam in this. Follow the order of the source and cover every section. Explain the intuition first, then say each formula in words and walk through one example slowly with round numbers. Go through the typical exam questions step by step: what is given, what to compute first, what to check at the end. Name the mistakes that cost points and why people make them. Stop often, ask the listener a question, leave a short pause and then give the answer with the reason. End with the questions and answers from the source as a quick oral test. No small talk, no jokes about the topic being hard and nothing that is not in the source.",
+      /* Egen prompt for kapitler som ikke er ett tema: k14 er alle de fire store. */
+      notebooklmPrompter: { 14: "Make a long and thorough conversation about the four big exam problems in Investments for a master's student in finance who listens on a walk without a screen. The student has not taken the course yet, so explain every new word the first time it comes up. Take the problems one at a time in the order of the source: portfolio choice, options, the bond portfolio and a firm with projects. Give each of them about the same amount of time and do not skip any section. For each problem, start with the story and the intuition. Then say each formula in words and walk through the example slowly, one number at a time. Then go through what the exam asks, part by part: what is given, what to compute first and what to check at the end. Name the mistakes that cost points and why people make them. When you finish a problem, sum it up in three sentences before you start the next one. Stop often, ask the listener a question, leave a short pause and then give the answer with the reason. End with the questions and answers from the source as a quick oral test. No small talk, no jokes about the topic being hard and nothing that is not in the source." },
       kjerneIntro: "Det viktigste i FIE400, én kort del per tema. Hver del har oppskriften for oppgavetypene, formlene slik de står på formelarket, de vanligste feilene, tre raske sjekker og en minicase. Teksten er på engelsk, som eksamen.",
       sjangreIntro: "Én type eksamensoppgave per stige, i samme rekkefølge som temaene. Hvert steg tar ett nytt begrep. Det siste er en oppgave på eksamensnivå.",
       kjernesporsmalIntro: "Oppgavetypene som kommer på nesten hver eksamen, med nye tall hver gang. Hold på til alle sitter.",

@@ -653,6 +653,7 @@ body.tr-modal-åpen{overflow:hidden;}
 .tk-kort{margin-bottom:14px;}
 .tk-rad{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,2.1fr);gap:8px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--hairline);}
 .tk-kort>.row+.tk-rad{margin-top:10px;}
+.ov-ferdig{margin-bottom:16px;}
 .tk-tema{display:flex;flex-direction:column;gap:2px;min-width:0;}
 .tk-tittel{font-weight:620;}
 .tk-vekt{font-size:10px;letter-spacing:2px;color:var(--accent);}
@@ -668,6 +669,25 @@ body.tr-modal-åpen{overflow:hidden;}
 .tk-merk:hover{color:var(--ink-3);}
 .tk-merk[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;}
 .tk-ovmer{gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--hairline);}
+/* De store oppgavene: navnet er lenken til løpet. Løpssiden har veien og delene. */
+a.tk-tema{color:var(--ink);text-decoration:none;}
+a.tk-tema:hover .tk-tittel{color:var(--accent-ink);}
+.tk-steg{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--hairline);color:var(--ink);text-decoration:none;}
+.tk-steg:hover .tk-stegtekst{color:var(--accent-ink);}
+.tk-steg .tk-merk{position:static;flex:none;}
+.tk-nr{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:650;background:var(--bg-sunken);color:var(--ink-2);}
+.tk-steg.neste .tk-nr{background:var(--accent);color:#fff;}
+.tk-steg.ferdig .tk-nr{background:var(--green);color:#fff;}
+.tk-stegtekst{flex:1 1 auto;min-width:0;font-weight:560;line-height:1.35;}
+.tk-stegtall{flex:none;font-size:12.5px;color:var(--ink-3);white-space:nowrap;}
+.tk-excel{margin-left:8px;font-size:11px;padding:1px 8px;vertical-align:1px;}
+.tk-del{padding:14px 0;border-top:1px solid var(--hairline);}
+.row+.tk-del{margin-top:10px;}
+.tk-del .tk-excel{margin-left:0;}
+.tk-slik{margin:5px 0 9px;font-size:14.5px;line-height:1.55;color:var(--ink-2);max-width:72ch;}
+.tk-ok{color:#1d7a47;font-weight:600;}
+.tk-kort>.row>.tiny{white-space:nowrap;}
+@media (max-width:720px){.tk-delmeta{flex:1 0 100%;}.tk-stegtall{white-space:normal;text-align:right;max-width:92px;}}
 @media (max-width:720px){.tk-rad{grid-template-columns:1fr;}.tk-rekke{grid-template-columns:repeat(2,minmax(0,1fr));}}
 .ov-tallboks{background:var(--bg-sunken);border-radius:var(--r-md);padding:10px 12px;}
 .ov-tallboks .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.1;}
@@ -1539,8 +1559,8 @@ window.EDU_DATA = {};
 
 <!-- Fag + oppsett. Fagets egne datafiler (fag/<id>/*.js) lastes dynamisk når
      faget er valgt — derfor må motoren under aldri snapshotte EDU_DATA. -->
-<script src="js/subjects.js?v=310"></script>
-<script src="js/config.js?v=310"></script>
+<script src="js/subjects.js?v=311"></script>
+<script src="js/config.js?v=311"></script>
 
 <!-- Motoren. Hver bundle er internt organisert som IIFE-komponenter:
      bundle-core  = pensumparser + utils + store + srs + søk + repetisjon + metrics + router
@@ -1558,35 +1578,35 @@ window.EDU_DATA = {};
      privat       = private fag fra en privat Supabase-bøtte, bare for eieren
      picker       = fag-velger, tema og dynamisk lasting av fagdata
      boot         = app-skall, ruting og innholdslasting -->
-<script src="js/bundle-core.js?v=310"></script>
-<script src="js/bundle-views.js?v=310"></script>
-<script src="js/bundle-lyn.js?v=310"></script>
-<script src="js/bundle-dybde.js?v=310"></script>
-<script src="js/bundle-sett.js?v=310"></script>
-<script src="js/bundle-case.js?v=310"></script>
-<script src="js/bundle-mock.js?v=310"></script>
-<script src="js/bundle-historier.js?v=310"></script>
-<script src="js/bundle-kapitteloppgaver.js?v=310"></script>
-<script src="js/bundle-problemsett.js?v=310"></script>
-<script src="js/bundle-oppgavetyper.js?v=310"></script>
-<script src="js/bundle-sjangre.js?v=310"></script>
-<script src="js/bundle-notebooklm.js?v=310"></script>
-<script src="js/bundle-kjerne.js?v=310"></script>
-<script src="js/bundle-temakart.js?v=310"></script>
-<script src="js/bundle-formelark.js?v=310"></script>
-<script src="js/bundle-symboler.js?v=310"></script>
-<script src="js/bundle-trening.js?v=310"></script>
-<script src="js/bundle-sorter.js?v=310"></script>
-<script src="js/bundle-forstaelse.js?v=310"></script>
-<script src="js/bundle-ov.js?v=310"></script>
-<script src="js/bundle-sjekkliste.js?v=310"></script>
-<script src="js/bundle-forelesninger.js?v=310"></script>
-<script src="js/bundle-claude.js?v=310"></script>
-<script src="js/sjakk-kjerne.js?v=310"></script>
-<script src="js/bundle-sjakk.js?v=310"></script>
-<script src="js/account.js?v=310"></script>
-<script src="js/privat.js?v=310"></script>
-<script src="js/picker.js?v=310"></script>
-<script src="js/boot.js?v=310"></script>
+<script src="js/bundle-core.js?v=311"></script>
+<script src="js/bundle-views.js?v=311"></script>
+<script src="js/bundle-lyn.js?v=311"></script>
+<script src="js/bundle-dybde.js?v=311"></script>
+<script src="js/bundle-sett.js?v=311"></script>
+<script src="js/bundle-case.js?v=311"></script>
+<script src="js/bundle-mock.js?v=311"></script>
+<script src="js/bundle-historier.js?v=311"></script>
+<script src="js/bundle-kapitteloppgaver.js?v=311"></script>
+<script src="js/bundle-problemsett.js?v=311"></script>
+<script src="js/bundle-oppgavetyper.js?v=311"></script>
+<script src="js/bundle-sjangre.js?v=311"></script>
+<script src="js/bundle-notebooklm.js?v=311"></script>
+<script src="js/bundle-kjerne.js?v=311"></script>
+<script src="js/bundle-temakart.js?v=311"></script>
+<script src="js/bundle-formelark.js?v=311"></script>
+<script src="js/bundle-symboler.js?v=311"></script>
+<script src="js/bundle-trening.js?v=311"></script>
+<script src="js/bundle-sorter.js?v=311"></script>
+<script src="js/bundle-forstaelse.js?v=311"></script>
+<script src="js/bundle-ov.js?v=311"></script>
+<script src="js/bundle-sjekkliste.js?v=311"></script>
+<script src="js/bundle-forelesninger.js?v=311"></script>
+<script src="js/bundle-claude.js?v=311"></script>
+<script src="js/sjakk-kjerne.js?v=311"></script>
+<script src="js/bundle-sjakk.js?v=311"></script>
+<script src="js/account.js?v=311"></script>
+<script src="js/privat.js?v=311"></script>
+<script src="js/picker.js?v=311"></script>
+<script src="js/boot.js?v=311"></script>
 </body>
 </html>

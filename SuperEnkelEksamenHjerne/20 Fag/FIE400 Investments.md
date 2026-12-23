@@ -30,13 +30,14 @@ per tema, faste spørsmålsformer og det som sjelden kommer, står i `docs/fie40
 
 | Modul | Innhold | Kilde |
 |---|---|---|
-| Forside | Temakart: 13 temaer i fem deler, hvert med Les (kjernepensum), Hør (podkastkilden), Lær (sjanger) og Øv (Flyt), pluss en rad for eksamen | `fag/fie400/data.js` (`temakart`) |
+| Forside | «De fire store» øverst, så temaene som varierer og de sjeldne. Hvert tema har Les (kjernepensum), Hør (podkastkilden), Lær (sjanger) og Øv (Flyt). Nederst en rad for eksamen | `fag/fie400/data.js` (`temakart`) |
+| De fire store (`/lop/<id>`) | Portefølje, Opsjoner, Obligasjonsportefølje og Aksjer med vekstprosjekter. Én side per eksamensoppgave: veien gjennom den, oppgaven del for del med oppskrift og «Øv på dette», og temaene under | `temakart.lop` i samme fil |
 | Kjernepensum | kj0 til kj13, 450 til 750 ord per del, tre sjekker og en minicase | `_kjerne/kjN.js` |
 | Sjangertrening | 16 stiger med 7 til 9 steg | `_sjangre/NN-<id>.js` |
 | Kjerneoppgaver og Flyt | Én familie = én oppgavetype på eksamen, med nye tall hver gang. «Regn selv først» er på | `_trening/<tema>.py` |
 | Eksamensoppgaver (`/ov`) | Hele oppgaver på 15 til 30 poeng med nye tall | `_ov/<pakke>.py` |
 | Eksamenssett | Fire prøveeksamener og åtte tidligere eksamener, omskrevet med samme tall. Tallene rettes automatisk også uten Claude-nøkkel (`rettUtenNokkel`), og forklaringene gir du poeng selv | `_sett/NN-<id>.js`, `_svar/<id>.json` |
-| Podkastkilder | Én kilde per tema, skrevet for øret, med «Kopier prompt» | `_fragmenter/kN.html` |
+| Podkastkilder | Én kilde per tema og én om de fire store samlet (k14), skrevet for øret, med «Kopier prompt» | `_fragmenter/kN.html` |
 | Formelarket | Knapp i Flyt og Kjerneoppgaver, samme ark som på eksamen | `tools/fie400-bygg-formelark.py` |
 
 ## Slik bygges det
@@ -52,6 +53,7 @@ per tema, faste spørsmålsformer og det som sjelden kommer, står i `docs/fie40
 /usr/local/bin/python3 tools/fie400-bygg-manual.py --kilder   # manualen og .md-kopier i emnemappen
 /usr/local/bin/python3 tools/fie400-bygg-formelark.py
 node tools/sjekk-symboler.js fie400
+node tools/sjekk-lop.js fie400                            # at alt de fire store peker på, finnes
 ```
 
 > [!warning] Bruk Python 3.14
@@ -66,6 +68,16 @@ node tools/sjekk-symboler.js fie400
 
 **Ikke prøvd i ekte Excel:** formlene og Solver-oppskriftene er regnet i egen regnemotor, celle for celle.
 Kontrollen av fagstoffet står i `docs/fie400-plan.md`.
+
+## De fire store
+
+Fire oppgaver ga 75, 80, 80 og 85 av 100 poeng på våreksamenene 2023 til 2026. Portefølje og opsjoner kom hver gang.
+Obligasjonsporteføljen kom i 2023, 2024 og 2026. Aksjer med vekstprosjekter kom i 2023 og 2025. Resten (15 til 25 poeng)
+har vært APT, CAPM, indeksmodellen eller korte arbitrasjespørsmål. De fire er derfor stedet å begynne, men de er ikke nok
+til en A alene.
+
+Poengene per del i `temakart.lop` er anslag, fordi eksamen bare oppgir poeng per oppgave. Endrer en ny våreksamen bildet,
+rettes `poeng`, `naar` og `aar` der, teksten i `_fragmenter/k14.html` og innledningen på forsiden.
 
 ## Valg som ikke skal reverseres i vanvare
 

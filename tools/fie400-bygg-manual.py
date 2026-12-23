@@ -17,7 +17,7 @@ import pathlib, re, subprocess, sys
 
 # Kapittelkartet. Må stemme med `parts` i js/subjects.js og docs/fie400-forfatterspek.md.
 DELER = [
-    ("Part 0", "The exam", [0]),
+    ("Part 0", "The exam", [14, 0]),
     ("Part I", "Portfolio choice", [1, 2, 3]),
     ("Part II", "Equilibrium and efficiency", [4, 5, 6]),
     ("Part III", "Fixed income", [7, 8, 9]),

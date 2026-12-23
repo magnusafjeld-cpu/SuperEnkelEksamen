@@ -995,23 +995,44 @@ window.EDU = window.EDU || {};
     const t = startet.flatMap((p) => p.temaer);
     return t.length ? t : TEMAER().map((x) => x.id);
   }
-  function startFlyt(temaer, fokus) {
+  /* opt: { lop, del } er løpet i temaoversikten utvalget kommer fra (js/bundle-temakart.js),
+     så økta vet hva den heter og hvor «Tilbake» går. husk: false når en lenke valgte
+     temaene, så lenken ikke bytter ut utvalget du selv har satt på Flyt-siden. */
+  function startFlyt(temaer, fokus, opt) {
+    opt = opt || {};
     temaer = (temaer || []).filter((id) => temaFor(id));
     fokus = fokus && fokus.length ? fokus : null;
     if (!temaer.length) { S.u.toast("Velg minst én pakke"); return; }
     if (!flytPool(temaer, fokus).length) { S.u.toast("Ingen eksamenslike spørsmål i dette utvalget"); return; }
-    if (!fokus && !kjerne()) S.store.setExam("trening:flyt", { temaer });
+    if (!fokus && !kjerne() && opt.husk !== false) S.store.setExam("trening:flyt", { temaer });
     if (!kjerne()) side = "flyt";
     if ((location.hash || "").indexOf(fHash()) !== 0) history.replaceState(null, "", location.pathname + location.search + fHash());
     utkast = { id: null, tekst: "", feil: "" };
     visFull = false;
-    const o = { ids: [], svar: {}, temaer, fokus, modus: "flyt", igjen: valg().feil === "igjen", regn: regnefag() && !!valg().regn, start: S.u.nowTs(), slutt: null, pos: 0,
+    const o = { ids: [], svar: {}, temaer, fokus, lop: opt.lop || null, del: opt.del || null, modus: "flyt", igjen: valg().feil === "igjen", regn: regnefag() && !!valg().regn, start: S.u.nowTs(), slutt: null, pos: 0,
       flyt: { teller: 0, n: 0, r: 0, g: 0, per: {}, ko: [], hist: [], siste: [], stil: [0, 0, 0, 0], sidenRep: 0 } };
     o.flyt.m0 = flytTall(temaer, fokus).mestret;
     svarRekke();
     const v = flytVelg(o);
     lagreØkt(flytLegg(o, v));
     S.app.refresh(); window.scrollTo({ top: 0 });
+  }
+  /* Utvalgene fra temaoversikten: de store eksamensoppgavene, hele eller én del av dem. */
+  const løpUtvalg = (id, del) => (S.views.temakart && S.views.temakart.utvalg ? S.views.temakart.utvalg(id, del) : null);
+  const løpFor = (o) => (o && o.lop ? løpUtvalg(o.lop, o.del) : null);
+  function startLøp(id, del) {
+    const u = løpUtvalg(id, del), o = økt();
+    if (!u) { S.u.toast("Fant ikke utvalget"); return; }
+    if (o && o.flyt && !o.slutt) køForfaller(o);
+    startFlyt(u.temaer, u.fokus, u);
+  }
+  const likeMengder = (a, b) => { const x = new Set(a || []), y = new Set(b || []); return x.size === y.size && [...x].every((k) => y.has(k)); };
+  const sammeUtvalg = (o, v) => likeMengder(o.temaer, v.temaer) && likeMengder(o.fokus, v.fokus);
+  /* Det som står i køen når en økt er over, er ikke lært ennå. Det forfaller med en gang,
+     så det kommer igjen tidlig i neste økt. Skrives rett i lagringen, uten å melde fra. */
+  function køForfaller(o) {
+    const nå = S.u.nowTs(), ex = exams();
+    ((o.flyt || {}).ko || []).forEach((e) => { const g = ex[LP() + e.id]; if (g) ex[LP() + e.id] = Object.assign({}, g, { f: nå, c: Math.min(g.c != null ? g.c : 0, kortNå()) }); });
   }
   function flytVidere(o) {
     const v = flytVelg(o);
@@ -1039,12 +1060,12 @@ window.EDU = window.EDU || {};
      (med en riktig og en feil som startpunkt, så et tema du ikke har sett teller
      som 50 %), vektet med eksamensvekten. Alle forsøk, ikke siste svar: siste svar
      er nesten alltid riktig etter læringskøen og ville gitt et for høyt anslag. */
-  function anslag(temaer) {
+  function anslag(temaer, fokus) {
     /* Bygg 292: nye svar teller mer enn gamle. For hver oppgavetype halveres vekten
        av alt som ligger bak, for hvert nye svar. Formuleringene tas i den rekkefølgen
        de sist ble besvart, så en gammel bom forsvinner når du senere svarer riktig
        på samme oppgavetype. Innen ett spørsmål er bare det siste svaret tidfestet. */
-    const pool = flytPool(temaer);
+    const pool = flytPool(temaer, fokus);
     const typer = new Map();
     pool.forEach((sp) => { const g = flytLogg(sp.id); if (!g) return; const k = bkey(sp); if (!typer.has(k)) typer.set(k, { tema: sp.tema, svar: [] }); typer.get(k).svar.push(g); });
     const per = {};
@@ -1074,9 +1095,9 @@ window.EDU = window.EDU || {};
     return b;
   }
   /* Treffprosent per delemne over alle forsøk siden Flyt kom (som anslaget). */
-  function delTreff(temaer) {
+  function delTreff(temaer, fokus) {
     const per = {};
-    flytPool(temaer).forEach((sp) => {
+    flytPool(temaer, fokus).forEach((sp) => {
       if (!sp.del) return;
       const k = delKey(sp), x = per[k] || (per[k] = { key: k, tema: sp.tema, r: 0, n: 0, antall: 0 });
       x.antall++;
@@ -1091,9 +1112,10 @@ window.EDU = window.EDU || {};
   const prøvd2 = (temaer) => delTreff(temaer).some((x) => x.n >= 2);
   /* Øverst de svakeste delemnene med en knapp for å øve bare på dem. Så hvert tema,
      svakeste først, med delemnene når du åpner det. */
-  function dekningskart(temaer) {
+  function dekningskart(temaer, fokus, opt) {
     const boks = el("div");
-    const dt = delTreff(temaer);
+    const fk = fokus && fokus.length ? fokus : null;
+    const dt = delTreff(temaer, fk);
     const prøvd = dt.filter((x) => x.n >= 2).sort((a, b) => (a.r + 1) / (a.n + 2) - (b.r + 1) / (b.n + 2));
     const svake = prøvd.filter((x) => x.r / x.n < 0.8).slice(0, 6);
     const uprøvd = dt.filter((x) => !x.n).length;
@@ -1106,17 +1128,18 @@ window.EDU = window.EDU || {};
           el("div", { style: { flex: "1 1 auto" } },
             el(".tiny", { style: { fontWeight: 560 } }, delNavn(x.key) || x.key),
             el(".tiny.muted", `${tema ? tema.kort || tema.navn : x.tema} · ${x.r} av ${x.n} riktige`)),
-          el("button.btn.sm", { type: "button", title: `Flyt med bare ${delOrd("dette delemnet")}`, onclick: () => startFlyt([x.tema], [x.key]) }, "Øv på dette →")));
+          el("button.btn.sm", { type: "button", title: `Flyt med bare ${delOrd("dette delemnet")}`, onclick: () => startFlyt([x.tema], [x.key], opt) }, "Øv på dette →")));
       });
       if (!svake.length) liste.appendChild(el(".tiny.muted", `Ingen ${delOrd("delemner")} under 80 % blant dem du har prøvd minst to ganger.`));
       if (uprøvd) liste.appendChild(el(".tiny.muted", { style: { marginTop: "8px" } }, `${uprøvd} ${delOrd("delemner")} er ikke prøvd ennå. ${kjerne() ? "De kommer" : "Flyt tar dem"} etter hvert.`));
       boks.appendChild(liste);
     }
-    const rader = temaer.map((id) => ({ id, t: flytTall([id]) })).filter((r) => r.t.antall);
+    const rader = temaer.map((id) => ({ id, i: fk && fk.filter((k) => k.indexOf(id + "/") === 0) }))
+      .filter((r) => !r.i || r.i.length).map((r) => ({ id: r.id, i: r.i, t: flytTall([r.id], r.i) })).filter((r) => r.t.antall);
     rader.sort((a, b) => svakhet(a.t) - svakhet(b.t));
-    rader.forEach(({ id, t }) => {
+    rader.forEach(({ id, i, t }) => {
       const tema = temaFor(id);
-      const deler = (DELER()[id] || []).map((d) => ({ d, t: flytTall([id], [id + "/" + d.id]) })).filter((x) => x.t.antall);
+      const deler = (DELER()[id] || []).filter((d) => !i || i.includes(id + "/" + d.id)).map((d) => ({ d, t: flytTall([id], [id + "/" + d.id]) })).filter((x) => x.t.antall);
       const topp = el("div", { style: { flex: "1 1 auto" } },
         el(".row", { style: { gap: "8px", alignItems: "baseline" } },
           el(".tiny", { style: { fontWeight: 560 } }, tema ? tema.navn : id), el(".spacer"), el(".tiny.muted", tallTekst(t))),
@@ -1131,12 +1154,12 @@ window.EDU = window.EDU || {};
             el("span", { style: { flex: "none", width: "9px", height: "9px", borderRadius: "2px", background: FARGE[st] } }),
             el(".tiny", { style: { flex: "1 1 auto", minWidth: 0 } }, d.navn),
             el(".tiny.muted", { style: { flex: "none" } }, { mestret: "sitter", usikker: "usikker", bommet: "hull", ny: "ikke sett" }[st]),
-            el("button.btn.ghost.sm", { type: "button", title: `Flyt med bare ${delOrd("dette delemnet")}`, onclick: () => startFlyt([id], [id + "/" + d.id]) }, "Øv →")));
+            el("button.btn.ghost.sm", { type: "button", title: `Flyt med bare ${delOrd("dette delemnet")}`, onclick: () => startFlyt([id], [id + "/" + d.id], opt) }, "Øv →")));
           return;
         }
         det.appendChild(el(".row", { style: { gap: "8px", alignItems: "baseline", margin: "8px 0 0 14px" } },
           el(".tiny", d.navn), el(".spacer"), el(".tiny.muted", tallTekst(dt2)),
-          el("button.btn.ghost.sm", { type: "button", title: `Flyt med bare ${delOrd("dette delemnet")}`, onclick: () => startFlyt([id], [id + "/" + d.id]) }, "Øv →")));
+          el("button.btn.ghost.sm", { type: "button", title: `Flyt med bare ${delOrd("dette delemnet")}`, onclick: () => startFlyt([id], [id + "/" + d.id], opt) }, "Øv →")));
         det.appendChild(el("div", { style: { margin: "4px 0 0 14px" } }, stabel(dt2)));
       });
       boks.appendChild(det);
@@ -1150,6 +1173,7 @@ window.EDU = window.EDU || {};
   function flytKort() {
     if (!ALLE().some(iFlyt)) return null;
     const pakker = FLYT().pakker || [];
+    const løp = !kjerne() && S.views.temakart && S.views.temakart.løpValg ? S.views.temakart.løpValg() : null;
     let temaer = flytStandard();
     const kort = el(".card.pad-lg", { style: { marginBottom: "18px" } });
     const innhold = el("div");
@@ -1164,9 +1188,12 @@ window.EDU = window.EDU || {};
           el("div", { style: { flex: "1 1 240px" } },
             el("div", { style: { fontWeight: 620 } }, `${t.mestret} av ${t.antall} ${fEnhet()} sitter`),
             el(".tiny.muted", `${t.usikker} usikre · ${t.bommet} hull å tette · ${t.forfalt} til repetisjon · ${t.ny} ikke sett`),
-            el(".tiny.muted", { style: { marginTop: "4px" } }, "Anslaget er treffprosenten din i hvert tema, vektet med eksamensvekten. Nye svar teller mest, og temaer du ikke har prøvd, teller som 50 %.")),
+            el(".tiny.muted", { style: { marginTop: "4px" } }, "Anslaget er treffprosenten din i hvert tema, vektet med eksamensvekten. Nye svar teller mest. Temaer du ikke har prøvd, teller som 50 %.")),
           knapp),
-        pakker.length && !kjerne() ? el(".row.wrap.tr-pakker", { style: { gap: "8px", marginBottom: "12px" } }, ...pakker.map((p) => {
+        /* De store eksamensoppgavene starter med én gang. Pakkene under velger temaer. */
+        løp ? el(".row.wrap.tr-pakker", { style: { gap: "8px", marginBottom: "12px", alignItems: "center" } }, el("span.tiny.muted", løp.navn + ":"),
+          ...løp.liste.map((l) => el("button.chip", { type: "button", onclick: () => startLøp(l.id) }, l.navn)), el("button.chip", { type: "button", onclick: () => startLøp("alle") }, løp.alle.charAt(0).toUpperCase() + løp.alle.slice(1))) : null,
+        pakker.length && !kjerne() ? el(".row.wrap.tr-pakker", { style: { gap: "8px", marginBottom: "12px", alignItems: "center" } }, løp ? el("span.tiny.muted", "Temaer:") : null, ...pakker.map((p) => {
           const på = p.temaer.every((x) => temaer.includes(x));
           return el("button.chip" + (på ? ".on" : ""), { type: "button", "aria-pressed": String(på),
             style: på ? { background: "var(--accent)", color: "#fff", borderColor: "var(--accent)" } : {},
@@ -1220,7 +1247,8 @@ window.EDU = window.EDU || {};
     }
     if (iØkta.length) ruter.push(rute(String(best), "riktige på rad", nå === best && nå > 0 ? "rekka er fortsatt i gang" : "lengste rekke i økta"));
     if (flere != null) ruter.push(rute((flere > 0 ? "+" : flere < 0 ? "−" : "") + Math.abs(flere), "oppgavetyper sitter", `${t.mestret} av ${t.antall} nå`, flere > 0 ? "var(--green)" : null));
-    ruter.push(rute(`${anslag(o.temaer)} %`, "anslag for eksamen", "nye svar teller mest"));
+    const alt = !(o.fokus || []).length && TEMAER().every((x) => o.temaer.includes(x.id));
+    ruter.push(rute(`${anslag(o.temaer, o.fokus)} %`, alt ? "anslag for eksamen" : "anslag for det du øvde på", "nye svar teller mest"));
     const boks = el("div", { style: { marginTop: "18px" } },
       el("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "10px" } }, ...ruter));
     if (siste.length >= 5) {
@@ -1239,20 +1267,22 @@ window.EDU = window.EDU || {};
     if ((f.ko || []).length && !f.koForfalt) {
       /* Skrives rett i lagringen og meldes etter tegningen, så visningen ikke tegnes
          på nytt midt i seg selv. */
-      const nå = S.u.nowTs(), ex = exams();
-      f.ko.forEach((e) => { if (ex[LP() + e.id]) ex[LP() + e.id] = Object.assign({}, ex[LP() + e.id], { f: nå }); });
-      ex[OKT()] = Object.assign({}, o, { flyt: Object.assign({}, f, { koForfalt: true }) });
+      køForfaller(o);
+      exams()[OKT()] = Object.assign({}, o, { flyt: Object.assign({}, f, { koForfalt: true }) });
       setTimeout(() => S.store.emit(), 0);
     }
     const wrap = el(".fade-in");
     const pct = f.n ? Math.round(100 * f.r / f.n) : 0;
-    wrap.appendChild(sh().pageHead(fNavn(), "Økta er avsluttet", null));
+    const løp = løpFor(o), app = document.documentElement.classList.contains("flyt-app");
+    wrap.appendChild(sh().pageHead(fNavn() + (løp ? " · " + løp.navn : ""), "Økta er avsluttet", null));
     const kort = el(".card.pad-lg");
     const t = flytTall(o.temaer, o.fokus);
     /* Knappene står øverst, så Fortsett er synlig uten å bla (Magnus, 11. des. 2026). */
     kort.appendChild(el(".row.wrap", { style: { gap: "10px", marginBottom: "20px" } },
       el("button.btn.primary", { onclick: () => { lagreØkt(Object.assign({}, o, { slutt: null })); flytVidere(økt()); } }, kjerne() ? "Fortsett" : "Fortsett Flyt"),
-      el("button.btn.ghost", { onclick: () => { forkastØkt(); S.app.refresh(); } }, "Tilbake til oppsettet")));
+      /* Kom du fra et av løpene, går veien tilbake dit. Flyt som egen app har bare denne siden. */
+      løp && !app ? el("button.btn", { onclick: () => { forkastØkt(); S.router.navigate(løp.href); } }, "Tilbake til " + løp.hjem) : null,
+      el("button.btn.ghost", { onclick: () => { forkastØkt(); S.app.refresh(); } }, løp && !app ? "Andre oppgaver i Flyt" : "Tilbake til oppsettet")));
     kort.appendChild(el(".row.wrap", { style: { gap: "22px", alignItems: "center" } },
       S.u.ring(pct, 120, `${f.r}`, `av ${f.n}`),
       el("div",
@@ -1274,7 +1304,7 @@ window.EDU = window.EDU || {};
       });
     }
     wrap.appendChild(kort);
-    wrap.appendChild(el(".card", { style: { marginTop: "18px" } }, el("h3", { style: { margin: "0 0 4px", fontSize: "16px" } }, "Hva mangler jeg?"), dekningskart(o.temaer)));
+    wrap.appendChild(el(".card", { style: { marginTop: "18px" } }, el("h3", { style: { margin: "0 0 4px", fontSize: "16px" } }, "Hva mangler jeg?"), dekningskart(o.temaer, o.fokus, løp)));
     return wrap;
   }
 
@@ -1613,7 +1643,7 @@ window.EDU = window.EDU || {};
       kortEl.appendChild(prog);
     }
     kortEl.appendChild(el(".row.wrap.tr-meta", { style: { gap: "8px", alignItems: "center", marginBottom: "6px" } },
-      el(".tiny.muted", f ? `Svar ${(f.teller || 0) + (svar == null ? 1 : 0)} i økta` : `Spørsmål ${pos + 1} av ${liste.length}`),
+      el(".tiny.muted", f ? [løpFor(o) ? løpFor(o).navn : null, `Svar ${(f.teller || 0) + (svar == null ? 1 : 0)} i økta`].filter(Boolean).join(" · ") : `Spørsmål ${pos + 1} av ${liste.length}`),
       el(".spacer"),
       tema ? (tema.intro
         ? el("button.chip.slate.tr-temachip", { type: "button", title: "Hurtiginnføring i temaet", onclick: () => visIntro(tema, { iRunde: true }) }, tema.kort || tema.navn, el("span.tr-i", "i"))
@@ -2178,16 +2208,26 @@ window.EDU = window.EDU || {};
     if (!kjerne()) flyttGammelFlyt(); else flyttKjernelogg();
     sikreKort();
     const q = (S.router.getCurrent() || {}).query || {};
-    if (!kjerne() && (q.pakker || q.temaer)) {
+    /* #/flyt?pakker=a,b   fra en studieplan: fortsetter økta som er i gang, ellers en ny
+       #/flyt?temaer=x,y   bare disse temaene
+       #/flyt?lop=<id>     oppgavetypene i en av de store eksamensoppgavene, med &del=<nr>
+                           bare én del av den. lop=alle er alle sammen
+       De to siste fortsetter bare en økt med nøyaktig samme utvalg. Før 23. desember 2026
+       åpnet de økta som var i gang uansett, så du fikk et annet tema enn du trykket på. */
+    if (!kjerne() && (q.pakker || q.temaer || q.lop)) {
       history.replaceState(null, "", location.pathname + location.search + "#/flyt");
       S.router.getCurrent().query = {};
       setTimeout(() => {
-        const o = økt();
-        if (o && o.flyt && !o.slutt) { S.app.refresh(); return; }
+        const o = økt(), pågår = o && o.flyt && !o.slutt;
+        if (pågår && q.pakker) { S.app.refresh(); return; }
         const pk = String(q.pakker || "").split(",").map((x) => x.trim()).filter(Boolean);
         const fraPakker = (FLYT().pakker || []).filter((p) => pk.includes(p.id)).flatMap((p) => p.temaer);
         const fraTemaer = String(q.temaer || "").split(",").map((x) => x.trim()).filter((x) => temaFor(x));
-        startFlyt(fraPakker.length ? fraPakker : fraTemaer.length ? fraTemaer : flytStandard());
+        const v = (q.lop && løpUtvalg(q.lop, q.del))
+          || (fraPakker.length ? { temaer: fraPakker } : fraTemaer.length ? { temaer: fraTemaer, husk: false } : { temaer: flytStandard() });
+        if (pågår && sammeUtvalg(o, v)) { S.app.refresh(); return; }
+        if (pågår) køForfaller(o);
+        startFlyt(v.temaer, v.fokus, v);
       }, 0);
       return el(".fade-in", el(".card.pad-lg", { style: { textAlign: "center" } },
         el(".spinner", { style: { margin: "10px auto 14px" } }), el("p.muted", "Starter Flyt …")));

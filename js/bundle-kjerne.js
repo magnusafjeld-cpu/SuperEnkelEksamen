@@ -251,9 +251,12 @@ window.EDU = window.EDU || {};
     if (!d) return sh().empty("📭", "Fant ikke delen", "Gå tilbake til oversikten over kjernepensum.",
       el("a.btn.primary", { href: "#/kjerne" }, "Til kjernepensum"));
     const alle = DELER(), i = alle.indexOf(d), st = status(d);
+    /* Løpet delen hører til (temakart.lop), med det neste steget i det. null i andre fag. */
+    const løp = S.views.temakart && S.views.temakart.videre ? S.views.temakart.videre({ les: d.num }) : null;
     const wrap = el(".fade-in");
     wrap.appendChild(el(".row.wrap", { style: { gap: "10px", marginBottom: "16px", alignItems: "center" } },
-      el("a.btn.ghost.sm", { href: "#/kjerne" }, "← Alle deler"),
+      løp ? el("a.btn.ghost.sm", { href: løp.href }, "← " + løp.navn) : null,
+      el("a.btn.ghost.sm", { href: "#/kjerne" }, løp ? "Alle deler" : "← Alle deler"),
       el(".spacer"),
       el("span.tiny.muted", `Del ${i + 1} av ${alle.length}`)));
     const deler = [`~${lesMin(d)} min lesing`];
@@ -286,9 +289,12 @@ window.EDU = window.EDU || {};
       onclick: () => { settLest(d, !st.lest); S.u.toast(st.lest ? "Markert som ulest" : "Markert som lest ✓"); S.app.refresh(); } },
       st.lest ? "✓ Lest (klikk for å angre)" : "Marker delen som lest"));
     const forrige = alle[i - 1], neste = alle[i + 1];
+    const videre = løp && st.lest;
+    if (videre) bunn.appendChild(el(".row", { style: { justifyContent: "center", marginBottom: "16px" } },
+      el("a.btn.primary", { href: løp.neste ? løp.neste.href : løp.href }, (løp.neste ? løp.neste.tekst : "Tilbake til " + løp.navn) + " →")));
     bunn.appendChild(el(".row", { style: { justifyContent: "space-between", gap: "10px" } },
       forrige ? el("a.btn.ghost", { href: "#/kjerne/" + forrige.num }, "← " + kutt(forrige.title, 26)) : el("span"),
-      neste ? el("a.btn" + (st.lest ? ".primary" : ".ghost"), { href: "#/kjerne/" + neste.num }, kutt(neste.title, 26) + " →")
+      neste ? el("a.btn" + (st.lest && !videre ? ".primary" : ".ghost"), { href: "#/kjerne/" + neste.num }, kutt(neste.title, 26) + " →")
             : el("a.btn.ghost", { href: "#/kjerne" }, "Til oversikten")));
     wrap.appendChild(bunn);
     return wrap;

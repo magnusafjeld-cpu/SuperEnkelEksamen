@@ -285,6 +285,8 @@ window.EDU = window.EDU || {};
     const R = S.router;
     const when = (match, path, fn) => { if (has(match)) R.on(path, fn); };
     R.on("/", () => (flytApp() ? S.router.navigate("#/flyt") : setView(() => V.dashboard.render())));
+    /* Løpene i temaoversikten (temakart.lop): én side per stor eksamensoppgave. */
+    if (V.temakart) R.on("/lop/:id", (p) => setView(() => V.temakart.renderLop(p.id)));
     when("/plan", "/plan", () => setView(() => V.planOverview.render()));
     when("/plan", "/day/:n", (p) => setView(() => V.day.render(p.n)));
     when("/curriculum", "/curriculum", () => setView(() => V.curriculum.render()));

@@ -1,0 +1,230 @@
+<section id="k14">
+<h2 class="chap">14 · The four big exam problems</h2>
+
+<p class="lead-in">Since 2023 every spring exam in Investments has been built from the same large problems with new numbers: a portfolio, options, a bond portfolio and a firm with projects. Together they have given 75 to 85 of the 100 points. This chapter tells you how each of them works, in which order you solve it and where students lose points.</p>
+
+<h3>14.1 The same four stories</h3>
+<p>Think of the exam as a house you visit every spring. The furniture is new, but the rooms are the same.</p>
+<p>In the first room investors choose between funds or shares. This problem has come every spring and gives 15 to 25 points. In the second room you find out what an option should cost. That has also come every spring and gives 20 to 30 points. Since 2024 it opens with drawings. In the third room you own a few bonds and you are afraid that interest rates will move. It came in 2023, 2024 and 2026 and gives 20 to 30 points. In the fourth room a firm chooses between projects. It came in 2023 and 2025 and gives 20 to 25 points.</p>
+<p>So the first two are almost certain. Of the last two you usually get one. In 2023 there were both.</p>
+<p>Inside each problem the parts hang together. Part one gives you a number that part two needs. If you get stuck, assume a number, say that you do it and go on.</p>
+
+<h3>14.2 Portfolio choice: a score for every fund</h3>
+<p>Meet two sisters with the same savings. Ida sleeps badly when prices fall. Vera cares much less. They can choose between two funds. Fund North has an expected return of 12% a year, but the return jumps a lot. Its standard deviation is 20%. That number tells you how far the return usually is from the average. Fund South has an expected return of 8% and a standard deviation of 10%. The bank pays 3% without any risk.</p>
+<p>Which fund is best? You cannot say before you know who is asking. So we give each fund a score, one for Ida and one for Vera. The score is called utility. Start with the expected return. Then subtract a penalty for risk. The penalty is one half times the risk aversion of the investor times the standard deviation squared. Risk aversion is the letter A. A high A means that risk hurts a lot.</p>
+<div class="formula"><div class="eq">U = E(r) − ½Aσ²</div>
+<div class="where">E(r) is the expected return, σ the standard deviation and A the risk aversion. Write all percentages as decimals. This one is on the formula sheet.</div></div>
+<p>Vera has an A of 2. The standard deviation of North is 0.20. Squared that is 0.04. One half times 2 times 0.04 is 0.04. So North gets 12% minus 4%, which is 8%. The penalty for South is only 1%, so South gets 7%. Vera prefers North.</p>
+<p>Ida has an A of 10. For her the penalty for North is 20%, so the score is minus 8%. South gets 8% minus 5%, which is 3%. Ida prefers South.</p>
+<p>The same two funds, but two different rankings. In 2024 and 2026 the problem opened with exactly this: rank three funds for two investors.</p>
+<p>What does a score of 3% mean? It means that Ida is just as happy with South as with a safe return of 3%. The bank pays 3% too. So South alone gives her nothing more than the bank does.</p>
+
+<h3>14.3 Portfolio choice: the bank changes everything</h3>
+<p>Now the sisters may combine one fund with the bank. They can leave some of the money in the bank. They can also borrow from the bank at 3% and buy more of the fund. Which fund should they use now?</p>
+<p>Look at what each fund pays you for risk. North gives 9% more than the bank for a risk of 20%. That is 0.45 for each unit of risk. South gives 5% more than the bank for a risk of 10%. That is 0.50. This number is called the Sharpe ratio. South pays better.</p>
+<div class="formula"><div class="eq">Sharpe ratio = [E(r) − r<sub>f</sub>]/σ</div>
+<div class="where">r<sub>f</sub> is the risk-free rate, which the bank pays here. On the formula sheet.</div></div>
+<p>So both sisters should use South. Also Vera, who liked North best a minute ago. How can that be? Say that she borrows as much as she owns and puts everything in South. Now her risk is 20%, just like in North. What is her return? Twice 8% is 16%. The loan costs her 3%. That leaves 13%. North gives only 12%. She takes the same risk and earns more.</p>
+<p>This is the sentence the exam wants. When there is a risk-free asset and you can choose only one fund, every investor chooses the fund with the highest Sharpe ratio. Risk aversion only decides how much to put in it.</p>
+<p>How much, then? Take the extra return of the fund, which means what it gives above the bank. Divide it by the risk aversion times the standard deviation squared.</p>
+<div class="formula"><div class="eq">y* = [E(r) − r<sub>f</sub>]/(Aσ²)</div>
+<div class="where">y* is the best part of your money to put in the fund. The rest is in the bank. On the formula sheet.</div></div>
+<p>Ida first. 10 times 0.01 is 0.10. Then 0.05 divided by 0.10 is one half. She puts half of her money in South and leaves the other half in the bank. Why half, when all of South was no better than the bank? Half gives her half of the risk but only a quarter of the penalty. Her score goes up from 3% to 4.25%.</p>
+<p>Then Vera. 2 times 0.01 is 0.02. 0.05 divided by 0.02 is 2.5. For every 100 kroner she has, she owns South for 250. The other 150 are a loan. A y above one always means a loan, so her weight in the bank is minus 150%.</p>
+<p>Does Vera get a better Sharpe ratio than Ida? No. Both get 0.50. The loan gives her more return and more risk in the same proportion.</p>
+<p>In 2023 and 2026 the exam changed the utility function. Say that the one half is gone. The penalty is twice as large, so Ida puts in half as much. She goes from 50% down to 25%.</p>
+<p>This is how you show it. Say that y is the part of her money in South. Her return is 0.03 plus 0.05 times y. Her new penalty is 10 times 0.01 times y squared, so 0.10 times y squared. Take the return minus the penalty and differentiate. You get 0.05 minus 0.20 times y. Set that equal to zero and y is 0.25. The formula on the sheet no longer fits, but this road always works.</p>
+<p>Sometimes the exam only asks about the ranking without a bank and wants no calculation. If the new function puts more weight on return or less weight on risk, the risky funds can climb. That is most likely for the investor who minds risk the least.</p>
+
+<h3>14.4 Portfolio choice: the best mix</h3>
+<p>Why should you own more than one risky thing? Think of an umbrella shop and an ice cream bar. When it rains, the shop earns 30% and the bar loses 10%. When the sun shines, it is the other way round. Alone, each of them is risky. But buy half of each and you earn 10% whatever the weather is. The risk is gone and the average return is still there.</p>
+<p>Real shares are not that perfect. But as long as they do not move exactly together, a mix takes away some of the risk. The number that tells you how closely they move together is called correlation.</p>
+<p>In the exam you get expected returns, standard deviations and covariances. A covariance is the correlation times both standard deviations, so it is a small number like 0.01. Do not read it as a correlation. This part is solved in Excel. You build the sheet and a tool called Solver finds the weights. There are two mixes you must be able to find.</p>
+<p>The first is the mix with the lowest risk. Its name is the minimum variance portfolio. You tell Solver three things. Make the standard deviation as small as possible. Do it by changing the weights. The weights must sum to one.</p>
+<p>The second is the best mix. It is called the tangent portfolio. Now you tell Solver to make the Sharpe ratio as large as possible, still with weights that sum to one. This mix works like the best fund you could ever build. So the rule from before still holds. Everybody wants the same mix, both the careful and the bold.</p>
+<p>Many people believe that the safest mix is also the best one. It is not. The safest mix normally has a lower Sharpe ratio.</p>
+<p>Then comes a limit on the weights. The most common one is no short sales. To sell short means to sell something you have borrowed, so the weight is negative. Without short sales every weight must be zero or higher. Add that line in Solver and run it again. What happens to the Sharpe ratio? It falls or it stays the same. It can never rise, because Solver was free to choose those weights before the limit came. If all the weights were positive already, nothing changes at all.</p>
+<p>The last step is the whole portfolio of each investor. Use the same formula for y as before, now with the return and the risk of the mix. Say that the best mix has 60% in the first share and 40% in the second. Say that Ida puts half of her money in the mix. Then she has 30% in the first share and 20% in the second. The other half is in the bank. For Vera you multiply in the same way.</p>
+<p>In 2025 the exam turned this around. It showed a finished portfolio and asked if it could be the best one for somebody. Take the portfolio that Ida has now and look only at the shares. Together they are 50%. 30 out of 50 is 60% and 20 out of 50 is 40%. That is the best mix, so the answer is yes. The fact that everything sums to 100% proves nothing. Every portfolio does that.</p>
+<p>You may also have to draw the frontier, the curve with the highest return for each level of risk. Start in the safest mix, raise the risk a little and let Solver find the highest return. Repeat it a few times and draw the line through the points.</p>
+
+<h3>14.5 Portfolio choice: the order and the traps</h3>
+<p>The order is this. First the utility of every fund for both investors and the two rankings. Then the Sharpe ratios and one sentence about why everybody picks the same fund. Then y for each investor. After that you go to Excel. The safest mix, the best mix, the best mix with a limit and at last the whole portfolio of each investor.</p>
+<p>This is where students lose points.</p>
+<ul>
+<li><b>They square a percentage the wrong way.</b> 0.20 squared is 0.04 and not 0.40.</li>
+<li><b>They let the risk aversion choose the fund when there is a bank.</b> It only chooses how much.</li>
+<li><b>They use the formula for y after the utility function has changed.</b> Then you must find y again.</li>
+<li><b>They forget the loan.</b> With 150% in the mix you have minus 50% in the bank.</li>
+</ul>
+
+<h3>14.6 Options: draw, add and name</h3>
+<p>An option is a right. A call gives you the right to buy a share at a fixed price. A put gives you the right to sell it at a fixed price. The fixed price is called the strike price. The one who buys the option has the right. The one who sells it must do what the buyer wants.</p>
+<p>Say that the strike price is 100. The share ends at 130. The call pays 30, because you can buy for 100 something that is worth 130. The put pays nothing. Now say that the share ends at 60. The put pays 40 and the call pays nothing. An option never pays less than zero to its owner.</p>
+<p>Picture a drawing. The share price on the last day goes along the bottom. What you get goes up the side. The line of the call is flat at zero until the share price reaches 100. From there it rises by one krone for every krone in the share. The put is the other way round. It starts high on the left, hits zero at 100 and stays flat. What you paid for the option is not in the drawing.</p>
+<p>What the owner gets, the seller must pay. So the seller has the same line turned upside down. Together the two always sum to zero.</p>
+<p>Since 2024 the problem opens with drawings of this kind. Then it puts two or more pieces together and asks for the name and the purpose. Do not guess the name. Take each strike price and one point on each side of it. Add up what you get in every one of these points. The drawing then shows itself.</p>
+<p>Buy one share and one put with a strike price of 100. At 130 you have a share worth 130. At 60 the share is worth 60 and the put pays 40, so you have 100. You never have less than 100. This is a <b>protective put</b>. It is insurance for a share you own. It came in 2024.</p>
+<p>Buy one call and one put, both with a strike price of 100. At 130 you get 30. At 60 you get 40. At 100 you get nothing and you have lost what you paid for both options. You earn on a big move and you do not care which way it goes. This is a <b>long straddle</b>. It came in 2025.</p>
+<p>Buy a put with a strike price of 100 and sell a put with a strike price of 80. At 120 you get nothing. At 90 you get 10. At 80 you get 20. At 60 your own put pays 40, but the put you sold costs you 20. So you still get 20. You earn when the share falls, but never more than 20. Why would anyone sell the second put? Because the money from it makes the first one cheaper. This is a <b>bear spread</b>. It came in 2026.</p>
+<p>The name was a new one in 2024, in 2025 and in 2026. So next time it may be one of five others. Here they are with the pieces you buy and sell.</p>
+<p>A <b>bull spread</b> is a call you buy and another call you sell with a higher strike price. You earn when the share rises, up to a ceiling. A <b>covered call</b> is a share you own and a call you sell. You get money today and give away the big rise. A <b>collar</b> is a share you own, a put you buy with a low strike price and a call you sell with a high one. You get a floor and a ceiling.</p>
+<p>A <b>strangle</b> is like a straddle, but the put has a lower strike price than the call. It is cheaper, but the share must move more. A <b>butterfly</b> is one call you buy with a low strike price, one you buy with a high strike price and two you sell in the middle. You earn most when the share ends in the middle.</p>
+
+<h3>14.7 Options: the price is the cost of a copy</h3>
+<p>What should an option cost? It has nothing to do with what you believe about the share. Build something else that pays exactly the same as the option. We call it a copy. The option must cost the same as the copy.</p>
+<p>A share costs 100 today. In one year it costs 132 or 88. Picture a tree that lies on its side. It starts in one point, which is today. One branch goes up to 132 and one goes down to 88. The bank pays and charges 10% interest. What is a call with a strike price of 110 worth? After a rise it pays 22. After a fall it pays nothing.</p>
+<p>Now make a copy. Buy half a share for 50 kroner and borrow 40 of them in the bank. You pay 10 yourself. In one year you owe the bank 44. If the share has risen, your half is worth 66. Pay the bank and you have 22 left. If it has fallen, your half is worth 44. Pay the bank and you have nothing left. So you get 22 or nothing, exactly like the call. The copy costs 10, so the call must also cost 10. With any other price somebody could earn money without risk.</p>
+<p>How do you find the half? The call moves by 22 when the share moves by 44. 22 divided by 44 is one half. This number is called delta. How do you find the loan? After a fall, half a share is worth 44 and the call is worth nothing. So you must owe 44 in one year. That is 40 today.</p>
+<p>These are the three lines you write in every small tree. First delta: the difference between the two option values divided by the difference between the two share prices. Then the money in the bank, which has the letter B: the option value after a fall minus delta times the share price after a fall, discounted one year. A negative B is a loan. At last the value: delta times the share price today plus B.</p>
+<div class="formula"><div class="eq">Δ = (Z<sub>u</sub> − Z<sub>d</sub>)/(S<sub>u</sub> − S<sub>d</sub>)</div><div class="eq">B = (Z<sub>d</sub> − S<sub>d</sub>Δ)/(1 + r<sub>f</sub>)</div><div class="eq">Z<sub>0</sub> = S<sub>0</sub>Δ + B</div>
+<div class="where">Z is the value of the option and S the price of the share. The small u means after a rise and d means after a fall. All three are on the formula sheet.</div></div>
+<p>What about a put with the same strike price of 110? It pays nothing after a rise and 22 after a fall. Then delta is minus one half, so you borrow half a share and sell it for 50. How much do you need in the bank? After a rise you must buy back the half share for 66 and the put pays nothing. So you need 66 then, which is 60 today. You got 50 from the sale, so you add 10 of your own. After a fall the half share costs only 44 and you keep 22. That is exactly what the put pays. So the put also costs 10.</p>
+<p>Remember the two pictures. A call is shares bought with a loan. A put is shares sold short with money in the bank.</p>
+<p>Did you notice that nobody told you how likely a rise is? You do not need to know. In 2023 the exam gave the real probabilities and asked if they changed the price of the option. They do not, because the copy works both after a rise and after a fall.</p>
+
+<h3>14.8 Options: two years and a strike price that moves</h3>
+<p>The tree in the exam lasts two years. Do not let it scare you. It is three small trees of the kind you just solved. You start at the end, because there you know what the option pays. First you solve the place you reach after a rise in year one. Then the place you reach after a fall. Then today.</p>
+<p>In 2025 and 2026 the strike price was not fixed. It was a percentage of the highest share price along the way. So you must look at the whole path and not only at the end.</p>
+<p>Let us take one. The share costs 100. In year one it is 140 or 80. From 140 it goes to 165 or 110. From 80 it goes to 110 or 70. The interest rate is 10%. You own a call and the strike price is 80% of the highest share price in years zero, one and two.</p>
+<p>There are four paths. Take one of them slowly. The share goes from 100 to 140 and then to 165. The highest price is 165. The strike price is 80% of that, which is 132. So the call pays 33.</p>
+<p>Now take a fall and then a rise. The share goes down to 80 and ends at 110, which is also the highest price. The strike price is 88 and the call pays 22.</p>
+<p>The other two paths pay nothing. One of them also ends at 110. But the share was at 140 on the way, so the strike price is 112. The last price is the same and still you get nothing. So never treat the two as the same path. In the exam you write one line for each path.</p>
+<table class="data"><tr><th>Path</th><th class="n">Highest</th><th class="n">Strike price</th><th class="n">Call</th></tr>
+<tr><td>Up, up</td><td class="n">165</td><td class="n">132</td><td class="n">33</td></tr>
+<tr><td>Up, down</td><td class="n">140</td><td class="n">112</td><td class="n">0</td></tr>
+<tr><td>Down, up</td><td class="n">110</td><td class="n">88</td><td class="n">22</td></tr>
+<tr><td>Down, down</td><td class="n">100</td><td class="n">80</td><td class="n">0</td></tr></table>
+<p>Now the three small trees. The first two work just like the one-year example, because the call pays nothing after the fall. They give 24 after a rise and 9 after a fall.</p>
+<p>Only the last tree is new. There the call is worth 9 after a fall and not zero. The call moves by 15 when the share moves by 60, so you need a quarter of a share. After a fall that quarter is worth 20. But the call is worth 9 there, so you can only owe 11. That is 10 today. A quarter of a share costs 25. Take away 10 and the call costs 15.</p>
+<table class="data"><tr><th>You stand at</th><th class="n">Delta</th><th class="n">The shares cost</th><th class="n">You borrow</th><th class="n">The call costs</th></tr>
+<tr><td>140 in year one</td><td class="n">0.60</td><td class="n">84</td><td class="n">60</td><td class="n">24</td></tr>
+<tr><td>80 in year one</td><td class="n">0.55</td><td class="n">44</td><td class="n">35</td><td class="n">9</td></tr>
+<tr><td>100 today</td><td class="n">0.25</td><td class="n">25</td><td class="n">10</td><td class="n">15</td></tr></table>
+<p>In the exam you often own two such options at the same time. Then the table gets one column for each option and one for the sum. An option you have sold counts with a minus sign. After that you price the sum in one tree. You do not need the price of each option.</p>
+
+<h3>14.9 Options: one new rule and parity</h3>
+<p>The last part often adds one rule and asks what it does to the price. Do not start to calculate at once. First find the return from year to year on every path. Then mark the paths where the rule applies. In 2025 and 2026 the rule gave or took a fixed amount. Here we use one that is even simpler.</p>
+<p>Take our tree. The new rule says that the call pays nothing if the return in one of the years is strictly lower than minus 20%. From 100 to 80 is exactly minus 20%. That is not strictly lower, so nothing happens there. From 140 to 110 is minus 21.4%, so that path is hit. But the call paid nothing on that path anyway. The price is still 15.</p>
+<p>Now change one word. The rule applies at minus 20% or lower. Then the fall from 100 to 80 counts too. The path with a fall and then a rise loses its 22 and the price drops from 15 to about 10.91. So read the rule twice before you answer.</p>
+<p>The other thing that comes back is <b>put-call parity</b>. Think of two bags. In the first there is a call and enough money in the bank to pay the strike price. In the second there is a put and a share. In one year both bags are worth the same: the share price or the strike price, whichever is higher. So they must cost the same today. That means that the call minus the put is the share price minus the discounted strike price.</p>
+<div class="formula"><div class="eq">C − P = S − PV(K)</div>
+<div class="where">C is the call, P the put, S the share price and PV(K) the discounted strike price. The options have the same strike price and expiry date. This holds for European options on a share without dividends. On the formula sheet.</div></div>
+<p>Use the one-year example. The strike price of 110 is worth 100 today and the share also costs 100. Then the call and the put must cost the same. They did. Both cost 10. What if somebody pays 12 for the put? Then the put is too expensive. Sell the put for 12 and sell the share short for 100. Buy the call for 10 and put 100 in the bank. You have 2 left today. Next year everything else cancels, whatever the share does. That is an arbitrage.</p>
+<p>An American option can be used at any time. It came in 2024. In every place in the tree you compare two numbers. What is it worth to wait? What do you get if you use it now? Keep the larger one. It never pays to use a call early when the share has no dividends. Why? If you wait, you pay the strike price later and you can still say no.</p>
+<p>The order is this. The drawings with numbers on both axes. The sum, the name and one sentence about the purpose. The table with one line for each path. The three small trees. At last the new rule.</p>
+<p>This is where students lose points.</p>
+<ul>
+<li><b>They use the same delta in two places.</b> Every place in the tree has its own.</li>
+<li><b>They forget the minus sign on an option they have sold.</b></li>
+<li><b>They draw without numbers.</b> Write the number at every point where the line bends or crosses the axis.</li>
+<li><b>They say up or down without a reason.</b> Say which path is hit and what it paid before.</li>
+</ul>
+
+<h3>14.10 The bond portfolio: what it is worth and how long you wait</h3>
+<p>The simplest bond of all pays 100 on one single day and nothing before that. It is called a zero-coupon bond, or a zero for short. Say that a zero with one year left costs 95. One with two years left costs 90. One with three years left costs 85.</p>
+<p>The yield is the return per year if you keep the bond until the end. For the two-year zero you divide 100 by 90, take the square root and subtract one. That gives 5.41%. The exam gives you either the prices or the yields and asks for the other.</p>
+<div class="formula"><div class="eq">P = 100/(1 + y)<sup>t</sup></div>
+<div class="where">P is the price, y the yield for that maturity and t the number of years.</div></div>
+<p>You own one of each. What is the portfolio worth? 95 plus 90 plus 85 is 270.</p>
+<p>Now the important question. How long do you wait for your money on average? The answer is called duration. A zero pays on one day, so its duration is the same as its maturity. In a portfolio each year counts with the money that belongs to it. One times 95 is 95. Two times 90 is 180. Three times 85 is 255. The sum is 530. Divide by the value of 270 and you get 1.96 years. That is the duration of the portfolio.</p>
+<p>Remember the number 530, year times value added up. We will use it three times.</p>
+<p>First: how much do you lose when interest rates rise? Your bond pays 100 whatever happens. When new bonds pay more, yours is worth less. With three years left you are stuck with the old rate for three years. So long waiting means a large loss. In words, the loss is about value times duration times the change in the yield, divided by one plus the yield of the whole portfolio. Value times duration is our 530. Say that all yields rise by half a percentage point. 530 times 0.005 is 2.65. The yield of the whole portfolio is about 5.46%, so you divide by 1.0546. You lose about 2.51.</p>
+<div class="formula"><div class="eq">ΔP ≈ −D × V × Δy/(1 + YTM)</div>
+<div class="where">D is the duration, V the value and Δy the change in the yield. YTM is the yield to maturity of the whole portfolio, the one rate that gives the right value when you use it on every payment. You find it in Excel.</div></div>
+<p>The exam also wants the exact number. Then you price every zero again with the new yield. Here the true loss is 2.49, a little less than the estimate. The estimate is a straight line and the true price follows a curve. For bonds you own, the curve is always on your side.</p>
+
+<h3>14.11 The bond portfolio: two trades that cost nothing</h3>
+<p>You are afraid that rates will rise. You do not want to sell your bonds and you have no more money to spend. What can you do?</p>
+<p>The exam tells you which two maturities to use. Here you sell three-year zeros short and use the money to buy one-year zeros. To sell short means that you borrow bonds and sell them, so you owe them. The two trades are equally large, so together they cost nothing. But they make the average wait shorter. Every krone you move goes from three years to one year. That takes two away from the sum of 530.</p>
+<p>You want the sum to be zero. Each krone takes away two. So you must move 530 divided by 2, which is 265.</p>
+<p>Check it. One-year zeros: 95 plus 265 is 360. Two-year zeros: still 90. Three-year zeros: 85 minus 265 is minus 180. Add them up and the value is still 270. Now year times value. 360 plus 180 minus 540 is zero. The duration is zero and the portfolio is <b>immune</b>. If rates rise a little, the bonds you own fall in value. Your debt falls just as much. So you end up where you started.</p>
+<div class="formula"><div class="eq">X = V × D/(b − a)</div>
+<div class="where">X is the market value you buy of the short maturity a and sell short of the long maturity b. V × D is the sum of year times value. Not on the formula sheet, so learn it.</div></div>
+<p>The exam wants the answer as face value. That is the amount the bond pays at the end. One krone in one year costs 0.95 today. So 265 divided by 0.95 gives about 279. You had 100 from before, so now you own 379. One krone in three years costs 0.85. So 265 divided by 0.85 gives about 312. You had 100 from before, so now you owe 212.</p>
+<p>How long does the protection last? Two questions come again and again.</p>
+<p>The first one: all yields rise by half a percentage point. Are you still immune? Price everything again. The value is still about 270. The duration is not exactly zero any more, but it is less than a week. So strictly the answer is no. In practice you are still protected, because the move was small and the same for every maturity. In 2024 the official solution accepted both answers. What counts is the reason.</p>
+<p>The second one: one year passes and the yields are the same as before. The one-year zeros have paid you about 379 in cash. That money is yours, but it is not a bond any more, so leave it out. Your two-year zero now has one year left and is worth 95. The three-year zeros you owe now have two years left, so your debt is about 191. What is left is about minus 96. You have not lost money, because the cash more than covers it.</p>
+<p>The formula now gives a duration of about three years, but no bond has more than two years left. So do not read it as a waiting time. You owe more than you own, so now you lose if rates fall. The protection is gone and must be renewed.</p>
+
+<h3>14.12 The bond portfolio: a coupon bond, the order and the traps</h3>
+<p>The exam often adds a bond with a coupon. Take one with three years left that pays 10 each year and 100 at the end. So it pays 10, then 10 and then 110. You already know what one krone costs in each year: 0.95, 0.90 and 0.85. The three payments are worth 9.50, 9 and 93.50. The bond is worth 112.</p>
+<p>Now year times value. 9.50 plus 18 plus 280.50 is 308. Divide by 112 and the duration is 2.75 years. It is shorter than three years because some of the money comes early.</p>
+<p>What if this bond costs 110 in the market? Then it is too cheap. Buy it for 110. Sell zeros that pay exactly what the bond pays you: 10 after one year, 10 after two years and 110 after three. You get 112 for them. The 2 kroner are yours today and every later payment cancels.</p>
+<p>What if you add the bond to your portfolio? Go back to the portfolio before the two trades. It was worth 270 and its sum was 530. Add 112 to the value and you get 382. Add 308 to the sum and you get 838. Divide and the new duration is 2.19 years.</p>
+<p>The order is this. Prices or yields. The value and the duration. The loss when rates rise, first the estimate and then the exact number. The amount to move and the face values. Then the two tests: a small move in the yields and one year later. At last the coupon bond.</p>
+<p>This is where students lose points.</p>
+<ul>
+<li><b>They weigh the years with face value.</b> Use what each bond is worth today.</li>
+<li><b>They forget the 100 they already own</b> when the exam asks for the total face value.</li>
+<li><b>They trade the wrong way.</b> Buy the bond that ends first. Sell short the bond that ends last.</li>
+<li><b>They use one yield for the whole coupon bond.</b> Each payment has the yield of its own year.</li>
+</ul>
+
+<h3>14.13 A firm with projects: what does the money earn?</h3>
+<p>A bakery earns 10 kroner per share every year. It pays everything to the owners, so it never grows. The share costs 100. What return do the owners require? They pay 100 and get 10 a year for ever. That is 10%. This is the first part of the problem and it takes one minute. Divide the earnings per share by the price.</p>
+<div class="formula"><div class="eq">r<sub>E</sub> = EPS/P</div>
+<div class="where">r<sub>E</sub> is the required return, also called the cost of equity. EPS is the earnings per share and P the share price. It only holds when everything is paid out and nothing grows. Not on the formula sheet.</div></div>
+<p>Now the bakery gets three ideas and it can only choose one. Each idea means that it keeps some of its earnings and invests them. Is that good for the owners? Only one question matters. What does the money that is kept earn? That is the return on equity, or ROE for short. The exam does not give it to you. It gives you the growth and how much is paid out. Divide the growth by the part that is kept and you have ROE.</p>
+<div class="formula"><div class="eq">ROE = g/(1 − payout ratio)</div>
+<div class="where">g is the growth in earnings per year. The payout ratio is the part of the earnings that is paid out as dividend. The newest formula sheet does not have it, so learn it.</div></div>
+<p>The first idea is a small café. The bakery pays out 90% and grows by 2% a year. It keeps 10%, so ROE is 2 divided by 10, which is 20%. Why does that work? Take a year when the bakery earns 10 kroner and keeps 1 of them. The next year it earns 10.20. So the krone it kept gives 20 øre a year. That is 20%. The owners require 10%. So every krone that goes into the café becomes worth more than a krone.</p>
+<p>The second idea is another bakery. The firm pays out 50% and grows by 4% a year. ROE is 4 divided by 50, which is 8%. The owners can get 10% elsewhere and here the krone earns only 8%. So a krone that stays in the firm is worth less than a krone in their hands. The firm grows faster than with the café and still it destroys value.</p>
+<p>So compare ROE with the required return. Never compare the growth with it.</p>
+<p>What is the share worth with each idea? Growth starts at once, so the earnings next year are already higher. With the café they are 10.20. 90% of that is a dividend of 9.18. Divide by 10% minus 2% and the share is worth 114.75. With the second bakery the earnings are 10.40 and half of that is 5.20. Divide by 10% minus 4% and you get 86.67.</p>
+<div class="formula"><div class="eq">P<sub>0</sub> = D<sub>1</sub>/(r<sub>E</sub> − g)</div>
+<div class="where">P<sub>0</sub> is the price today and D<sub>1</sub> the dividend next year. On the formula sheet.</div></div>
+<p>Without any project the share is worth 100. The difference is called PVGO, the present value of growth opportunities. The café has a PVGO of 14.75. The second bakery has minus 13.33. Choose the project with the highest price, but only if that price is also higher than today.</p>
+
+<h3>14.14 A firm with projects: growth in phases and the right to stop</h3>
+<p>The third idea is a new oven. In year one the bakery keeps everything and earnings grow by 32%. From year two it pays out half and grows by 4% a year.</p>
+<p>Start with a timeline. Under each year you write the growth, the earnings, the payout ratio and the dividend. Year one: earnings of 13.20 and no dividend. Year two: earnings of 13.728 and a dividend of 6.864. After that everything grows by 4% for ever.</p>
+<p>Take the dividend in year two and divide it by 10% minus 4%. You get 114.40. But when is it worth that? The formula gives the value one year before the first dividend. That is at the end of year one. So you discount it one year and get 104.</p>
+<p>If a phase with dividends lasts for some years and then ends, you use the growing annuity for that phase. The newest formula sheet has it. One formula for each phase. Discount each value to today and add them.</p>
+<p>So the oven gives 104. That is better than doing nothing but worse than the café. Now look at ROE. In year one it is 32%. From year two it is 4 divided by 50, which is 8%. The oven creates value for one year and destroys value every year after that.</p>
+<p>What if the bakery may stop after year one? Then it pays out all its earnings and stops growing. 13.20 every year for ever is worth 132 at the end of year one. Discount it one year and you get 120. So the right to stop lifts the share from 104 to 120. Suddenly the oven beats the café, which was worth 114.75. This is why the exam asks. The right can change which project is best. In 2023 and 2025 the choice stayed the same, but you must show it.</p>
+<div class="formula"><div class="eq">value of stopping = (E<sub>T</sub>/r<sub>E</sub>)/(1 + r<sub>E</sub>)<sup>T</sup></div>
+<div class="where">E<sub>T</sub> is the earnings in the last year of the project, which is year T. Add the present value of every dividend up to and including year T. Not on the formula sheet.</div></div>
+<p>But stopping is not always right. A bad period can be followed by a good one and then you lose the good one too. So find both prices, one with stopping and one without. Keep the higher one.</p>
+<p>In 2025 the exam also asked about a right to start again. It is worth something only if ROE later rises above the required return. If that never happens, nobody will use the right and it is worth zero.</p>
+<p>The order is this. The required return. ROE in every period, with one word about whether it creates or destroys value. The timeline and the price with each project. PVGO and your choice. The right to stop and your choice once more. At last the right to start again.</p>
+<p>This is where students lose points.</p>
+<ul>
+<li><b>They let the growth start one year too late.</b> The dividend next year comes from the earnings next year.</li>
+<li><b>They discount one year too much.</b> If the first dividend comes in year four, the formula gives the value at the end of year three.</li>
+<li><b>They find ROE only once.</b> It changes each time the growth or the payout changes.</li>
+<li><b>They stop by reflex.</b> Always compare with going on.</li>
+</ul>
+
+<h3>14.15 The rest of the exam and how to write</h3>
+<p>These four are not the whole exam. The rest gives 15 to 25 points and changes from year to year. In 2023 it was factor portfolios and the single-index model. In 2024 it was the capital asset pricing model. In 2025 it was four short questions about arbitrage. In 2026 it was the single-index model again. Learn the four big ones first, because they give most of the points. Then learn these topics, because the last points decide whether you get an A.</p>
+<p>The exam lasts four hours. That is 2.4 minutes for each point. So a problem worth 25 points gets one hour. A problem worth 30 points gets 72 minutes.</p>
+<p>In every part you write the formula first. Then you put the numbers in. Then you give the answer with a unit. When the exam says why, you add one sentence that gives the reason.</p>
+
+<h3>14.16 Pause and answer</h3>
+<ul>
+<li><b>A fund has an expected return of 10% and a standard deviation of 20%. The investor has a risk aversion of 3. What is the utility?</b> The penalty is one half times 3 times 0.04, which is 6%. So the utility is 4%.</li>
+<li><b>One fund has a Sharpe ratio of 0.3 and another has 0.4. There is a bank. Which fund does a very careful investor choose?</b> The one with 0.4. Everybody does. The careful investor just buys less of it.</li>
+<li><b>The extra return is 6%, the standard deviation is 20% and the risk aversion is 5. How much goes into the fund?</b> 0.06 divided by 5 times 0.04. That is 0.06 divided by 0.20, so 30%.</li>
+<li><b>An investor has 130% in the best mix. What does she have in the bank?</b> Minus 30%. That is a loan.</li>
+<li><b>You are no longer allowed to sell short. Can the Sharpe ratio of the best mix rise?</b> No. It falls or stays the same.</li>
+<li><b>The best mix is 60% and 40%. Somebody has 30%, 30% and the rest in the bank. Can that be the best portfolio for anyone?</b> No. The risky part is half and half, so it is not the best mix.</li>
+<li><b>You own a share and a put with a strike price of 50. The share ends at 35. What do you have?</b> 50. The share is worth 35 and the put pays 15.</li>
+<li><b>You have sold a put with a strike price of 80 and the share ends at zero. What must you pay?</b> 80. The owner of the put sells you something worthless for 80.</li>
+<li><b>You buy a call with a strike price of 40 and sell a call with a strike price of 60. What is it called and what is the most you can get?</b> A bull spread. You can get 20.</li>
+<li><b>An option is worth 12 after a rise and nothing after a fall. The share is worth 130 or 90. What is delta?</b> 12 divided by 40, which is 0.3.</li>
+<li><b>Everybody now believes that a rise is more likely, but the share still costs the same. What happens to the price of the call?</b> Nothing. The copy costs the same as before.</li>
+<li><b>A rule applies when the return is strictly lower than minus 30%. The share falls from 100 to 70. Does the rule apply?</b> No. That is exactly minus 30%.</li>
+<li><b>What is the duration of a zero with four years left?</b> Four years.</li>
+<li><b>You own one-year zeros worth 100 and three-year zeros worth 100. What is the duration?</b> 100 plus 300 is 400. Divide by 200 and you get two years.</li>
+<li><b>Year times value adds up to 600. You can trade one-year and four-year zeros. What do you do?</b> 600 divided by 3 is 200. Buy one-year zeros for 200 and sell four-year zeros short for 200.</li>
+<li><b>Why are you not immune any more after one year?</b> The first bonds are paid out and all the others have become one year shorter.</li>
+<li><b>A firm grows by 3% and pays out 75%. What is ROE?</b> It keeps 25%, so 3 divided by 25, which is 12%.</li>
+<li><b>The owners require 15%. Is that growth good for them?</b> No. The money earns 12% and they require 15%.</li>
+<li><b>Earnings are 8 today, they grow by 5% and half is paid out. What is the dividend next year?</b> Earnings next year are 8.40. Half of that is 4.20.</li>
+<li><b>The first dividend comes in year six. How many years do you discount the number from the formula?</b> Five.</li>
+<li><b>When is a right to start again worth nothing?</b> When ROE never rises above the required return again.</li>
+<li><b>How long can you spend on 25 points?</b> One hour.</li>
+<li><b>You cannot solve one part and the next part needs the answer. What do you do?</b> Assume a number, say so and go on.</li>
+</ul>
+</section>

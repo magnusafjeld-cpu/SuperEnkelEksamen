@@ -369,8 +369,9 @@ window.EDU = window.EDU || {};
     };
 
     /* Faget kan gi en ferdig prompt til lydoversikten (copy.notebooklmPrompt, der
-       {tema} byttes med kapitteltittelen). Den kopieres for seg, etter kilden. */
-    const mal = !k.hel && !k.del && sh().copy("notebooklmPrompt", "");
+       {tema} byttes med kapitteltittelen). Den kopieres for seg, etter kilden. Et
+       kapittel kan ha sin egen i copy.notebooklmPrompter: { <kapittel>: <prompt> }. */
+    const mal = !k.hel && !k.del && (sh().copy("notebooklmPrompter", {})[k.vekt] || sh().copy("notebooklmPrompt", ""));
     const prompt = mal ? el("button.btn.ghost.sm", { title: "Limes inn i feltet for hva vertene skal fokusere på" }, "Kopier prompt") : null;
     if (prompt) prompt.onclick = async () => {
       const ok = await tilUtklipp(mal.split("{tema}").join(k.navn.replace(/^[\d.]+\s*[·.]\s*/, "")));

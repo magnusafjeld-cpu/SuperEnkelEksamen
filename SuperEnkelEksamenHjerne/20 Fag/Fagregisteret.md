@@ -77,6 +77,7 @@ oppførsel som default**, så et manifest uten dem er uendret.
 | `copy.ovIntro` | innledningen på `/ov` | «Oppgave etter oppgave i eksamensformat …» |
 | `copy.sjangreIntro`, `copy.settIntro`, `copy.proveIntro` | innledningen på `/sjangre`, på fanen med ekte eksamener og på fanen Prøveeksamener | motorens tekst (prøveeksamenene nevner minuspoeng, så et fag uten bør ha sin egen) |
 | `copy.notebooklmPrompt` | ingen; ferdig prompt til lydoversikten, med `{tema}` for kapitteltittelen | ingen promptknapp |
+| `copy.notebooklmPrompter` `{ 14: "…" }` | ingen; egen prompt for ett kapittel, når det ikke er ett tema | `copy.notebooklmPrompt` |
 | `symbolhoder: true` | store bokstaver i tabellhoder | store bokstaver. Med feltet vises de som skrevet, så σ ikke blir Σ |
 
 > [!info] `refSections: {}` er ikke det samme som å utelate feltet

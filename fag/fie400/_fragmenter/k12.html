@@ -13,7 +13,7 @@
 <p>Say that the share rises. Your part of it is worth 84. You pay the bank 63 and have 21 left. Now say that it falls. Your part is worth 63. You pay the bank and have nothing left. So you get 21 or nothing. That is exactly what the call pays.</p>
 <p>Two things that always pay the same must cost the same. The copy costs 10, so the call costs 10. The copy is called the replicating portfolio.</p>
 <p>How do you find 0.7 and 60? Ask two questions. First, how much does the option move when the share moves? The call moves by 21. The share moves by 30, from 90 to 120. 21 divided by 30 is 0.7. That number is called delta. It is the number of shares in the copy. Then ask how much you must owe. After a fall, 0.7 shares are worth 63, but the call is worth nothing. So you must owe 63 in one year. Today that is 63 divided by 1.05, which is 60. The exam uses the letter B for the money in the risk-free asset. A loan is a negative B.</p>
-<div class="formula"><div class="eq">Δ = (Z<sub>u</sub> − Z<sub>d</sub>)/(S<sub>u</sub> − S<sub>d</sub>)<br>B = (Z<sub>d</sub> − S<sub>d</sub>Δ)/(1 + r<sub>f</sub>)<br>Z<sub>0</sub> = S<sub>0</sub>Δ + B</div>
+<div class="formula"><div class="eq">Δ = (Z<sub>u</sub> − Z<sub>d</sub>)/(S<sub>u</sub> − S<sub>d</sub>)</div><div class="eq">B = (Z<sub>d</sub> − S<sub>d</sub>Δ)/(1 + r<sub>f</sub>)</div><div class="eq">Z<sub>0</sub> = S<sub>0</sub>Δ + B</div>
 <div class="where">Z is the value of the option and S the price of the share. The small u means after a rise and d means after a fall. r<sub>f</sub> is the risk-free rate. All three are on the formula sheet.</div></div>
 
 <h3>12.3 A put is the mirror</h3>
@@ -24,7 +24,7 @@
 <h3>12.4 A faster road to the same price</h3>
 <p>Ask a strange question. How likely must the rise be if the share is to earn 5 percent on average, just like the bank? The average price in one year must then be 105. That is exactly in the middle between 90 and 120. So the weight on a rise is one half.</p>
 <p>This weight is called the risk-neutral probability and the letter is pi. In words, you take today's share price with interest, subtract the low price and divide by the distance between the high and the low price. Use the weight on the call. Half of 21 is 10.50. Discount with 5 percent and you get 10. The same price again.</p>
-<div class="formula"><div class="eq">π = ((1 + r<sub>f</sub>)S<sub>0</sub> − S<sub>d</sub>)/(S<sub>u</sub> − S<sub>d</sub>)<br>Z<sub>0</sub> = (πZ<sub>u</sub> + (1 − π)Z<sub>d</sub>)/(1 + r<sub>f</sub>)</div>
+<div class="formula"><div class="eq">π = ((1 + r<sub>f</sub>)S<sub>0</sub> − S<sub>d</sub>)/(S<sub>u</sub> − S<sub>d</sub>)</div><div class="eq">Z<sub>0</sub> = (πZ<sub>u</sub> + (1 − π)Z<sub>d</sub>)/(1 + r<sub>f</sub>)</div>
 <div class="where">The formula sheet writes π with the two factors u = S<sub>u</sub>/S<sub>0</sub> and d = S<sub>d</sub>/S<sub>0</sub>. It is the same number.</div></div>
 <p>Pi is not a forecast. It comes from the tree and the interest rate and from nothing else. Solve with delta and B and check with pi, or the other way round.</p>
 
