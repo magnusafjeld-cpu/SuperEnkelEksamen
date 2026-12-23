@@ -119,6 +119,8 @@ window.EDU_SUBJECTS = [
     short: "SAM3 Makro",
     tagline: "Eksamenstrening",
     logo: "S3",
+    /* Samlet tilbud og etterspørsel, med likevekten i krysset. */
+    merke: "<path d='M-3 42Q30 38 51 2' stroke='#7fb2ff' stroke-width='3.2'/><path d='M-3 6Q17 33 51 38' stroke='#fff' stroke-width='3.2'/><circle cx='26.2' cy='30.6' r='5' fill='#fff' stroke='#0f2a7d' stroke-width='2.4'/>", merkeBunn: "#0f2a7d",
     blurb: "Hele makropensumet som studieplan, quiz, flashcards, dybdetrening og eksamensoppgaver.",
     accent: "#2f6bff", accentInk: "#1b4fd6", accentSoft: "#eaf0ff", accentSoft2: "#dbe6ff",
     scripts: ["fag/sam3/data.js", "fag/sam3/lyn.js", "fag/sam3/dybde.js"],
@@ -147,6 +149,8 @@ window.EDU_SUBJECTS = [
     short: "FIE402",
     tagline: "NHH · exam prep",
     logo: "CF",
+    /* Selskapsverdien mot gjelden, med den beste gjeldsgraden merket. */
+    merke: "<path d='M-3 45C7 22 15 14 26 14S44 25 51 36V50H-3Z' fill='#fff' opacity='.13' stroke='none'/><path d='M26 -2V50' stroke='#2fcf97' stroke-width='2' stroke-linecap='butt'/><path d='M-3 45C7 22 15 14 26 14S44 25 51 36' stroke='#fff' stroke-width='3.1'/><circle cx='26' cy='14' r='4' fill='#2fcf97' stroke='none'/>", merkeBunn: "#062b20",
     blurb: "Hele mastermanualen på engelsk: kapitalstruktur, verdsetting med gjeld, opsjoner, M&A og eierstyring — med seks tidligere eksamenssett.",
     accent: "#12805c", accentInk: "#0b6448", accentSoft: "#e3f4ee", accentSoft2: "#cfeade",
     scripts: ["fag/fie402/data.js", "fag/fie402/lyn.js", "fag/fie402/dybde.js", "fag/fie402/sett.js", "fag/fie402/svar.js", "fag/fie402/kartlegging.js", "fag/fie402/kapitteloppgaver.js", "fag/fie402/problemsett.js", "fag/fie402/oppgavetyper.js", "fag/fie402/oppgavetyper-del1.js", "fag/fie402/oppgavetyper-del2.js", "fag/fie402/oppgavetyper-del3.js", "fag/fie402/oppgavetyper-del4.js", "fag/fie402/sjangre.js", "fag/fie402/kjerne.js", "fag/fie402/symboler.js", "fag/fie402/formelark.js"],
@@ -285,6 +289,8 @@ window.EDU_SUBJECTS = [
     short: "Caseintervju",
     tagline: "Konsulentrekruttering",
     logo: "CI",
+    /* Et problemtre med svaret i én gren. */
+    merke: "<g stroke='#fff' stroke-width='3'><path d='M11 24H37'/><path d='M11 24C24 24 21 38 37 38'/></g><path d='M11 24C24 24 21 10 37 10' stroke='#a78bff' stroke-width='3'/><g fill='#fff' stroke='none'><circle cx='11' cy='24' r='5.4'/><circle cx='37' cy='24' r='4.2'/><circle cx='37' cy='38' r='4.2'/></g><circle cx='37' cy='10' r='5' fill='#a78bff' stroke='none'/>", merkeBunn: "#1e1250",
     blurb: "Hele caseintervjuet som kurs: struktur, hoderegning, figurlesing og fit — med ekte caser spilt trinn for trinn og mock-intervjuer på video.",
     accent: "#5b3fd6", accentInk: "#4630ab", accentSoft: "#efebff", accentSoft2: "#ded5ff",
     scripts: ["fag/case/data.js", "fag/case/lyn.js", "fag/case/lyn-feil.js", "fag/case/lyn-graf.js", "fag/case/lyn-struktur.js",
@@ -398,6 +404,8 @@ window.EDU_SUBJECTS = [
     short: "FIE432",
     tagline: "NHH · eksamenstrening",
     logo: "PØ",
+    /* Boligen og pengene i den. */
+    merke: "<path d='M24 9.5L40.5 24H36.5V38.5H11.5V24H7.5Z' fill='#fff' stroke='#fff' stroke-width='3'/><circle cx='24' cy='28' r='6.6' fill='#ffbe2e' stroke='none'/>", merkeBunn: "#123a8f",
     blurb: "Skattesystemet, aksjonær- og formuesbeskatningen, skatteteorien og husholdningens finansbeslutninger — med ni tidligere eksamener rettet automatisk.",
     /* Samme blå som SAM3. Var brent oransje til 9. oktober 2026. */
     accent: "#2f6bff", accentInk: "#1b4fd6", accentSoft: "#eaf0ff", accentSoft2: "#dbe6ff",
@@ -471,6 +479,8 @@ window.EDU_SUBJECTS = [
     short: "FIE459",
     tagline: "NHH · eksamenstrening",
     logo: "SF",
+    /* Et blad. */
+    merke: "<path d='M14 35C6 19 19 8 41 7C42 28 30 42 14 35Z' fill='#fff' stroke='#fff' stroke-width='2'/><path d='M6 43C13 33 20 26 31 17.5' stroke='#7fa81f' stroke-width='3.2'/>", merkeBunn: "#1f2f08",
     blurb: "Etikk, eksternaliteter, eierstyring, rapportering og ESG-investering, kort og konsist, med quiz i eksamensformatet: flervalg og sant/usant.",
     /* Mosegrønn: gulgrønn, så den skilles fra FIE402s blågrønne smaragd i velgeren. */
     accent: "#5b7a19", accentInk: "#465f12", accentSoft: "#f2f6e6", accentSoft2: "#e0eac4",

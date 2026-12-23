@@ -1,11 +1,11 @@
 ---
 tags: [fag, sam3, innhold]
-oppdatert: 2026-08-19
+oppdatert: 2026-12-23
 ---
 
 # SAM3 Makroøkonomi
 
-Eneste registrerte fag. Id `sam3`, aksentfarge `#2f6bff`, logo «S3».
+Eneste registrerte fag. Id `sam3`, aksentfarge `#2f6bff`, logo: to kryssende kurver.
 
 ## Eksamensformatet
 

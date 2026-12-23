@@ -1,11 +1,11 @@
 ---
 tags: [fag, fie402, innhold]
-oppdatert: 2026-12-05
+oppdatert: 2026-12-23
 ---
 
 # FIE402 Corporate Finance
 
-Fag nummer to. Id `fie402`, aksentfarge `#12805c` (grønn), logo «CF».
+Fag nummer to. Id `fie402`, aksentfarge `#12805c` (grønn), logo: verdikurven med toppen merket.
 **Innholdet er på engelsk, appen rundt er norsk** — se [[Beslutningslogg]].
 
 ## Kursfakta

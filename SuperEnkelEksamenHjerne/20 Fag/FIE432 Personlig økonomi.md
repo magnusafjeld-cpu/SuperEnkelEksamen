@@ -1,11 +1,11 @@
 ---
 tags: [fag, fie432, innhold]
-oppdatert: 2026-11-10
+oppdatert: 2026-12-23
 ---
 
 # FIE432 Personlig økonomi
 
-Fag nummer fire. Id `fie432`, aksentfarge `#2f6bff`, samme blå som SAM3 (brent oransje `#a8521c` til 9. oktober 2026, så kort McKinsey-blå), logo «PØ».
+Fag nummer fire. Id `fie432`, aksentfarge `#2f6bff`, samme blå som SAM3 (brent oransje `#a8521c` til 9. oktober 2026, så kort McKinsey-blå), logo: et hus med en mynt.
 Alt innhold på norsk — kurset undervises på norsk og eksamen besvares på norsk.
 
 ## Kursfakta

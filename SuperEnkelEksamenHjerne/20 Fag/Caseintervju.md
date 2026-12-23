@@ -1,12 +1,12 @@
 ---
 tags: [fag, case, innhold]
-oppdatert: 2026-09-30
+oppdatert: 2026-12-23
 ---
 
 # Caseintervju
 
 Fag nummer tre, og det første som ikke handler om en eksamen. Id `case`,
-aksentfarge `#5b3fd6` (fiolett), logo «CI». **Alt innhold på norsk**, men
+aksentfarge `#5b3fd6` (fiolett), logo: et problemtre. **Alt innhold på norsk**, men
 fagtermene står på engelsk der de faktisk heter det — *issue tree*, *MECE*,
 *candidate-led*. Magnus må kunne si dem i rommet.
 

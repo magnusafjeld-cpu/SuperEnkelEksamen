@@ -1,12 +1,12 @@
 ---
 tags: [fag, fie459, innhold]
-oppdatert: 2026-12-22
+oppdatert: 2026-12-23
 ---
 
 # FIE459 Sustainable Finance
 
 Fag nummer fem. Id `fie459`, aksentfarge `#5b7a19` (mosegrønn, valgt så den
-skilles fra FIE402s smaragd), logo «SF». **Fagteksten er på engelsk, appen rundt
+skilles fra FIE402s smaragd), logo: et blad. **Fagteksten er på engelsk, appen rundt
 er norsk**, som i [[FIE402 Corporate Finance]].
 
 **Bevisst kort.** Magnus ba om at faget skulle være «en god del kortere enn de
