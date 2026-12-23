@@ -220,7 +220,7 @@ window.EDU = window.EDU || {};
   function brand() {
     const s = sub();
     return el(".brand", { onclick: () => S.router.navigate(flytApp() ? "#/flyt" : "#/"), style: { cursor: "pointer" } },
-      el(".logo", s.logo || "?"),
+      el(".logo", { html: S.picker.merke(s) }),
       el("div", el(".bt", s.short || s.name || "Læring"), el(".bs", flytApp() ? "Flyt" : s.tagline || "Eksamenstrening")),
       pomoKnapp());
   }
@@ -411,7 +411,7 @@ window.EDU = window.EDU || {};
   function setSplash(html) { const sp = S.picker.ensureSplash(); const c = sp.querySelector(".splash-card"); c.classList.remove("wide"); c.innerHTML = html; }
   function status(html) {
     const s = SUB || {};
-    setSplash(`<div class="splash-logo">${s.logo || "?"}</div><h2 style="font-size:22px;font-weight:700;">${s.name || "Læring"}</h2><div id="splash-body">${html}</div>`);
+    setSplash(`<div class="splash-logo">${S.picker.merke(s)}</div><h2 style="font-size:22px;font-weight:700;">${s.name || "Læring"}</h2><div id="splash-body">${html}</div>`);
   }
   function hideSplash() { const s = document.getElementById("splash"); if (s) s.remove(); }
   function lsGet(key) { try { const c = localStorage.getItem(key); return c ? JSON.parse(c) : null; } catch (e) { return null; } }

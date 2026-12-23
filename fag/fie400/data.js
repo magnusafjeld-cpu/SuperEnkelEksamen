@@ -23,6 +23,8 @@ window.EDU_DATA = window.EDU_DATA || {};
 window.EDU_DATA.temakart = {
   intro: "Begynn med de fire store. De ga 75 til 85 av 100 poeng på hver våreksamen siden 2023. Ta så den siste oppgaven, som varierer.",
   eksamen: { navn: "Eksamen", kjerne: 0 },
+  /* Tegningen bak toppfeltet: mulige porteføljer, fronten og linja fra den risikofrie renta. */
+  tegning: "<svg viewBox='0 0 320 200' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round'><path d='M24 10V184H312' opacity='.55'/><path d='M300 34Q-34 104 236 176'/><path d='M24 128L300 -7' stroke-dasharray='1 8'/><g fill='currentColor' stroke='none'><circle cx='158' cy='62.5' r='6'/><g opacity='.6'><circle cx='178' cy='96' r='3.4'/><circle cx='214' cy='80' r='3.4'/><circle cx='232' cy='118' r='3.4'/><circle cx='196' cy='132' r='3.4'/><circle cx='262' cy='88' r='3.4'/><circle cx='252' cy='146' r='3.4'/></g></g></svg>",
   grupper: [
     { id: "varierer", navn: "Den siste oppgaven varierer", note: "15 til 25 poeng" },
     { id: "sjelden", navn: "Kommer sjelden" },
@@ -37,6 +39,7 @@ window.EDU_DATA.temakart = {
     liste: [
       {
         id: "portefolje", navn: "Portefølje", poeng: "15 til 25 p", naar: "hver vår",
+        tegning: "<path d='M4 28.4L44 5.1' stroke-width='2.8' opacity='.72'/><path d='M38.5 9.8Q-5 26 32 43.4' stroke-width='4'/><circle cx='25.3' cy='16' r='4.8' fill='currentColor' stroke='none'/>",
         intro: "Tre fond eller noen aksjer, en risikofri rente og én eller to investorer. Du rangerer fondene, finner den beste blandingen og sier hvor mye hver investor skal legge i den. Delene merket Excel løses med Solver.",
         steg: [{ les: 1 }, { laer: "allokering" }, { les: 2 }, { laer: "tangent" }, { laer: "excel" }],
         oppgaver: [
@@ -69,6 +72,7 @@ window.EDU_DATA.temakart = {
       },
       {
         id: "opsjoner", navn: "Opsjoner", poeng: "20 til 30 p", naar: "hver vår",
+        tegning: "<path d='M8 8V40H41' opacity='.5'/><path d='M8 32H23L40 12'/><circle cx='23' cy='32' r='3.9' fill='currentColor' stroke='none'/>",
         intro: "Først tegner du utbetalinger og navngir strategien. Så priser du opsjonene i et tre over to år. I 2025 og 2026 fulgte innløsningskursen den høyeste aksjekursen. Til slutt kommer én ny regel. Du sier hva den gjør med prisen.",
         steg: [{ les: 11 }, { laer: "strategi" }, { laer: "paritet" }, { les: 12 }, { laer: "tre" }, { laer: "eksotisk" }],
         oppgaver: [
@@ -97,6 +101,7 @@ window.EDU_DATA.temakart = {
       },
       {
         id: "obligasjoner", navn: "Obligasjonsportefølje", poeng: "20 til 30 p", naar: "2023, 2024 og 2026",
+        tegning: "<path d='M7 41H41' opacity='.5'/><path d='M12 41V32M20 41V32M28 41V32' stroke-width='4.4'/><path d='M36 41V10' stroke-width='4.4'/>",
         intro: "Du eier én av hver nullkupongobligasjon. Du finner verdien og durasjonen, gjør porteføljen immun mot renteendringer uten å bruke penger og ser hva som skjer når rentene flytter seg eller et år går.",
         steg: [{ les: 7 }, { laer: "nullkupong" }, { les: 9 }, { laer: "immunisering" }],
         oppgaver: [
@@ -125,6 +130,7 @@ window.EDU_DATA.temakart = {
       },
       {
         id: "aksjer", navn: "Aksjer med vekstprosjekter", poeng: "20 til 25 p", naar: "2023 og 2025",
+        tegning: "<path d='M8 8V40H41' opacity='.5'/><path d='M13 33H20V26H27V19H34V10M29.5 14L34 9.4L38.5 14'/>",
         intro: "Et selskap betaler ut hele overskuddet og har en kjent aksjekurs. Nå kan det velge ett av tre prosjekter med ulik vekst og ulik utdeling. Du finner avkastningskravet, periodene som skaper verdi og kursen med hvert prosjekt.",
         steg: [{ les: 10 }, { laer: "vekst" }, { laer: "utbytte" }],
         oppgaver: [

@@ -17,13 +17,16 @@
    den delen. Temaene inni dem står på løpssiden og ikke på forsiden. Et fag uten `lop`
    ser ut som før.
 
-   Data: EDU_DATA.temakart = { intro?, grupper: [{ id, navn, note? }],
+   Utseendet (23. desember 2026): et farget toppfelt med det neste du bør gjøre, ett kort
+   per stor oppgave med fagets tegning og en tynn måler per trinn i stedet for bokser.
+
+   Data: EDU_DATA.temakart = { intro?, tegning?: <svg bak toppfeltet>, grupper: [{ id, navn, note? }],
            temaer: [{ id, navn, gruppe, vekt?, kjerne?: <num>, kapittel?: <num>,
                       sjangre?: [<sjanger-id>], typer?: <antall oppgavetyper i Flyt> }],
            eksamen?: { navn, kjerne?: <num> },    raden nederst: kjernedelen om eksamen,
                       hele eksamensoppgaver (/ov) og eksamenssettene (/sett)
            lop?: { navn, note?, kapittel?: <podkasten om alle>, fotnote?,
-                   liste: [{ id, navn, poeng?, naar?, intro?,
+                   liste: [{ id, navn, poeng?, naar?, intro?, tegning?: <innholdet i en svg på 48 × 48>,
                      steg: [{ les: <kjernedel> } | { laer: <sjanger-id> }],
                      oppgaver: [{ id: <oppgave i EDU_DATA.ov>, navn, p, excel? }],
                      deler: [{ navn, poeng?, aar?: [<år>], excel?, slik: <html>,
@@ -37,7 +40,6 @@
 window.EDU = window.EDU || {};
 (function (S) {
   const { el, frag, tellord } = S.u;
-  const sh = () => S.views.shared;
   const K = () => (window.EDU_DATA || {}).temakart || null;
   const exams = () => S.store.get().exams;
   const finnes = () => !!(K() && (K().temaer || []).length);
@@ -164,9 +166,23 @@ window.EDU = window.EDU || {};
 
   /* ---------- visningen ---------- */
   const HAKE = "✓";
+  /* Ett trinn: navn, tynn måler og tall. Andelen leses av «3 av 12» når den ikke er gitt. */
   function trinn(navn, tekst, ferdig, igang, href, tittel) {
+    const m = /^(\d+) av (\d+)/.exec(tekst), andel = ferdig ? 1 : m && +m[2] ? +m[1] / +m[2] : 0;
     return el("a.tk-trinn" + (ferdig ? ".ferdig" : igang ? ".igang" : ""), Object.assign({ href }, tittel ? { title: tittel } : {}),
-      el("span.tk-navn", (ferdig ? HAKE + " " : "") + navn), el("span.tk-tall", tekst));
+      el("span.tk-navn", navn), måler(andel), el("span.tk-tall", (ferdig ? HAKE + " " : "") + tekst));
+  }
+  const måler = (andel) => el("span.tk-maler", { "aria-hidden": "true" }, el("span", { style: { width: Math.round(100 * Math.max(0, Math.min(1, andel))) + "%" } }));
+  const tegning = (inni) => el("span.tk-ikon", { html: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inni}</svg>` });
+  /* Det fargede feltet øverst, på forsiden og på siden til en stor oppgave. */
+  function toppfelt(x) {
+    const f = el(".hero.tk-topp"), venstre = el(".tk-topptekst", x.over ? el(".eyebrow", x.over) : null, el("h1", x.navn), x.tekst ? el("p", x.tekst) : null);
+    if (x.kunst) f.appendChild(el(".tk-kunst" + (x.liten ? ".liten" : ""), { html: x.kunst, "aria-hidden": "true" }));
+    x.knapper.classList.add("hero-cta");
+    venstre.appendChild(x.knapper);
+    f.appendChild(venstre);
+    if (x.tall) f.appendChild(el(".tk-toppmal", el("div", el("b", String(x.tall.sitter)), el("span", " av " + x.tall.antall)), måler(x.tall.sitter / (x.tall.antall || 1)), el("span.tk-toppnavn", x.tall.navn)));
+    return f;
   }
   const hørMerke = (t) => el("button.tk-merk", { type: "button", title: hørt(t) ? "Fjern haken" : "Merk som hørt", "aria-pressed": String(hørt(t)),
     onclick: (e) => { e.preventDefault(); e.stopPropagation(); settHørt(t, !hørt(t)); S.app.refresh(); } }, HAKE);
@@ -195,14 +211,14 @@ window.EDU = window.EDU || {};
   /* De store oppgavene: én rad per oppgave. Navnet åpner siden for løpet, trinnene går
      rett til det neste du ikke har gjort. */
   function løpKort(siste) {
-    const kort = el(".card.tk-kort.tk-lop", el(".row", el("h3", { style: { fontSize: "16px", margin: 0 } }, LOP().navn), el(".spacer"),
-      LOP().note ? el("span.tiny.muted", LOP().note) : null));
+    const felt = el(".tk-lop", el(".tk-seksjon", el("h2", LOP().navn), LOP().note ? el("span", LOP().note) : null)), nett = el(".tk-nett");
+    felt.appendChild(nett);
     alleLøp().forEach((l) => {
       const vei = veien(l, siste), av = (type) => vei.filter((x) => x.type === type);
       const les = av("les"), lær = av("lær"), øv = av("øv")[0], hel = av("hel");
-      const r = el(".tk-rad" + (nesteAv(vei) ? "" : ".ferdig"));
-      r.appendChild(el("a.tk-tema", { href: "#/lop/" + l.id }, el("span.tk-tittel", l.navn + " →"),
-        el("span.tiny.muted", [l.poeng, l.naar].filter(Boolean).join(" · "))));
+      const r = el(".card.tk-stor" + (nesteAv(vei) ? "" : ".ferdig"));
+      r.appendChild(el("a.tk-hode", { href: "#/lop/" + l.id }, l.tegning ? tegning(l.tegning) : null,
+        el("span.tk-tema", el("span.tk-tittel", l.navn), el("span.tk-meta", [l.poeng, l.naar].filter(Boolean).join(" · "))), el("span.tk-pil", { "aria-hidden": "true" }, "→")));
       const rekke = el(".tk-rekke"), gjort = (liste) => liste.filter((x) => x.ferdig).length;
       const mål = (liste) => (liste.find((x) => !x.ferdig) || liste[0]).href;
       if (les.length) rekke.appendChild(trinn("Les", `${gjort(les)} av ${les.length}`, gjort(les) === les.length, gjort(les) > 0, mål(les)));
@@ -213,14 +229,14 @@ window.EDU = window.EDU || {};
       if (øv) { const f = typeTall(typerI(l), siste); rekke.appendChild(trinn("Øv", `${f.sitter} av ${f.antall}`, øv.ferdig, øv.igang, øv.href, "Oppgavetypene i denne oppgaven som sitter")); }
       if (hel.length) rekke.appendChild(trinn("Hel oppgave", `${hel.filter((x) => x.igang || x.ferdig).length} av ${hel.length}`, gjort(hel) === hel.length, hel.some((x) => x.igang), "#/ov?lop=" + l.id, "Hele eksamensoppgaver du har tatt, med nye tall hver gang"));
       r.appendChild(rekke);
-      kort.appendChild(r);
+      nett.appendChild(r);
     });
     /* Podkasten dekker alle. Flyt kan blande dem. */
     const f = typeTall([...new Set(alleLøp().flatMap(typerI))], siste), rekke = el(".tk-rekke");
     if (LOP().kapittel != null && S.hasModule("/notebooklm")) rekke.appendChild(hørTrinn({ id: "lop", kapittel: LOP().kapittel }));
     if (S.hasModule("/flyt")) rekke.appendChild(trinn("Øv", `${f.sitter} av ${f.antall}`, f.sitter >= f.antall, f.sett > 0, "#/flyt?lop=alle", "Oppgavetypene i alle oppgavene, blandet"));
-    if (rekke.childNodes.length) kort.appendChild(el(".tk-rad", el(".tk-tema", el("span.tk-tittel", "Alle sammen"), el("span.tiny.muted", "én podkast og blandet øving")), rekke));
-    return kort;
+    if (rekke.childNodes.length) felt.appendChild(el(".card.tk-kort.tk-alle", el(".tk-rad", el(".tk-tema", el("span.tk-tittel", "Alle sammen"), el("span.tk-meta", "én podkast og blandet øving")), rekke)));
+    return felt;
   }
 
   const STATUS = { sitter: "sitter", usikker: "usikker", bom: "hull" };
@@ -237,13 +253,14 @@ window.EDU = window.EDU || {};
     huskLøp(l.id);
     const siste = sisteSvar(), vei = veien(l, siste), neste = nesteAv(vei), wrap = el(".fade-in.tk");
     wrap.appendChild(el(".row.wrap", { style: { gap: "10px", marginBottom: "14px" } }, el("a.btn.ghost.sm", { href: "#/" }, "← " + LOP().navn)));
-    wrap.appendChild(sh().pageHead([LOP().navn, l.poeng, l.naar].filter(Boolean).join(" · "), l.navn, l.intro || ""));
 
     const øv = vei.find((x) => x.type === "øv"), hel = vei.find((x) => x.type === "hel");
-    wrap.appendChild(el(".card.pad-lg.tk-start", el(".row.wrap", { style: { gap: "10px" } },
+    const f = typeTall(typerI(l), siste);
+    wrap.appendChild(toppfelt({ over: [l.poeng, l.naar].filter(Boolean).join(" · "), navn: l.navn, tekst: l.intro,
+      liten: true, kunst: l.tegning ? tegning(l.tegning).innerHTML : null, tall: { sitter: f.sitter, antall: f.antall, navn: "oppgavetyper sitter" }, knapper: el(".row.wrap",
       neste ? el("a.btn.primary", { href: neste.type === "hel" ? "#/ov?lop=" + l.id : neste.href }, (neste.type === "hel" ? "Ta en hel oppgave" : neste.tekst) + " →") : null,
-      øv && (!neste || neste.type !== "øv") ? el("a.btn" + (neste ? "" : ".primary"), { href: øv.href }, "Øv på denne oppgaven") : null,
-      hel && (!neste || neste.type !== "hel") ? el("a.btn", { href: "#/ov?lop=" + l.id }, "Hel oppgave") : null)));
+      øv && (!neste || neste.type !== "øv") ? el("a.btn" + (neste ? ".ghost" : ".primary"), { href: øv.href }, "Øv på denne oppgaven") : null,
+      hel && (!neste || neste.type !== "hel") ? el("a.btn.ghost", { href: "#/ov?lop=" + l.id }, "Hel oppgave") : null) }));
 
     const kort = el(".card.tk-kort", el("h3", { style: { fontSize: "16px", margin: "0 0 10px" } }, "Veien"));
     vei.forEach((x, i) => kort.appendChild(el("a.tk-steg" + (x.ferdig ? ".ferdig" : x === neste ? ".neste" : ""), { href: x.href },
@@ -295,7 +312,7 @@ window.EDU = window.EDU || {};
       });
     }
     if (!rekke.childNodes.length) return null;
-    const kort = el(".card.tk-kort", el("h3", { style: { fontSize: "16px", margin: "0 0 12px" } }, e.navn || "Eksamen"));
+    const kort = el(".card.tk-kort.tk-eks", el("h3", { style: { fontSize: "16px", margin: "0 0 12px" } }, e.navn || "Eksamen"));
     kort.appendChild(rekke);
     return kort;
   }
@@ -308,12 +325,12 @@ window.EDU = window.EDU || {};
     const løp = LOP() ? aktivtLøp(siste) : null;
     const neste = LOP() ? null : (K().temaer || []).find((t) => t.kjerne != null && !lest(t));
     const knapper = el(".row.wrap", { style: { gap: "10px" } });
-    const legg = (tekst, href, hoved) => knapper.appendChild(el("a.btn" + (hoved ? ".primary" : ""), { href }, tekst));
+    const legg = (tekst, href, hoved) => knapper.appendChild(el("a.btn" + (hoved ? ".primary" : ".ghost"), { href }, tekst));
     if (åpen(k) && S.hasModule("/kjernesporsmal")) legg("Fortsett " + S.modulnavn("/kjernesporsmal", "Kjernespørsmål").toLowerCase(), "#/kjernesporsmal", true);
     else if (åpen(o) && S.hasModule("/flyt")) { const u = o.lop ? utvalg(o.lop, o.del) : null; legg("Fortsett Flyt" + (u ? ": " + u.navn : ""), "#/flyt", true); }
     if (løp) {
       const i = begynt(løp, siste), n = nesteI(løp, siste);
-      legg(i ? `${løp.navn} · ${n.tekst}` : "Begynn med " + løp.navn, i ? n.href : "#/lop/" + løp.id, !åpen(k) && !åpen(o));
+      legg((i ? "Neste i " : "Begynn med ") + løp.navn, i ? n.href : "#/lop/" + løp.id, !åpen(k) && !åpen(o));
     }
     if (LOP() && !åpen(o) && S.hasModule("/flyt")) legg("Øv på " + alleOrd(), "#/flyt?lop=alle", !løp && !åpen(k));
     if (neste) legg("Les: " + neste.navn, "#/kjerne/" + neste.kjerne, !åpen(k) && !åpen(o));
@@ -322,11 +339,18 @@ window.EDU = window.EDU || {};
     return knapper;
   }
 
+  /* Når du er i gang, står det neste steget i toppfeltet i stedet for innledningen. */
+  function nesteTekst(siste) {
+    const l = LOP() ? aktivtLøp(siste) : null;
+    return l && begynt(l, siste) ? `Neste i ${l.navn} · ${nesteI(l, siste).tekst}` : null;
+  }
+
   function render() {
     const wrap = el(".fade-in.tk"), fag = window.EDU_SUBJECT || {}, d = K();
     const temaer = d.temaer || [], siste = sisteSvar(), flyt = flytStatus(siste);
-    wrap.appendChild(sh().pageHead(fag.tagline || "Oversikt", fag.name || "Temaene", d.intro || "Ta temaene i den rekkefølgen du vil. For hvert tema: les den korte delen, hør podkasten, lær oppgavetypen steg for steg og øv til den sitter."));
-    wrap.appendChild(el(".card.pad-lg.tk-start", start(siste)));
+    const f = LOP() ? typeTall([...new Set(alleLøp().flatMap(typerI))], siste) : null;
+    wrap.appendChild(toppfelt({ over: fag.tagline || "Oversikt", navn: fag.name || "Temaene", kunst: d.tegning, knapper: start(siste),
+      tall: f && { sitter: f.sitter, antall: f.antall, navn: "oppgavetyper sitter i " + LOP().navn.toLowerCase() }, tekst: nesteTekst(siste) || d.intro || "Ta temaene i den rekkefølgen du vil. For hvert tema: les den korte delen, hør podkasten, lær oppgavetypen steg for steg og øv til den sitter." }));
     if (LOP()) wrap.appendChild(løpKort(siste));
     const grupper = (d.grupper || []).length ? d.grupper : [{ id: null, navn: "" }];
     grupper.forEach((gr) => {

@@ -52,17 +52,23 @@ window.EDU = window.EDU || {};
     if (fromUrl() === id) location.reload(); else location.replace(url);
   }
 
+  /* Innholdet i logoflisen: fagets tegning (merke), ellers bokstavene. */
+  const merkeSvg = (inni, ekstra) => `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='currentColor' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round' ${ekstra || "aria-hidden='true'"}>${inni}</svg>`;
+  const merke = (sub) => (sub && sub.merke ? merkeSvg(sub.merke, `class='fagmerke${sub.merkeBunn ? " hel" : ""}'${sub.merkeBunn ? ` style='background:${sub.merkeBunn}'` : ""} aria-hidden='true'`) : esc((sub && sub.logo) || "?"));
+
   /* Aksentfarger, tittel og ikon følger faget. */
   function applyTheme(sub) {
     const r = document.documentElement.style;
     if (sub.accent) r.setProperty("--accent", sub.accent);
+    if (sub.accent2) r.setProperty("--accent-2", sub.accent2);
     document.documentElement.classList.toggle("symbolhoder", !!sub.symbolhoder);
     if (sub.accentInk) r.setProperty("--accent-ink", sub.accentInk);
     if (sub.accentSoft) r.setProperty("--accent-soft", sub.accentSoft);
     if (sub.accentSoft2) r.setProperty("--accent-soft-2", sub.accentSoft2);
     if (sub.accent) r.setProperty("--shadow-accent", "0 8px 24px " + hexA(sub.accent, 0.22));
     document.title = sub.name + " · " + P().name;
-    setFavicon(sub.logo, sub.accent);
+    setFavicon(sub.logo, sub.accent, sub.merke ? "data:image/svg+xml," + encodeURIComponent(
+      `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><clipPath id='h'><rect width='100' height='100' rx='24'/></clipPath><g clip-path='url(#h)'><rect width='100' height='100' fill='${sub.merkeBunn || sub.accent}'/>${merkeSvg(sub.merke, sub.merkeBunn ? "width='100' height='100' color='white'" : "x='12' y='12' width='76' height='76' color='white'")}</g></svg>`) : null);
   }
   /* Velgeren har ingen fag ennå, så da er det plattformen som eier tittel og ikon. */
   function applyPlatformTheme() { document.title = P().name; setFavicon(P().logo, P().accent, P().ikon); }
@@ -97,7 +103,7 @@ window.EDU = window.EDU || {};
     b.className = "subject-card";
     b.style.setProperty("--sc", sub.accent || "#2f6bff");
     b.innerHTML =
-      `<div class="sc-logo">${esc(sub.logo || "?")}</div>` +
+      `<div class="sc-logo">${merke(sub)}</div>` +
       `<div class="sc-text"><div class="sc-name">${esc(sub.name)}${sub.privat ? ' <span class="sc-privat" title="Bare synlig for deg">Privat</span>' : ""}</div>` +
       `<div class="sc-blurb">${esc(sub.blurb || sub.tagline || "")}</div></div>` +
       `<svg class="sc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>`;
@@ -229,5 +235,5 @@ window.EDU = window.EDU || {};
     return sp;
   }
 
-  S.picker = { resolve, choose, show, applyTheme, applyPlatformTheme, loadScripts, ensureSplash };
+  S.picker = { resolve, choose, show, merke, applyTheme, applyPlatformTheme, loadScripts, ensureSplash };
 })(window.EDU);

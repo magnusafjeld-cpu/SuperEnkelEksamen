@@ -13,7 +13,10 @@
      id         nøkkel i URL (?fag=sam3) og i lagringsnøkler — endre aldri i ettertid
      name       fullt navn (velgeren)          short  kort navn (sidepanelet)
      tagline    undertekst i sidepanelet       logo   1-3 tegn i logoflisen
+     merke      valgfri tegning i flisen i stedet for bokstavene: innholdet i en SVG på 48 × 48
      blurb      én setning i velgeren
+     merkeBunn  valgfri bunnfarge: tegningen fyller da hele flisen, kant til kant
+     accent2    den andre fargen i flisens overgang (utelatt: blå)
      accent*    fagets aksentfarger (settes som CSS-variabler ved oppstart)
      scripts    datafiler som lastes når faget velges, i rekkefølge
      manual     { candidates: [stier prøvd i tur], label, hint } — pensumkilden
@@ -52,9 +55,11 @@ window.EDU_SUBJECTS = [
     short: "FIE400",
     tagline: "NHH · vår 2027",
     logo: "IN",
+    /* Tegningen i logoflisen, i et felt på 48 × 48. Strekene er hvite. «logo» over er reserve. */
+    merke: "<path d='M-3 36L5 30L10 33L17 22L23 27L32 15L38 19L51 7V50H-3Z' fill='#fff' opacity='0.13' stroke='none'/><path d='M32 -2V50' stroke='#e8894a' stroke-width='2' stroke-linecap='butt'/><path d='M-3 36L5 30L10 33L17 22L23 27L32 15L38 19L51 7' stroke='#fff' stroke-width='3.1'/><circle cx='32' cy='15' r='4' fill='#e8894a' stroke='none'/>", merkeBunn: "#161618",
     blurb: "Porteføljer, CAPM og APT, obligasjoner, aksjer og derivater: kort kjernepensum, sjangertrening, oppgaver med nye tall hver gang og alle eksamenssettene.",
     /* Kobber: den eneste varme fargen i velgeren, så den skilles fra blått, grønt og lilla. */
-    accent: "#b5521b", accentInk: "#8a3d12", accentSoft: "#fbeee5", accentSoft2: "#f5dccb",
+    accent: "#b5521b", accent2: "#dd843a", accentInk: "#8a3d12", accentSoft: "#fbeee5", accentSoft2: "#f5dccb",
     scripts: ["fag/fie400/data.js", "fag/fie400/kjerne.js", "fag/fie400/sjangre.js", "fag/fie400/sett.js", "fag/fie400/svar.js", "fag/fie400/formelark.js", "fag/fie400/symboler.js"],
     wrongFactor: 0,
     /* Tabellhodene har symboler (σ, r, β). Uten dette settes de i store bokstaver, og σ blir Σ. */

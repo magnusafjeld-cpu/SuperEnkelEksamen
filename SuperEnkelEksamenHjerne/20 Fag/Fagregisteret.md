@@ -30,6 +30,9 @@ fag-velgeren og sidetittelen viser når intet fag er valgt.
 | `name` / `short` | fullt navn (velgeren) / kort navn (sidepanelet) |
 | `tagline` | undertekst i sidepanelet |
 | `logo` | 1–3 tegn i logoflisen og faviconet |
+| `merke` | valgfri tegning i logoflisen og faviconet i stedet for bokstavene: innholdet i en SVG på 48 × 48 |
+| `merkeBunn` | valgfri bunnfarge for `merke`. Tegningen fyller da hele flisen, kant til kant |
+| `accent2` | valgfri andre farge i overgangen i logoflisen og fremdriftslinjene (utelatt: blå) |
 | `blurb` | én setning i velgeren |
 | `accent`, `accentInk`, `accentSoft`, `accentSoft2` | settes som CSS-variabler ved oppstart |
 | `scripts` | datafiler som lastes når faget velges, **i rekkefølge** |

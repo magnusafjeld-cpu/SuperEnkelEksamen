@@ -1233,6 +1233,9 @@ Dashboard, «dagens økt» og nedtellinger hoppes over (`days()` gir en tom list
 `temakart.lop` samler det som trengs for én stor eksamensoppgave på ett sted. Forsiden viser dem øverst, og hvert løp har siden
 `#/lop/<id>` (`renderLop` i `js/bundle-temakart.js`). Et fag uten `lop` ser ut som før.
 
+Utseendet (bygg 312): `toppfelt()` tegner det fargede feltet med neste steg, tallet for oppgavetyper som sitter og fagets
+tegning (`temakart.tegning`). Hver stor oppgave har `tegning` i `lop.liste`. `trinn()` viser en tynn måler per trinn.
+
 - Data: `lop = { navn, note?, kapittel?, fotnote?, liste: [{ id, navn, poeng?, naar?, intro?, steg: [{ les } | { laer }],
   oppgaver: [{ id, navn, p, excel? }], deler: [{ navn, poeng?, aar?, excel?, slik, typer }] }] }`. `node tools/sjekk-lop.js <fag>`
   kontrollerer at alt finnes. Temaer uten `gruppe` står bare på løpssiden, ikke på forsiden.

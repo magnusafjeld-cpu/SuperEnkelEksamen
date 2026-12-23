@@ -30,7 +30,7 @@ per tema, faste spørsmålsformer og det som sjelden kommer, står i `docs/fie40
 
 | Modul | Innhold | Kilde |
 |---|---|---|
-| Forside | «De fire store» øverst, så temaene som varierer og de sjeldne. Hvert tema har Les (kjernepensum), Hør (podkastkilden), Lær (sjanger) og Øv (Flyt). Nederst en rad for eksamen | `fag/fie400/data.js` (`temakart`) |
+| Forside | Farget toppfelt med neste steg (bygg 312), så «De fire store» med én tegning per kort, så temaene som varierer og de sjeldne. Hvert tema har Les (kjernepensum), Hør (podkastkilden), Lær (sjanger) og Øv (Flyt). Nederst en rad for eksamen | `fag/fie400/data.js` (`temakart`) |
 | De fire store (`/lop/<id>`) | Portefølje, Opsjoner, Obligasjonsportefølje og Aksjer med vekstprosjekter. Én side per eksamensoppgave: veien gjennom den, oppgaven del for del med oppskrift og «Øv på dette», og temaene under | `temakart.lop` i samme fil |
 | Kjernepensum | kj0 til kj13, 450 til 750 ord per del, tre sjekker og en minicase | `_kjerne/kjN.js` |
 | Sjangertrening | 16 stiger med 7 til 9 steg | `_sjangre/NN-<id>.js` |
