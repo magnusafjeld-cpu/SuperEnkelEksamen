@@ -1,6 +1,6 @@
 ---
 tags: [arkitektur, moduler, eksamen]
-oppdatert: 2026-12-12
+oppdatert: 2026-12-23
 ---
 
 # Eksamenssett-modulen
@@ -101,6 +101,12 @@ EDU_DATA.sets = [{
 det er derfor matematikken kan settes ordentlig med `<sub>`, `<sup>` og
 `<table class="data">`. `criteria` er en liste over hva som må være med for full
 uttelling; den vises som punktliste under løsningen.
+
+### Ett sett per fil (FIE400, bygg 310)
+
+I [[FIE400 Investments]] ligger hvert sett i sin egen fil, `fag/fie400/_sett/NN-<id>.js`, og `tools/bygg-sett.py fie400`
+setter dem sammen til `sett.js` i rekkefølgen NN. Da kan flere skrive samtidig. `tools/sjekk-sett.js` tar både hele faget
+og én fil, og `tools/sjekk-svar.js` leser `_sett/` når mappen finnes. Rett alltid i `_sett/`, aldri i `sett.js`.
 
 ## Flervalg rettes automatisk
 
@@ -450,6 +456,20 @@ form i `bundle-ov.js` (med `FEILTYPE`-linjen) og `bundle-kapitteloppgaver.js`.
 FIE402 har svar-data for alle 418 deloppgavene i de 18 egne settene (191 tall, 129 blandet,
 58 tekst, 30 bokstav, 10 ingen). Alle 636 tall godtas med fire desimaler. Testet med simulert
 API i en lokal kopi; den første ekte rettingen krever brukerens nøkkel.
+
+### Uten nøkkel i et regnefag (bygg 310)
+
+Med `copy.rettUtenNokkel: true` i fagregisteret vises feltene også uten nøkkel, og tallene rettes gratis på samme måte.
+Bare [[FIE400 Investments]] har det på. Uten flagget er alt som før: fasitknapp og selvvurdering.
+
+- `utenNøkkel()` er sann når flagget er på og nøkkelen mangler. `kanRette()` erstatter `harNøkkel()` i `retting` og `rettingPå`.
+  Legger brukeren inn en nøkkel, tar Claude over tekstdelene igjen.
+- **Forklaringene** gir du poeng selv med «Mangler», «Delvis» og «Alt er med» (0, halve og alle tekstpoengene), mot «Dette må
+  være med» i fasiten. Et tomt tekstfelt gir ikke 0 her, for svaret kan stå på papiret (`erTom`).
+- **Følgefeil** godkjenner du selv («Godkjenn som følgefeil», kan angres). Knappen kommer bare når du har skrevet et tall.
+- **Resultatkortet** viser det som er rettet så langt (`såLangt`), til alle forklaringene er vurdert. Ellers ser et levert
+  sett ut som et dårlig resultat.
+- `copy.sensor.desimaler` sier hvor mange desimaler eksamen vil ha («tre desimaler» i FIE400). Standarden er FIE402 sin.
 
 ## Kartlegging (kind: "kartlegging")
 

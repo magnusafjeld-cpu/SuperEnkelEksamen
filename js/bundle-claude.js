@@ -764,5 +764,17 @@ Slik svarer du:
     return v.løp || v.start();
   }
 
-  S.claude = { mount, åpne, lukk, vurdering, kjørVurdering, innstillingskort, harNøkkel, ren, md, strøm };
+  /* Hvem som retter, og hva akkurat den sensoren har sagt, står i copy.sensor i fagregisteret.
+     Uten feltet rettes det som en vanlig sensor i faget. */
+  const sensor = () => {
+    const f = window.EDU_SUBJECT || {};
+    return Object.assign({
+      fag: `${f.name || "emnet"} ved NHH`, kort: f.name || "emnet", felt: "finans",
+      tvil: "Er du i tvil mellom to poengsummer, gir du den høyeste.",
+      mekanisme: "Sensor belønner mekanismen, ikke merkelappen: et begrep uten hvorfor gir lite.",
+      desimaler: "små tall med fire desimaler",
+    }, (f.copy || {}).sensor || {});
+  };
+
+  S.claude = { mount, åpne, lukk, vurdering, kjørVurdering, innstillingskort, harNøkkel, ren, md, strøm, sensor };
 })(window.EDU);

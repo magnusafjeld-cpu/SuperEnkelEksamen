@@ -3,7 +3,8 @@
 """Bygger eksamensoppgavene til «Øv uten stopp»: fag/<fag>/_ov/*.py → fag/<fag>/ov.js.
 
    Hver modul i _ov/ registrerer oppgaver gjennom tools/ov_lib.py. temaer.py har
-   TEMAER, DELER, EKSAMEN og SPRAK. Byggeren
+   TEMAER, DELER, EKSAMEN og SPRAK. BARE_OV = True når faget bare vil ha
+   eksamensoppgavene i øvingen og har spørsmålsbanken i Flyt. Byggeren
 
      1. lager `antall` varianter av hver oppgave, hver med sin faste seed
         («<id>:<n>:<forsøk>»), og trekker på nytt når en variant blir avvist
@@ -43,7 +44,7 @@ HODE = """/* ===================== {navn} · ØV UTEN STOPP: EKSAMENSOPPGAVER ==
    ============================================================================ */
 window.EDU_DATA = window.EDU_DATA || {{}};
 window.EDU_DATA.ov = {{
-eksamen: {eksamen},
+{bare}eksamen: {eksamen},
 deler: {deler},
 temaer: {temaer},
 oppgaver: [
@@ -136,7 +137,7 @@ def last_moduler(mappe, bare):
         for x in L.OPPGAVER[før:]:
             x["fil"] = f
         if f == "temaer.py":
-            oppsett = {k: getattr(mod, k, None) for k in ("TEMAER", "DELER", "EKSAMEN", "SPRAK")}
+            oppsett = {k: getattr(mod, k, None) for k in ("TEMAER", "DELER", "EKSAMEN", "SPRAK", "BARE_OV")}
             TL.SPRAK = oppsett.get("SPRAK") or "no"
             if TL.SPRAK not in ("no", "en"):
                 sys.exit("temaer.py: SPRAK må være «no» eller «en»")
@@ -407,6 +408,7 @@ def main():
         sys.exit(1)
 
     tekst = HODE.format(navn=fag.upper(), fag=fag,
+                        bare="bareOv: true,\n" if oppsett.get("BARE_OV") else "",
                         eksamen=json.dumps(oppsett.get("EKSAMEN")),
                         deler=json.dumps(oppsett.get("DELER") or [], ensure_ascii=False, separators=(",", ":")),
                         temaer=json.dumps(temaer, ensure_ascii=False, separators=(",", ":"))) \

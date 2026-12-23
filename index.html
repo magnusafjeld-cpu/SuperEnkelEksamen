@@ -16,11 +16,13 @@
 /* Flyt som egen hjemskjermapp (?app=flyt, 10. desember 2026): eget navn, ikon og
    manifest. Settes her i head, så iOS leser det når siden legges på hjemskjermen. */
 (function () { try {
-  if (new URLSearchParams(location.search).get("app") !== "flyt") return;
+  var q = new URLSearchParams(location.search); if (q.get("app") !== "flyt") return;
+  /* Manifestet låser startadressen, så hvert fag har sitt: flyt-<fag>.webmanifest. FIE459 har det første, uten fag i navnet. */
+  var fag = (q.get("fag") || "").replace(/[^a-z0-9]/g, ""), eget = fag && fag !== "fie459";
   document.documentElement.classList.add("flyt-app");
-  document.querySelector('meta[name="apple-mobile-web-app-title"]').setAttribute("content", "Flyt");
+  document.querySelector('meta[name="apple-mobile-web-app-title"]').setAttribute("content", eget ? "Flyt " + fag.toUpperCase() : "Flyt");
   document.querySelector('link[rel="apple-touch-icon"]').setAttribute("href", "ikon/flyt-180.png");
-  var m = document.createElement("link"); m.rel = "manifest"; m.href = "flyt.webmanifest"; document.head.appendChild(m);
+  var m = document.createElement("link"); m.rel = "manifest"; m.href = eget ? "flyt-" + fag + ".webmanifest" : "flyt.webmanifest"; document.head.appendChild(m);
 } catch (e) {} })();
 </script>
 <style>
@@ -122,6 +124,7 @@ button{font-family:inherit;}
 .nlm-radtekst{flex:1 1 auto;min-width:0;}
 .nlm-radnavn{font-size:14.5px;font-weight:560;line-height:1.35;}
 .nlm-radtall{font-size:12px;color:var(--ink-3);margin-top:3px;font-variant-numeric:tabular-nums;}
+.nlm-valgt{background:var(--accent-soft);border-radius:var(--r-md);box-shadow:0 0 0 8px var(--accent-soft);}
 .nlm-radknapper{display:flex;gap:8px;flex:0 0 auto;}
 .nlm-full{margin:14px 0 2px;padding:16px;background:var(--bg-sunken);border:1px solid var(--hairline);
   border-radius:var(--r-sm);max-height:58vh;overflow:auto;white-space:pre-wrap;word-break:break-word;
@@ -259,6 +262,7 @@ svg.ico{width:1.05em;height:1.05em;flex:0 0 auto;}
 .seg{display:inline-flex;background:var(--bg-sunken);border-radius:var(--r-pill);padding:3px;gap:2px;flex-wrap:wrap;}
 .seg button{border:none;background:none;padding:6px 14px;border-radius:var(--r-pill);font-size:13px;font-weight:560;color:var(--ink-2);cursor:pointer;}
 .seg button.on{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm);}
+@media (max-width:520px){.seg button{padding:6px 9px;font-size:12.5px;}}
 .u-picker{display:inline-flex;gap:6px;}
 .u-picker button{border:1px solid var(--hairline-strong);background:#fff;border-radius:var(--r-pill);padding:5px 12px;font-size:12.5px;font-weight:560;cursor:pointer;color:var(--ink-2);}
 .u-picker button.on.understood{background:var(--accent);color:#fff;border-color:var(--accent);}
@@ -386,7 +390,13 @@ body.tr-modal-åpen{overflow:hidden;}
 .tr-tall-fortegn{min-width:38px;font-size:16px;}
 .tr-tall-feil{margin:6px 0 0;font-size:13px;color:var(--rose);}
 .tr-tall-feil:empty{display:none;}
+/* Flyt på telefonen: fortegn, felt, enhet og Sjekk på én linje, uten forklaringen under. */
+@media (max-width:600px){.tr-flyt .tr-tall{padding:10px 12px;}.tr-flyt .tr-tall-hode,.tr-flyt .tr-tall>p.tiny{display:none;}.tr-flyt .tr-tall-rad{flex-wrap:nowrap;}.tr-flyt .tr-tall-rad .tr-tall-inn{flex:1 1 0;min-width:70px;}.tr-flyt .tr-tall-enhet{font-size:13px;line-height:1.2;}}
 .tr-tallsvar{margin:8px 0 0;font-size:14px;color:var(--ink-2);}
+.tr-dinfelle{margin:0 0 10px;padding:11px 14px;border-radius:12px;background:var(--rose-soft);font-size:14.5px;line-height:1.5;}
+.tr-svarform button.chip,.tr-pakker button.chip{border:1px solid var(--hairline-strong);cursor:pointer;font-family:inherit;}
+/* På telefon står startknappen først i kortet, i full bredde. */
+@media (max-width:520px){.tr-start>.btn{order:-1;width:100%;justify-content:center;}}
 .tr-tallsvar.rett{color:#1d7a47;}
 /* Sjangertrening: stigen. Prikkene viser hvert steg; grønn er riktig, rød er galt. */
 .sg-prikker{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;}
@@ -638,6 +648,27 @@ body.tr-modal-åpen{overflow:hidden;}
 /* ===== Øv uten stopp (js/bundle-ov.js) ===== */
 .ov-hode{margin-bottom:16px;}
 .ov-tall{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:12px;}
+/* Temaoversikten (js/bundle-temakart.js): ett tema per rad, fire trinn per tema. */
+.tk-start{margin-bottom:16px;}
+.tk-kort{margin-bottom:14px;}
+.tk-rad{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,2.1fr);gap:8px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--hairline);}
+.tk-kort>.row+.tk-rad{margin-top:10px;}
+.tk-tema{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.tk-tittel{font-weight:620;}
+.tk-vekt{font-size:10px;letter-spacing:2px;color:var(--accent);}
+.tk-vekt span{color:var(--hairline-strong);}
+.tk-rekke{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+.tk-trinn{position:relative;display:flex;flex-direction:column;gap:1px;padding:8px 11px;border:1px solid var(--hairline-strong);border-radius:var(--r-md);text-decoration:none;color:var(--ink);background:var(--card);min-width:0;}
+.tk-trinn:hover{border-color:var(--accent);}
+.tk-trinn.igang{background:var(--accent-soft);border-color:var(--accent-soft-2);}
+.tk-trinn.ferdig{background:var(--green-soft);border-color:transparent;}
+.tk-navn{font-weight:620;font-size:14px;}
+.tk-tall{font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tk-merk{position:absolute;right:7px;top:7px;width:24px;height:24px;border-radius:50%;border:1px solid var(--hairline-strong);background:transparent;color:transparent;font-size:12px;line-height:1;cursor:pointer;}
+.tk-merk:hover{color:var(--ink-3);}
+.tk-merk[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;}
+.tk-ovmer{gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--hairline);}
+@media (max-width:720px){.tk-rad{grid-template-columns:1fr;}.tk-rekke{grid-template-columns:repeat(2,minmax(0,1fr));}}
 .ov-tallboks{background:var(--bg-sunken);border-radius:var(--r-md);padding:10px 12px;}
 .ov-tallboks .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.1;}
 .ov-tallboks .l{font-size:12.5px;color:var(--ink-2);margin-top:2px;}
@@ -676,6 +707,8 @@ body.tr-modal-åpen{overflow:hidden;}
 .ov-vk.forslag.amber{border-color:#e0a63a;background:var(--amber-soft);}
 .ov-vk.forslag.green{border-color:var(--green);background:var(--green-soft);}
 @media (max-width:600px){.ov-tall{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px;}.ov-tallboks{padding:7px 9px;}.ov-tallboks .v{font-size:18px;}.ov-tallboks .l{font-size:11.5px;line-height:1.25;}.ov-tallboks .u{display:none;}.ov-vurder-knapper{grid-template-columns:repeat(2,minmax(0,1fr));}}
+/* Fire tall på én linje på telefon, så oppgaven kommer høyere opp. Med dager til eksamen er det fem, og da 3 + 2. */
+@media (max-width:520px){.ov-tall:not(:has(>:nth-child(5))){grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;}.ov-tall:not(:has(>:nth-child(5))) .ov-tallboks{padding:6px 7px;}.ov-tall:not(:has(>:nth-child(5))) .ov-tallboks .l{font-size:10.5px;letter-spacing:-.01em;}}
 /* ===== Spør Claude (bundle-claude.js) =====
    Knappen ligger nederst til høyre. I fag med formelark flyttes formelarkets
    knapp og vindu opp over den. Panelet er et vindu på PC og hele skjermen på
@@ -747,7 +780,7 @@ body.har-claude .fa-vindu{bottom:132px;max-height:min(66vh,620px);}
 .prose li{margin:.35em 0;}
 .prose strong,.prose b{color:var(--ink);font-weight:650;}
 .prose em,.prose i{color:var(--ink-2);}
-.prose code{background:var(--bg-sunken);padding:1px 6px;border-radius:6px;font-family:var(--mono);font-size:.9em;}
+.prose code{background:var(--bg-sunken);padding:1px 6px;border-radius:6px;font-family:var(--mono);font-size:.9em;overflow-wrap:break-word;}
 .prose sup,.prose sub{font-size:.72em;}
 .prose .lead,.prose .lead-in{font-size:17px;color:var(--ink-2);font-style:normal;line-height:1.6;border-left:3px solid var(--accent-soft-2);padding:2px 0 2px 16px;margin:0 0 1.4em;}
 .prose a{border-bottom:1px solid var(--accent-soft-2);}
@@ -776,11 +809,17 @@ body.har-claude .fa-vindu{bottom:132px;max-height:min(66vh,620px);}
    artikkelen bredere enn skjermen, og all brødteksten blir uleselig på mobil. */
 .tabell-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.3em 0;}
 .tabell-scroll table.data{margin:0;}
+.excel-rad{display:flex;align-items:center;gap:10px;margin:-.7em 0 1.3em;}
+.excel-tegn{border:0;background:none;padding:4px 0;font:inherit;font-size:12px;color:var(--ink-3);text-decoration:underline;text-underline-offset:2px;cursor:pointer;}
 .prose table.data{border-collapse:separate;border-spacing:0;width:100%;margin:1.3em 0;font-size:14px;background:#fff;border:1px solid var(--hairline);border-radius:var(--r-md);overflow:hidden;}
 .prose table.data th,.prose table.data td{border-bottom:1px solid var(--hairline);padding:9px 13px;text-align:left;}
 .prose table.data tr:last-child td{border-bottom:none;}
 .prose table.data th{background:var(--bg-sunken);font-weight:650;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-2);}
 .prose table.data td.n{text-align:right;font-variant-numeric:tabular-nums;}
+.prose table.data th.n{text-align:right;}
+.symbolhoder .prose table.data th{text-transform:none;letter-spacing:0;font-size:13px;}
+/* Kontantstrømmer og rentekurver har fire til seks kolonner. Tettere celler på telefon, så de slipper å dras sidelengs. */
+@media (max-width:520px){.prose table.data{font-size:13.5px;}.prose table.data th,.prose table.data td{padding:7px 7px;}.prose table.data th{font-size:11.5px;}.symbolhoder .prose table.data th{font-size:12.5px;}}
 .prose figure{margin:1.5em 0;text-align:center;}
 .prose figure svg{max-width:100%;height:auto;background:#fff;border:1px solid var(--hairline);border-radius:var(--r-md);padding:14px;box-shadow:var(--shadow-sm);}
 .prose figcaption{font-size:13px;color:var(--ink-3);margin-top:.6em;font-style:italic;max-width:60ch;margin-inline:auto;}
@@ -795,6 +834,8 @@ body.har-claude .fa-vindu{bottom:132px;max-height:min(66vh,620px);}
 .q-stem{font-size:20px;font-weight:620;line-height:1.4;letter-spacing:-.015em;margin:6px 0 22px;}
 .opt{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:15px 18px;border:1.5px solid var(--hairline-strong);border-radius:var(--r-md);background:#fff;cursor:pointer;font-size:15.5px;font-weight:500;margin-bottom:11px;transition:all .12s;color:var(--ink);}
 .opt:hover{border-color:var(--accent);background:var(--accent-soft);}
+/* Lange Excel-formler i et svaralternativ brytes i stedet for å gå ut av knappen på telefon. */
+.opt>span{min-width:0;overflow-wrap:break-word;}
 .opt .key{width:27px;height:27px;border-radius:8px;background:var(--bg-sunken);display:grid;place-items:center;font-size:13px;font-weight:680;flex:0 0 auto;color:var(--ink-2);}
 .opt.correct{border-color:var(--green);background:var(--green-soft);}
 .opt.correct .key{background:var(--green);color:#fff;}
@@ -1084,6 +1125,34 @@ textarea{font-family:inherit;}
 .flyt-app .tr-flyt.tr-feil .tr-nav{position:sticky;bottom:0;z-index:5;margin:14px -14px -12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--hairline);border-radius:0 0 var(--r-lg) var(--r-lg);}
 .flyt-app .tr-taster,.flyt-app .cl-knapp{display:none !important;}
 .flyt-app .tr-vurder .btn{min-height:46px;font-size:15px;}
+/* Etter en regneoppgave er fasiten lengre enn skjermen. Vurderingen følger med nederst. */
+.flyt-app .tr-flyt.tr-rett .tr-vurder{position:sticky;bottom:0;z-index:5;margin:10px -14px -12px !important;padding:8px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--hairline);border-radius:0 0 var(--r-lg) var(--r-lg);}
+.flyt-app .fa-vindu,.flyt-app body.har-claude .fa-vindu{left:12px;right:12px;width:auto;top:calc(64px + env(safe-area-inset-top));bottom:calc(16px + env(safe-area-inset-bottom));max-height:none;}
+/* Samme kompakte kort på vanlig mobilside (22. des. 2026): grunnen og «Mer» på én linje, resten bak «Mer».
+   De flytende knappene ligger ellers over oppgaven, og formelarket åpnes fra linjen øverst. */
+@media (max-width:520px){
+  .tr-flyt .tr-apphode{display:flex;align-items:center;gap:8px;margin:-4px 0 8px;}
+  .tr-flyt .tr-apphode .btn.sm{padding:4px 12px;min-height:0;}
+  .tr-flyt:not(.vis-mer) .tr-flyttall,.tr-flyt:not(.vis-mer) .tr-meta,.tr-flyt .tr-hvorfor{display:none !important;}
+  .tr-kort.tr-flyt{padding:14px 14px 12px;}
+  .tr-flyt .tr-stem .prose{font-size:16.5px;line-height:1.45;}
+  .tr-flyt .tr-stem .prose p{margin:0 0 6px;}
+  .tr-flyt .opt{padding:11px 13px;margin-bottom:8px;font-size:15px;gap:11px;}
+  .tr-flyt .opt .key{width:26px;height:26px;font-size:13px;}
+  .tr-flyt .explain{padding:11px 13px;font-size:14px;line-height:1.45;}
+  .tr-flyt.tr-rett .opt.dim{display:none;}
+  body:has(.tr-flyt) .fa-knapp,body:has(.tr-flyt) .cl-knapp{display:none;}
+  /* Knappene du trykker for å gå videre, følger med nederst, rett over mobilmenyen. */
+  .tr-flyt.tr-rett .tr-vurder,.tr-flyt.tr-feil .tr-nav{position:sticky;bottom:calc(62px + env(safe-area-inset-bottom));z-index:5;margin:10px -14px -12px !important;padding:8px 14px 10px;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--hairline);border-radius:0 0 var(--r-lg) var(--r-lg);}
+  .tr-flyt.tr-feil:not(.vis-mer) .tr-forrige{display:none;}
+  .flyt-app .tr-flyt.tr-rett .tr-vurder,.flyt-app .tr-flyt.tr-feil .tr-nav{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom));}
+  /* Tabeller rett i et kort (planleggeren) ruller i kortet i stedet for å gjøre hele siden bredere. */
+  .card>table.data{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  /* Tabeller og figurer i oppgaveteksten: luften rundt dem skyver svarfeltet ut av skjermen. */
+  .tr-stem .prose table.data,.tr-stem .prose .tabell-scroll,.tr-stem .prose figure{margin:8px 0;}
+  .tr-stem .prose figure svg{display:block;margin:0 auto;padding:6px 8px;}
+  .tr-stem .prose .tabell-scroll table.data{margin:0;}
+}
 html.tr-laas,html.tr-laas body{overflow:hidden;overscroll-behavior:none;height:100%;}
 @media (max-width:860px){
   .flyt-app .content{padding:10px 10px calc(14px + env(safe-area-inset-bottom));}
@@ -1470,8 +1539,8 @@ window.EDU_DATA = {};
 
 <!-- Fag + oppsett. Fagets egne datafiler (fag/<id>/*.js) lastes dynamisk når
      faget er valgt — derfor må motoren under aldri snapshotte EDU_DATA. -->
-<script src="js/subjects.js?v=309"></script>
-<script src="js/config.js?v=309"></script>
+<script src="js/subjects.js?v=310"></script>
+<script src="js/config.js?v=310"></script>
 
 <!-- Motoren. Hver bundle er internt organisert som IIFE-komponenter:
      bundle-core  = pensumparser + utils + store + srs + søk + repetisjon + metrics + router
@@ -1489,34 +1558,35 @@ window.EDU_DATA = {};
      privat       = private fag fra en privat Supabase-bøtte, bare for eieren
      picker       = fag-velger, tema og dynamisk lasting av fagdata
      boot         = app-skall, ruting og innholdslasting -->
-<script src="js/bundle-core.js?v=309"></script>
-<script src="js/bundle-views.js?v=309"></script>
-<script src="js/bundle-lyn.js?v=309"></script>
-<script src="js/bundle-dybde.js?v=309"></script>
-<script src="js/bundle-sett.js?v=309"></script>
-<script src="js/bundle-case.js?v=309"></script>
-<script src="js/bundle-mock.js?v=309"></script>
-<script src="js/bundle-historier.js?v=309"></script>
-<script src="js/bundle-kapitteloppgaver.js?v=309"></script>
-<script src="js/bundle-problemsett.js?v=309"></script>
-<script src="js/bundle-oppgavetyper.js?v=309"></script>
-<script src="js/bundle-sjangre.js?v=309"></script>
-<script src="js/bundle-notebooklm.js?v=309"></script>
-<script src="js/bundle-kjerne.js?v=309"></script>
-<script src="js/bundle-formelark.js?v=309"></script>
-<script src="js/bundle-symboler.js?v=309"></script>
-<script src="js/bundle-trening.js?v=309"></script>
-<script src="js/bundle-sorter.js?v=309"></script>
-<script src="js/bundle-forstaelse.js?v=309"></script>
-<script src="js/bundle-ov.js?v=309"></script>
-<script src="js/bundle-sjekkliste.js?v=309"></script>
-<script src="js/bundle-forelesninger.js?v=309"></script>
-<script src="js/bundle-claude.js?v=309"></script>
-<script src="js/sjakk-kjerne.js?v=309"></script>
-<script src="js/bundle-sjakk.js?v=309"></script>
-<script src="js/account.js?v=309"></script>
-<script src="js/privat.js?v=309"></script>
-<script src="js/picker.js?v=309"></script>
-<script src="js/boot.js?v=309"></script>
+<script src="js/bundle-core.js?v=310"></script>
+<script src="js/bundle-views.js?v=310"></script>
+<script src="js/bundle-lyn.js?v=310"></script>
+<script src="js/bundle-dybde.js?v=310"></script>
+<script src="js/bundle-sett.js?v=310"></script>
+<script src="js/bundle-case.js?v=310"></script>
+<script src="js/bundle-mock.js?v=310"></script>
+<script src="js/bundle-historier.js?v=310"></script>
+<script src="js/bundle-kapitteloppgaver.js?v=310"></script>
+<script src="js/bundle-problemsett.js?v=310"></script>
+<script src="js/bundle-oppgavetyper.js?v=310"></script>
+<script src="js/bundle-sjangre.js?v=310"></script>
+<script src="js/bundle-notebooklm.js?v=310"></script>
+<script src="js/bundle-kjerne.js?v=310"></script>
+<script src="js/bundle-temakart.js?v=310"></script>
+<script src="js/bundle-formelark.js?v=310"></script>
+<script src="js/bundle-symboler.js?v=310"></script>
+<script src="js/bundle-trening.js?v=310"></script>
+<script src="js/bundle-sorter.js?v=310"></script>
+<script src="js/bundle-forstaelse.js?v=310"></script>
+<script src="js/bundle-ov.js?v=310"></script>
+<script src="js/bundle-sjekkliste.js?v=310"></script>
+<script src="js/bundle-forelesninger.js?v=310"></script>
+<script src="js/bundle-claude.js?v=310"></script>
+<script src="js/sjakk-kjerne.js?v=310"></script>
+<script src="js/bundle-sjakk.js?v=310"></script>
+<script src="js/account.js?v=310"></script>
+<script src="js/privat.js?v=310"></script>
+<script src="js/picker.js?v=310"></script>
+<script src="js/boot.js?v=310"></script>
 </body>
 </html>

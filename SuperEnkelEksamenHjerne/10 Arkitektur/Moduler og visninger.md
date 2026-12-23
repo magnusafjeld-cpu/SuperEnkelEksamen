@@ -1,6 +1,6 @@
 ---
 tags: [arkitektur, moduler, pedagogikk]
-oppdatert: 2026-12-12
+oppdatert: 2026-12-23
 ---
 
 # Moduler og visninger
@@ -11,6 +11,7 @@ oppdatert: 2026-12-12
 | Modul | Rute | Hva den gjør |
 |---|---|---|
 | Dashboard | `/` | Dagens økt, kjernepensum, eksamenstrening, repetisjon i dag, neste milepæl, kommende temaer. Ingen samlet fremdrift |
+| Temaoversikt | `/` | Forsiden i et fag uten studieplan (`EDU_DATA.temakart`, `js/bundle-temakart.js`). Ett kort per tema med innganger til lesing, sjangre, kjerneoppgaver og Flyt. Bare FIE400, se nederst |
 | Studieplan | `/plan`, `/day/:n` | Dagene bygget pedagogisk: rammeverk → måling → vekst → kort sikt → repetisjon. «X av N fullført» øverst |
 | Pensum | `/curriculum`, `/chapter/:num` | Kapitlene som rene artikler; marker *lest* / *forstått* / *usikker* |
 | Kjernepensum | `/kjerne`, `/kjerne/:num`, `/kjerne/husk` | Det viktigste i faget på én kveld, i deler bygd rundt eksamensblokkene, med sjekker og en minicase etter hver del |
@@ -1210,3 +1211,57 @@ Knappen «⏱» ved logoen (sidepanelet, og topplinja på mobil og i Flyt-appen)
 ## Tilfeldig oppgave annenhver gang i Flyt og Kjernespørsmål (bygg 299)
 
 `flytVelg` gir annenhver gang en tilfeldig oppgavetype (`hvorfor: "tilfeldig"`), så det ikke blir mange svake på rad (Magnus' ønske 12. des. 2026). Den trekkes likt blant oppgavetyper som ikke kommer snart av seg selv: usette først, og når alt er sett, de som sitter, har mer enn `TILFELDIG_MARGIN` (15) kort igjen til repetisjon og ikke er sett blant de siste 25 kortene. Er gruppen tom, går valget som før. Dette erstatter `tvingNy` fra bygg 288, og regelen om aldri to kjente på rad mens noe er usett holder fortsatt.
+
+## Temaoversikt: et fag uten studieplan (bygg 310)
+
+[[FIE400 Investments]] har ingen `plan` i fagdataene. Da er forsiden temaoversikten i `js/bundle-temakart.js`, og
+Dashboard, «dagens økt» og nedtellinger hoppes over (`days()` gir en tom liste når `plan` mangler).
+
+- Data: `EDU_DATA.temakart = { intro?, grupper: [{ id, navn }], temaer: [{ id, navn, gruppe, vekt?, kjerne?, kapittel?,
+  sjangre?, typer? }], eksamen?: { navn, kjerne? } }`. `typer` er antall oppgavetyper og skrives av `tools/fie400-typer.py`.
+- Hvert temakort har samme løp: Les (kjernepensum), Hør (podkastkilden, merkes av for hånd), Lær (sjangrene) og Øv (Flyt
+  med temaet valgt, og hvor mange oppgavetyper som sitter). Familiene i Flyt må derfor hete `<tema-id>-…`.
+- «Hør»-merket ligger i `exams["tk:<tema-id>"] = { hort, t }` og synkes som annen fremdrift.
+- `eksamen` gir en egen rad nederst: les om eksamen, hele oppgaver (`/ov`), prøveeksamener og tidligere (`/sett`) med «n av m».
+- `temaerFor(kapitler)` og `øvMer(kapitler)` finner temaene bak `chapters` i et eksamenssett eller en sjanger. Under en
+  oppgave i settene står kortet «Øv mer på dette» med «Les» og «Øv i Flyt» per tema. En ferdig stige får knappen «Øv med
+  nye tall i Flyt». Fag med `/curriculum` har kapittellenkene som før.
+- Faget har ikke `/search`: søket går i de lange kapitlene, og dem har det ikke.
+
+**Regnefag i Flyt og Kjernespørsmål.** `regnefag()` i `js/bundle-trening.js` er sann når minst halvparten av
+spørsmålene i Flyt har `tall`. Da er «Regn selv først» på som standard, knappen «Formelark» står øverst i økta, og
+innledningen handler om regning. FIE459 er ikke et regnefag og ser ut som før.
+
+**Svar du skriver selv (bygg 310).** Etter et skrevet tall vises ikke de fire alternativene, bare om tallet er riktig, den
+riktige verdien (`visFasit()`, tre desimaler) og utregningen. Traff tallet en kjent feil, står forklaringen på den først
+(`.tr-dinfelle`, «Dette gikk galt: …»). `bareTall()` avgjør om det er slik.
+
+**Startkortet og telefonkortet i Flyt (bygg 310, gjelder alle fag).** Status og startknapp står øverst i kortet, valget av
+pakker under og forklaringen til slutt. På skjermer til og med 520 px er oppgavekortet det samme kompakte som i
+Flyt-appen: grunnen, «Formelark» og «Mer» på én linje, resten bak «Mer», og knappene som går videre følger med nederst
+over mobilmenyen. «Formelark» og «Spør Claude» som flytende knapper er skjult så lenge en oppgave er åpen.
+
+**Tre flagg i `FLYT` i `_trening/temaer.py`.** `skjulType: True` viser navnet på oppgavetypen først etter svaret, fordi navnet
+ofte røper metoden. `temavekt: True` ganger det tilfeldige trekket med temaets eksamensvekt (1 til 5), så et tema som nesten
+aldri kommer på eksamen, ikke tar like mange kort som de store. `delErType: True` er for fag der hver familie er sitt eget
+delemne: da står det «oppgavetyper» i stedet for «delemner» i oversikten, og hver type vises med én prikk og «sitter»,
+«usikker», «hull» eller «ikke sett». Alle tre er bare på i [[FIE400 Investments]].
+
+**«Øv mest på»** i oversikten vises først når noe er prøvd minst to ganger (`prøvd2`). Ett svar sier for lite.
+
+**Eksamensoppgavene (`/ov`) på telefon.** De fire tallene øverst står på én linje til og med 520 px, så «Gi meg en
+oppgave» er synlig uten å bla.
+
+**Flyt på hjemskjermen.** Et fag kan ha sitt eget manifest, `flyt-<fag>.webmanifest`, med `start_url` til faget. `index.html`
+velger fila ut fra `?fag=`. FIE459 bruker `flyt.webmanifest`. Har faget ingen egen fil, starter ikonet på siden du lagret.
+
+**Kopier til Excel.** En tabell med klassen `data excel` får en knapp som kopierer cellene med tabulator mellom, klar
+til å limes inn i Excel. Desimaltegnet (komma eller punktum) velges per maskin og ligger i `localStorage["excel-desimal"]`.
+
+**Eksamensoppgaver uten spørsmålsbank.** `BARE_OV = True` i `fag/<fag>/_ov/temaer.py` gir `bareOv` i `ov.js`. Da bruker
+`/ov` bare de hele oppgavene, og Flyt har spørsmålsbanken for seg selv.
+
+**NotebookLM som podkastkilde.** Har faget `copy.notebooklmPrompt`, får hvert kapittel knappen «Kopier prompt» ved siden
+av «Kopier». `{tema}` i prompten byttes med kapitteltittelen. Podkastkildene står da før kjernepensum på siden.
+`#/notebooklm?kap=N` åpner siden ved kapittel N og merker raden. «Hør» på temaoversikten bruker den. De ferdige kildene
+bufres i IndexedDB (`edu-buffer`) per byggnummer, så en lokal kopi med samme byggnummer kan vise gamle kilder.

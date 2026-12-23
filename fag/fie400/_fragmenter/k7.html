@@ -1,0 +1,92 @@
+<section id="k7">
+<h2 class="chap">7 · Bills, bonds and yields</h2>
+
+<p class="lead-in">A bond is a promise to pay fixed amounts on fixed dates. This chapter shows what such a promise is worth today and how you turn its price into a yearly rate. Then it shows how to earn money without risk when two identical promises cost different amounts. That last part is what the spring exam likes best.</p>
+
+<h3>7.1 What is a promise worth?</h3>
+<p>Start with one promise. A safe borrower will pay you 1 000 kroner in one year. How much will you give for it today? Not 1 000, because your money could earn interest somewhere else while you wait. If safe money earns 4% a year, you pay the amount that grows to 1 000. That is 1 000 divided by 1.04, about 962.</p>
+<p>If the payment comes in two years, you divide by 1.04 twice and get about 925. The longer you wait, the less you pay. That is the whole idea behind bond pricing.</p>
+<p>A bond with one single payment is called a zero-coupon bond, or a zero for short. The amount it pays on the last day is the face value. There is no interest on the way, so all you earn is the gap between the low price today and the face value later. In words, the price is the face value divided by one plus the yield, once for every year you wait.</p>
+<div class="formula"><div class="eq">P<sub>0</sub> = FV/(1 + y<sub>n</sub>)<sup>n</sup></div>
+<div class="where">P<sub>0</sub> is the price today, FV the face value, n the number of years and y<sub>n</sub> the yearly yield for n years.</div></div>
+
+<h3>7.2 From price to yield</h3>
+<p>The exam often goes the other way. You see the price and must find the yearly rate hidden in it. Say that a zero pays 100 in two years and costs 90.70 today. Your money grows from 90.70 to 100, which is 10.25% in total. It is tempting to take half of that for each year. But in the second year you also earn interest on interest. So you take the square root instead. The square root of 1.1025 is 1.05, so the yield is 5% a year.</p>
+<p>In words: face value divided by price, then the root for the number of years, then minus one. For three years it is the third root, the power of one third on the calculator.</p>
+<div class="formula"><div class="eq">y<sub>n</sub> = (FV/P<sub>0</sub>)<sup>(1/n)</sup> − 1</div>
+<div class="where">The formula sheet has it under another name: the effective annual rate, with T as the number of years.</div></div>
+<p>Do this for zeros with one, two and three years left. You get one yield for each maturity. That list is the yield curve.</p>
+
+<h3>7.3 Bills: the short version</h3>
+<p>A bill is a zero that lives for less than a year. It is quoted with simple interest: you scale the yearly rate with the part of the year that is left. Take a bill that pays 100 in 73 days at a yearly rate of 5%. 73 days is one fifth of a year, so the interest is one fifth of 5%, which is 1%. The price is 100 divided by 1.01, about 99.01.</p>
+<p>In words, the price is the face value divided by one plus the rate times the share of the year.</p>
+<div class="formula"><div class="eq">P<sub>0</sub> = FV/(1 + r × days/365)</div>
+<div class="where">r is the simple yearly rate. The day count is the days that are left, not the days that have passed.</div></div>
+<p>Buy five such bills after each other and your money grows by 1% five times. That is 5.10%, not 5%. This number is the effective annual rate. It has its own formula on the sheet.</p>
+
+<h3>7.4 A coupon bond is a package of zeros</h3>
+<p>Most bonds pay a coupon every year and the face value on the last day. Take a bond with a face value of 1 000, a coupon rate of 5% and two years left. It pays 50 next year. In two years it pays the last coupon and the face value together, 1 050 in total.</p>
+<p>Think of it as two promises in one envelope. What does each of them cost? Let the zeros tell you. Suppose that one krone in a year costs 0.98 today and one krone in two years costs 0.95. These two prices are called discount factors. The first promise is then worth 50 times 0.98, which is 49. The second is worth 1 050 times 0.95, which is 997.50. The envelope is worth 1 046.50. That is what the bond should cost.</p>
+<p>If the exam gives you yields instead of prices, you divide. The coupon next year is divided by one plus the one-year yield. The big payment is divided by one plus the two-year yield, twice. Every payment gets the yield that belongs to its own date.</p>
+<div class="formula"><div class="eq">P<sub>0</sub> = C/(1 + y<sub>1</sub>) + C/(1 + y<sub>2</sub>)<sup>2</sup> + … + (C + FV)/(1 + y<sub>n</sub>)<sup>n</sup></div>
+<div class="where">C is the coupon in kroner: the coupon rate times the face value. The formula sheet does not have this version. It only has the one with a single yield.</div></div>
+
+<h3>7.5 One yield for the whole bond</h3>
+<p>The yield to maturity sums up a bond in one number. It is the one constant rate that gives the right price when you use it on every payment. For our bond at 1 046.50 it is 2.58%. The one-year yield in this market is 2.04% and the two-year yield is 2.60%. The yield to maturity lies between them, very close to the two-year yield, because almost all the money comes in year two.</p>
+<p>Remember the order. The zeros give you the price. The price gives you the yield to maturity. You can only go the other way if the question tells you that yield.</p>
+<p>With two payments you can find it by hand. Call one plus the yield the growth factor. Take the price times the growth factor squared. Subtract the coupon times the growth factor. Subtract the last payment. The result must be zero. That is a quadratic equation. The spring exam has printed the solution formula, but you have to set up the equation yourself. With more payments you use Excel.</p>
+<div class="formula"><div class="eq">P<sub>0</sub>(1 + y)<sup>2</sup> − C(1 + y) − (C + FV) = 0</div>
+<div class="where">y is the yield to maturity of a bond with two years left. Use the positive solution.</div></div>
+<p><b>Why do price and yield move in opposite directions?</b> The payments are fixed. Imagine that you own a bond that pays 30 a year on a face value of 1 000. Tomorrow new bonds pay 40. Nobody will give you 1 000 for yours any more. Its price must fall until a buyer earns the same as on a new one.</p>
+<p><b>Premium and discount.</b> When the coupon rate is above the yield to maturity, the bond costs more than its face value. It trades at a premium. When the coupon rate is below the yield, it trades at a discount. In both cases the price moves towards the face value as the last day comes closer. So the owner of a premium bond gets high coupons, but loses a little on the price every year.</p>
+<p><b>Is the yield to maturity what you will earn?</b> Only if three things hold. You keep the bond to the last day. Every payment comes. You can reinvest the coupons at the same rate.</p>
+
+<h3>7.6 Same payments, same price</h3>
+<p>Now the part that the spring exam keeps coming back to. The bond should cost 1 046.50, because you can build exactly the same payments with zeros. What if it trades at 1 060?</p>
+<p>Think of two shops in the same street that sell the same bread. You would buy in the cheap shop and sell to the customers of the expensive one. With bonds you can do that at once, without owning anything first.</p>
+<p>Build the copy. Say that the zeros have a face value of 100. Next year you need 50, so you buy half a one-year zero. In two years you need 1 050, so you buy ten and a half two-year zeros. The copy costs 49 plus 997.50, together 1 046.50. At the same moment you sell the coupon bond short. That means that you borrow it, sell it for 1 060 and take over the duty to pay what it pays.</p>
+<p>Follow the money. Today you get 1 060 and pay 1 046.50. You keep 13.50. Next year your zeros give you 50 and you pass it on as the coupon. In two years they give you 1 050 and you pass that on too. After today, nothing is left to pay. The 13.50 is yours whatever happens to interest rates. This is arbitrage. It is riskless because the payments cancel, not because you guessed right.</p>
+<p>In words, the number of zeros for a year is what the bond pays that year divided by the face value of one zero. The profit today is the price of what you sell minus the price of what you buy.</p>
+<div class="formula"><div class="eq">number of zeros = payment from the bond/face value of one zero</div>
+<div class="eq">profit today = price of what you sell − price of what you buy</div>
+<div class="where">Do the first calculation once for each year. In the last year the payment is the coupon plus the face value.</div></div>
+<p>If the bond costs less than the copy, you buy the bond and sell the zeros. If they cost the same, there is no arbitrage. Then you say so and stop.</p>
+
+<h3>7.7 When a piece is missing</h3>
+<p><b>No yields at all.</b> In autumn 2024 the exam gave three bonds and no yields. You cannot discount, but you can still copy. Say that a coupon bond pays 4 a year and 100 at the end. A zero pays 100 at the end and costs 84. A third bond pays 20 every year, nothing extra at the end and costs 90. One zero copies the face value. One fifth of the third bond copies the coupon of 4 and costs 18. The copy costs 102. If the coupon bond trades at 100.50, you buy it, sell the copy and keep 1.50. You never needed a yield.</p>
+<p><b>One zero is missing.</b> Say that only the coupon bond trades for two years, at 1 046.50. The first coupon is worth 49. What is left, 997.50, must be the price of 1 050 in two years. Divide the two and you are back at 0.95 for one krone. This is called bootstrapping.</p>
+<p><b>The coupon that gives par.</b> A firm wants to sell a new bond for exactly its face value. Which coupon rate must it offer? One minus the last discount factor, divided by the sum of all the discount factors. With our numbers that is 0.05 divided by 1.93, about 2.59%. At par the coupon rate and the yield to maturity are the same number.</p>
+
+<h3>7.8 Bonds that may not pay</h3>
+<p>A firm can go bankrupt. Say that its bond promises 1 000 in one year. One time in twenty the firm fails and you get only half. The expected payment is 975. Investors want 4%, which is the risk-free rate plus a premium. So the price is 975 divided by 1.04, which is 937.50.</p>
+<div class="formula"><div class="eq">P<sub>0</sub> = expected payment/(1 + r<sub>f</sub> + risk premium)</div>
+<div class="where">One year to maturity. r<sub>f</sub> is the risk-free rate. The expected payment counts both outcomes with their probabilities.</div></div>
+<p>Now compare two rates. The promised 1 000 gives a yield of 6.67%. The expected 975 gives 4%. The yield to maturity believes the promise. For a bond that can fail it is always higher than what you can expect to earn.</p>
+<p>One detail at the end. If you buy a bond between two coupon dates, the seller has earned a part of the next coupon. You pay the quoted price, called the clean price, plus this accrued interest. Both formulas are on the sheet.</p>
+
+<h3>7.9 What the exam asks</h3>
+<p><b>A few zeros and a coupon bond.</b> This was spring 2026. You get the prices of three zeros. First you find the three yields with the root. Then you price a bond with two years left, one payment at a time. Last comes its yield to maturity with the quadratic equation. Check yourself: with a rising curve the answer lies just below the two-year yield.</p>
+<p><b>Is there an arbitrage opportunity?</b> This came in spring 2021, 2025 and 2026. A coupon bond and some zeros are traded. How do you use the difference and what do you earn each time? Go through five steps. One: write down what the bond pays each year. Two: find the number of zeros for each year. Three: add up what the copy costs. Four: buy the cheap side and sell the expensive side. Five: show a table where every later year is zero and today is the profit. In 2025 the zeros had odd face values. Then you divide by the face value of the zero that matures that year.</p>
+<p><b>A repo.</b> This one belongs to the autumn exam. A firm sells a bill today and agrees to buy it back in three months. It is really a loan with the bill as security. Work backwards. First price the bill on the day it is bought back, with the time it has left then. That is the repurchase price. Then divide by one plus the lender's rate for the three months. That is what the firm gets today.</p>
+
+<h3>7.10 Where people lose points</h3>
+<ul>
+<li><b>The last coupon is missing.</b> Then the copy looks too cheap and the whole trade can go the wrong way. This is the most expensive slip in the topic.</li>
+<li><b>One yield for every payment.</b> That is only right when the curve is flat or when the question gives you the yield to maturity.</li>
+<li><b>The price is compared with the face value.</b> A bond at 108 can be cheap and a bond at 95 can be expensive. The copy decides.</li>
+<li><b>The root is forgotten,</b> or the total return is split evenly over the years.</li>
+<li><b>The answer stops at the price difference.</b> The examiner wants what you buy, what you sell and how many of each.</li>
+</ul>
+
+<h3>7.11 Pause and answer</h3>
+<ul>
+<li><b>A zero pays 100 in three years and you know the price. How do you find the yield?</b> 100 divided by the price, then the third root, then minus one.</li>
+<li><b>Why can you not just divide the total return by three?</b> Because you earn interest on interest in the second and third year.</li>
+<li><b>A bond has a face value of 1 000 and a 6% coupon. What does it pay on the last day?</b> 1 060, the coupon and the face value together.</li>
+<li><b>Market rates rise. What happens to the price of a bond you own?</b> It falls. The payments are fixed, so a new buyer only earns more by paying less.</li>
+<li><b>A bond costs 108 and has a face value of 100. Is it too expensive?</b> You cannot know yet. Find out what the same payments cost with zeros.</li>
+<li><b>The copy costs 104 and the bond 103. What do you do?</b> Buy the bond, sell the zeros and keep 1 for each bond.</li>
+<li><b>The next day interest rates jump. What happens to that profit?</b> Nothing. What you receive and what you owe still cancel on every date.</li>
+<li><b>The bond of a weak firm has a yield of 9%. Do you expect to earn 9%?</b> No. The yield counts on the full promise. When the firm can fail, you must expect less.</li>
+</ul>
+</section>

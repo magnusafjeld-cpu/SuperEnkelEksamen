@@ -56,6 +56,7 @@ window.EDU = window.EDU || {};
   function applyTheme(sub) {
     const r = document.documentElement.style;
     if (sub.accent) r.setProperty("--accent", sub.accent);
+    document.documentElement.classList.toggle("symbolhoder", !!sub.symbolhoder);
     if (sub.accentInk) r.setProperty("--accent-ink", sub.accentInk);
     if (sub.accentSoft) r.setProperty("--accent-soft", sub.accentSoft);
     if (sub.accentSoft2) r.setProperty("--accent-soft-2", sub.accentSoft2);

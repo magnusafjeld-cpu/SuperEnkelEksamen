@@ -1,0 +1,480 @@
+{
+ "v2025:1:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Weight of MSFT",
+    "verdi": 22.2394497445893,
+    "enhet": "%",
+    "abs": 0.2
+   },
+   {
+    "navn": "Weight of PFE",
+    "verdi": 52.77330807348508,
+    "enhet": "%",
+    "abs": 0.2
+   },
+   {
+    "navn": "Weight of PM",
+    "verdi": 8.67562707980713,
+    "enhet": "%",
+    "abs": 0.2
+   },
+   {
+    "navn": "Weight of TSLA",
+    "verdi": 5.163528584010006,
+    "enhet": "%",
+    "abs": 0.2
+   },
+   {
+    "navn": "Sharpe ratio",
+    "verdi": 0.24955821368416764,
+    "enhet": ""
+   }
+  ],
+  "merknad": "UAL (11,148 %) følger av at vektene summerer til 1."
+ },
+ "v2025:1:b": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "E(r) of portfolio 1 (lowest risk)",
+    "verdi": 1.2114679921427312,
+    "enhet": "%"
+   },
+   {
+    "navn": "E(r) of portfolio 2",
+    "verdi": 2.037032856665175,
+    "enhet": "%"
+   },
+   {
+    "navn": "E(r) of portfolio 3",
+    "verdi": 2.444228335093158,
+    "enhet": "%"
+   },
+   {
+    "navn": "E(r) of portfolio 4",
+    "verdi": 2.7971609488187315,
+    "enhet": "%"
+   },
+   {
+    "navn": "E(r) of portfolio 5",
+    "verdi": 3.1260775122892888,
+    "enhet": "%"
+   }
+  ],
+  "merknad": "Selve diagrammet sammenlignes med figuren i løsningen."
+ },
+ "v2025:1:c": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Weight of MSFT",
+    "verdi": 240.28879787557224,
+    "enhet": "%",
+    "abs": 0.3
+   },
+   {
+    "navn": "Weight of PFE",
+    "verdi": -51.984454305711104,
+    "enhet": "%",
+    "abs": 0.3
+   },
+   {
+    "navn": "Weight of PM",
+    "verdi": -89.72486276857045,
+    "enhet": "%",
+    "abs": 0.3
+   },
+   {
+    "navn": "Weight of TSLA",
+    "verdi": 25.765032158680697,
+    "enhet": "%",
+    "abs": 0.3
+   },
+   {
+    "navn": "Weight of UAL",
+    "verdi": -24.344512959971322,
+    "enhet": "%",
+    "abs": 0.3
+   }
+  ]
+ },
+ "v2025:1:d": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Weight of MSFT",
+    "verdi": 91.80441490689635,
+    "enhet": "%",
+    "abs": 0.2
+   },
+   {
+    "navn": "Weight of PFE",
+    "verdi": 19.352111666090092,
+    "enhet": "%",
+    "abs": 0.2
+   },
+   {
+    "navn": "Weight of PM",
+    "verdi": -22.717388799077252,
+    "enhet": "%",
+    "abs": 0.2
+   },
+   {
+    "navn": "Weight of TSLA",
+    "verdi": 11.736090670286995,
+    "enhet": "%",
+    "abs": 0.2
+   },
+   {
+    "navn": "Sharpe ratio",
+    "verdi": 0.3749279771621455,
+    "enhet": ""
+   }
+  ],
+  "tallPoeng": 3,
+  "tekstLedd": "Is the Sharpe ratio higher or lower than in (a)? Why?",
+  "merknad": "UAL (−0,175 %) er nesten null og er ikke med."
+ },
+ "v2025:1:e": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Weight of MSFT",
+    "verdi": 25.0,
+    "enhet": "%",
+    "abs": 0.2
+   },
+   {
+    "navn": "Weight of PFE",
+    "verdi": 25.0,
+    "enhet": "%",
+    "abs": 0.2
+   },
+   {
+    "navn": "Weight of PM",
+    "verdi": 10.013743754115506,
+    "enhet": "%",
+    "abs": 0.2
+   },
+   {
+    "navn": "Weight of TSLA",
+    "verdi": 20.376016582666836,
+    "enhet": "%",
+    "abs": 0.2
+   },
+   {
+    "navn": "Sharpe ratio",
+    "verdi": 0.25888903375170136,
+    "enhet": ""
+   }
+  ],
+  "tallPoeng": 3,
+  "tekstLedd": "Is the Sharpe ratio higher or lower than in (d)? Why?",
+  "merknad": "UAL (19,610 %) følger av at vektene summerer til 1."
+ },
+ "v2025:1:f": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Risk-free asset",
+    "verdi": -29.550442710914982,
+    "enhet": "%",
+    "abs": 0.3
+   },
+   {
+    "navn": "Weight of MSFT",
+    "verdi": 118.93302594004946,
+    "enhet": "%",
+    "abs": 0.3
+   },
+   {
+    "navn": "Weight of PFE",
+    "verdi": 25.07074633733034,
+    "enhet": "%",
+    "abs": 0.3
+   },
+   {
+    "navn": "Weight of PM",
+    "verdi": -29.43047776156439,
+    "enhet": "%",
+    "abs": 0.3
+   },
+   {
+    "navn": "Sharpe ratio",
+    "verdi": 0.3749279771621455,
+    "enhet": ""
+   }
+  ],
+  "tallPoeng": 3,
+  "tekstLedd": "How does the Sharpe ratio compare with (d)? Why?",
+  "merknad": "Offisielt y* = 1,29544, fordi Solver stoppet like før optimum. Innenfor toleransen."
+ },
+ "v2025:1:g": {
+  "type": "tekst",
+  "merknad": "Ja eller nei med begrunnelse."
+ },
+ "v2025:2:a": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Arbitrage profit (0 if there is none)",
+    "verdi": 0,
+    "enhet": "%",
+    "abs": 0.01
+   }
+  ],
+  "tallPoeng": 1,
+  "tekstLedd": "Is there an arbitrage opportunity? Why or why not? If there is one, which trades do you make?",
+  "merknad": "Ingen arbitrasje. To riktige veier: kopiere B (7 %) eller A (10 %). Tallfeltet står her fordi (b) til (d) har det samme feltet. Uten det ville skjemaet røpet at (a) er den uten arbitrasje."
+ },
+ "v2025:2:b": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Fair price of the coupon bond",
+    "verdi": 108,
+    "enhet": "$",
+    "tol": 0.002
+   },
+   {
+    "navn": "Arbitrage profit today (0 if there is none)",
+    "verdi": 3,
+    "enhet": "$"
+   }
+  ],
+  "tallPoeng": 3,
+  "tekstLedd": "Is there an arbitrage opportunity? Why or why not? If there is one, which trades do you make?"
+ },
+ "v2025:2:c": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Fair price of the stock, given the option prices",
+    "verdi": 88.15384615384615,
+    "enhet": "$",
+    "tol": 0.002
+   },
+   {
+    "navn": "Arbitrage profit today (0 if there is none)",
+    "verdi": 1.8461538461538538,
+    "enhet": "$",
+    "alt": [
+     1.920000000000008
+    ]
+   }
+  ],
+  "tallPoeng": 3,
+  "tekstLedd": "Is there an arbitrage opportunity? Why or why not? If there is one, which trades do you make?",
+  "merknad": "Alt 1,92 er samme gevinst om ett år (1,846 × 1,04)."
+ },
+ "v2025:2:d": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Fair forward rate",
+    "verdi": 12.174757281553397,
+    "enhet": "NOK per euro",
+    "tol": 0.002
+   },
+   {
+    "navn": "Arbitrage profit in one year, per euro exchanged today (0 if there is none)",
+    "verdi": 0.8500000000000014,
+    "enhet": "NOK",
+    "alt": [
+     0.8133971291866043,
+     0.8252427184
+    ]
+   }
+  ],
+  "tallPoeng": 3,
+  "tekstLedd": "Is there an arbitrage opportunity? Why or why not? If there is one, which trades do you make?",
+  "merknad": "Alt 0,813 er samme gevinst i dagens verdi. Alt 0,825 (13 − 12,175) er gevinsten per euro solgt på termin i stedet for per euro vekslet i dag."
+ },
+ "v2025:3:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "r<sub>E</sub>",
+    "verdi": 12.5,
+    "enhet": "%"
+   }
+  ]
+ },
+ "v2025:3:b": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "ROE, project 1",
+    "verdi": 20,
+    "enhet": "%"
+   },
+   {
+    "navn": "ROE in year 5, project 2",
+    "verdi": 30,
+    "enhet": "%"
+   },
+   {
+    "navn": "ROE in year 8, project 2",
+    "verdi": 12,
+    "enhet": "%"
+   },
+   {
+    "navn": "ROE in year 5, project 3",
+    "verdi": 25,
+    "enhet": "%"
+   },
+   {
+    "navn": "ROE in year 7, project 3",
+    "verdi": 10,
+    "enhet": "%"
+   }
+  ],
+  "tallPoeng": 4,
+  "tekstLedd": "In which periods does each project create or destroy value?",
+  "merknad": "Åtte perioder i alt. De fem som skiller riktig metode fra feil, er med, spurt for ett år i perioden så feltet ikke røper periodene. Årene 1 til 3 gir 15 % for begge, og fra år 8 gir prosjekt 3 10 %."
+ },
+ "v2025:3:c": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Price, project 1",
+    "verdi": 52.5,
+    "enhet": "$",
+    "tol": 0.002
+   },
+   {
+    "navn": "Price, project 2",
+    "verdi": 51.025139601139585,
+    "enhet": "$",
+    "tol": 0.002
+   },
+   {
+    "navn": "Price, project 3",
+    "verdi": 43.18304581875264,
+    "enhet": "$",
+    "tol": 0.002
+   }
+  ]
+ },
+ "v2025:3:d": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "PVGO, project 1",
+    "verdi": 12.5,
+    "enhet": "$"
+   },
+   {
+    "navn": "PVGO, project 2",
+    "verdi": 11.025139601139585,
+    "enhet": "$"
+   },
+   {
+    "navn": "PVGO, project 3",
+    "verdi": 3.183045818752639,
+    "enhet": "$"
+   }
+  ],
+  "tallPoeng": 2,
+  "tekstLedd": "Which project do you recommend? Why?"
+ },
+ "v2025:3:e": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Price, project 2",
+    "verdi": 51.025139601139585,
+    "enhet": "$",
+    "tol": 0.002,
+    "alt": [
+     50.1665547189622
+    ]
+   },
+   {
+    "navn": "Price, project 3",
+    "verdi": 49.06252654981455,
+    "enhet": "$",
+    "tol": 0.002
+   }
+  ],
+  "tallPoeng": 3,
+  "tekstLedd": "When would you abandon each project? Which project do you recommend now?",
+  "merknad": "Offisielt 50,166 for prosjekt 2 (forlates etter år 5). Prosjektet er verdt 51,025 om det beholdes, så det er det riktige tallet. Begge godtas, og anbefalingen er den samme."
+ },
+ "v2025:3:f": {
+  "type": "tekst",
+  "merknad": "Ja eller nei med begrunnelse."
+ },
+ "v2025:4:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Call when S<sub>T</sub> = 0",
+    "verdi": 0,
+    "enhet": "$",
+    "abs": 0.5
+   },
+   {
+    "navn": "Put when S<sub>T</sub> = 0",
+    "verdi": 100,
+    "enhet": "$"
+   },
+   {
+    "navn": "Stock price where both payoffs meet the horizontal axis",
+    "verdi": 100,
+    "enhet": "$"
+   }
+  ],
+  "merknad": "Selve diagrammene sammenlignes med figurene i løsningen."
+ },
+ "v2025:4:b": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Sum when S<sub>T</sub> = 0",
+    "verdi": 100,
+    "enhet": "$"
+   },
+   {
+    "navn": "Sum when S<sub>T</sub> = 100",
+    "verdi": 0,
+    "enhet": "$",
+    "abs": 0.5
+   },
+   {
+    "navn": "Sum when S<sub>T</sub> = 200",
+    "verdi": 100,
+    "enhet": "$"
+   }
+  ],
+  "tallPoeng": 4,
+  "tekstLedd": "What is the strategy called? What is its purpose?",
+  "merknad": "Selve diagrammet sammenlignes med figuren i løsningen."
+ },
+ "v2025:4:c": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Price of the portfolio today",
+    "verdi": 19.384245562130175,
+    "enhet": "$",
+    "tol": 0.002
+   }
+  ]
+ },
+ "v2025:4:d": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Price with the new feature",
+    "verdi": 19.384245562130175,
+    "enhet": "$",
+    "tol": 0.002
+   }
+  ],
+  "tallPoeng": 1,
+  "tekstLedd": "Why does the feature have this effect?"
+ }
+}

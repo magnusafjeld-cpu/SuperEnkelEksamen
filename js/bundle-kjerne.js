@@ -284,7 +284,7 @@ window.EDU = window.EDU || {};
     const bunn = el(".card.kj-spalte", { style: { marginTop: "30px", textAlign: "center" } });
     bunn.appendChild(el("button.btn" + (st.lest ? ".green" : ".primary"), { style: { marginBottom: "16px" },
       onclick: () => { settLest(d, !st.lest); S.u.toast(st.lest ? "Markert som ulest" : "Markert som lest ✓"); S.app.refresh(); } },
-      st.lest ? "✓ Lest — klikk for å angre" : "Marker delen som lest"));
+      st.lest ? "✓ Lest (klikk for å angre)" : "Marker delen som lest"));
     const forrige = alle[i - 1], neste = alle[i + 1];
     bunn.appendChild(el(".row", { style: { justifyContent: "space-between", gap: "10px" } },
       forrige ? el("a.btn.ghost", { href: "#/kjerne/" + forrige.num }, "← " + kutt(forrige.title, 26)) : el("span"),

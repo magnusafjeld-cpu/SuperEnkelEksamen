@@ -29,6 +29,8 @@ window.EDU.views = window.EDU.views || {};
     return ` · ${d.weekday || ""} ${S.u.formatDate(d.date)}`.replace(/\s+/g, " ");
   }
   function copy(key, fallback) { return (((window.EDU_SUBJECT || {}).copy) || {})[key] || fallback; }
+  /* Navnet på en modul i dette faget (copy.modulnavn), ellers standardnavnet. */
+  S.modulnavn = (match, std) => (copy("modulnavn", {})[match]) || std;
   function chapterMeta(ch) {
     const c = ch.counts; const bits = [];
     /* Entall når det er én. «1 formler» sto i chipen på hvert kapittel med
@@ -64,6 +66,8 @@ window.EDU.views = window.EDU.views || {};
      kjernepensum, kapitteloppgaver og eksamenssett telte null. Fremdriften står
      nå inne i hver modul. */
   function render() {
+    /* Et fag uten studieplan har temaoversikten som forside (js/bundle-temakart.js). */
+    if (S.views.temakart && S.views.temakart.finnes()) return S.views.temakart.render();
     const wrap = el(".fade-in");
     const day = S.data.day(S.data.activeDayIndex());
     const until = S.data.daysUntilStart();

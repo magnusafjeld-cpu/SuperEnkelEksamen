@@ -62,13 +62,44 @@ window.EDU = window.EDU || {};
     for (let i = 1; i <= 5; i++) boks.appendChild(el("i" + (i <= score ? ".på" : "")));
     return boks;
   }
+  /* Overskriften over en tallkolonne (td.n, høyrestilt) stilles likt som tallene. */
+  function tallhoder(t) {
+    const hode = t.rows[0], rad = t.rows[1];
+    if (!hode || !rad || hode.cells.length !== rad.cells.length || t.querySelector("[colspan],[rowspan]")) return;
+    [...hode.cells].forEach((c, i) => { if (c.tagName === "TH" && rad.cells[i].classList.contains("n")) c.classList.add("n"); });
+  }
   function rullTabeller(rot) {
     rot.querySelectorAll("table.data").forEach((t) => {
       if (t.parentElement && t.parentElement.classList.contains("tabell-scroll")) return;
+      tallhoder(t);
       const boks = el(".tabell-scroll");
       t.parentNode.insertBefore(boks, t);
       boks.appendChild(t);
+      if (t.classList.contains("excel")) boks.parentNode.insertBefore(excelRad(t), boks.nextSibling);
     });
+  }
+  /* Tabeller merket class="data excel" er data til et regneark (kovariansmatriser,
+     forventede avkastninger). De kopieres med tabulator mellom cellene, så Excel legger
+     dem i hver sin celle. Desimaltegnet følger Excel på maskinen du sitter ved, ikke
+     teksten i oppgaven, og huskes per maskin (localStorage, ikke synket). Vanlig
+     minustegn erstatter U+2212, som Excel ellers leser som tekst. */
+  const EXCEL_DES = "excel-desimal";
+  const desimal = () => { try { return localStorage.getItem(EXCEL_DES) || ","; } catch (e) { return ","; } };
+  function excelCelle(tekst) {
+    const t = String(tekst).replace(/\s+/g, " ").trim().replace(/−/g, "-");
+    const tett = t.replace(/(\d)[ \u00a0\u202f,](?=\d{3}(\D|$))/g, "$1");
+    if (!/^-?\d+(\.\d+)?%?$/.test(tett)) return t;
+    return desimal() === "," ? tett.replace(".", ",") : tett;
+  }
+  function excelRad(t) {
+    const tekst = () => [...t.rows].map((r) => [...r.cells].map((c) => excelCelle(c.textContent)).join("\t")).join("\n");
+    const kopi = el("button.btn.ghost.sm", { type: "button" }, "Kopier til Excel");
+    kopi.onclick = async () => { const ok = await tilUtklipp(tekst()); kopi.textContent = ok ? "Kopiert ✓" : "Kunne ikke kopiere"; setTimeout(() => { kopi.textContent = "Kopier til Excel"; }, 2200); };
+    const tegn = el("button.excel-tegn", { type: "button", title: "Desimaltegnet i Excel på denne maskinen" });
+    const vis = () => { tegn.textContent = desimal() === "," ? "med desimalkomma" : "med desimalpunktum"; };
+    tegn.onclick = () => { try { localStorage.setItem(EXCEL_DES, desimal() === "," ? "." : ","); } catch (e) {} vis(); };
+    vis();
+    return el(".excel-rad", kopi, tegn);
   }
   function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); return node; }
   function mount(node, ...children) { clear(node); appendChildren(node, children); return node; }
@@ -451,8 +482,9 @@ window.EDU = window.EDU || {};
     (D.curriculum || []).forEach((c) => { if (!map.has(c.partId)) map.set(c.partId, { id: c.partId, tag: c.partTag, name: c.partName, chapters: [] }); map.get(c.partId).chapters.push(c); });
     return [...map.values()].sort((a, b) => a.id - b.id);
   }
-  function day(n) { return D.plan.days.find((d) => d.day === n); }
-  function days() { return D.plan.days; }
+  /* Et fag kan være uten studieplan (temaoversikten er forsiden da). */
+  function days() { return (D.plan && D.plan.days) || []; }
+  function day(n) { return days().find((d) => d.day === n); }
   function quizzesForChapter(num) { return (D.quizzes || []).filter((q) => q.ch === num); }
   function activeFor(num) { return (D.activeLearning || {})[num] || []; }
   /* To plantyper. "dates" (default) er SAM3s: dagen følger kalenderen fra startDate.
@@ -466,10 +498,11 @@ window.EDU = window.EDU || {};
       const next = list.find((d) => !(st.days[d.day] && st.days[d.day].completed));
       return next ? next.day : (list.length ? list[list.length - 1].day : 1);
     }
+    if (!D.plan) return 1;
     const diff = S.u.daysBetween(D.plan.startDate, S.u.todayISO()); if (diff < 0) return 1;
     return S.u.clamp(diff + 1, 1, D.plan.totalDays);
   }
-  function daysUntilStart() { return planMode() === "modules" ? 0 : S.u.daysBetween(S.u.todayISO(), D.plan.startDate); }
+  function daysUntilStart() { return !D.plan || planMode() === "modules" ? 0 : S.u.daysBetween(S.u.todayISO(), D.plan.startDate); }
   function problems() { return D.problems || []; }
   function problemById(id) { return (D.problems || []).find((p) => p.id === id); }
   // getters hele veien: fagets datafil lastes dynamisk *etter* denne modulen,

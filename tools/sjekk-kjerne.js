@@ -63,7 +63,7 @@ const LOVLIGE = new Set(["p", "h3", "h4", "div", "span", "b", "i", "em", "strong
   "svg", "g", "line", "path", "text", "tspan", "circle", "rect", "polyline", "polygon", "ellipse", "defs", "marker", "title"]);
 const INLINE = new Set(["b", "i", "em", "strong", "sub", "sup", "br", "code", "span"]);
 const KLASSER = new Set(["lead-in", "formula", "eq", "where", "callout", "mech", "tip", "warn", "link", "mistake", "kort",
-  "h", "husk", "worked", "wh", "data", "n"]);
+  "h", "husk", "worked", "wh", "data", "n", "excel"]);
 
 function tagger(html) {
   const ut = [];

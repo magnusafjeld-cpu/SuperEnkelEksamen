@@ -1,6 +1,6 @@
 ---
 tags: [fag, arkitektur]
-oppdatert: 2026-11-25
+oppdatert: 2026-12-23
 ---
 
 # Fagregisteret
@@ -68,6 +68,16 @@ oppførsel som default**, så et manifest uten dem er uendret.
 | `wrongFactor` | den faste minusregelen (−1/3 av poengene) i flervalg | −1/3, som FIE432. FIE459 setter 0: ingen minuspoeng, og «stå over» vises ikke |
 | `copy.notebooklmNotasjon` | ingen; fagets egne tegn i NotebookLM-teksten (FIE432s hakeparenteser) | ingen ekstra linjer |
 | `copy.notebooklmTall` | tallformatet i NotebookLM-teksten | norsk: mellomrom som tusenskille, komma som desimaltegn. FIE402 og FIE459 setter punktum |
+| `copy.modulnavn`, `copy.modulnavnKort` `{ "/ov": "Eksamensoppgaver" }` | ingen; eget navn på en modul i menyen, på siden og i mobilmenyen | standardnavnene |
+| `copy.modulrekke` `["/kjerne", …]` | rekkefølgen i menygruppen | som i `NAV` |
+| `copy.modulikon` `{ "/ov": "target" }` | eget ikon på en modul, når to moduler ellers får samme | ikonet i `NAV` |
+| `copy.mobilnav` `["/", "/sjangre", …]` | hvilke moduler som står nederst på telefonen, i den rekkefølgen (høyst seks med utvidelsene) | `MOBILE` i `boot.js` |
+| `copy.sensor` `{ fag, kort, felt, tvil, mekanisme, mekanismeKort, desimaler }` | hvem Claude retter tekstsvar som, hva akkurat den sensoren har sagt og hvor mange desimaler eksamen vil ha (`S.claude.sensor()`, brukt i eksamenssettene og `/ov`) | en vanlig sensor i faget |
+| `copy.rettUtenNokkel: true` | svarfelt og tallretting i eksamenssettene uten Claude-nøkkel, se [[Eksamenssett-modulen]] | bare fasitknapp og selvvurdering uten nøkkel |
+| `copy.ovIntro` | innledningen på `/ov` | «Oppgave etter oppgave i eksamensformat …» |
+| `copy.sjangreIntro`, `copy.settIntro`, `copy.proveIntro` | innledningen på `/sjangre`, på fanen med ekte eksamener og på fanen Prøveeksamener | motorens tekst (prøveeksamenene nevner minuspoeng, så et fag uten bør ha sin egen) |
+| `copy.notebooklmPrompt` | ingen; ferdig prompt til lydoversikten, med `{tema}` for kapitteltittelen | ingen promptknapp |
+| `symbolhoder: true` | store bokstaver i tabellhoder | store bokstaver. Med feltet vises de som skrevet, så σ ikke blir Σ |
 
 > [!info] `refSections: {}` er ikke det samme som å utelate feltet
 > Utelates `manual.refSections`, arver faget SAM3s `#k21`–`#k23`. Et tomt objekt

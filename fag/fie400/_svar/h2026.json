@@ -1,0 +1,450 @@
+{
+  "h2026:1:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight in B",
+        "verdi": 0.2523467634078375,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in E",
+        "verdi": 0.5805926370222905,
+        "enhet": ""
+      },
+      {
+        "navn": "Expected return per month",
+        "verdi": 0.8638857681001134,
+        "enhet": "%"
+      },
+      {
+        "navn": "Standard deviation per month",
+        "verdi": 4.01313555535608,
+        "enhet": "%"
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.11559185123487646,
+        "enhet": ""
+      }
+    ],
+    "merknad": "Høyst fem tall per deloppgave. Vektene i C, D og F står i kriteriene."
+  },
+  "h2026:1:b": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight in D",
+        "verdi": 0.330428022964561,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in F",
+        "verdi": 0.38360823051896936,
+        "enhet": ""
+      },
+      {
+        "navn": "Expected return per month",
+        "verdi": 1.2240520345412915,
+        "enhet": "%"
+      },
+      {
+        "navn": "Standard deviation per month",
+        "verdi": 5.412796061436753,
+        "enhet": "%"
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.15224147098617236,
+        "enhet": ""
+      }
+    ],
+    "merknad": "Høyst fem tall per deloppgave. Vektene i B, C og E står i kriteriene."
+  },
+  "h2026:1:c": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Weight in D",
+        "verdi": 0.3304280229645659,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in F",
+        "verdi": 0.3836082305189729,
+        "enhet": ""
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.15224147098617236,
+        "enhet": ""
+      }
+    ],
+    "tallPoeng": 2,
+    "tekstLedd": "How does the Sharpe ratio compare with (b)? Explain the difference."
+  },
+  "h2026:1:d": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight in D",
+        "verdi": 0.4646844967019246,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in the risk-free asset",
+        "verdi": -0.4063107981363794,
+        "enhet": ""
+      },
+      {
+        "navn": "Expected return per month, complete portfolio",
+        "verdi": 1.5588732744016782,
+        "enhet": "%"
+      },
+      {
+        "navn": "Standard deviation per month, complete portfolio",
+        "verdi": 7.61207354930862,
+        "enhet": "%"
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.15224147098617236,
+        "enhet": ""
+      }
+    ],
+    "merknad": "Høyst fem tall per deloppgave. De andre vektene følger av y og står i kriteriene."
+  },
+  "h2026:1:e": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight in D",
+        "verdi": 0.30795062664842315,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in the risk-free asset",
+        "verdi": 0.06802509095468923,
+        "enhet": ""
+      },
+      {
+        "navn": "Expected return per month, complete portfolio",
+        "verdi": 1.1679958199402283,
+        "enhet": "%"
+      },
+      {
+        "navn": "Standard deviation per month, complete portfolio",
+        "verdi": 5.044590117038366,
+        "enhet": "%"
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.15224147098617236,
+        "enhet": ""
+      }
+    ],
+    "merknad": "Høyst fem tall per deloppgave. De andre vektene følger av y og står i kriteriene."
+  },
+  "h2026:1:f": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight in B",
+        "verdi": 0.3333333333333332,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in D",
+        "verdi": 0.20408163265306115,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in F",
+        "verdi": 0.16528925619834708,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in the market portfolio",
+        "verdi": 0.4621234982616657,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in the risk-free asset",
+        "verdi": -0.17640179452048121,
+        "enhet": ""
+      }
+    ],
+    "merknad": "Høyst fem tall per deloppgave. Vektene i C og E står i kriteriene."
+  },
+  "h2026:2:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Price",
+        "verdi": 1048.4542677988643,
+        "enhet": "NOK",
+        "tol": 0.002
+      },
+      {
+        "navn": "Duration",
+        "verdi": 4.467754678865047,
+        "enhet": "years",
+        "tol": 0.001,
+        "alt": [
+          4.479202372160298
+        ]
+      }
+    ],
+    "merknad": "Durasjonen med obligasjonens egen YTM (4.479) godtas også. Feilen med 5 % på alt fanges av prisen (1043.295)."
+  },
+  "h2026:2:b": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Market value",
+        "verdi": 76.95726977297844,
+        "enhet": "NOK m"
+      },
+      {
+        "navn": "Duration",
+        "verdi": 1.9371049639056563,
+        "enhet": "years"
+      }
+    ]
+  },
+  "h2026:2:c": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Face value, 1-year ZCB (negative = sell)",
+        "verdi": -34.94585019159995,
+        "enhet": "NOK m"
+      },
+      {
+        "navn": "Face value, 5-year ZCB (negative = sell)",
+        "verdi": 8.896627094405284,
+        "enhet": "NOK m"
+      }
+    ],
+    "tallPoeng": 2.5,
+    "tekstLedd": "Which duration do you choose and why?"
+  },
+  "h2026:2:d": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "First repayment (end of year 3)",
+        "verdi": 48226.27007516426,
+        "enhet": "NOK"
+      },
+      {
+        "navn": "Second repayment (end of year 4)",
+        "verdi": 96452.54015032852,
+        "enhet": "NOK"
+      },
+      {
+        "navn": "Third repayment (end of year 5)",
+        "verdi": 144678.81022549278,
+        "enhet": "NOK"
+      }
+    ],
+    "tallPoeng": 2.5,
+    "tekstLedd": "Which ZCBs do you buy and sell today? Give the face values.",
+    "merknad": "Det offisielle svaret er skrevet i tusen (48,226, 96,453 og 144,679), enda oppgaven ber om NOK."
+  },
+  "h2026:2:e": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Forward rate f<sub>2,5</sub>",
+        "verdi": 6.0120579398684315,
+        "enhet": "%"
+      }
+    ],
+    "tallPoeng": 1.5,
+    "tekstLedd": "Is the implicit rate of the plan higher or lower than the forward rate? Show how you know."
+  },
+  "h2026:3:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "r<sub>f</sub>",
+        "verdi": 4.0,
+        "enhet": "%"
+      }
+    ]
+  },
+  "h2026:3:b": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Factor portfolio 1, weight in C",
+        "verdi": -0.45454545454545453,
+        "enhet": ""
+      },
+      {
+        "navn": "Factor portfolio 2, weight in C",
+        "verdi": -6.818181818181818,
+        "enhet": "",
+        "alt": [
+          -681.8181818182
+        ]
+      },
+      {
+        "navn": "Risk premium of factor 1, λ<sub>1</sub>",
+        "verdi": 5.0,
+        "enhet": "%"
+      },
+      {
+        "navn": "Risk premium of factor 2, λ<sub>2</sub>",
+        "verdi": 8.0,
+        "enhet": "%"
+      }
+    ],
+    "merknad": "Oppgaven ber om å bygge de to faktorporteføljene, så vekten i C er med for begge. Vektene i A og B står i kriteriene. alt er vekten i prosent. Appen godtar prosent av seg selv bare når vekten er under 1."
+  },
+  "h2026:3:c": {
+    "type": "tekst"
+  },
+  "h2026:3:d": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "E(r<sub>Y</sub>)",
+        "verdi": 9.9,
+        "enhet": "%"
+      }
+    ]
+  },
+  "h2026:3:e": {
+    "type": "tekst"
+  },
+  "h2026:3:f": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Profit if F<sub>1</sub> = −3% and F<sub>2</sub> = 2%",
+        "verdi": 10000.0,
+        "enhet": "NOK"
+      },
+      {
+        "navn": "Profit if F<sub>1</sub> = −8% and F<sub>2</sub> = −12%",
+        "verdi": 10000.0,
+        "enhet": "NOK"
+      }
+    ]
+  },
+  "h2026:4:a": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Growth rate g",
+        "verdi": 6.0,
+        "enhet": "%"
+      },
+      {
+        "navn": "ROE on new investments",
+        "verdi": 15.0,
+        "enhet": "%"
+      },
+      {
+        "navn": "PVGO",
+        "verdi": 59.0,
+        "enhet": "NOK"
+      }
+    ],
+    "tallPoeng": 4,
+    "tekstLedd": "Do the investments create or destroy value? Why?"
+  },
+  "h2026:4:b": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Growth rate, years 1 to 6",
+        "verdi": 20.0,
+        "enhet": "%"
+      },
+      {
+        "navn": "Growth rate after year 6",
+        "verdi": 3.0,
+        "enhet": "%"
+      },
+      {
+        "navn": "Share price",
+        "verdi": 124.00538766174486,
+        "enhet": "NOK"
+      }
+    ],
+    "tallPoeng": 3,
+    "tekstLedd": "Would you recommend the programme? Justify your answer."
+  },
+  "h2026:4:c": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Share price",
+        "verdi": 168.55101235576973,
+        "enhet": "NOK"
+      },
+      {
+        "navn": "New share price minus today's price (negative = lower)",
+        "verdi": 9.551012355769728,
+        "enhet": "NOK"
+      }
+    ],
+    "tallPoeng": 4,
+    "tekstLedd": "Would you now recommend the programme? Why?",
+    "merknad": "Gevinsten 9,551 er forskjellen mot dagens kurs på 159."
+  },
+  "h2026:4:d": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Beta of Y",
+        "verdi": 0.85,
+        "enhet": ""
+      },
+      {
+        "navn": "Cost of equity of X",
+        "verdi": 10.5,
+        "enhet": "%"
+      },
+      {
+        "navn": "Cost of equity of Y",
+        "verdi": 6.25,
+        "enhet": "%"
+      },
+      {
+        "navn": "Next year's dividend, X",
+        "verdi": 7.8,
+        "enhet": "NOK"
+      },
+      {
+        "navn": "Next year's dividend, Y",
+        "verdi": 5.1,
+        "enhet": "NOK"
+      }
+    ],
+    "merknad": "Betaen til X (1,70) følger direkte av betaen til Y og er ikke med, så det blir høyst fem tall."
+  },
+  "h2026:5:a": {
+    "type": "tekst",
+    "merknad": "Flere riktige strategier (kopiere ABC, XYZ eller obligasjonen), så svaret rettes som tekst."
+  },
+  "h2026:5:b": {
+    "type": "tekst",
+    "merknad": "Flere porteføljer gir samme payoff, så svaret rettes som tekst."
+  },
+  "h2026:5:c": {
+    "type": "tekst",
+    "merknad": "Flere porteføljer gir samme payoff, så svaret rettes som tekst."
+  },
+  "h2026:5:d": {
+    "type": "tekst",
+    "merknad": "Flere porteføljer gir samme payoff, så svaret rettes som tekst."
+  },
+  "h2026:5:e": {
+    "type": "tekst",
+    "merknad": "Flere porteføljer gir samme payoff, så svaret rettes som tekst."
+  }
+}

@@ -1,0 +1,523 @@
+{
+  "prove4:1:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight Fennar",
+        "verdi": 87.64276524383496,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Weight Gildra",
+        "verdi": -7.849757065950981,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Weight Holmvik",
+        "verdi": 4.0699751217831395,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Weight Jarnes",
+        "verdi": 16.137016700332868,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.267473424228599,
+        "enhet": ""
+      }
+    ]
+  },
+  "prove4:1:b": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Weight Fennar",
+        "verdi": 54.02882839256912,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Weight Gildra",
+        "verdi": -27.64276537000081,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Weight Holmvik",
+        "verdi": 36.83606243678411,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Weight Jarnes",
+        "verdi": 36.777874540647574,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.3240022023135682,
+        "enhet": ""
+      }
+    ],
+    "tallPoeng": 2.5,
+    "tekstLedd": "Is the Sharpe ratio higher or lower than in part a)? Why? Does the tangent portfolio depend on risk aversion?"
+  },
+  "prove4:1:c": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Weight Fennar",
+        "verdi": 35.17148736184292,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Weight Gildra",
+        "verdi": -38.746597368763105,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Weight Jarnes",
+        "verdi": 48.357348173379584,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.31631869411839275,
+        "enhet": ""
+      },
+      {
+        "navn": "Standard deviation with borrowing",
+        "verdi": 21.60479141813186,
+        "enhet": "%",
+        "tol": 0.004
+      }
+    ],
+    "tallPoeng": 2.5,
+    "tekstLedd": "Is the Sharpe ratio higher or lower than in part b)? Why? How does the client get 11% with less risk?"
+  },
+  "prove4:1:d": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Amount in Fennar",
+        "verdi": 238758.42169206968,
+        "enhet": "$",
+        "abs": 4000
+      },
+      {
+        "navn": "Amount in Gildra (minus if short)",
+        "verdi": -122155.95316986961,
+        "enhet": "$",
+        "abs": 4000
+      },
+      {
+        "navn": "Amount in Holmvik",
+        "verdi": 162781.9886238126,
+        "enhet": "$",
+        "abs": 4000
+      },
+      {
+        "navn": "Amount in the risk-free asset",
+        "verdi": 558090.6919593551,
+        "enhet": "$",
+        "abs": 4000
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.3240022023135682,
+        "enhet": ""
+      }
+    ],
+    "tallPoeng": 2.5,
+    "tekstLedd": "Give the amount in Jarnes as well."
+  },
+  "prove4:1:e": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Beta Fennar",
+        "verdi": 0.5893391068193551,
+        "enhet": ""
+      },
+      {
+        "navn": "Beta Gildra",
+        "verdi": 0.6735304077935487,
+        "enhet": ""
+      },
+      {
+        "navn": "Beta Holmvik",
+        "verdi": 1.3470608155870971,
+        "enhet": ""
+      },
+      {
+        "navn": "Beta Jarnes",
+        "verdi": 1.010295611690323,
+        "enhet": ""
+      }
+    ],
+    "tallPoeng": 1.5,
+    "tekstLedd": "What do you find when you compare with the table? Why? What more must be true for this to be the CAPM?"
+  },
+  "prove4:1:f": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Expected stock price in one year",
+        "verdi": 43.199999999999996,
+        "enhet": "$",
+        "tol": 0.003
+      },
+      {
+        "navn": "Alpha",
+        "verdi": 6.999999999999995,
+        "enhet": "%",
+        "tol": 0.004
+      }
+    ],
+    "tallPoeng": 3.5,
+    "tekstLedd": "Should you buy or sell the stock? Why?"
+  },
+  "prove4:1:g": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Weight in the market portfolio",
+        "verdi": 150.0,
+        "enhet": "%",
+        "tol": 0.004
+      },
+      {
+        "navn": "Standard deviation of the portfolio",
+        "verdi": 24.0,
+        "enhet": "%",
+        "tol": 0.004
+      }
+    ],
+    "tallPoeng": 2,
+    "tekstLedd": "Why does the market not pay you for the extra risk of the stock?"
+  },
+  "prove4:2:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "r<sub>f</sub>",
+        "verdi": 2.0,
+        "enhet": "%",
+        "tol": 0.004
+      }
+    ]
+  },
+  "prove4:2:b": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Risk premium of factor 1",
+        "verdi": 4.0,
+        "enhet": "%",
+        "tol": 0.004
+      },
+      {
+        "navn": "Risk premium of factor 2",
+        "verdi": -2.0,
+        "enhet": "%",
+        "tol": 0.004
+      }
+    ],
+    "tallPoeng": 3,
+    "tekstLedd": "What does the sign of each risk premium tell you? Explain intuitively."
+  },
+  "prove4:2:c": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "w<sub>B</sub> in the first portfolio",
+        "verdi": 0.5,
+        "enhet": "",
+        "tol": 0.004
+      },
+      {
+        "navn": "w<sub>C</sub> in the first portfolio",
+        "verdi": 0.5,
+        "enhet": "",
+        "tol": 0.004
+      },
+      {
+        "navn": "w<sub>A</sub> in the second portfolio",
+        "verdi": 2.0,
+        "enhet": "",
+        "tol": 0.004
+      },
+      {
+        "navn": "w<sub>C</sub> in the second portfolio",
+        "verdi": -1.5,
+        "enhet": "",
+        "tol": 0.004
+      },
+      {
+        "navn": "E(r) of the first portfolio",
+        "verdi": 6.0,
+        "enhet": "%",
+        "tol": 0.004
+      }
+    ],
+    "tallPoeng": 3.5,
+    "tekstLedd": "What is the expected return of the second portfolio? Give the remaining weights."
+  },
+  "prove4:2:d": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Fair expected return of D",
+        "verdi": 6.0,
+        "enhet": "%",
+        "tol": 0.004
+      },
+      {
+        "navn": "Arbitrage profit (0 if there is none)",
+        "verdi": 6000.0,
+        "enhet": "$",
+        "tol": 0.004
+      }
+    ],
+    "tallPoeng": 1.5,
+    "tekstLedd": "Is there an arbitrage opportunity? How do you exploit it?"
+  },
+  "prove4:2:e": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Expected return of the new portfolio",
+        "verdi": 8.0,
+        "enhet": "%",
+        "tol": 0.004
+      }
+    ],
+    "tallPoeng": 1,
+    "tekstLedd": "How do you remove the exposure? Is the expected return higher or lower than that of C? Why?"
+  },
+  "prove4:3:a": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Price, 2-year ZCB",
+        "verdi": 93.35107003664031,
+        "enhet": "NOK",
+        "tol": 0.0005
+      },
+      {
+        "navn": "Price, 4-year ZCB",
+        "verdi": 85.48041910297258,
+        "enhet": "NOK",
+        "tol": 0.0005
+      },
+      {
+        "navn": "Forward rate, year 2",
+        "verdi": 4.002427184465995,
+        "enhet": "%",
+        "tol": 0.003
+      },
+      {
+        "navn": "Forward rate, year 3",
+        "verdi": 4.40261121613108,
+        "enhet": "%",
+        "tol": 0.003
+      },
+      {
+        "navn": "Forward rate, year 4",
+        "verdi": 4.602315110150901,
+        "enhet": "%",
+        "tol": 0.003
+      }
+    ],
+    "tallPoeng": 3.5,
+    "tekstLedd": "Give the prices of the 1-year and the 3-year ZCB as well."
+  },
+  "prove4:3:b": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Liquidity premium in percentage points",
+        "verdi": 1.0024271844659953,
+        "enhet": "%",
+        "tol": 0.01
+      }
+    ],
+    "tallPoeng": 1,
+    "tekstLedd": "Is the yield curve consistent with the expectations hypothesis? Why may investors demand a premium?"
+  },
+  "prove4:3:c": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Return with an unchanged yield curve",
+        "verdi": 4.402611216131103,
+        "enhet": "%",
+        "tol": 0.004
+      },
+      {
+        "navn": "Expected return under the expectations hypothesis",
+        "verdi": 3.0,
+        "enhet": "%",
+        "tol": 0.005
+      }
+    ],
+    "tallPoeng": 2.5,
+    "tekstLedd": "Is the return higher or lower than the yield of the 1-year ZCB? Why?"
+  },
+  "prove4:3:d": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Units of the bond with the shorter maturity (minus if sold)",
+        "verdi": -10000.0,
+        "enhet": "",
+        "tol": 0.002,
+        "alt": [
+          10000.0
+        ],
+        "merknad": "Begge fortegn godtas. Hva som kjøpes og selges, vurderes i tekstdelen."
+      },
+      {
+        "navn": "Units of the bond with the longer maturity (minus if sold)",
+        "verdi": 10858.124970873787,
+        "enhet": "",
+        "tol": 0.002,
+        "alt": [
+          -10858.124970873787
+        ],
+        "merknad": "Begge fortegn godtas. Hva som kjøpes og selges, vurderes i tekstdelen."
+      },
+      {
+        "navn": "Yearly interest rate",
+        "verdi": 4.202327089531854,
+        "enhet": "%",
+        "tol": 0.004
+      }
+    ],
+    "tallPoeng": 3,
+    "tekstLedd": "Which bonds do you buy and which do you sell? Show the cash flows today, in year 1 and in year 3."
+  },
+  "prove4:3:e": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Value of the fund",
+        "verdi": 132.70432470497906,
+        "enhet": "NOK",
+        "tol": 0.002
+      },
+      {
+        "navn": "Duration of the fund",
+        "verdi": -4.441419244851886,
+        "enhet": "years",
+        "tol": 0.005
+      },
+      {
+        "navn": "Face value, 1-year ZCB (minus if short)",
+        "verdi": -202.35913595612018,
+        "enhet": "NOK",
+        "tol": 0.004,
+        "alt": [
+          202.35913595612018
+        ],
+        "merknad": "Begge fortegn godtas, siden posisjonen er kort."
+      },
+      {
+        "navn": "Total debt in four years",
+        "verdi": 270.1635268034262,
+        "enhet": "NOK",
+        "tol": 0.004,
+        "alt": [
+          -270.1635268034262
+        ],
+        "merknad": "Begge fortegn godtas, siden beløpet er gjeld."
+      }
+    ],
+    "tallPoeng": 4,
+    "tekstLedd": "Is the fund immune? Why or why not? Which bond do you buy, which do you sell and why?"
+  },
+  "prove4:3:f": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "New value",
+        "verdi": 340.95891233691185,
+        "enhet": "NOK",
+        "tol": 0.003
+      },
+      {
+        "navn": "New duration",
+        "verdi": -0.4169763614746069,
+        "enhet": "years",
+        "tol": 0.015
+      }
+    ],
+    "tallPoeng": 2.5,
+    "tekstLedd": "Is the fund still immune? Does it gain or lose if yields rise a little? Why?"
+  },
+  "prove4:4:a": {
+    "type": "tekst"
+  },
+  "prove4:4:b": {
+    "type": "tekst"
+  },
+  "prove4:4:c": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Today’s price of the portfolio",
+        "verdi": 23.004613610149935,
+        "enhet": "$",
+        "tol": 0.004
+      }
+    ],
+    "tallPoeng": 3,
+    "tekstLedd": "Show the strikes and the payoffs in the four states and Δ, B and the value in both nodes in year 1."
+  },
+  "prove4:4:d": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "New price of the portfolio",
+        "verdi": 25.10265282583621,
+        "enhet": "$",
+        "tol": 0.004
+      }
+    ],
+    "tallPoeng": 2,
+    "tekstLedd": "When do you use the right? Is the price higher or lower than in part c)? Why?"
+  },
+  "prove4:4:e": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Arbitrage profit (0 if there is none)",
+        "verdi": 1.995386389850065,
+        "enhet": "$",
+        "tol": 0.01
+      },
+      {
+        "navn": "Shares of S in your position today (minus if short)",
+        "verdi": -0.0931372549019608,
+        "enhet": "",
+        "abs": 0.002,
+        "alt": [
+          0.0931372549019608
+        ],
+        "merknad": "Begge fortegn godtas. Hva som kjøpes og selges, vurderes i tekstdelen."
+      }
+    ],
+    "tallPoeng": 2,
+    "tekstLedd": "Is there an arbitrage opportunity? Explain exactly what you do today and what you do in year 1 if S = 180."
+  }
+}

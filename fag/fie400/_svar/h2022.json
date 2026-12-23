@@ -1,0 +1,466 @@
+{
+  "h2022:1:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight in GOOGL",
+        "verdi": 0.6662680326901939,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in JNJ",
+        "verdi": -1.0323116769099814,
+        "enhet": "",
+        "alt": [
+          -103.231167691
+        ]
+      },
+      {
+        "navn": "Weight in WMT",
+        "verdi": 0.6212508103047443,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in HD",
+        "verdi": 0.6204976516202999,
+        "enhet": ""
+      },
+      {
+        "navn": "E(r<sub>P</sub>) per month",
+        "verdi": 2.675756097134543,
+        "enhet": "%",
+        "tol": 0.005
+      }
+    ],
+    "merknad": "alt er vekten i prosent. Appen godtar prosent av seg selv bare når vekten er under 1."
+  },
+  "h2022:1:b": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight in GOOGL",
+        "verdi": 1.670066742211592,
+        "enhet": "",
+        "alt": [
+          167.0066742212
+        ]
+      },
+      {
+        "navn": "Weight in JNJ",
+        "verdi": -3.7748559824123085,
+        "enhet": "",
+        "alt": [
+          -377.4855982412
+        ]
+      },
+      {
+        "navn": "Weight in WMT",
+        "verdi": 1.2020391106485873,
+        "enhet": "",
+        "alt": [
+          120.2039110649
+        ]
+      },
+      {
+        "navn": "Weight in HD",
+        "verdi": 1.5404302075465566,
+        "enhet": "",
+        "alt": [
+          154.0430207547
+        ]
+      },
+      {
+        "navn": "σ<sub>P</sub> per month",
+        "verdi": 20.925594781966318,
+        "enhet": "%",
+        "tol": 0.005
+      }
+    ],
+    "merknad": "alt er vekten i prosent. Appen godtar prosent av seg selv bare når vekten er under 1."
+  },
+  "h2022:1:c": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight in GOOGL",
+        "verdi": 0.30173864671865236,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in WMT",
+        "verdi": 0.410337605799092,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in HD",
+        "verdi": 0.2864242496860444,
+        "enhet": ""
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.3606821615818715,
+        "enhet": "",
+        "tol": 0.005
+      }
+    ]
+  },
+  "h2022:1:d": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight in GOOGL",
+        "verdi": 0.2585133309580875,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in WMT",
+        "verdi": 0.35155503759980433,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in HD",
+        "verdi": 0.2453927849770963,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in r<sub>f</sub>",
+        "verdi": 0.14325415796296426,
+        "enhet": ""
+      }
+    ]
+  },
+  "h2022:2:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight in GOOGL",
+        "verdi": 0.3102681154796795,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in WMT",
+        "verdi": 0.39188310657893055,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in HD",
+        "verdi": 0.32853212510935603,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in the market",
+        "verdi": 0.04735156789917938,
+        "enhet": ""
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.3621627398456258,
+        "enhet": "",
+        "tol": 0.005
+      }
+    ]
+  },
+  "h2022:2:b": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight in GOOGL",
+        "verdi": 0.21788069407736546,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in WMT",
+        "verdi": 0.27519348266452354,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in HD",
+        "verdi": 0.23070629521461875,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in the market",
+        "verdi": 0.03325186174407404,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in r<sub>f</sub>",
+        "verdi": 0.2977664052249829,
+        "enhet": ""
+      }
+    ]
+  },
+  "h2022:3:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Received in 1 year",
+        "verdi": 98.0392156862745,
+        "enhet": "NOK",
+        "tol": 0.0005
+      },
+      {
+        "navn": "Received in 2 years",
+        "verdi": 94.81108417422865,
+        "enhet": "NOK",
+        "tol": 0.0005
+      },
+      {
+        "navn": "Received in 3 years",
+        "verdi": 91.24813654994563,
+        "enhet": "NOK",
+        "tol": 0.0005
+      },
+      {
+        "navn": "Received in 4 years",
+        "verdi": 87.4818271118889,
+        "enhet": "NOK",
+        "tol": 0.0005
+      },
+      {
+        "navn": "Received in 5 years",
+        "verdi": 83.79174269732627,
+        "enhet": "NOK",
+        "tol": 0.0005
+      }
+    ]
+  },
+  "h2022:3:b": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Annualised rate on the loan",
+        "verdi": 4.204377440168616,
+        "enhet": "%",
+        "tol": 0.003
+      }
+    ],
+    "merknad": "4.384 % (en tredel av 13.151 %) er uten rentesrente og skal ikke godtas."
+  },
+  "h2022:3:c": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Price today",
+        "verdi": 91.19762974711227,
+        "enhet": "NOK",
+        "tol": 0.0005
+      }
+    ]
+  },
+  "h2022:3:d": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Duration in years",
+        "verdi": 3.936951436835404,
+        "enhet": "",
+        "tol": 0.002
+      }
+    ],
+    "merknad": "3.938 med effektiv rente på alle betalingene godtas. Modifisert durasjon (3.808) godtas ikke."
+  },
+  "h2022:3:e": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Change in value (a fall is negative)",
+        "verdi": -0.868170614829473,
+        "enhet": "NOK",
+        "tol": 0.004
+      }
+    ]
+  },
+  "h2022:3:f": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Coupon rate",
+        "verdi": 3.368901450644072,
+        "enhet": "%",
+        "tol": 0.003
+      }
+    ]
+  },
+  "h2022:3:g": {
+    "type": "tekst"
+  },
+  "h2022:4:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "E(r) of Delta",
+        "verdi": 9.499771377085942,
+        "enhet": "%",
+        "tol": 0.005
+      },
+      {
+        "navn": "E(r) of Pi",
+        "verdi": 7.999908550834377,
+        "enhet": "%",
+        "tol": 0.005
+      }
+    ]
+  },
+  "h2022:4:b": {
+    "type": "blandet",
+    "tallPoeng": 1.5,
+    "tall": [
+      {
+        "navn": "CAPM alpha of Delta",
+        "verdi": 2.500228622914058,
+        "enhet": "%"
+      },
+      {
+        "navn": "CAPM alpha of Pi",
+        "verdi": 9.144916562342509e-05,
+        "enhet": "%",
+        "abs": 0.05
+      }
+    ],
+    "tekstLedd": "Which fund do you recommend and why?"
+  },
+  "h2022:4:c": {
+    "type": "tekst"
+  },
+  "h2022:4:d": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "ROE of project 1",
+        "verdi": 13.333333333333334,
+        "enhet": "%",
+        "tol": 0.005
+      },
+      {
+        "navn": "ROE of project 2 in year 5",
+        "verdi": 20.0,
+        "enhet": "%"
+      },
+      {
+        "navn": "ROE of project 2 in year 12",
+        "verdi": 7.000000000000001,
+        "enhet": "%"
+      },
+      {
+        "navn": "ROE of project 3 in year 12",
+        "verdi": 2.4,
+        "enhet": "%"
+      },
+      {
+        "navn": "ROE of project 3 in year 20",
+        "verdi": 8.999999999999998,
+        "enhet": "%"
+      }
+    ],
+    "merknad": "Fem av de åtte ROE-tallene. De tre andre (12 %, 15 % og 20 %) står i løsningen. Feltene spør om enkeltår, så navnene ikke røper hvor periodene skifter."
+  },
+  "h2022:4:e": {
+    "type": "blandet",
+    "tallPoeng": 5,
+    "tall": [
+      {
+        "navn": "Price under project 1",
+        "verdi": 303.3333333333333,
+        "enhet": "NOK",
+        "tol": 0.002
+      },
+      {
+        "navn": "Price under project 2",
+        "verdi": 350.2874359892353,
+        "enhet": "NOK",
+        "tol": 0.002
+      },
+      {
+        "navn": "Price under project 3",
+        "verdi": 361.7217220255315,
+        "enhet": "NOK",
+        "tol": 0.002
+      }
+    ],
+    "tekstLedd": "Which project do you recommend and why?"
+  },
+  "h2022:4:f": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "PVGO of project 1",
+        "verdi": 53.333333333333314,
+        "enhet": "NOK",
+        "tol": 0.005
+      },
+      {
+        "navn": "PVGO of project 2",
+        "verdi": 100.28743598923529,
+        "enhet": "NOK",
+        "tol": 0.005
+      },
+      {
+        "navn": "PVGO of project 3",
+        "verdi": 111.7217220255315,
+        "enhet": "NOK",
+        "tol": 0.005
+      }
+    ]
+  },
+  "h2022:4:g": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Best payout ratio in years 1 to 3",
+        "verdi": 0,
+        "enhet": "%",
+        "abs": 0.05
+      },
+      {
+        "navn": "Best payout ratio in years 4 to 10",
+        "verdi": 20,
+        "enhet": "%"
+      },
+      {
+        "navn": "Best payout ratio after year 10",
+        "verdi": 90,
+        "enhet": "%"
+      },
+      {
+        "navn": "Price today",
+        "verdi": 418.9064307090348,
+        "enhet": "NOK",
+        "tol": 0.002
+      }
+    ]
+  },
+  "h2022:5:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "What the option pays after two up moves",
+        "verdi": 87.16666666666667,
+        "enhet": "NOK",
+        "tol": 0.002
+      },
+      {
+        "navn": "Value in year 1 after an up move",
+        "verdi": 62.95238095238095,
+        "enhet": "NOK",
+        "tol": 0.002
+      },
+      {
+        "navn": "Value in year 1 after a down move",
+        "verdi": 30.0,
+        "enhet": "NOK",
+        "tol": 0.002
+      },
+      {
+        "navn": "Price today",
+        "verdi": 47.40136054421768,
+        "enhet": "NOK",
+        "tol": 0.002
+      }
+    ],
+    "merknad": "Oppgaven spør bare etter prisen. Nodeverdiene er med så en slurvefeil ikke gir 0 av 21 poeng."
+  },
+  "h2022:5:b": {
+    "type": "tekst"
+  }
+}

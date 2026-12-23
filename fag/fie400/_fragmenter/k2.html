@@ -1,0 +1,100 @@
+<section id="k2">
+<h2 class="chap">2 · Optimal risky portfolios</h2>
+
+<p class="lead-in">You can put your money in more than one place. This chapter shows why that is worth more than it sounds. You find the safest mix of two funds and then the mix that pays best for the risk. At the end you decide how much of your money goes into it. Every spring exam since 2023 has a big problem on this. Excel does the heavy work there, but the ideas are the same with two funds and a calculator.</p>
+
+<h3>2.1 Nora and her three places</h3>
+<p>Meet Nora. She has 900 000 kroner and three places to put them. The bank pays 2% without risk. A bond fund is expected to pay 4% and a stock fund 11%. The standard deviation tells you how far a normal year lands from the average. It is 10% for the bond fund and 25% for the stock fund.</p>
+<p>Most people would pick one of the funds. The careful ones take bonds and the brave ones take stocks. Both make a mistake. Soon you will see why.</p>
+
+<h3>2.2 Why a mix is safer than you think</h3>
+<p>Put half in each fund. What can she expect to earn? The average of 4 and 11, which is 7.5%. The expected return of a mix is always the weighted average.</p>
+<p>What about the risk? The average of 10 and 25 is 17.5. But the real risk of the mix is 14.4%. Three percentage points have disappeared. Where did they go?</p>
+<p>Think of a small shop at the beach that sells ice cream. In sunny weeks it earns well. In rainy weeks it earns almost nothing. Now the owner starts to sell umbrellas too. The good weeks for one product are the bad weeks for the other. The total income swings much less. That safety was free.</p>
+<p>This is diversification. How much the swings cancel depends on the correlation. It goes from minus one to plus one. At plus one the two always move together and nothing cancels. At zero they have nothing to do with each other. At minus one they always move in opposite directions. For Nora's funds it is 0.2, so they move together only a little.</p>
+<p>The formulas want the covariance. That is the correlation times the two standard deviations. For Nora it is 0.2 times 0.10 times 0.25, which is 0.005. Always use decimals here.</p>
+<div class="formula"><div class="eq">σ<sub>D,E</sub> = ρσ<sub>D</sub>σ<sub>E</sub></div>
+<div class="where">σ<sub>D,E</sub> is the covariance and ρ the correlation. The formula sheet calls the two assets D and E. Think of debt for the bond fund and equity for the stock fund. This formula is not on the sheet.</div></div>
+
+<h3>2.3 The risk of a mix in three parts</h3>
+<p>The variance is the standard deviation squared. For a mix it has three parts. The first comes from the bond fund: its weight squared times its variance. The second comes from the stock fund in the same way. The third is how they move together: two times both weights times the covariance. Add the three parts and take the square root at the end.</p>
+<div class="formula"><div class="eq">σ<sub>P</sub>² = w<sub>D</sub>²σ<sub>D</sub>² + w<sub>E</sub>²σ<sub>E</sub>² + 2w<sub>D</sub>w<sub>E</sub>σ<sub>D,E</sub></div>
+<div class="where">P is the mix. w<sub>D</sub> and w<sub>E</sub> are the weights, the shares of the money in each fund.</div></div>
+<p>With half in each, the three parts are 0.0025, 0.0156 and 0.0025. The stock fund stands for most of it. The sum is 0.0206 and the root is 14.4%. With three funds there are three variances and three pairs. Each pair counts twice. Then you let Excel do it.</p>
+
+<h3>2.4 The safest mix</h3>
+<p>Nora's aunt wants as little risk as possible from the two funds. She puts everything in the bond fund. It has the lowest standard deviation, so it must be the safest choice. Or is it?</p>
+<p>Let her move a few percent to the stock fund. The amount is so small that the wild swings hardly matter. The bond fund now counts for a little less. The two do not have their bad days at the same time either. So the total risk goes down. With 92% in bonds and 8% in stocks it is 9.8%, just below the 10% of the bond fund. This is the minimum variance portfolio.</p>
+<p>In words, the weight in bonds is a fraction. On top you have the variance of the stock fund minus the covariance. Below you have both variances added together minus two times the covariance. Notice that the other fund's variance is on top. The wilder the stocks are, the more you keep in bonds.</p>
+<div class="formula"><div class="eq">w<sub>D</sub> = (σ<sub>E</sub>² − σ<sub>D,E</sub>)/(σ<sub>D</sub>² + σ<sub>E</sub>² − 2σ<sub>D,E</sub>)</div>
+<div class="where">The weights with the lowest risk. The rest goes to E. On the formula sheet.</div></div>
+<p>Now notice what is missing. There is no expected return in the formula. The safest mix does not know that stocks pay 11%. That is a strength, because expected returns are hard to guess. It is also a weakness.</p>
+
+<h3>2.5 The mix that pays best for the risk</h3>
+<p>Nora does not want the lowest risk at any price. She wants to be well paid for the risk she takes. The Sharpe ratio measures that. It is the return above the risk-free rate divided by the standard deviation.</p>
+<div class="formula"><div class="eq">S<sub>P</sub> = (E(r<sub>P</sub>) − r<sub>f</sub>)/σ<sub>P</sub></div>
+<div class="where">E(r<sub>P</sub>) is the expected return of the mix and r<sub>f</sub> the risk-free rate. On the formula sheet.</div></div>
+<p>The bond fund pays 2 percentage points more than the bank for a risk of 10. That is 0.20. The stock fund pays 9 more for a risk of 25, which is 0.36. The safest mix gives 0.26. What about half in each? It pays 5.5 more for a risk of 14.4. That is 0.38.</p>
+<p>Half in each is in fact the best mix of them all. It is called the tangent portfolio. Picture a chart with risk along the floor and return up the wall. All the mixes of the two funds form a curve. Start at the bank rate on the wall and draw a straight line that just touches the curve. The point where it touches is the tangent portfolio. No mix gives a steeper line.</p>
+<p>How do you find it by hand? Give each fund a score. The bond fund gets its own extra return times the variance of the stock fund. Then you subtract the extra return of the stock fund times the covariance. Extra return means the return above the bank. The stock fund gets a score in the same way with the roles switched. The weight of each fund is its share of the total score.</p>
+<div class="formula"><div class="eq">w<sub>D</sub> = score of D/(score of D + score of E)</div>
+<div class="eq">score of D = [E(r<sub>D</sub>) − r<sub>f</sub>]σ<sub>E</sub>² − [E(r<sub>E</sub>) − r<sub>f</sub>]σ<sub>D,E</sub></div>
+<div class="where">The formula sheet writes this as one long fraction.</div></div>
+<p>For the bond fund you take 0.02 times 0.0625 and subtract 0.09 times 0.005. That gives 0.0008. For the stock fund you take 0.09 times 0.01 and subtract 0.02 times 0.005. That is also 0.0008. The scores are equal, so each fund gets half.</p>
+<p>The bond fund pays very little. Still it gets half of the money, because it spreads the risk of the stocks. Judge an asset by what it does to the whole portfolio, not by how good it looks alone.</p>
+
+<h3>2.6 One mix for everybody</h3>
+<p>Here is the idea that the exam likes best. Nora has a risk aversion of 4. Her brother has 2, so risk bothers him less. Should they own different mixes?</p>
+<p>No. Nora can lower her risk by leaving more money in the bank. Her brother can raise his by borrowing. So both want only one thing from the risky mix: as much return as possible for each unit of risk. Only one mix gives them that. They both hold half bonds and half stocks. Their taste for risk decides only how much money goes in.</p>
+<p>The best share is the extra return of the mix divided by risk aversion times the variance of the mix.</p>
+<div class="formula"><div class="eq">y<sup>*</sup> = (E(r<sub>P</sub>) − r<sub>f</sub>)/(Aσ<sub>P</sub>²)</div>
+<div class="where">y<sup>*</sup> is the best share of your wealth in the mix P and A is your risk aversion. The rest stays at the risk-free rate. On the formula sheet.</div></div>
+<p>For Nora that is 0.055 divided by 4 times 0.0206. The answer is two thirds. So 600 000 of her 900 000 kroner go into the mix, 300 000 in each fund. The last 300 000 stay in the bank. One third in each place is her complete portfolio.</p>
+<p>Compare that with everything in the bond fund. It has a risk of 10% and pays 4%. Nora has a risk of 9.6% and expects 5.7%. She gets more return with less risk.</p>
+<p>Her brother should put in twice as much, four thirds of his wealth. He borrows one third and has two thirds in each fund. His risk is twice as high as hers. His Sharpe ratio is the same.</p>
+
+<h3>2.7 When there is no bank</h3>
+<p>Sometimes the question says that there is no risk-free asset. Then nobody can scale the mix up or down, so the mix itself must fit the person. The sheet has a formula for this too. It looks like the one for the safest mix, but the difference in expected returns and the risk aversion come in.</p>
+<div class="formula"><div class="eq">w<sub>D</sub> = [E(r<sub>D</sub>) − E(r<sub>E</sub>) + A(σ<sub>E</sub>² − σ<sub>D,E</sub>)]/[A(σ<sub>D</sub>² + σ<sub>E</sub>² − 2σ<sub>D,E</sub>)]</div>
+<div class="where">The weights with the highest utility when you can only choose between the two risky assets.</div></div>
+<p>Nora would hold 64% in bonds and her brother 36%. Now they own different mixes. With a risk-free asset there is one mix for everybody. Without it, each person has her own.</p>
+
+<h3>2.8 Why a rule never helps</h3>
+<p>Fund managers often have rules. At most 25% in each stock. No short sales, which means that you cannot sell something you do not own. The exam asks for the best mix under such a rule. Then it asks if the Sharpe ratio is higher or lower and why.</p>
+<p>Think of a restaurant. Without the rule you choose the best dish on the whole menu. The rule crosses out some dishes. It never adds a new one. If your favourite is still there, you order the same. If not, you get something you like less.</p>
+<p>Say that Nora may have at most 30% of the mix in stocks. Then the best Sharpe ratio falls from 0.38 to 0.36. The risk is lower too, but lower risk is not the same as better paid risk.</p>
+
+<h3>2.9 Many stocks</h3>
+<p>Why stop at two? Take stocks that each have a standard deviation of 40%. The correlation between any two of them is 0.25. With ten stocks the risk falls to about 23%. With a hundred it is just above 20%. After that it hardly moves, because there is a floor at 20%.</p>
+<p>A stock has two kinds of risk. One is its own: a fire in the factory, a lost lawsuit, a founder who quits. With many stocks such news averages out. The other kind hits everybody at once: a recession or a jump in interest rates. That is systematic risk. It stays, however many stocks you buy.</p>
+<p>The variance of the mix is one stock's variance divided by the number of stocks, plus almost the whole covariance. The first part disappears. The second part is the floor.</p>
+<div class="formula"><div class="eq">σ<sub>P</sub>² = σ²/n + (1 − 1/n)ρσ²</div>
+<div class="where">n similar stocks with equal weights. σ² is the variance of one stock and ρ the correlation between any two. Not on the formula sheet.</div></div>
+<p>At the other extreme are two assets that always move in opposite directions. Then you can remove all the risk. The result is a safe investment, so it must pay exactly the bank rate. If it pays more, you borrow in the bank and buy it. That is an arbitrage.</p>
+
+<h3>2.10 What the exam asks</h3>
+<p><b>Three funds and Solver.</b> This was spring 2026. First you find the mix with the lowest risk and its Sharpe ratio. Tell Solver to make the standard deviation as small as possible with weights that sum to one. Then you combine the bank with any mix of the funds. Now tell Solver to make the Sharpe ratio as large as possible. Add one sentence: this depends on the Sharpe ratio alone and not on the utility function. Last you do it again without short sales. Look at your weights first. If they are all positive, nothing changes. Say so and explain why.</p>
+<p><b>The curve.</b> Spring 2023 and 2025 asked for a drawing of the best risky mixes with five points. Start with the safest one. Raise the risk a little each time and let Solver find the highest expected return. In 2025 you also got a target for the return. Then Solver looks for the lowest risk.</p>
+<p><b>Two investors.</b> The next part gives you two levels of risk aversion. Work in three steps. One: find the best share in the mix for each investor. Two: multiply it by each weight in the mix. Three: put the rest at the risk-free rate. If the rest is negative, it is a loan. Both have the same Sharpe ratio as the mix.</p>
+<p><b>Can this be optimal?</b> This came in spring 2025. Somebody holds 30% risk-free and a list of stocks. The weights sum to one hundred, but that proves nothing. Divide every stock weight by 70%. If you get the tangent weights, the portfolio is right for somebody. If even one of them is off, it is right for nobody. No risk aversion can explain wrong proportions.</p>
+
+<h3>2.11 Where people lose points</h3>
+<ul>
+<li><b>The bank rate is not subtracted</b> when they look for the best mix. Use extra returns for both funds.</li>
+<li><b>The correlation is used as if it were the covariance.</b> Multiply it by both standard deviations first.</li>
+<li><b>The best mix is handed in as the whole portfolio.</b> A question about an investor needs one more step: how much goes in.</li>
+<li><b>The careful investor gets the safest mix.</b> She should hold the same mix as everybody else, only less of it.</li>
+<li><b>The why is missing.</b> The safest mix ignores returns. The tangent portfolio weighs return against risk. That sentence is worth points.</li>
+</ul>
+
+<h3>2.12 Pause and answer</h3>
+<ul>
+<li><b>Two funds have standard deviations of 10% and 30%. You put half in each. Is the risk 20%?</b> Only if the correlation is one. Otherwise it is lower.</li>
+<li><b>Can you lower your risk by adding a fund that is riskier than what you have?</b> Yes, if the two move together so little that part of the swings cancel. Then a small amount makes you safer.</li>
+<li><b>Why does the tangent portfolio have a higher Sharpe ratio than the safest mix?</b> It takes a bit more risk where the risk is well paid. The safest mix uses only the variances and the covariance, so it does not see the pay.</li>
+<li><b>One investor is careful and one is bold. Both can use the bank. Who holds more stocks compared with bonds inside the risky part?</b> Neither. The proportions are the same. Only the amounts differ.</li>
+<li><b>Your best share in the mix is 150%. What does that mean?</b> You borrow half of your own wealth and put everything in the mix.</li>
+<li><b>Solver gives you a higher Sharpe ratio with limits than without. What do you conclude?</b> The first solution was not the best one. Solve it again from other starting weights.</li>
+<li><b>You own two hundred stocks. A founder leaves one of the firms and the same day interest rates jump. What do you notice?</b> Only the interest rates. The founder is one small piece of news among hundreds.</li>
+</ul>
+</section>

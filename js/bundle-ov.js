@@ -61,7 +61,11 @@ window.EDU = window.EDU || {};
   const prosa = (html) => { const n = el(".prose", frag(String(html || ""))); S.u.rullTabeller(n); return n; };
 
   const OV = () => (window.EDU_DATA || {}).ov || null;
-  const TR = () => (window.EDU_DATA || {}).trening || null;
+  /* bareOv: faget bruker bare eksamensoppgavene her, og har spørsmålsbanken i Flyt.
+     Da kreves den ikke, og den telles ikke med. */
+  const bareOv = () => !!(OV() || {}).bareOv;
+  const TR = () => (bareOv() ? null : (window.EDU_DATA || {}).trening || null);
+  const klar = () => !!OV() && (bareOv() || !!TR());
   const exams = () => S.store.get().exams;
 
   const MIN = 60000, TIME = 3600000, DAG = 86400000;
@@ -73,7 +77,7 @@ window.EDU = window.EDU || {};
   const lazyListe = () => (((window.EDU_SUBJECT || {}).lazy) || {})["/ov"] || [];
   const lastet = (f) => !!document.querySelector(`script[src^="${f}"]`);
   function sikreData() {
-    if ((OV() && TR()) || lasting || !S.picker) return;
+    if (klar() || lasting || !S.picker) return;
     const liste = lazyListe().filter((f) => !lastet(f));
     if (!liste.length) return;
     lasting = S.picker.loadScripts(liste)
@@ -498,7 +502,7 @@ window.EDU = window.EDU || {};
     const tp = d.type === "blandet" ? d.tallPoeng : 0, cm = d.poeng - tp;
     const tallLinjer = d.type === "blandet" ? d.svar.map((t, i) => `- ${ren(t.navn)}: skrev ${(inn.t || [])[i] || "(tomt)"}${t.enhet ? " " + t.enhet : ""}, fasit ${visTall(t.verdi, t.enhet)} (${(r.tall || [])[i] && r.tall[i].ok ? "riktig" : "feil"})`).join("\n") : "";
     const krit = (d.kriterier || []).map((x, i) => `${i + 1}. ${ren(x)}`).join("\n");
-    return `Du er sensor på FIE402 Corporate Finance ved NHH (eksamen satt av Andrey Kurbatov). Jeg øver til eksamen med repetisjon og vil ha poengene en sensor ville gitt, med en konkret begrunnelse, ikke oppmuntring.
+    return `Du er sensor på ${S.claude.sensor().fag}. Jeg øver til eksamen med repetisjon og vil ha poengene en sensor ville gitt, med en konkret begrunnelse, ikke oppmuntring.
 
 ## Casen: ${k.o.tittel}
 ${ren(c.case)}
@@ -527,7 +531,7 @@ ${krit}
 - Trekk bare for 1) noe som er feil, 2) noe spørsmålet uttrykkelig ber om som mangler, og 3) en konklusjon uten begrunnelse der spørsmålet ber om en forklaring. Ikke trekk for at et begrep eller en kontroll ikke er navngitt når innholdet er der.
 - Ikke trekk for detaljer som bare står i løsningen eller i kriterier merket «Optional» eller «Bonus». Ta dem heller med i toppsvaret. Er du i tvil mellom to poengsummer, gir du den høyeste.
 - Før du kaller en formulering feil, sjekk om den stemmer økonomisk, gjerne med tallene. Er den riktig, men upresis, trekker du høyst et halvt poeng for den.
-- Kurbatovs sensorer belønner mekanismen, ikke merkelappen: et begrep uten hvorfor gir lite.
+- ${S.claude.sensor().mekanismeKort || S.claude.sensor().mekanisme}
 - Eksamen besvares på engelsk. Skriver jeg på norsk, retter du innholdet som vanlig og minner meg på det i én setning.
 - Ikke gjenta løsningen. Jeg har den foran meg.
 - Si også hva slags feil det største avviket er: SLURV (jeg kan mekanismen, men glemte et ledd, regnet feil eller skrev upresist), MISFORSTÅELSE (jeg forstår ikke mekanismen eller bruker feil begrep) eller INGEN (svaret er i hovedsak riktig).
@@ -865,8 +869,8 @@ FEILTYPE: INGEN, SLURV eller MISFORSTÅELSE`;
   let sistTegnet = null;
   function render() {
     const wrap = el(".ov");
-    wrap.appendChild(sh().pageHead("Øving", "Øv uten stopp", "Oppgave etter oppgave i eksamensformat. Appen husker hva du kan og velger det som er best å øve på nå."));
-    if (!OV() || !TR()) {
+    wrap.appendChild(sh().pageHead("Øving", S.modulnavn("/ov", "Øv uten stopp"), sh().copy("ovIntro", "Oppgave etter oppgave i eksamensformat. Appen husker hva du kan og velger det som er best å øve på nå.")));
+    if (!klar()) {
       sikreData();
       wrap.appendChild(el(".card", lastefeil ? el("p", "Fikk ikke lastet oppgavene: " + lastefeil.message) : el("p.muted", "Laster oppgavene …")));
       return wrap;
@@ -944,7 +948,7 @@ FEILTYPE: INGEN, SLURV eller MISFORSTÅELSE`;
     if (!finnes() || !S.hasModule("/ov")) return null;
     const n = antallForfalt(), dag = dagLogg(Date.now());
     const kort = el(".card");
-    kort.appendChild(el(".row", el("h3", { style: { fontSize: "16px" } }, "Øv uten stopp"), el(".spacer"),
+    kort.appendChild(el(".row", el("h3", { style: { fontSize: "16px" } }, S.modulnavn("/ov", "Øv uten stopp")), el(".spacer"),
       el(".see-all", { onclick: sh().go("#/ov") }, "Åpne →")));
     kort.appendChild(el("p.tiny.muted", { style: { margin: "6px 0 12px" } },
       (n ? `${n} ${n === 1 ? "oppgave" : "oppgaver"} til repetisjon nå. ` : "")

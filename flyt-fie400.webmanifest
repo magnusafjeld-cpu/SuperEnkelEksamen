@@ -1,0 +1,21 @@
+{
+  "name": "Flyt · FIE400",
+  "short_name": "Flyt FIE400",
+  "start_url": "./?fag=fie400&app=flyt#/flyt",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f7",
+  "theme_color": "#f5f5f7",
+  "icons": [
+    {
+      "src": "ikon/flyt-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "ikon/flyt-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

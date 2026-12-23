@@ -1,0 +1,87 @@
+<section id="k8">
+<h2 class="chap">8 · Yield curve and forward rates</h2>
+
+<p class="lead-in">Today's interest rates tell you more than what you earn from today. They also fix what it costs to borrow between two dates in the future. This chapter shows how to find those rates, how to lock them in with zero-coupon bonds and what they say about the rates people expect. The theme comes on the fall exam. The spring exams from 2023 to 2026 did not have it, so learn the method and move on.</p>
+
+<h3>8.1 A loan that starts next year</h3>
+<p>Picture a shipyard. In one year it needs one million kroner to pay for a crane. A year after that it gets paid for a ship and can pay the money back. The owner is worried. Nobody knows what interest rates will be in a year. If they go up, the loan becomes expensive.</p>
+<p>She would like to know the rate today. She does not even need a bank for that. The bond market already contains a rate for exactly that year. It is called the <b>forward rate</b>. With two bond trades today she can lock it in.</p>
+
+<h3>8.2 Two ways to the same place</h3>
+<p>Start with zero-coupon bonds. Such a bond makes one payment at maturity and nothing before. Its yield is the annual return you lock in if you buy it today and keep it. There is one yield for each maturity. Put them next to each other and you have the yield curve.</p>
+<p>We use one small curve in the whole chapter. One year gives 2%. Two years give 3% per year. Three years give 4% per year.</p>
+<p>Now you want to place money for two years. The first way is to buy the two-year bond and earn 3% in each year. The second way is to buy the one-year bond at 2% and agree today on a rate for the second year. Both ways are free of risk and both cover the same two years. So they must end with the same amount. If they did not, everybody would borrow the cheap way and invest the better way.</p>
+<p>What must the rate for the second year be? The first year gives only 2%. To reach an average of 3%, the second year must give about 4%. That is the forward rate. The exact number is 4.01%, because interest also earns interest.</p>
+<p>In words: the growth over two years equals the growth over the first year times the growth in the second year. The same rule holds for any year n.</p>
+<div class="formula"><div class="eq">(1 + y<sub>n</sub>)<sup>n</sup> = (1 + y<sub>n−1</sub>)<sup>n−1</sup>(1 + f<sub>n</sub>)</div>
+<div class="where">y<sub>n</sub> is the yield for n years and f<sub>n</sub> the forward rate for year n. Not on the formula sheet.</div></div>
+<p>Notice the size. When the curve goes up, the forward rate lies above the long yield and not between the two yields. Think of your grades. Only a grade above your average can lift the average.</p>
+
+<h3>8.3 Several years and prices</h3>
+<p>The exam often asks for a forward rate over several years, for example from the end of year two to the end of year five. The idea is the same. Take the growth over five years and divide it by the growth over two years. What is left is the growth over the three years in between. Then take the third root, because you want a rate per year.</p>
+<p>Sometimes you get prices instead of yields. That is even easier. Take two zero-coupon bonds with the same face value. Divide the price of the short bond by the price of the long bond. That is the growth between the two dates. The short bond is the more expensive one, so it goes on top.</p>
+<div class="formula"><div class="eq">(1 + f<sub>m,n</sub>)<sup>n−m</sup> = (1 + y<sub>n</sub>)<sup>n</sup>/(1 + y<sub>m</sub>)<sup>m</sup> = P<sub>m</sub>/P<sub>n</sub></div>
+<div class="where">f<sub>m,n</sub> is the rate per year from the end of year m to the end of year n. P<sub>m</sub> and P<sub>n</sub> are today's prices of bonds that mature in m and n years. Not on the formula sheet.</div></div>
+
+<h3>8.4 Build the loan yourself</h3>
+<p>Back to the shipyard. It wants one million in one year. Which bond pays one million in one year? The one-year bond, if you own it. So the shipyard <b>buys</b> one-year bonds with a face value of one million. At 2% they cost about 980 000 kroner today.</p>
+<p>But the shipyard has no money today. So it <b>sells</b> two-year bonds for the same 980 000 kroner. When you sell a bond you do not own, you promise to pay its face value at maturity. At 3% a year for two years, 980 000 grows to 1 040 000 kroner. That is the face value it sells.</p>
+<p>Look at the cash flow. Today the two trades cancel, so the sum is zero. In one year the shipyard receives one million from the bonds it bought. In two years it pays 1 040 000 on the bonds it sold. That is a loan. It starts in one year, lasts one year and costs 4%. This is exactly the forward rate.</p>
+<p>Two sentences are worth remembering for the exam. The loan costs nothing today, because the bonds you sell pay for the bonds you buy. The loan is free of risk, because every payment is fixed today, whatever interest rates do later.</p>
+<p>The rule is short. Buy the bond that matures when you want the money. Sell the bond that matures when you want to pay it back. If you want to place money in the future instead, turn both trades around.</p>
+
+<h3>8.5 Several repayments</h3>
+<p>On the exam the loan is rarely paid back in one piece. A typical plan has one or two receipts and three repayments. The repayments can be equal, they can double each year or they can be one, two and three times the first one.</p>
+<p>The principle does not change. Everything you buy today must be worth the same as everything you sell today. So discount all the receipts to today. Discount all the repayments to today as well. Each payment gets the yield for its own year. Then set the two sides equal and solve for the first repayment, which we call X.</p>
+<div class="formula"><div class="eq">L/(1 + y<sub>m</sub>)<sup>m</sup> = Σ X<sub>t</sub>/(1 + y<sub>t</sub>)<sup>t</sup></div>
+<div class="where">L is the loan at the end of year m and X<sub>t</sub> the repayment at the end of year t. Not on the formula sheet.</div></div>
+<div class="worked"><span class="wh">Example</span><p>The shipyard borrows one million in one year. It repays the loan with two equal amounts, one year and two years later. The loan is worth about 980 000 today. One krone in two years is worth about 94 øre today and one krone in three years about 89 øre. Together that is 1.83 kroner. Divide 980 000 by 1.83 and you get about 535 000 kroner. That is each repayment.</p></div>
+<p>If the last repayment is twice as large as the first, you count the last discount factor twice. The rest is the same.</p>
+
+<h3>8.6 Above or below?</h3>
+<p>What interest rate does this loan have? There are two repayments on two dates, so no single forward rate fits. The plan has an <b>implicit rate</b>: the one rate that makes the repayments worth exactly as much as the loan. You need a solver to find it. The exam often asks for something simpler: is it above or below a given number?</p>
+<p>Use the given number as a test. Say the question is about 5%. Stand at the date when the loan is paid out. Move the two repayments of 535 000 back to that date with 5%, one year for the first and two years for the second. Together they are worth about 995 000. The loan was one million.</p>
+<p>So at 5% the repayments are worth too little. A lower rate makes them worth more. The implicit rate must be below 5%. The other case is the mirror image. When the repayments are worth more than the loan, the implicit rate is above the test rate.</p>
+<p>You can also see it without a calculator. The forward rate is 4% for year two and 6% for year three. The shipyard owes the whole amount in year two but only about half of it in year three. So the rate should be closer to 4 than to 6. The true number is 4.7%.</p>
+
+<h3>8.7 What the curve says about the future</h3>
+<p>The forward rate for year two is 4%. Does the market expect 4%? This is the most important question in words.</p>
+<p>The <b>expectations hypothesis</b> says yes. It assumes that investors care only about the expected return. Then the forward rate must equal the expected rate. An upward curve means that short rates are expected to rise. A flat curve means that they are expected to stay where they are. A downward curve means that they are expected to fall. It also follows that every bond, short or long, has the same expected return over the next year: the one-year yield.</p>
+<p>The other view says: not quite. Think of an investor who needs her money in one year. If she buys a two-year bond, she must sell it after one year at a price she does not know today. She wants to be paid for that risk. If investors like her dominate the market, the forward rate is higher than the expected rate. The difference is the <b>liquidity premium</b>.</p>
+<div class="formula"><div class="eq">f<sub>n</sub> = E(r<sub>n</sub>) + liquidity premium</div>
+<div class="where">E(r<sub>n</sub>) is the expected one-year rate in year n. Not on the formula sheet.</div></div>
+<p>In words: the forward rate is the expected rate plus the premium. The curve shows you the sum but not the two parts. With a forward rate of 4% and a premium of half a percentage point, the market expects 3.5%. That is above today's 2%. With a premium of three percentage points it expects only 1%. The curve is the same, but now the short rate is expected to fall. So if you know that the premium is positive but not how large it is, an upward curve tells you nothing certain about where rates are going.</p>
+<p>What does this mean for the shipyard? If the forward rate contains a premium, it is cheaper on average to wait and borrow at next year's rate. But only on average. When the owner locks in the rate, the premium is what she pays to know it.</p>
+
+<h3>8.8 When a year has passed</h3>
+<p>Two more questions turn up now and then. The first one is what you earn over one year on a long bond. You buy it today, collect the coupon if there is one and sell the bond after a year. Your return is the change in price plus the coupon, divided by the price you paid.</p>
+<div class="formula"><div class="eq">HPR = (P<sub>1</sub> − P<sub>0</sub>)/P<sub>0</sub> + C/P<sub>0</sub></div>
+<div class="where">HPR is the holding-period return. The formula sheet has it for a stock, with the dividend where the coupon C stands here.</div></div>
+<p>The selling price depends on the curve in a year. If the curve stands still, your two-year bond has become a one-year bond. It is now valued at 2% and not at 3%, so its price has gone up. You earn 4%, which is the forward rate again. If the one-year yield has instead risen to the forward rate of 4%, you earn only 2%. The one-year bond gives you the same. So the long bond wins only when rates rise less than the forward rates say.</p>
+<p>The second question is what a locked-in loan is worth after rates have changed. On the first day it is worth zero. Then all yields go up. The shipyard has a cheap loan and new borrowers pay more, so its plan now has a positive value. To find it, use the new yields and the years that are left. Discount what the shipyard will receive and subtract the value of what it will pay.</p>
+
+<h3>8.9 What the exam asks</h3>
+<p><b>The first question is to find a forward rate.</b> You get yields or prices for one to five years. You must find the rate per year from the end of year two to the end of year five. Take the growth over five years, divide by the growth over two years and take the third root. Check that the answer lies above the five-year yield when the curve goes up.</p>
+<p><b>The second question is to build a financing plan.</b> A company receives money in year one and year two. It repays in years three, four and five with amounts that grow. You find the repayments and say which bonds to trade today. Draw the timeline first. Discount the receipts. Write the repayments as multiples of X and discount them as well. Divide to find X. Then write the trades: buy the short bonds, sell the long bonds and show that the sum today is zero.</p>
+<p><b>The third question is whether the implicit rate is above or below the forward rate.</b> Use the forward rate as the test. Move all the payments to one date and compare. Then write the conclusion in one sentence: at this rate the repayments are worth less than the loan, so the implicit rate must be lower. The last half of that sentence is where the points are.</p>
+
+<h3>8.10 Where points are lost</h3>
+<ul>
+<li><b>The loan is not discounted.</b> One million in a year is not one million today.</li>
+<li><b>Buying and selling are mixed up.</b> Ask who pays at maturity. The bond you own pays you. The bond you sold makes you pay.</li>
+<li><b>The years are counted from the wrong place.</b> The yields run from today. The forward rate and the implicit rate run from the day the loan starts. From year two to year five it is the third root and not the fifth.</li>
+<li><b>The comparison is right, but the conclusion is wrong.</b> Repayments that are worth too little mean that the test rate is too high.</li>
+<li><b>The forward rate is called a forecast.</b> It is one only when there is no premium.</li>
+</ul>
+
+<h3>8.11 Pause and answer</h3>
+<ul>
+<li><b>One year gives 2% and two years give 3%. About how high is the forward rate for year two?</b> About 4%, because 3 is the average of 2 and 4.</li>
+<li><b>You want to borrow in year two and repay in year five. What do you buy and what do you sell today?</b> Buy the two-year zero-coupon bond and sell the five-year one for the same amount of money.</li>
+<li><b>At 5% the repayments are worth more than the loan. Is the implicit rate above or below 5%?</b> Above, because only a higher rate brings their value down to the loan.</li>
+<li><b>The curve goes up and there is no liquidity premium. What does the market expect?</b> That short rates will rise.</li>
+<li><b>The curve is flat and the liquidity premium is positive. What does the market expect?</b> That short rates will fall. The premium keeps the curve flat.</li>
+<li><b>The curve stands still for a year. What does a five-year zero-coupon bond return?</b> The forward rate for year five.</li>
+<li><b>You have locked in a loan and rates go up. Did you gain or lose?</b> You gained, because you still borrow at the old and lower rate.</li>
+</ul>
+</section>

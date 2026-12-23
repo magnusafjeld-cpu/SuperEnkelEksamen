@@ -1,0 +1,457 @@
+{
+  "prove2:1:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight ALVE",
+        "verdi": 55.11170184172253,
+        "enhet": "%",
+        "abs": 1.0
+      },
+      {
+        "navn": "Weight BREM",
+        "verdi": 26.016934998924008,
+        "enhet": "%",
+        "abs": 1.0
+      },
+      {
+        "navn": "Weight DRIV",
+        "verdi": 2.7559499763450863,
+        "enhet": "%",
+        "abs": 1.0
+      },
+      {
+        "navn": "Weight KVIK",
+        "verdi": 15.5916080891628,
+        "enhet": "%",
+        "abs": 1.0
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.1587292050280113,
+        "enhet": ""
+      }
+    ]
+  },
+  "prove2:1:b": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "E(r), point 1",
+        "verdi": 1.0830243632574288,
+        "enhet": "%",
+        "tol": 0.01
+      },
+      {
+        "navn": "E(r), point 2",
+        "verdi": 1.5035467659875137,
+        "enhet": "%",
+        "tol": 0.01
+      },
+      {
+        "navn": "E(r), point 3",
+        "verdi": 1.7044958052872106,
+        "enhet": "%",
+        "tol": 0.01
+      },
+      {
+        "navn": "E(r), point 4",
+        "verdi": 1.8755917018363526,
+        "enhet": "%",
+        "tol": 0.01
+      },
+      {
+        "navn": "E(r), point 5",
+        "verdi": 2.0331021442671675,
+        "enhet": "%",
+        "tol": 0.01
+      }
+    ]
+  },
+  "prove2:1:c": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Weight ALVE",
+        "verdi": 81.97658141886964,
+        "enhet": "%",
+        "abs": 1.0
+      },
+      {
+        "navn": "Weight GLIM",
+        "verdi": 23.622953892214955,
+        "enhet": "%",
+        "abs": 1.0
+      },
+      {
+        "navn": "Weight KVIK",
+        "verdi": -26.65875224695848,
+        "enhet": "%",
+        "abs": 1.0
+      },
+      {
+        "navn": "Expected return of the portfolio",
+        "verdi": 1.6856483324371236,
+        "enhet": "%",
+        "tol": 0.01
+      },
+      {
+        "navn": "Difference from BREM (percentage points)",
+        "verdi": 0.8456483324371237,
+        "enhet": "%",
+        "tol": 0.015
+      }
+    ],
+    "tallPoeng": 2.5,
+    "tekstLedd": "Explain intuitively how you can earn more without taking more risk."
+  },
+  "prove2:1:d": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Weight ALVE",
+        "verdi": 77.65938990942097,
+        "enhet": "%",
+        "abs": 1.0
+      },
+      {
+        "navn": "Weight DRIV",
+        "verdi": 25.598224674781772,
+        "enhet": "%",
+        "abs": 1.0
+      },
+      {
+        "navn": "Weight GLIM",
+        "verdi": 19.910916070439512,
+        "enhet": "%",
+        "abs": 1.0
+      },
+      {
+        "navn": "Weight KVIK",
+        "verdi": -19.869110909075307,
+        "enhet": "%",
+        "abs": 1.0
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.20363999106322153,
+        "enhet": ""
+      }
+    ],
+    "tallPoeng": 3,
+    "tekstLedd": "Is the Sharpe ratio higher or lower than in part a)? Why?"
+  },
+  "prove2:1:e": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Weight ALVE",
+        "verdi": 35.18445107762937,
+        "enhet": "%",
+        "abs": 1.0
+      },
+      {
+        "navn": "Weight BREM",
+        "verdi": 28.866925602169268,
+        "enhet": "%",
+        "abs": 1.0
+      },
+      {
+        "navn": "Weight DRIV",
+        "verdi": 4.815548922370638,
+        "enhet": "%",
+        "abs": 1.0
+      },
+      {
+        "navn": "Weight GLIM",
+        "verdi": 29.469953050601404,
+        "enhet": "%",
+        "abs": 1.0
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.17411148184104736,
+        "enhet": ""
+      }
+    ],
+    "tallPoeng": 3,
+    "tekstLedd": "Is the Sharpe ratio higher or lower than in part d)? Why?"
+  },
+  "prove2:1:f": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Risk-free asset",
+        "verdi": 19.55882309966742,
+        "enhet": "%",
+        "abs": 1.0
+      },
+      {
+        "navn": "Weight ALVE",
+        "verdi": 62.470127216756346,
+        "enhet": "%",
+        "abs": 1.0
+      },
+      {
+        "navn": "Weight DRIV",
+        "verdi": 20.59151319398579,
+        "enhet": "%",
+        "abs": 1.0
+      },
+      {
+        "navn": "Weight KVIK",
+        "verdi": -15.982946654892546,
+        "enhet": "%",
+        "abs": 1.0
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.20363999106322153,
+        "enhet": ""
+      }
+    ],
+    "tallPoeng": 2,
+    "tekstLedd": "Is the Sharpe ratio the same as in part d)? Why?"
+  },
+  "prove2:1:g": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Risk aversion A",
+        "verdi": 5.999826728101033,
+        "enhet": "",
+        "tol": 0.01
+      }
+    ],
+    "tallPoeng": 1,
+    "tekstLedd": "Can it be an optimal complete portfolio? Why?"
+  },
+  "prove2:2:a": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Arbitrage profit per NOK 100 (0 if there is none)",
+        "verdi": 0.49999999999999906,
+        "enhet": "NOK",
+        "abs": 0.005
+      }
+    ],
+    "tallPoeng": 1,
+    "tekstLedd": "Is there an arbitrage opportunity? How do you exploit it?"
+  },
+  "prove2:2:b": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Arbitrage profit (0 if there is none)",
+        "verdi": 1.0,
+        "enhet": "NOK",
+        "abs": 0.011,
+        "alt": [
+          0.5
+        ],
+        "merknad": "0.50 er samme handel i halv størrelse (én 5 %-obligasjon mot en halv 10 %-obligasjon og en halv nullkupong)."
+      }
+    ],
+    "tallPoeng": 1,
+    "tekstLedd": "Is there an arbitrage opportunity? How do you exploit it?"
+  },
+  "prove2:2:c": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Arbitrage profit (0 if there is none)",
+        "verdi": 1.2857142857142776,
+        "enhet": "$",
+        "tol": 0.005
+      }
+    ],
+    "tallPoeng": 1,
+    "tekstLedd": "Is there an arbitrage opportunity? How do you exploit it?"
+  },
+  "prove2:2:d": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Fair forward price of the index",
+        "verdi": 1500.0,
+        "enhet": "",
+        "tol": 0.002
+      },
+      {
+        "navn": "Arbitrage profit (0 if there is none)",
+        "verdi": 0.0,
+        "enhet": "",
+        "abs": 0.01
+      }
+    ],
+    "tallPoeng": 3.5,
+    "tekstLedd": "Is your colleague right? Why or why not?"
+  },
+  "prove2:3:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "r<sub>E</sub>",
+        "verdi": 12.0,
+        "enhet": "%",
+        "tol": 0.002
+      }
+    ]
+  },
+  "prove2:3:b": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "ROE of Project 1",
+        "verdi": 14.0,
+        "enhet": "%",
+        "tol": 0.004
+      },
+      {
+        "navn": "Highest ROE of Project 2 in any year",
+        "verdi": 30.0,
+        "enhet": "%",
+        "tol": 0.004
+      },
+      {
+        "navn": "Lowest ROE of Project 2 in any year",
+        "verdi": 10.0,
+        "enhet": "%",
+        "tol": 0.004
+      },
+      {
+        "navn": "Highest ROE of Project 3 in any year",
+        "verdi": 20.0,
+        "enhet": "%",
+        "tol": 0.004
+      },
+      {
+        "navn": "Lowest ROE of Project 3 in any year",
+        "verdi": 4.0,
+        "enhet": "%",
+        "tol": 0.004
+      }
+    ],
+    "tallPoeng": 3,
+    "tekstLedd": "State the ROE of each project in each period. In which periods is value created and destroyed?"
+  },
+  "prove2:3:c": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Price, Project 1",
+        "verdi": 64.20000000000002,
+        "enhet": "$",
+        "tol": 0.004
+      },
+      {
+        "navn": "Price, Project 2",
+        "verdi": 58.00609511661803,
+        "enhet": "$",
+        "tol": 0.004
+      },
+      {
+        "navn": "Price, Project 3",
+        "verdi": 62.42432932174518,
+        "enhet": "$",
+        "tol": 0.004
+      }
+    ]
+  },
+  "prove2:3:d": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "PVGO, Project 1",
+        "verdi": 14.200000000000017,
+        "enhet": "$",
+        "abs": 0.06
+      },
+      {
+        "navn": "PVGO, Project 2",
+        "verdi": 8.006095116618027,
+        "enhet": "$",
+        "abs": 0.06
+      },
+      {
+        "navn": "PVGO, Project 3",
+        "verdi": 12.424329321745176,
+        "enhet": "$",
+        "abs": 0.06
+      }
+    ],
+    "tallPoeng": 1.5,
+    "tekstLedd": "Which project do you recommend? Why?"
+  },
+  "prove2:3:e": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Price, Project 1",
+        "verdi": 64.20000000000002,
+        "enhet": "$",
+        "tol": 0.004
+      },
+      {
+        "navn": "Price, Project 2",
+        "verdi": 67.37027032193612,
+        "enhet": "$",
+        "tol": 0.004
+      },
+      {
+        "navn": "Price, Project 3",
+        "verdi": 62.42432932174518,
+        "enhet": "$",
+        "tol": 0.004
+      }
+    ],
+    "tallPoeng": 2.5,
+    "tekstLedd": "Which projects do you abandon and when? Which project do you recommend?"
+  },
+  "prove2:3:f": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Stock price with the project you recommend",
+        "verdi": 69.35095176959085,
+        "enhet": "$",
+        "tol": 0.004
+      }
+    ],
+    "tallPoeng": 2,
+    "tekstLedd": "Do you recommend the same project as in part e)? Why or why not?"
+  },
+  "prove2:4:a": {
+    "type": "tekst"
+  },
+  "prove2:4:b": {
+    "type": "tekst"
+  },
+  "prove2:4:c": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Today's price of the portfolio",
+        "verdi": 4.126984126984125,
+        "enhet": "$",
+        "tol": 0.005
+      }
+    ],
+    "tallPoeng": 4,
+    "tekstLedd": "Show the averages and the payoffs in the four states and Δ, B and the value in both nodes in year 1."
+  },
+  "prove2:4:d": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Price of the portfolio with the feature",
+        "verdi": 4.126984126984125,
+        "enhet": "$",
+        "tol": 0.005
+      }
+    ],
+    "tallPoeng": 2,
+    "tekstLedd": "Why is there an impact or no impact? What if you only held the two bought call options?"
+  }
+}

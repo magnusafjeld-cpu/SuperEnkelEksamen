@@ -1,6 +1,6 @@
 ---
 tags: [prosjekt, oversikt]
-oppdatert: 2026-11-21
+oppdatert: 2026-12-23
 ---
 
 # Prosjektoversikt
@@ -50,8 +50,8 @@ Pages-adressen (`.../SAM3/`) er død — GitHub videresender ikke.
 
 ## Status
 
-Plattformen er ferdig og i bruk med fem fag: [[SAM3 Makroøkonomi]],
-[[FIE402 Corporate Finance]], [[Caseintervju]], [[FIE432 Personlig økonomi]] og
-[[FIE459 Sustainable Finance]]. Motoren ble gjort fagnøytral i august 2026 for å
+Plattformen er ferdig og i bruk med seks fag: [[SAM3 Makroøkonomi]],
+[[FIE402 Corporate Finance]], [[Caseintervju]], [[FIE432 Personlig økonomi]],
+[[FIE459 Sustainable Finance]] og [[FIE400 Investments]] (våren 2027). Motoren ble gjort fagnøytral i august 2026 for å
 kunne ta flere, og fagene er registrert i [[Fagregisteret]].
 Se [[Åpne spørsmål og neste steg]].

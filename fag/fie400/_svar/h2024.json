@@ -1,0 +1,428 @@
+{
+  "h2024:1:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight in PKE",
+        "verdi": 0.3750134365492579,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in OFLX",
+        "verdi": 0.1433994275847116,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in PPIH",
+        "verdi": 0.4006960741005762,
+        "enhet": ""
+      },
+      {
+        "navn": "σ<sub>P</sub> per month",
+        "verdi": 5.191323018497536,
+        "enhet": "%",
+        "tol": 0.005
+      }
+    ]
+  },
+  "h2024:1:b": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight in PKE",
+        "verdi": 0.3265090545145995,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in FRD",
+        "verdi": 0.21811610439883083,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in OFLX",
+        "verdi": 0.316135140643914,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in PPIH",
+        "verdi": 0.30957358361132836,
+        "enhet": ""
+      },
+      {
+        "navn": "E(r<sub>P</sub>) per month",
+        "verdi": 1.0610824064962143,
+        "enhet": "%",
+        "tol": 0.005
+      }
+    ]
+  },
+  "h2024:1:c": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight in FSTR",
+        "verdi": -0.35935155667518476,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in FRD",
+        "verdi": 0.7506322243299735,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in GHM",
+        "verdi": -0.4203376291066182,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in OFLX",
+        "verdi": 0.7323257635958503,
+        "enhet": ""
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.14166827742634494,
+        "enhet": "",
+        "tol": 0.005
+      }
+    ]
+  },
+  "h2024:1:d": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight in FSTR",
+        "verdi": -0.25121479807337105,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in FRD",
+        "verdi": 0.5247505379053266,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in GHM",
+        "verdi": -0.2938488247989008,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in OFLX",
+        "verdi": 0.5119528923926407,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in r<sub>f</sub>",
+        "verdi": 0.3009219150247281,
+        "enhet": ""
+      }
+    ]
+  },
+  "h2024:1:e": {
+    "type": "tekst"
+  },
+  "h2024:1:f": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight in FSTR",
+        "verdi": -0.2114769875094685,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in GHM",
+        "verdi": -0.14472307685889763,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in OFLX",
+        "verdi": 0.20389081819641322,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in the market",
+        "verdi": 1.1814178105709117,
+        "enhet": "",
+        "tol": 0.005,
+        "alt": [
+          118.1417810571
+        ]
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.17780700889186804,
+        "enhet": "",
+        "tol": 0.005
+      }
+    ],
+    "merknad": "alt er vekten i prosent. Appen godtar prosent av seg selv bare når vekten er under 1."
+  },
+  "h2024:2:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "P<sub>A</sub>",
+        "verdi": 98.81422924901186,
+        "enhet": "NOK",
+        "tol": 0.0001
+      },
+      {
+        "navn": "P<sub>B</sub>",
+        "verdi": 96.67440061871616,
+        "enhet": "NOK",
+        "tol": 0.0001
+      }
+    ],
+    "merknad": "Stram toleranse: rentesrente gir 98.830 og 96.688, og skal ikke godtas."
+  },
+  "h2024:2:b": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Forward rate",
+        "verdi": 4.426877470355706,
+        "enhet": "%",
+        "tol": 0.003
+      }
+    ],
+    "merknad": "Rentesrente gir 4.480 % og skal ikke godtas."
+  },
+  "h2024:2:c": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Sale price today",
+        "verdi": 9622147.875092976,
+        "enhet": "NOK",
+        "tol": 0.0001
+      },
+      {
+        "navn": "Repurchase price",
+        "verdi": 9779951.1002445,
+        "enhet": "NOK",
+        "tol": 0.0001
+      },
+      {
+        "navn": "The partner's return over the 0.4 years",
+        "verdi": 1.639999999999997,
+        "enhet": "%",
+        "tol": 0.005
+      }
+    ]
+  },
+  "h2024:2:d": {
+    "type": "blandet",
+    "tallPoeng": 1,
+    "tall": [
+      {
+        "navn": "Arbitrage profit today per bond A (0 if there is none)",
+        "verdi": 1,
+        "enhet": "NOK"
+      }
+    ],
+    "tekstLedd": "Is there an arbitrage opportunity? If so, which bonds do you buy and sell, how many of each and why is it risk-free?"
+  },
+  "h2024:2:e": {
+    "type": "blandet",
+    "tallPoeng": 1,
+    "tall": [
+      {
+        "navn": "X",
+        "verdi": 75365.75579827903,
+        "enhet": "NOK",
+        "tol": 0.0005
+      }
+    ],
+    "tekstLedd": "Which ZCBs do you buy and sell today and with what face value?"
+  },
+  "h2024:2:f": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Implicit interest rate",
+        "verdi": 5.049485214172444,
+        "enhet": "%",
+        "tol": 0.003,
+        "alt": [
+          4.843608063475225
+        ]
+      }
+    ],
+    "merknad": "alt er svaret med reservetallet X = 75 000, som eksamen selv åpner for."
+  },
+  "h2024:3:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Price under project I",
+        "verdi": 42.326470588235296,
+        "enhet": "NOK",
+        "tol": 0.002
+      }
+    ]
+  },
+  "h2024:3:b": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Price under project II",
+        "verdi": 47.08745018572505,
+        "enhet": "NOK",
+        "tol": 0.002
+      }
+    ]
+  },
+  "h2024:3:c": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Price under project III",
+        "verdi": 49.73431765855648,
+        "enhet": "NOK",
+        "tol": 0.002
+      }
+    ]
+  },
+  "h2024:3:d": {
+    "type": "blandet",
+    "tallPoeng": 3,
+    "tall": [
+      {
+        "navn": "Price under project IV",
+        "verdi": 43.726155207866874,
+        "enhet": "NOK",
+        "tol": 0.002
+      }
+    ],
+    "tekstLedd": "Which project should the management pick and why?"
+  },
+  "h2024:3:e": {
+    "type": "blandet",
+    "tallPoeng": 1.5,
+    "tall": [
+      {
+        "navn": "Price under the advice you give now",
+        "verdi": 53.41893530004016,
+        "enhet": "NOK",
+        "tol": 0.002
+      }
+    ],
+    "tekstLedd": "Which project, how should ABC run it and why not the others?"
+  },
+  "h2024:4:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "r<sub>f</sub>",
+        "verdi": 4,
+        "enhet": "%"
+      }
+    ]
+  },
+  "h2024:4:b": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "λ<sub>1</sub>",
+        "verdi": 4,
+        "enhet": "%"
+      },
+      {
+        "navn": "λ<sub>2</sub>",
+        "verdi": 2,
+        "enhet": "%"
+      },
+      {
+        "navn": "λ<sub>3</sub>",
+        "verdi": 3,
+        "enhet": "%"
+      }
+    ]
+  },
+  "h2024:4:c": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Combination I: β on factor 1",
+        "verdi": 0,
+        "enhet": "",
+        "abs": 0.005
+      },
+      {
+        "navn": "Combination I: β on factor 2",
+        "verdi": 1,
+        "enhet": ""
+      },
+      {
+        "navn": "Combination I: E(r)",
+        "verdi": 6,
+        "enhet": "%"
+      },
+      {
+        "navn": "Combination II: β on factor 3",
+        "verdi": 1,
+        "enhet": ""
+      },
+      {
+        "navn": "Combination II: E(r)",
+        "verdi": 7,
+        "enhet": "%"
+      }
+    ],
+    "merknad": "Fem av de åtte tallene oppgaven spør om. Resten er null og står i løsningen."
+  },
+  "h2024:4:d": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "E(r<sub>X</sub>)",
+        "verdi": 12,
+        "enhet": "%"
+      }
+    ]
+  },
+  "h2024:4:e": {
+    "type": "tekst"
+  },
+  "h2024:5:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Total cash flow in year 2 after down and up",
+        "verdi": 45,
+        "enhet": "NOK"
+      },
+      {
+        "navn": "Value in year 1 after an up move",
+        "verdi": 84.6923076923077,
+        "enhet": "NOK",
+        "tol": 0.002
+      },
+      {
+        "navn": "Value in year 1 after a down move, all cash flows included",
+        "verdi": 31.020716346153847,
+        "enhet": "NOK",
+        "tol": 0.002
+      },
+      {
+        "navn": "Price today",
+        "verdi": 47.52154308431953,
+        "enhet": "NOK",
+        "tol": 0.002
+      }
+    ],
+    "merknad": "Oppgaven spør bare etter prisen. Nodeverdiene er med så en slurvefeil ikke gir 0 av 11 poeng."
+  },
+  "h2024:5:b": {
+    "type": "blandet",
+    "tallPoeng": 2,
+    "tall": [
+      {
+        "navn": "The price that does not prove an arbitrage",
+        "verdi": 5,
+        "enhet": "NOK",
+        "tol": 0.001
+      }
+    ],
+    "tekstLedd": "Show why each of the other three prices gives an arbitrage."
+  }
+}

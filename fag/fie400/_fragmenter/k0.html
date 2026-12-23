@@ -1,0 +1,58 @@
+<section id="k0">
+<h2 class="chap">0 · The exam and how to take the points</h2>
+
+<p class="lead-in">Investments is a calculation course with short explanations. The spring exam has looked almost the same since 2023, so you can prepare for the actual problem types. This chapter explains the format, what usually comes and how a good answer looks.</p>
+
+<h3>0.1 Four hours, four problems</h3>
+<p>The exam lasts four hours and gives 100 points. That is 2.4 minutes per point. A problem worth 25 points should take one hour. A problem worth 30 points should take one hour and twelve minutes. In spring 2026 there were four problems worth 25, 15, 30 and 30 points. The paper prints the points for each problem but not for each part, so you have to judge the parts yourself.</p>
+<p>You sit at a locked laptop with one Excel file. Only the parts marked with the word Excel in brackets are solved there. Everything else is written by hand. An Excel answer to a pen part is not graded, but you may use Excel as a calculator while you write. You also have a simple calculator, a dictionary and a formula sheet of two pages. No books and no notes.</p>
+<p>Give three decimals in the final answer and keep more decimals along the way. Later parts often use earlier answers, so a hard rounding in part a comes back in part d.</p>
+
+<h3>0.2 What almost always comes</h3>
+<p>Think of the paper as four rooms.</p>
+<p><b>The first room is portfolio choice, 25 points.</b> You get a few shares or funds with expected returns, standard deviations and correlations. You rank them by utility for two investors with different risk aversion. You find how much each investor puts in the risky part. Then you go to Excel and let Solver find the portfolio with the lowest variance and the portfolio with the highest Sharpe ratio, often with a limit on the weights. One question needs no calculation at all: does the answer depend on the utility function? When there is a risk-free asset and only one risky fund can be chosen, the answer is no. Everybody wants the fund with the highest Sharpe ratio. Risk aversion only decides how much.</p>
+<p><b>The second room is a model, 15 to 20 points.</b> It may be a factor model with an arbitrage, the capital asset pricing model or the single-index model. The factor version gives you three or four well-diversified portfolios. You build a portfolio that is exposed to one factor only, read the risk premium from it and check whether the fourth portfolio is priced correctly.</p>
+<p><b>The third room is a security, 25 to 30 points.</b> In 2024 and 2026 it was a bond portfolio. In 2023 and 2025 it was a company with several projects. The bond version asks for the value, the duration, what happens when interest rates move and how to make the portfolio immune with a pair of trades that costs nothing. The company version gives you a share price without growth. You find the required return from it. Then the company gets new projects and you value the share again.</p>
+<p><b>The last room is options, 30 points.</b> It opens with two payoff drawings. Then you draw a combination, name the strategy and say what it is for. After that you price something in a tree with two periods, often with an unusual exercise price that depends on the path. The last part changes one term and asks whether the price goes up or down and why.</p>
+
+<h3>0.3 What a good answer looks like</h3>
+<p>The official solutions follow the same pattern every year. First the formula. Then the same formula with the numbers in it. Then the answer with a unit. A bare number gives the examiner nothing to reward if it is wrong.</p>
+<p>After every question that says why, explain or justify, the solution has one to three sentences. Not a page. One sentence that names the mechanism is worth more than five that repeat the numbers. Here are examples of sentences that carry points:</p>
+<ul>
+<li>A limit on the weights can never raise the Sharpe ratio. At best it does not bind.</li>
+<li>A zero-coupon bond has one cash flow, so its duration equals its maturity. Coupons pull the duration down.</li>
+<li>Immune means that the duration is zero. It holds for small parallel shifts today. It wears off as time passes.</li>
+<li>Real probabilities do not enter the replicating portfolio, so they do not change the option price.</li>
+<li>A project creates value only as long as the return on equity is above the required return.</li>
+</ul>
+<p>For an arbitrage you need four things. What is the fair value? Which side is cheap? Exactly what do you buy and sell? How much of each? What is the cash flow today and in every future state? If the future rows are all zero and today is positive, you are done.</p>
+<p>For a tree you work backwards in a fixed order. First the upper node after one year, then the lower node, then today. In each node you write how many shares you hold, how much you have in bonds and what the option is worth.</p>
+<p>For a drawing you put numbers on both axes at every point where the line bends or crosses zero.</p>
+
+<h3>0.4 Where people lose points</h3>
+<ul>
+<li><b>They use the standard formula on an unusual utility function.</b> If the half in front of the risk term is missing, the optimal share has to be derived again.</li>
+<li><b>They read a risk premium as an expected return.</b> A risk premium of 12% means that the expected return is 12% plus the risk-free rate.</li>
+<li><b>They forget that the up and down moves differ from node to node.</b> Then the numbers of shares and bonds must be found again in every node.</li>
+<li><b>They mix up market value and face value</b> when they add bonds to a portfolio.</li>
+<li><b>They misread strictly.</b> If a payment is triggered by a return strictly lower than minus 30%, a return of exactly minus 30% triggers nothing.</li>
+<li><b>They stop when one part goes wrong.</b> State an assumed answer, label it and continue. The next part is graded on the method.</li>
+</ul>
+
+<h3>0.5 What you can take lightly</h3>
+<p>Black-Scholes has its formula on the sheet, but no calculation with it has been found in the past papers. Market efficiency, forward rates and currency forwards show up now and then, usually as a small part and mostly on the autumn exam. Know what they mean and how the basic calculation goes. Put the hours into portfolio choice, bond portfolios, share valuation and trees.</p>
+
+<h3>0.6 How to practise</h3>
+<p>Listen to the chapter about a topic first, so that you know what the problem is about. Then work through the steps of the problem type once. After that, repeat the same type with new numbers until the method comes without thinking. Whole exam problems come last. When you miss something, ask yourself whether you did not know the method or whether you pressed the wrong button, because only the first one needs more practice.</p>
+
+<h3>0.7 Pause and answer</h3>
+<ul>
+<li><b>How long can you spend on 30 points?</b> 72 minutes, because each point is worth 2.4 minutes.</li>
+<li><b>Which parts go into Excel?</b> Only those marked with Excel in brackets.</li>
+<li><b>What comes last on the spring exam?</b> Options: two drawings, a strategy to name and a tree with two periods.</li>
+<li><b>Two investors can choose one risky fund and the risk-free asset. Do they pick the same fund?</b> Yes, the one with the highest Sharpe ratio. They only differ in how much they put in it.</li>
+<li><b>What four things does an arbitrage answer need?</b> The fair value, the cheap side, the trades with amounts and the cash flow today and later.</li>
+<li><b>You cannot solve part b, but part c needs the answer. What do you do?</b> Assume a number, say so and go on.</li>
+<li><b>Why do the solutions always write the formula first?</b> Because the method can be rewarded even when the number is wrong.</li>
+</ul>
+</section>

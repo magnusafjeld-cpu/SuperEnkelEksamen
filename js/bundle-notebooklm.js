@@ -106,12 +106,12 @@ window.EDU = window.EDU || {};
       let hode = hodeEl ? rydd(inline(hodeEl)) : "";
       if (erWorked) {
         hode = hode.replace(/^Gjennomregnet:\s*/, "");
-        ut.push("GJENNOMREGNET EKSEMPEL" + (hode ? " — " + hode : ""));
+        ut.push("GJENNOMREGNET EKSEMPEL" + (hode ? ": " + hode : ""));
       } else {
         /* «Må kunne»-boksen i kjernepensum er også .tip, men betyr noe annet. */
         let typ = kl.contains("husk") ? "MÅ KUNNE" : "MERK";
         if (!kl.contains("husk")) for (const k of kl) if (CALLOUT[k]) { typ = CALLOUT[k]; break; }
-        ut.push(typ + (hode ? " — " + hode : ""));
+        ut.push(typ + (hode ? ": " + hode : ""));
       }
       /* Løs tekst rett i boksen samles til ett avsnitt; blokkbarn rendres som ellers. */
       let løs = "";
@@ -169,7 +169,7 @@ window.EDU = window.EDU || {};
 
   function innledning(del, c, antall) {
     const s = sub();
-    const sted = [del.tag, del.name].filter(Boolean).join(" — ");
+    const sted = [del.tag, del.name].filter(Boolean).join(": ");
     return [
       (s.name || "Pensum").toUpperCase(), "",
       "KAPITTEL " + c.num + " · " + (c.title || "").toUpperCase(), "",
@@ -256,7 +256,7 @@ window.EDU = window.EDU || {};
     const s = sub();
     const kapitler = d ? (d.chapters || []).map((n) => S.data.chapter(n)).filter(Boolean) : [];
     return [
-      (s.name || "Pensum").toUpperCase() + " — KJERNEPENSUM", "",
+      (s.name || "Pensum").toUpperCase() + ": KJERNEPENSUM", "",
       d ? `DEL ${d.num} · ${d.title.toUpperCase()}` : `ALLE ${antall} DELER`, "",
       `Kjernepensum er det viktigste i faget på én kveld: ${antall} korte deler bygd rundt det eksamen spør om, ikke rundt kapitlene.`
         + (d ? ` Dette er én av delene.` : ""),
@@ -281,7 +281,7 @@ window.EDU = window.EDU || {};
     const rader = deler.map((d) => {
       const tekst = kjerneTekst(deler, d);
       const t = tyngst(d);
-      return { navn: `${d.num} · ${d.title}`, tekst, ord: ordI(tekst), vekt: t ? t.n : null,
+      return { navn: `${d.num} · ${d.title}`, tekst, ord: ordI(tekst), vekt: t ? t.n : null, del: true,
                tall: [tellord((d.checks || []).length, "sjekk", "sjekker"), d.case ? "minicase" : null] };
     });
     const hele = kjerneTekst(deler, null);
@@ -311,10 +311,12 @@ window.EDU = window.EDU || {};
     const alle = S.data.parts().flatMap((d) => d.chapters.filter((c) => kjerneFilter(c.num)));
     bufret = S.data.parts().map((del) => {
       const rader = del.chapters.filter((c) => kjerneFilter(c.num)).map((c) => {
-        const tekst = innledning(del, c, alle.length).concat(kapittelTekst(c))
+        const kap = kapittelTekst(c), telles = kap.join("\n");
+        const tekst = innledning(del, c, alle.length).concat(kap)
           .join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
-        const eks = (tekst.match(/GJENNOMREGNET EKSEMPEL/g) || []).length;
-        const form = (tekst.match(/FORMEL:/g) || []).length;
+        /* Telles i kapitlet selv: innledningen nevner også ordene. */
+        const eks = (telles.match(/GJENNOMREGNET EKSEMPEL/g) || []).length;
+        const form = (telles.match(/FORMEL:/g) || []).length;
         return { navn: c.fullTitle, tekst, ord: tekst.split(/\s+/).filter(Boolean).length, vekt: c.num,
                  tall: [eks ? tellord(eks, "gjennomregnet eksempel", "gjennomregnede eksempler") : null,
                         form ? tellord(form, "formel", "formler") : null] };
@@ -340,6 +342,7 @@ window.EDU = window.EDU || {};
 
   function rad(k) {
     const r = el(".nlm-rad" + (k.hel ? ".nlm-hel" : ""));
+    if (!k.hel && !k.del) r.dataset.kap = k.vekt;
     /* Eksamensvekten ved navnet, som i pensum og kapitteloppgavene: den sier
        hvilke kapitler som er verdt å legge inn som kilde først. */
     const venstre = el(".nlm-radtekst",
@@ -355,7 +358,7 @@ window.EDU = window.EDU || {};
     kopi.onclick = async () => {
       clearTimeout(tilbake);
       const ok = await tilUtklipp(k.tekst);
-      kopi.textContent = ok ? "Kopiert ✓" : "Merket — ⌘C";
+      kopi.textContent = ok ? "Kopiert ✓" : "Merket, trykk ⌘C";
       if (!ok) { if (pre.hidden) vis.onclick(); merk(pre); }
       tilbake = setTimeout(() => { kopi.textContent = "Kopier"; }, ok ? 2400 : 9000);
     };
@@ -365,7 +368,16 @@ window.EDU = window.EDU || {};
       vis.textContent = pre.hidden ? "Vis" : "Skjul";
     };
 
-    r.appendChild(el(".nlm-radtopp", venstre, el(".nlm-radknapper", kopi, vis)));
+    /* Faget kan gi en ferdig prompt til lydoversikten (copy.notebooklmPrompt, der
+       {tema} byttes med kapitteltittelen). Den kopieres for seg, etter kilden. */
+    const mal = !k.hel && !k.del && sh().copy("notebooklmPrompt", "");
+    const prompt = mal ? el("button.btn.ghost.sm", { title: "Limes inn i feltet for hva vertene skal fokusere på" }, "Kopier prompt") : null;
+    if (prompt) prompt.onclick = async () => {
+      const ok = await tilUtklipp(mal.split("{tema}").join(k.navn.replace(/^[\d.]+\s*[·.]\s*/, "")));
+      prompt.textContent = ok ? "Kopiert ✓" : "Kunne ikke kopiere";
+      setTimeout(() => { prompt.textContent = "Kopier prompt"; }, 2400);
+    };
+    r.appendChild(el(".nlm-radtopp", venstre, el(".nlm-radknapper", kopi, prompt, vis)));
     r.appendChild(pre);
     return r;
   }
@@ -381,14 +393,15 @@ window.EDU = window.EDU || {};
     return k;
   }
 
-  function render() {
+  /* #/notebooklm?kap=N: raden for kapittel N er merket, og siden ruller til den. */
+  function render(kap) {
     const wrap = el(".fade-in");
     const bs = bolker();
     if (!bs.length) { wrap.appendChild(sh().empty("📄", "Ingen kapitler ennå", "Manualen er ikke lastet, eller den har ingen kapitler innenfor coreChapters.")); return wrap; }
     const kj = kjerneKort();
     const antKap = bs.reduce((a, b) => a + b.rader.length, 0);
     const sumOrd = bs.reduce((a, b) => a + b.rader.reduce((x, k) => x + k.ord, 0), 0);
-    wrap.appendChild(sh().pageHead("Verktøy", "NotebookLM",
+    wrap.appendChild(sh().pageHead("Verktøy", S.modulnavn("/notebooklm", "NotebookLM"),
       `${antKap} kapitler · ${sumOrd.toLocaleString("nb-NO")} ord` + (kj ? ` · kjernepensum ${kj.rader[0].ord.toLocaleString("nb-NO")} ord` : ""), null));
     wrap.appendChild(el("p.sub.nlm-intro", sh().copy("notebooklmIntro",
       "Pensum som ren tekst, ett kapittel om gangen. Trykk «Kopier» og lim inn som "
@@ -400,11 +413,18 @@ window.EDU = window.EDU || {};
       + " Hold musepekeren over for begrunnelsen."));
     const rutenett = el(".nlm-rutenett");
     /* Kjernepensum først: det er kilden du vil ha når tiden er kort. */
-    if (kj) rutenett.appendChild(delkort(kj));
+    /* Er kapitlene podkastkilder (copy.notebooklmPrompt), står de først. */
+    const podkast = !!sh().copy("notebooklmPrompt", "");
+    if (kj && !podkast) rutenett.appendChild(delkort(kj));
     bs.forEach((b) => rutenett.appendChild(delkort(b)));
+    if (kj && podkast) rutenett.appendChild(delkort(kj));
     wrap.appendChild(rutenett);
+    const valgt = kap != null && wrap.querySelector(`.nlm-rad[data-kap="${+kap}"]`);
+    if (valgt) valgt.classList.add("nlm-valgt");
     return wrap;
   }
+  /* Kalles rett etter at siden er tegnet, bare når du kommer til den. */
+  const rullTil = () => { const r = document.querySelector(".nlm-valgt"); if (r) r.scrollIntoView({ block: "center", behavior: "instant" }); };
 
-  S.views.notebooklm = { render };
+  S.views.notebooklm = { render, rullTil };
 })(window.EDU);

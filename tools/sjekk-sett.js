@@ -46,7 +46,9 @@ if (!filer.length) { console.log("fant ingen sett.js"); process.exit(0); }
 /* Kapittelnumrene hentes fra manualen når den finnes, så vi kan si fra om en
    oppgave peker på et kapittel som ikke er skrevet. */
 function kapitlerFor(settfil) {
-  const id = path.basename(path.dirname(settfil));
+  let mappe = path.dirname(path.resolve(settfil));
+  if (path.basename(mappe) === "_sett") mappe = path.dirname(mappe);   // ett sett per fil
+  const id = path.basename(mappe);
   const reg = fs.readFileSync(path.join(__dirname, "..", "js", "subjects.js"), "utf8");
   const i = reg.indexOf(`id: "${id}"`);
   if (i < 0) return null;
@@ -62,7 +64,7 @@ let feilTotalt = 0;
 
 for (const fil of filer) {
   console.log(`\n${"=".repeat(72)}\n${path.relative(path.join(__dirname, ".."), fil)}`);
-  const w = { EDU_DATA: {} };
+  const w = { EDU_DATA: { sets: [] } };   // en enkeltfil i _sett/ har bare sets.push(…)
   global.window = w;
   delete require.cache[require.resolve(path.resolve(fil))];
   require(path.resolve(fil));

@@ -1,0 +1,451 @@
+{
+  "prove3:1:a": {
+    "type": "tekst"
+  },
+  "prove3:1:b": {
+    "type": "tekst"
+  },
+  "prove3:1:c": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "S<sub>X</sub>",
+        "verdi": 0.35000000000000003,
+        "enhet": ""
+      },
+      {
+        "navn": "S<sub>Y</sub>",
+        "verdi": 0.33333333333333337,
+        "enhet": ""
+      },
+      {
+        "navn": "S<sub>Z</sub>",
+        "verdi": -0.049999999999999996,
+        "enhet": ""
+      }
+    ],
+    "tallPoeng": 1.5,
+    "tekstLedd": "Which fund do you recommend? Does it depend on the Sharpe ratio or on the utility function? Why?"
+  },
+  "prove3:1:d": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "y* in the fund, A = 2",
+        "verdi": 174.99999999999997,
+        "enhet": "%"
+      },
+      {
+        "navn": "y* in the fund, A = 4",
+        "verdi": 87.49999999999999,
+        "enhet": "%"
+      },
+      {
+        "navn": "In the fund with borrowing at 4%, A = 2",
+        "verdi": 100.0,
+        "enhet": "%"
+      },
+      {
+        "navn": "In the fund with borrowing at 4%, A = 4",
+        "verdi": 87.49999999999999,
+        "enhet": "%"
+      }
+    ],
+    "tallPoeng": 3.5,
+    "tekstLedd": "Explain intuitively how the higher borrowing rate affects each investor."
+  },
+  "prove3:1:e": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight X",
+        "verdi": 58.22863485016647,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Weight Y",
+        "verdi": 12.643729189789132,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Weight Z",
+        "verdi": 29.127635960044394,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.365320960250986,
+        "enhet": ""
+      }
+    ]
+  },
+  "prove3:1:f": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Weight X",
+        "verdi": 52.14518988522907,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Weight Y",
+        "verdi": 29.26192031352059,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Weight Z",
+        "verdi": 18.592889801250347,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.4171801951297179,
+        "enhet": ""
+      }
+    ],
+    "tallPoeng": 2.5,
+    "tekstLedd": "Is the Sharpe ratio higher or lower than in part c)? Why? Why do you hold or not hold fund Z?"
+  },
+  "prove3:1:g": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Weight X, A = 2",
+        "verdi": 146.2699130609578,
+        "enhet": "%",
+        "abs": 1.6
+      },
+      {
+        "navn": "Risk-free asset, A = 2",
+        "verdi": -180.5050923832018,
+        "enhet": "%",
+        "abs": 1.6
+      },
+      {
+        "navn": "Weight X, A = 4",
+        "verdi": 73.1349565304789,
+        "enhet": "%",
+        "abs": 0.8
+      },
+      {
+        "navn": "Risk-free asset, A = 4",
+        "verdi": -40.2525461916009,
+        "enhet": "%",
+        "abs": 0.8
+      },
+      {
+        "navn": "Sharpe ratio of both",
+        "verdi": 0.4171801951297179,
+        "enhet": ""
+      }
+    ],
+    "tallPoeng": 3,
+    "tekstLedd": "Give the weights in Y and Z for both investors as well."
+  },
+  "prove3:2:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "r<sub>E</sub>",
+        "verdi": 8.0,
+        "enhet": "%",
+        "tol": 0.004
+      }
+    ]
+  },
+  "prove3:2:b": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "ROE of Project 1",
+        "verdi": 10.0,
+        "enhet": "%",
+        "tol": 0.004
+      },
+      {
+        "navn": "Highest ROE of Project 2 in any year",
+        "verdi": 24.0,
+        "enhet": "%",
+        "tol": 0.004
+      },
+      {
+        "navn": "Lowest ROE of Project 2 in any year",
+        "verdi": 4.0,
+        "enhet": "%",
+        "tol": 0.004
+      },
+      {
+        "navn": "Highest ROE of Project 3 in any year",
+        "verdi": 16.0,
+        "enhet": "%",
+        "tol": 0.004
+      },
+      {
+        "navn": "Lowest ROE of Project 3 in any year",
+        "verdi": 6.0,
+        "enhet": "%",
+        "tol": 0.004
+      }
+    ],
+    "tallPoeng": 2.5,
+    "tekstLedd": "State the ROE of each project in each period. In which periods is value created and destroyed?"
+  },
+  "prove3:2:c": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Price, Project 1",
+        "verdi": 124.8,
+        "enhet": "$",
+        "tol": 0.004
+      },
+      {
+        "navn": "Price, Project 2",
+        "verdi": 90.984584679516,
+        "enhet": "$",
+        "tol": 0.004
+      },
+      {
+        "navn": "Price, Project 3",
+        "verdi": 102.39999999999999,
+        "enhet": "$",
+        "tol": 0.004
+      },
+      {
+        "navn": "PVGO, Project 2",
+        "verdi": -9.015415320483996,
+        "enhet": "$",
+        "abs": 0.06
+      }
+    ],
+    "tallPoeng": 7,
+    "tekstLedd": "Give the PVGO of Projects 1 and 3 as well. Which project do you recommend?"
+  },
+  "prove3:2:d": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Price, Project 1",
+        "verdi": 124.8,
+        "enhet": "$",
+        "tol": 0.004
+      },
+      {
+        "navn": "Price, Project 2",
+        "verdi": 129.36602906409527,
+        "enhet": "$",
+        "tol": 0.004
+      },
+      {
+        "navn": "Price, Project 3",
+        "verdi": 120.0,
+        "enhet": "$",
+        "tol": 0.004
+      }
+    ],
+    "tallPoeng": 2,
+    "tekstLedd": "Which projects do you abandon and when? Which project do you recommend?"
+  },
+  "prove3:2:e": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Highest penalty per share",
+        "verdi": 6.708994703360017,
+        "enhet": "$",
+        "tol": 0.006
+      }
+    ],
+    "tallPoeng": 2.5,
+    "tekstLedd": "Would the firm still abandon the project when the time comes? Why?"
+  },
+  "prove3:3:a": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Price, 1 year",
+        "verdi": 97.84735812133073,
+        "enhet": "NOK",
+        "tol": 0.0005
+      },
+      {
+        "navn": "Price, 2 years",
+        "verdi": 94.81108417422865,
+        "enhet": "NOK",
+        "tol": 0.0005
+      },
+      {
+        "navn": "Price, 3 years",
+        "verdi": 91.24813654994563,
+        "enhet": "NOK",
+        "tol": 0.0005
+      },
+      {
+        "navn": "Price, 4 years",
+        "verdi": 87.4818271118889,
+        "enhet": "NOK",
+        "tol": 0.0005
+      }
+    ],
+    "tallPoeng": 2,
+    "tekstLedd": "What are the four durations and why?"
+  },
+  "prove3:3:b": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Value",
+        "verdi": 371.3884059573939,
+        "enhet": "NOK",
+        "tol": 0.0005
+      },
+      {
+        "navn": "Duration",
+        "verdi": 2.4533378801052494,
+        "enhet": "years",
+        "tol": 0.003
+      }
+    ],
+    "tallPoeng": 2.5,
+    "tekstLedd": "Is the duration longer or shorter than 2.5 years? Why?"
+  },
+  "prove3:3:c": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Exact value",
+        "verdi": 367.87812053558025,
+        "enhet": "NOK",
+        "tol": 2e-05
+      },
+      {
+        "navn": "Initial YTM",
+        "verdi": 3.0361870449076567,
+        "enhet": "%",
+        "tol": 0.004
+      },
+      {
+        "navn": "Value with the approximation",
+        "verdi": 367.8512360729141,
+        "enhet": "NOK",
+        "tol": 2e-05
+      }
+    ],
+    "tallPoeng": 5,
+    "tekstLedd": "Which of the two values is higher? Why?"
+  },
+  "prove3:3:d": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Total face value, 1-year ZCB",
+        "verdi": 410.3954506492195,
+        "enhet": "NOK",
+        "tol": 0.002
+      },
+      {
+        "navn": "Total face value, 4-year ZCB (minus if short)",
+        "verdi": -247.17353102446242,
+        "enhet": "NOK",
+        "tol": 0.003,
+        "alt": [
+          247.17353102446242
+        ],
+        "merknad": "Begge fortegn godtas, siden oppgaven sier at posisjonen er kort."
+      }
+    ],
+    "tallPoeng": 4,
+    "tekstLedd": "Is the portfolio from part b) immune to interest rate risk? Why or why not?"
+  },
+  "prove3:3:e": {
+    "type": "tekst"
+  },
+  "prove3:3:f": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Duration of the annuity",
+        "verdi": 2.4533378801052494,
+        "enhet": "years",
+        "tol": 0.003
+      },
+      {
+        "navn": "Arbitrage profit (0 if there is none)",
+        "verdi": 7.7768119147878,
+        "enhet": "NOK",
+        "tol": 0.004
+      }
+    ],
+    "tallPoeng": 1.5,
+    "tekstLedd": "How do you know the duration without the formula? Is there an arbitrage opportunity and how do you exploit it?"
+  },
+  "prove3:4:a": {
+    "type": "tekst"
+  },
+  "prove3:4:b": {
+    "type": "tekst"
+  },
+  "prove3:4:c": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Price of the call",
+        "verdi": 10.3189349112426,
+        "enhet": "$",
+        "tol": 0.004
+      },
+      {
+        "navn": "Cost of the strategy from part b)",
+        "verdi": 99.6810650887574,
+        "enhet": "$",
+        "tol": 0.001
+      }
+    ],
+    "tallPoeng": 4,
+    "tekstLedd": "Show Δ, B and the value in both nodes in year 1. Does the price depend on the probability that the stock price goes up? Why or why not?"
+  },
+  "prove3:4:d": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Fair price of the put",
+        "verdi": 15.888461538461542,
+        "enhet": "$",
+        "tol": 0.004
+      },
+      {
+        "navn": "Arbitrage profit (0 if there is none)",
+        "verdi": 2.1115384615384585,
+        "enhet": "$",
+        "tol": 0.01
+      }
+    ],
+    "tallPoeng": 3,
+    "tekstLedd": "Is there an arbitrage opportunity? How do you exploit it? Show the cash flows today and in year 2."
+  },
+  "prove3:4:e": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "American call",
+        "verdi": 10.3189349112426,
+        "enhet": "$",
+        "tol": 0.004
+      },
+      {
+        "navn": "American put",
+        "verdi": 17.653846153846146,
+        "enhet": "$",
+        "tol": 0.004
+      }
+    ],
+    "tallPoeng": 2,
+    "tekstLedd": "When do you exercise early, if ever? Are the prices higher or lower than for the European options? Why?"
+  }
+}

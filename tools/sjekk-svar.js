@@ -16,8 +16,16 @@ const fs = require("fs"), path = require("path");
 const [fag, ...ider] = process.argv.slice(2);
 if (!fag) { console.error("Bruk: node tools/sjekk-svar.js <fag> [settId …]"); process.exit(2); }
 const ROT = path.join(__dirname, "..", "fag", fag);
-global.window = { EDU_DATA: {} };
-eval(fs.readFileSync(path.join(ROT, "sett.js"), "utf8"));
+global.window = { EDU_DATA: { sets: [] } };
+/* Et fag med ett sett per fil (_sett/NN-id.js, tools/bygg-sett.py) leses fra kilden, så
+   flere kan skrive samtidig. En fil som ikke lar seg lese, stopper bare den som ber om den. */
+const kildeSett = path.join(ROT, "_sett");
+if (fs.existsSync(kildeSett)) {
+  for (const f of fs.readdirSync(kildeSett).filter((f) => f.endsWith(".js") && !f.startsWith("_")).sort()) {
+    try { eval(fs.readFileSync(path.join(kildeSett, f), "utf8")); }
+    catch (e) { if (!ider.length || ider.some((id) => f.includes(id))) { console.error(`FEIL     ${f}: ${e.message}`); process.exit(1); } }
+  }
+} else eval(fs.readFileSync(path.join(ROT, "sett.js"), "utf8"));
 const psFil = path.join(ROT, "problemsett.js");
 if (fs.existsSync(psFil)) eval(fs.readFileSync(psFil, "utf8"));
 /* Problem sets i samme form som settene: delspørsmålet er en deloppgave og fasiten løsningen. */

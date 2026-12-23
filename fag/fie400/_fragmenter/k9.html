@@ -1,0 +1,93 @@
+<section id="k9">
+<h2 class="chap">9 · Duration, convexity and immunisation</h2>
+
+<p class="lead-in">You own bonds and interest rates move. How much do you lose? What can you do about it? One number answers the first question. It is called duration. The answer to the second question sounds too good to be true: two trades that cost nothing and take the risk away. Together they are one of the biggest problems on the spring exam.</p>
+
+<h3>9.1 How long do you wait for your money?</h3>
+<p>Think of a bond as a promise of money later. A zero-coupon bond, a zero for short, pays everything on one day. If that day is three years away, you wait three years. So its duration is three years. The size of the yield does not matter.</p>
+<p>A coupon bond pays a little every year and a lot at the end. Some of the money comes early, so on average you wait less than the full time. How much less? You take the average of the years, but each year counts with the money that belongs to it. Money here means what the payment is worth today.</p>
+<p>Take a bond with two payments. The first comes in one year and is worth 100 today. The last comes in three years and is worth 900 today. The whole bond is worth 1 000. One tenth of your money waits one year. Nine tenths wait three years. The average wait is 0.1 times one plus 0.9 times three, which is 2.8 years. That is the duration.</p>
+<p>In words, duration is each year times the share of the value that comes that year, all added up.</p>
+<div class="formula"><div class="eq">D = 1 × w<sub>1</sub> + 2 × w<sub>2</sub> + … + n × w<sub>n</sub></div>
+<div class="where">w<sub>t</sub> is the present value of the payment in year t divided by the price of the bond. The formula sheet writes the same thing as a sum.</div></div>
+
+<h3>9.2 What makes the wait long or short?</h3>
+<p>Picture a plank with one weight for each payment. The payment next year lies close to you. The payment in ten years lies far out. The duration is the point where the plank balances.</p>
+<p>Now change the bond. A longer maturity moves the heavy weight further out, so the duration normally rises. A higher coupon puts more weight close to you, so the duration falls. A higher yield makes the weights far out lighter, because payments far ahead are discounted the most. So the duration falls then too.</p>
+<p>The exam likes to ask which of two bonds has the longer duration, without calculation. Look for the long maturity, the low coupon and the low yield.</p>
+
+<h3>9.3 From waiting to risk</h3>
+<p>Why should you care about an average wait? Because it also measures risk. When yields rise, every payment is discounted harder. A payment in one year is hit once. A payment in ten years is hit ten times. The longer you wait, the more you lose.</p>
+<p>In words, the change in value is about minus the value, times the duration, times the change in the yield, divided by one plus the yield. The minus sign is there because price and yield move in opposite directions.</p>
+<p>Say that your portfolio is worth 1 000. The duration is three years and the yield is 4%. All yields rise by half a percentage point. 1 000 times 3 times 0.005 is 15. Divide by 1.04 and you get 14.42. You lose about 14 kroner.</p>
+<div class="formula"><div class="eq">ΔP ≈ −P<sub>0</sub> × D × Δy/(1 + y)</div>
+<div class="where">P<sub>0</sub> is the value today, Δy the change in the yield as a decimal and y the yield to maturity of everything you use the rule on.</div></div>
+<p>Divide the duration by one plus the yield and you get the modified duration, here about 2.88. It says that one percentage point costs you about 2.88% of the value. The sheet writes it as D with a star.</p>
+<p>Which yield belongs in the rule? The yield to maturity of the whole portfolio. That is the one rate that gives the right total value when you use it on every payment. In the exam you find it with Goal Seek or Solver in Excel.</p>
+
+<h3>9.4 Why the rule misses a little</h3>
+<p>The rule draws a straight line. The true price follows a curve. The line touches the curve today and lies below it everywhere else.</p>
+<p>Take a zero that pays 1 000 in ten years at a yield of 4%. The rule says that one percentage point moves the price by 9.6%, up or down. Price it again and you see the truth. When the yield rises, you lose only 9.1%. If it falls, you gain 10.1%. Both surprises are good for you. This bend is called convexity.</p>
+<p>The correction is half the convexity times the change in the yield squared. For our zero it is about half a per cent of the price. Minus 9.6 plus 0.5 is minus 9.1. Plus 9.6 plus 0.5 is plus 10.1. For bonds you own the correction is always added, because a square is never negative.</p>
+<div class="formula"><div class="eq">ΔP ≈ −P<sub>0</sub>D<sup>*</sup>Δy + ½P<sub>0</sub>C<sup>*</sup>(Δy)<sup>2</sup></div>
+<div class="where">D<sup>*</sup> is the modified duration and C<sup>*</sup> the convexity. This formula is on the sheet, together with the formula for C<sup>*</sup>.</div></div>
+<p>The miss grows fast with the size of the move. For a tenth of a percentage point you can forget it. Because the bend is good for the owner, investors accept a slightly lower yield on bonds that have a lot of it.</p>
+
+<h3>9.5 What you owe pulls the other way</h3>
+<p>A portfolio works like one big bond. Its duration is the average of the durations, weighted with what each bond is worth today. Do not use face values, because a payment far ahead is worth less today.</p>
+<p>What if you have shorted a bond? Then you have borrowed it and sold it, so you owe its payments. What you owe counts with a minus sign.</p>
+<p>Here is the most important little example in this chapter. You own one-year zeros worth 300 and owe three-year zeros worth 100. Your net value is 200. Now multiply each value by its year. 300 times one is 300. Minus 100 times three is minus 300. The sum is zero, so your duration is zero.</p>
+<p>How can that be? Let all yields rise by one percentage point. What you own falls by about 1% of 300, which is 3. What you owe falls by about 3% of 100, which is also 3. You lost 3 and you owe 3 less. Nothing has happened to you. Such a portfolio is called immune.</p>
+<p>In words, the duration of a portfolio is year times value, added up and divided by the total value.</p>
+<div class="formula"><div class="eq">D = (1 × PV<sub>1</sub> + 2 × PV<sub>2</sub> + … + n × PV<sub>n</sub>)/V</div>
+<div class="where">PV<sub>t</sub> is the value today of what you own in year t minus what you owe in year t. V is the sum of them. This version is not on the formula sheet.</div></div>
+
+<h3>9.6 Two trades that cost nothing</h3>
+<p>Now the main part. Your portfolio has a duration above zero and you want to get rid of the risk. The exam wants you to keep the bonds, keep the value and add one long and one short position that pay for each other.</p>
+<p>You own three zeros, with one, two and three years left. Each is worth 100 today, so the value is 300. Year times value is 100 plus 200 plus 300, which is 600. The duration is 600 divided by 300. That is two years.</p>
+<p>Now short some three-year zeros and use the money to buy one-year zeros. The value does not change. But each krone you move goes from a wait of three years to a wait of one year. That takes two away from the sum. You must remove 600 in total, so you move 300.</p>
+<p>Look at what you have now. One-year zeros for 400, two-year zeros for 100 and a debt of 200 in three-year zeros. The value is still 300. Year times value is 400 plus 200 minus 600. That is zero. You are immune.</p>
+<p>In words, the amount to move is value times duration, divided by the difference between the long and the short maturity.</p>
+<div class="formula"><div class="eq">X = V × D/(b − a)</div>
+<div class="where">X is the market value you buy of the short maturity a and short of the long maturity b. V × D is the sum of year times value. Not on the formula sheet.</div></div>
+<p>One step is left, because the exam wants face values. The 300 in one-year zeros grows for one year. With a yield of 2% that is 306. The 300 you short grows for three years. With a yield of 3% that is about 328. Then add what you had from before. Your old one-year zero has a face value of 102, so you now own 408 in total. Your old three-year zero has a face value of about 109, so you end at minus 219.</p>
+
+<h3>9.7 Why it does not last</h3>
+<p>Being immune is like balancing a broom in your hand. You must keep adjusting.</p>
+<p><b>Time passes.</b> A year later the one-year zeros have paid out and are gone. The two-year zero has one year left. The debt is due in two years, not three. The yield curve is the same as before, with 2.5% for two years. You own about 103 and owe about 208. Your value is minus 105. Year times value is 103 minus 416, which is minus 313. Divide minus 313 by minus 105 and the duration is almost three years. You are no longer immune.</p>
+<p>Notice the signs. The value is negative and the duration is positive. Such a portfolio gains when yields rise, because what you owe falls more than what you own. Always read the two signs together.</p>
+<p><b>The curve twists.</b> The rule was made for a parallel shift, where all yields move by the same amount. Go back to the day you built the portfolio. If all yields rise by half a percentage point, you lose less than a tenth of a krone. But let the one-year yield rise by half a point while the three-year yield falls by half a point. Then you lose almost 5. What you own falls and what you owe grows. A duration of zero did not help you there.</p>
+<p><b>What if all yields have moved together?</b> Then the duration stays very close to zero. Spring 2024 asked this and the answer was 0.016. All the values change, but they change almost in step.</p>
+
+<h3>9.8 When you do not want zero</h3>
+<p><b>You have a view.</b> If you expect yields to fall, you want a long wait, because long bonds gain the most. If you expect them to rise, you want the lowest duration you can get, preferably a negative one. The autumn exam asks for this and often changes the value at the same time. Then you need two equations, one for the value and one for year times value.</p>
+<p>Say that 300 with a duration of two must become 200 with a duration of one. The value must fall by 100. Year times value must fall from 600 to 200, which is 400 down. You may use one-year and three-year zeros. Buy one-year zeros for 50 and short three-year zeros for 150. The value changes by 50 minus 150, which is minus 100. Year times value changes by 50 minus 450, which is minus 400. Both fit.</p>
+<p><b>A bank.</b> A bank owns long loans and owes short deposits. The loans are worth 1 000 with a duration of four years. The deposits are worth 900 with a duration of two. The owners have the rest, 100. Year times value is 4 000 minus 1 800, which is 2 200. Now all yields rise by one percentage point from 4%. The owners lose 1% of 2 200 divided by 1.04, about 21. That is a fifth of what they had. The bank is immune only when year times value is the same on both sides.</p>
+
+<h3>9.9 What the exam asks</h3>
+<p><b>Value, duration and a small shift.</b> Spring 2023 and 2026 start like this. You get the yields or the prices of three to five zeros and own one of each. Price each of them, add up and weigh the years. Then all yields rise a little. For the exact change you price every bond again and subtract. For the rule you need the yield to maturity of the portfolio. Then you say why they differ: the line lies below the curve.</p>
+<p><b>Is it immune? If not, make it immune.</b> This came in 2023, 2024 and 2026. Start with the answer: the duration is not zero, so it is not immune. Then take five steps. One: add up year times value. Two: divide by the difference between the two maturities. Three: buy the shorter maturity and short the longer one for that amount. Four: turn both amounts into face values. Five: add what you already had. Finish by showing that the new sum is zero.</p>
+<p><b>A year passes or a new bond comes in.</b> Write a new list of payments first. After a year every maturity is one year shorter, the face values are the same and matured bonds are gone. When you buy a coupon bond, split it into its payments and add them to the list. Then price and weigh again. The exam often asks if the new duration is higher or lower and why. The average moves towards the duration of what you buy.</p>
+
+<h3>9.10 Where people lose points</h3>
+<ul>
+<li><b>Face values are used as weights.</b> Discount first, then weigh.</li>
+<li><b>They divide by the long maturity alone.</b> The one-year bonds that you buy bring some duration too. Divide by the difference.</li>
+<li><b>The trade goes the wrong way.</b> With a positive duration you buy the shorter maturity and short the longer one.</li>
+<li><b>The answer stops at the market value</b> or leaves out what you had from before. The exam wants the total face value.</li>
+<li><b>The minus signs disappear.</b> What you owe is negative. One year later the whole value can be negative too.</li>
+<li><b>The shift is typed in wrong.</b> Half a percentage point is 0.005.</li>
+</ul>
+
+<h3>9.11 Pause and answer</h3>
+<ul>
+<li><b>What is the duration of a zero with seven years left?</b> Seven years, whatever the yield is.</li>
+<li><b>A seven-year bond pays coupons. Is its duration more or less than seven years?</b> Less, because some of the money comes early.</li>
+<li><b>A portfolio is worth 500 and has a duration of two years. You may use one-year and five-year zeros. How do you make it immune?</b> 500 times two is 1 000. Divide by four. Buy one-year zeros for 250 and short five-year zeros for 250.</li>
+<li><b>Why does the value stay the same?</b> Because the short sale pays for the purchase.</li>
+<li><b>Yields fall by two percentage points. Is your gain larger or smaller than the rule says?</b> Larger, because the price curve lies above the line.</li>
+<li><b>Your portfolio is immune today. Are you safe next year?</b> No. Every maturity is shorter and your largest position may have paid out. You must balance again.</li>
+<li><b>You own one-year zeros, owe three-year zeros and have a duration of zero. The one-year yield rises and the three-year yield falls. What happens?</b> You lose on both sides. A duration of zero only protects you against a parallel shift.</li>
+<li><b>The value is negative, the duration is positive and yields rise. Do you gain or lose?</b> You gain. What you owe falls more than what you own.</li>
+</ul>
+</section>

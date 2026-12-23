@@ -1,0 +1,89 @@
+<section id="k4">
+<h2 class="chap">4 · CAPM and the security market line</h2>
+
+<p class="lead-in">A friend tells you about a share. It should give 9% next year. Is that good? You cannot say before you know how risky the share is. And which risk counts? The capital asset pricing model, the CAPM, answers both questions with one straight line. When you know two points on that line, you know the fair return for every level of risk.</p>
+
+<h3>4.1 The risk nobody pays for</h3>
+<p>Picture two firms on an island. One sells umbrellas and the other sells ice cream. Rain is good for the first and bad for the second. If you own one of them, the weather decides your year. If you own both, the weather hardly matters. You got rid of that risk for free.</p>
+<p>Shares are like that too. A strike, a failed product or a boss who quits hits one firm. Own a hundred firms and these surprises cancel out. This is called firm-specific risk.</p>
+<p>Other surprises hit nearly all firms on the same day, like a recession or a sudden jump in interest rates. You can own every share in the country and still feel them. This is called systematic risk or market risk.</p>
+<p>Now the key thought. Would you pay somebody for carrying a risk that they could throw away for free? No. The price of a share is set by investors who own many shares. They do not feel the strike, so they do not ask for extra return because of it. They do feel the recession and they want to be paid for that. So only market risk gives a higher expected return.</p>
+
+<h3>4.2 Beta: how hard the share is pulled along</h3>
+<p>We need a number for market risk. It is called beta. The market portfolio is all shares together, weighted by what they are worth. Say that it does 10% better than expected. A share with a beta of 1.5 then does 15% better, on average. With a beta of 0.5 it is only 5%. The market follows itself perfectly, so it has a beta of 1. Risk-free money does not follow anything, so it has a beta of 0.</p>
+<p>In words, beta is the covariance between the share and the market divided by the variance of the market. The covariance tells you how much the two move together. The division makes sure that the market itself gets a beta of exactly 1.</p>
+<div class="formula"><div class="eq">β<sub>i</sub> = σ<sub>i,M</sub>/σ<sub>M</sub><sup>2</sup></div>
+<div class="where">σ<sub>i,M</sub> is the covariance between share i and the market. σ<sub>M</sub><sup>2</sup> is the variance of the market. On the formula sheet.</div></div>
+<p>Sometimes you get the correlation instead. Then beta is the correlation times the standard deviation of the share, divided by the standard deviation of the market. Take a share with a standard deviation of 40% in a market with 20%. It is twice as restless as the market. But the correlation is 0.6, so only a part of that restlessness follows the market. Beta is 0.6 times 2, which is 1.2.</p>
+<div class="formula"><div class="eq">β<sub>i</sub> = ρ<sub>i,M</sub>σ<sub>i</sub>/σ<sub>M</sub></div>
+<div class="where">ρ<sub>i,M</sub> is the correlation between the share and the market. Not on the formula sheet.</div></div>
+<p>So a share can be very restless and still have a low beta. A small drug firm waits for a test result. Its price may double or collapse, but that has nothing to do with the market.</p>
+
+<h3>4.3 The line</h3>
+<p>Now we can put a price on risk. An investor wants to be paid for two things. The first is waiting. The pay for that is the risk-free rate. The second is market risk. The market portfolio is expected to give more than the risk-free rate. That extra is the market risk premium.</p>
+<p>In words, the expected return on a share is the risk-free rate plus beta times the market risk premium.</p>
+<div class="formula"><div class="eq">E(r<sub>i</sub>) = r<sub>f</sub> + β<sub>i</sub>[E(r<sub>M</sub>) − r<sub>f</sub>]</div>
+<div class="where">r<sub>f</sub> is the risk-free rate and E(r<sub>M</sub>) the expected return on the market portfolio. The bracket is the market risk premium. On the formula sheet.</div></div>
+<p>Let the risk-free rate be 2% and the expected market return 8%. Then the market pays 6% extra for a beta of 1. Your friend's share has a beta of 1.5. It should give 2% for waiting plus 1.5 times 6% for the risk. That makes 11%. The 9% he talked about is not enough. With a beta of 0.5 the share should give only 5%. Then 9% would have been a bargain.</p>
+<p>Draw this with beta along the bottom and expected return up the side. You get a straight line from 2% at a beta of zero, through 8% at a beta of one. It is called the security market line, the SML. When the CAPM holds, every asset lies on it. Portfolios do too. The beta of a portfolio is the average of the betas, weighted with the money you have in each.</p>
+<p>What about a negative beta? Some assets tend to rise when everything else falls. Say that a gold fund has a beta of minus 0.2. The line gives 2% minus 1.2%, which is 0.8%. That is less than you get without any risk. Who wants that? The same people who buy fire insurance. The money comes on the day you need it most.</p>
+
+<h3>4.4 Why everybody owns the same shares</h3>
+<p>Where does the line come from? Imagine that all investors sit in one room with the same list in front of them. The list has all expected returns, standard deviations and covariances. Each investor looks for the mix of shares with the highest Sharpe ratio: the most extra return for each unit of risk. Same list, same answer. They all want the same mix.</p>
+<p>But somebody must own every share. If all of them hold the same mix and together they own everything, then the mix is everything. It is the market portfolio. A share that nobody wants gets cheaper until it is good enough to be in the mix.</p>
+<p>The model needs a few assumptions to get this far. Nobody pays taxes or trading costs. Everybody can borrow and lend at the same risk-free rate. All look one period ahead and care only about expected return and risk. Most of all, they agree about the list.</p>
+<p>So what is the difference between a careful investor and a brave one? Not which shares they own. Only how much. The careful one puts a small part of her money into the market and keeps the rest risk-free. The brave one puts in everything, maybe with some borrowed money on top. In words, the part in the market is the market risk premium divided by risk aversion times the variance of the market.</p>
+<div class="formula"><div class="eq">y = [E(r<sub>M</sub>) − r<sub>f</sub>]/(Aσ<sub>M</sub><sup>2</sup>)</div>
+<div class="where">y is the part of the money in the market portfolio and A the risk aversion. On the formula sheet, written for any risky portfolio P.</div></div>
+<p>Take a premium of 6% and a standard deviation of 20%. The variance is 0.04. An investor with a risk aversion of 3 divides 0.06 by 0.12 and gets one half. With a risk aversion of 6 it is one quarter. Twice the risk aversion means half as much in the market. The shares inside are the same.</p>
+
+<h3>4.5 Too cheap or too expensive?</h3>
+<p>The line tells you what you should demand. Analysts tell you what they expect. The gap is called alpha. In words, alpha is the expected return minus the return the line demands.</p>
+<div class="formula"><div class="eq">α<sub>i</sub> = expected return − {r<sub>f</sub> + β<sub>i</sub>[E(r<sub>M</sub>) − r<sub>f</sub>]}</div>
+<div class="where">Not on the formula sheet.</div></div>
+<p>Back to your friend. The share is expected to give 9% and the line demands 11%. Alpha is minus 2%. The share lies below the line, so it is too expensive. Sell it if you own it. With an expected return of 13% alpha would be plus 2%. Then the share lies above the line and is too cheap.</p>
+<p>How does a wrong price become right? Say that a share is too cheap. Many investors want it, so they push the price up today. The money it pays next year is the same as before. You now pay more for the same money, so your expected return falls. This goes on until the share is on the line. Remember the movement: price up, expected return down.</p>
+<p>A share with a positive alpha year after year can mean something else too. Investors may be paid for a risk that beta does not see.</p>
+
+<h3>4.6 From return to price</h3>
+<p>The exam rarely stops at the return. It asks for a price. The return is everything you get in a year compared with what you paid. You get two things: the new price and the dividend.</p>
+<p>A share costs 100 and should give 11%. So in one year the price and the dividend must be worth 111 together. The dividend is 5. That leaves an expected price of 106. In words, next year's expected price is today's price times one plus the expected return, minus the dividend.</p>
+<div class="formula"><div class="eq">E(P<sub>1</sub>) = P<sub>0</sub>[1 + E(r<sub>i</sub>)] − D<sub>1</sub></div>
+<div class="where">P<sub>0</sub> is today's price and D<sub>1</sub> the dividend in one year. This is HPR, the holding-period return on the formula sheet, turned around.</div></div>
+<p>Now let the dividend be 15. The expected price is 96. The share is expected to fall although it should give you 11%. You are paid through the dividend instead.</p>
+<p>You can also go the other way. Analysts expect a price of 104 and a dividend of 7 in one year. Together that is 111. The line demands 11%, so the share is worth 111 divided by 1.11 today. That is 100. If beta goes up, you demand more and pay less.</p>
+
+<h3>4.7 Two lines that look alike</h3>
+<p>There is one more line: the capital market line, the CML. It also starts at the risk-free rate and goes through the market portfolio. The difference lies along the bottom. The SML has beta. The CML has the standard deviation, which is all the risk.</p>
+<p>The CML shows the best you can do for each level of total risk. You get there by mixing the market with risk-free money. In words, the highest expected return is the risk-free rate plus the Sharpe ratio of the market times the standard deviation you accept.</p>
+<div class="formula"><div class="eq">highest expected return = r<sub>f</sub> + S<sub>M</sub>σ</div>
+<div class="where">S<sub>M</sub> is the Sharpe ratio of the market: the market risk premium divided by σ<sub>M</sub>. σ is the total risk you accept. Not on the formula sheet.</div></div>
+<p>Our market has a premium of 6% and a standard deviation of 20%, so its Sharpe ratio is 0.3. Now take a share with a standard deviation of 40% and a beta of 0.5. The SML says 5%. With the same total risk you could have had twice your money in the market and an expected return of 14%. Is the share too expensive? No. Most of its risk is its own and disappears in a large portfolio.</p>
+<p>So a share may lie far below the CML. In the CAPM it can never lie above. If it did, it would have a higher Sharpe ratio than the market. Then the market would not be the best mix.</p>
+
+<h3>4.8 What the exam asks</h3>
+<p><b>A chain that ends with next year's prices.</b> Spring 2024 gave 20 points for this. You get the expected market return and two shares with price, dividend and beta. For one of them you also get the risk premium. The first question is the beta of the market. That is one. Then go step by step. Divide the given premium by the beta of that share and you have the market risk premium. Take it away from the market return and you have the risk-free rate. Put each beta into the line and you have the expected returns. Let each price grow by its return and take away the dividend. Say that the market should give 8% and a share with a beta of 2 has a premium of 12%. The market premium is 6% and the risk-free rate is 2%. If you take 12 from 8, you get minus 4. Then you know that you forgot beta.</p>
+<p><b>Two investors.</b> The same problem ended with two investors who differ in risk aversion. How do their portfolios differ? Say two things. They hold the same risky portfolio, the market, because both want the highest Sharpe ratio. They hold different total portfolios, because the more risk averse one keeps more money risk-free. Other exams turn it around and ask how you can spot the careful investor. Look for a lower beta or a lower expected return on the total portfolio. Do not look at the shares.</p>
+<p><b>Is this possible?</b> Fall 2025 gave five small tables and asked if the numbers can live together in the CAPM. Find the test that fits. If you see only standard deviations, the answer is normally yes, because they say nothing about beta. If the market's standard deviation is there too, compare Sharpe ratios. If you see betas and the risk-free rate, divide each risk premium by its beta. All must give the same number. If the risk-free rate is missing, let two shares give you the line and test the third. Say that betas of 2 and 0.5 give 14% and 5%. The gap in return is 9 and the gap in beta is 1.5, so one unit of beta gives 6%. Half a unit gives 3%, so the risk-free rate is 2%. A third share with a beta of one must then give 8%. If the table says 9%, the answer is no.</p>
+
+<h3>4.9 Where people lose points</h3>
+<ul>
+<li><b>A risk premium is read as an expected return.</b> A premium of 12% means 12% on top of the risk-free rate.</li>
+<li><b>Beta is multiplied by the whole market return.</b> Beta scales the premium only.</li>
+<li><b>The covariance is divided by the standard deviation.</b> Square it first.</li>
+<li><b>The dividend is forgotten.</b> Next year's price is what is left when the dividend has been paid.</li>
+<li><b>Total risk is used instead of beta.</b> The share with the largest swings does not need the highest return.</li>
+<li><b>Only half an answer about the two investors.</b> Same risky portfolio, different total portfolio.</li>
+</ul>
+
+<h3>4.10 Pause and answer</h3>
+<ul>
+<li><b>The risk-free rate is 3%, the market should give 8% and a share has a beta of 2. What should the share give?</b> The premium is 5%. Two times 5 is 10. Add 3 and you get 13%.</li>
+<li><b>A share has a beta of 0.5 and a risk premium of 2%. The market should give 7%. What is the risk-free rate?</b> The market premium is 2 divided by 0.5, which is 4%. So the risk-free rate is 3%.</li>
+<li><b>A share costs 50, should give 10% and pays a dividend of 2. Which price do you expect next year?</b> 50 times 1.1 is 55. Minus 2 is 53.</li>
+<li><b>A share has big price swings. Must it have a high expected return?</b> No. The swings may be about the firm itself. You are paid only for the part that follows the market.</li>
+<li><b>A share lies above the SML. What happens to its price and its expected return?</b> Investors buy it. The price rises today and the expected return falls until the share is on the line.</li>
+<li><b>Why does a careful investor not pick shares with low betas?</b> Because the market portfolio has the highest Sharpe ratio. She lowers her risk by keeping more money risk-free.</li>
+<li><b>The market has a Sharpe ratio of 0.4 and a fund has 0.5, both measured with true expected values. Can the CAPM hold?</b> No. In the CAPM nothing beats the market.</li>
+</ul>
+</section>

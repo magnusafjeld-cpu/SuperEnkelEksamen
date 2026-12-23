@@ -1,0 +1,637 @@
+{
+ "v2023:1:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Weight of JPM",
+    "verdi": 0.10216374667978052,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Weight of MSFT",
+    "verdi": 0.6929413929324532,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Weight of PM",
+    "verdi": 0.2934830553480842,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Sharpe ratio",
+    "verdi": 0.27035476794864066,
+    "enhet": "",
+    "tol": 0.005
+   }
+  ],
+  "merknad": "De tre største av åtte vekter. abs 0,005 på vektene fordi Solver kan stoppe litt før optimum."
+ },
+ "v2023:1:b": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "E(r) in point 1 (lowest risk)",
+    "verdi": 1.5286875331905059,
+    "enhet": "%"
+   },
+   {
+    "navn": "E(r) in point 2",
+    "verdi": 3.1471663005663086,
+    "enhet": "%"
+   },
+   {
+    "navn": "E(r) in point 3",
+    "verdi": 4.003502914216618,
+    "enhet": "%"
+   },
+   {
+    "navn": "E(r) in point 4",
+    "verdi": 4.771481536692945,
+    "enhet": "%"
+   },
+   {
+    "navn": "E(r) in point 5",
+    "verdi": 5.50266272906304,
+    "enhet": "%"
+   }
+  ],
+  "merknad": "Selve plottet sammenlignes med figuren i løsningen."
+ },
+ "v2023:1:c": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Weight of TSLA",
+    "verdi": 0.04762089153860947,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Weight of AAPL",
+    "verdi": 0.13495146795769736,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Weight of MSFT",
+    "verdi": 0.8174276405036931,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Sharpe ratio",
+    "verdi": 0.3463954596561717,
+    "enhet": "",
+    "tol": 0.005
+   }
+  ],
+  "merknad": "De andre fem vektene er null. abs 0,005 på vektene fordi Solver kan stoppe litt før optimum."
+ },
+ "v2023:1:d": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Weight of JPM",
+    "verdi": 0.35914772241432324,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Weight of AAPL",
+    "verdi": 0.40828225720716227,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Weight of MSFT",
+    "verdi": 1.3354261064704427,
+    "enhet": "",
+    "abs": 0.005,
+    "alt": [
+     133.542610647
+    ]
+   },
+   {
+    "navn": "Weight of AMZN",
+    "verdi": -0.6222045018547779,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Sharpe ratio",
+    "verdi": 0.42873326989098554,
+    "enhet": "",
+    "tol": 0.005
+   }
+  ],
+  "merknad": "De fire største av åtte vekter. abs 0,005 på vektene fordi Solver kan stoppe litt før optimum."
+ },
+ "v2023:1:e": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Risk-free weight",
+    "verdi": 0.31236936143056004,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Weight of AAPL",
+    "verdi": 0.2807473892399333,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Weight of MSFT",
+    "verdi": 0.9182799063545715,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Weight of AMZN",
+    "verdi": -0.42784687893118123,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Sharpe ratio",
+    "verdi": 0.42873326989098554,
+    "enhet": "",
+    "tol": 0.005
+   }
+  ],
+  "merknad": "Fire av ni vekter. abs 0,005 på vektene fordi Solver kan stoppe litt før optimum."
+ },
+ "v2023:2:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Weight of the market",
+    "verdi": 0.1817223996516577,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Weight of JPM",
+    "verdi": 0.09589879472345447,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Weight of AAPL",
+    "verdi": 0.14992632826215227,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Weight of MSFT",
+    "verdi": 0.31697587130815746,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Sharpe ratio",
+    "verdi": 0.6275653969773565,
+    "enhet": "",
+    "tol": 0.005
+   }
+  ],
+  "merknad": "Markedet og de tre største av åtte aksjevekter. abs 0,005 på vektene fordi Solver kan stoppe litt før optimum."
+ },
+ "v2023:2:b": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Risk-free weight",
+    "verdi": -0.2581482255870089,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Weight of the market",
+    "verdi": 0.22863371467114643,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Weight of AAPL",
+    "verdi": 0.1886295438718023,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Weight of MSFT",
+    "verdi": 0.3988026300402544,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Sharpe ratio",
+    "verdi": 0.6275653969773565,
+    "enhet": "",
+    "tol": 0.005
+   }
+  ],
+  "merknad": "Fire av ti vekter. abs 0,005 på vektene fordi Solver kan stoppe litt før optimum."
+ },
+ "v2023:3:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "r<sub>f</sub>",
+    "verdi": 1.0000000000000016,
+    "enhet": "%"
+   }
+  ]
+ },
+ "v2023:3:b": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Weight of A",
+    "verdi": 0.8823529411764707,
+    "enhet": ""
+   },
+   {
+    "navn": "Weight of B",
+    "verdi": -0.11764705882352937,
+    "enhet": "",
+    "abs": 0.002
+   },
+   {
+    "navn": "Weight of C",
+    "verdi": 0.23529411764705882,
+    "enhet": ""
+   },
+   {
+    "navn": "Risk premium of factor 1",
+    "verdi": 1.9999999999999991,
+    "enhet": "%"
+   }
+  ]
+ },
+ "v2023:3:c": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Weight of A",
+    "verdi": 0.2941176470588236,
+    "enhet": ""
+   },
+   {
+    "navn": "Weight of B",
+    "verdi": -0.7058823529411766,
+    "enhet": ""
+   },
+   {
+    "navn": "Weight of C",
+    "verdi": 1.411764705882353,
+    "enhet": "",
+    "alt": [
+     141.1764705882
+    ]
+   },
+   {
+    "navn": "Risk premium of factor 2",
+    "verdi": 2.999999999999999,
+    "enhet": "%"
+   }
+  ]
+ },
+ "v2023:3:d": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Arbitrage-free E(r<sub>D</sub>)",
+    "verdi": 7.999999999999999,
+    "enhet": "%"
+   }
+  ],
+  "tallPoeng": 1.5,
+  "tekstLedd": "Is there an arbitrage opportunity? If so, give an example that works."
+ },
+ "v2023:4:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "1-year ZCB",
+    "verdi": 99.00990099009901,
+    "enhet": "$",
+    "tol": 0.001
+   },
+   {
+    "navn": "2-year ZCB",
+    "verdi": 96.4949185775877,
+    "enhet": "$",
+    "tol": 0.001
+   },
+   {
+    "navn": "3-year ZCB",
+    "verdi": 93.40563964776561,
+    "enhet": "$",
+    "tol": 0.001
+   },
+   {
+    "navn": "4-year ZCB",
+    "verdi": 89.89141682292671,
+    "enhet": "$",
+    "tol": 0.001
+   },
+   {
+    "navn": "5-year ZCB",
+    "verdi": 86.2608784384164,
+    "enhet": "$",
+    "tol": 0.001
+   }
+  ],
+  "merknad": "Toleranse 0,1 %, så 100 ikke godtas for den ettårige."
+ },
+ "v2023:4:b": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Value of the portfolio",
+    "verdi": 465.0627544767954,
+    "enhet": "$",
+    "tol": 0.001
+   }
+  ]
+ },
+ "v2023:4:c": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Price of the coupon bond",
+    "verdi": 116.04540053435638,
+    "enhet": "$",
+    "tol": 0.0005
+   }
+  ],
+  "merknad": "Toleranse 0,05 %, så 115,968 (begge betalingene diskontert med 1,8 %) ikke godtas."
+ },
+ "v2023:4:d": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Duration",
+    "verdi": 1.9146800299415692,
+    "enhet": "years",
+    "tol": 0.003
+   }
+  ],
+  "merknad": "Diskontering med YTM gir 1,9153 og godtas."
+ },
+ "v2023:4:e": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "New price",
+    "verdi": 115.60998886107959,
+    "enhet": "$",
+    "tol": 0.0005
+   },
+   {
+    "navn": "Exact change in value",
+    "verdi": -0.4354116732767892,
+    "enhet": "$",
+    "tol": 0.002
+   },
+   {
+    "navn": "YTM before the change",
+    "verdi": 1.7643572000191954,
+    "enhet": "%",
+    "tol": 0.005
+   },
+   {
+    "navn": "Change with the duration approximation",
+    "verdi": -0.43667511314002766,
+    "enhet": "$",
+    "tol": 0.002
+   }
+  ],
+  "merknad": "Offisiell YTM 1,765 % fordi prisen er avrundet først. Innenfor toleransen, men 1,8 % er utenfor. Toleranse 0,2 % på de to endringene, så −0,435 og −0,437 ikke godtas i hverandres felt."
+ },
+ "v2023:4:f": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Value of the portfolio",
+    "verdi": 581.1081550111518,
+    "enhet": "$",
+    "tol": 0.001
+   },
+   {
+    "navn": "Duration",
+    "verdi": 2.728023198214523,
+    "enhet": "years",
+    "tol": 0.003
+   }
+  ]
+ },
+ "v2023:4:g": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Total face value, 2-year ZCB (negative if short)",
+    "verdi": 647.6200373761669,
+    "enhet": "$"
+   },
+   {
+    "navn": "Total face value, 5-year ZCB (negative if short)",
+    "verdi": -512.5899929919478,
+    "enhet": "$"
+   }
+  ],
+  "merknad": "Offisielt 647,615 og −512,585, fordi durasjonen er avrundet til 2,728. Innenfor toleransen."
+ },
+ "v2023:4:h": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Duration one year from now",
+    "verdi": -1.2932258529356844,
+    "enhet": "years"
+   }
+  ],
+  "tallPoeng": 2,
+  "tekstLedd": "Is the portfolio still immune? Why or why not?"
+ },
+ "v2023:5:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "r<sub>E</sub>",
+    "verdi": 10.0,
+    "enhet": "%"
+   }
+  ]
+ },
+ "v2023:5:b": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "ROE, project 1",
+    "verdi": 14.285714285714286,
+    "enhet": "%"
+   },
+   {
+    "navn": "ROE in year 8, project 2",
+    "verdi": 25.0,
+    "enhet": "%"
+   },
+   {
+    "navn": "ROE in year 12, project 2",
+    "verdi": 8.333333333333334,
+    "enhet": "%"
+   },
+   {
+    "navn": "ROE in year 10, project 3",
+    "verdi": 11.666666666666668,
+    "enhet": "%"
+   },
+   {
+    "navn": "ROE in year 20, project 3",
+    "verdi": 6.666666666666667,
+    "enhet": "%"
+   }
+  ],
+  "tallPoeng": 2.5,
+  "tekstLedd": "In which years does each project create value and in which does it destroy value?",
+  "merknad": "Fem av ni ROE-er, spurt for ett år i perioden så feltet ikke røper periodene. Resten står i løsningen."
+ },
+ "v2023:5:c": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Price with project 1",
+    "verdi": 273.0,
+    "enhet": "$",
+    "tol": 0.005
+   },
+   {
+    "navn": "Price with project 2",
+    "verdi": 319.23104807937796,
+    "enhet": "$",
+    "tol": 0.005
+   },
+   {
+    "navn": "Price with project 3",
+    "verdi": 240.98412512307607,
+    "enhet": "$",
+    "tol": 0.005
+   }
+  ]
+ },
+ "v2023:5:d": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "PVGO, project 1",
+    "verdi": 73.0,
+    "enhet": "$"
+   },
+   {
+    "navn": "PVGO, project 2",
+    "verdi": 119.23104807937796,
+    "enhet": "$"
+   },
+   {
+    "navn": "PVGO, project 3",
+    "verdi": 40.98412512307607,
+    "enhet": "$"
+   },
+   {
+    "navn": "Recommended project (1, 2 or 3)",
+    "verdi": 2,
+    "enhet": ""
+   }
+  ],
+  "merknad": "Anbefalingen er et prosjektnummer, så den rettes som et tall."
+ },
+ "v2023:5:e": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Price with project 1",
+    "verdi": 273.0,
+    "enhet": "$",
+    "tol": 0.005
+   },
+   {
+    "navn": "Price with project 2",
+    "verdi": 369.14265246343916,
+    "enhet": "$",
+    "tol": 0.005
+   },
+   {
+    "navn": "Price with project 3",
+    "verdi": 265.8312316676646,
+    "enhet": "$",
+    "tol": 0.005
+   }
+  ],
+  "tallPoeng": 3,
+  "tekstLedd": "When do you abandon each project and why? Which project do you recommend?"
+ },
+ "v2023:6:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Price of the call",
+    "verdi": 40.801768550557476,
+    "enhet": "$"
+   }
+  ]
+ },
+ "v2023:6:b": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Price of the put",
+    "verdi": 2.6952710495963146,
+    "enhet": "$"
+   }
+  ],
+  "merknad": "Offisielt 2,696 fordi callen er avrundet til 40,802."
+ },
+ "v2023:6:c": {
+  "type": "tekst"
+ },
+ "v2023:6:d": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Price of the call",
+    "verdi": 40.801768550557476,
+    "enhet": "$"
+   }
+  ],
+  "tallPoeng": 1.5,
+  "tekstLedd": "Why?"
+ },
+ "v2023:6:e": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Shares of S in the copy",
+    "verdi": -0.130837789661319,
+    "enhet": "",
+    "abs": 0.002
+   },
+   {
+    "navn": "Shares of M in the copy",
+    "verdi": 0.7619726678550207,
+    "enhet": ""
+   },
+   {
+    "navn": "Z<sub>0</sub>",
+    "verdi": 23.052287581699346,
+    "enhet": "$"
+   }
+  ],
+  "merknad": "Offisielt 23,035 fordi antall aksjer er avrundet til tre desimaler."
+ }
+}

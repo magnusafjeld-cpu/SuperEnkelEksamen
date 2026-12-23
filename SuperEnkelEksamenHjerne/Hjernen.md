@@ -1,6 +1,6 @@
 ---
 tags: [hjerne, moc]
-oppdatert: 2026-09-24
+oppdatert: 2026-12-23
 ---
 
 # Hjernen — Super Enkel Eksamen
@@ -38,6 +38,7 @@ alt på nytt, bor her.
 - [[Caseintervju]] — konsulentintervjuer: struktur, hoderegning, caser og mock-video
 - [[FIE432 Personlig økonomi]] — skatt og husholdningsfinans, flervalg med minuspoeng
 - [[FIE459 Sustainable Finance]] — bærekraftig finans på engelsk, bevisst kort, flervalg og sant/usant
+- [[FIE400 Investments]]: porteføljer, renter, aksjer og derivater på engelsk, bygd rundt oppgaver: Flyt med nye tall, sjangre og hele eksamener
 - [[Legge til nytt fag]] — oppskriften
 
 **Drift**

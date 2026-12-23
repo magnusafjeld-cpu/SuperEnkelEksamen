@@ -1,0 +1,102 @@
+<section id="k1">
+<h2 class="chap">1 · Utility and capital allocation</h2>
+
+<p class="lead-in">You have some money, a few funds and a bank that pays a safe interest rate. Which fund should you own and how much of it? This chapter answers both questions. The answer to the first one is the same for everybody. The answer to the second one depends on who you are. That difference has been a part of all the last ten exams.</p>
+
+<h3>1.1 Two people and two funds</h3>
+<p>Meet Nora and her father. Each of them has 100 000 kroner. The bank pays 3% without any risk. There are two funds. The calm fund has an expected return of 5% and a standard deviation of 10%. The wild fund has an expected return of 11% and a standard deviation of 20%.</p>
+<p>The standard deviation tells you how far from the expected return a year usually lands. With the wild fund, a year with minus 9% is nothing special. Neither is a year with plus 31%.</p>
+<p>Nora can live with that. Her father cannot sleep when his savings fall. So we need a number for return and risk together that depends on the person.</p>
+
+<h3>1.2 Utility: one number for return and risk</h3>
+<p>That number is called utility. It starts with the expected return and takes away a penalty for risk. The penalty is one half times the risk aversion times the variance. The variance is the standard deviation squared. The risk aversion is called A. Nora has a low one, 2. Her father has a high one, 8.</p>
+<div class="formula"><div class="eq">U = E(r) − ½Aσ²</div>
+<div class="where">E(r) is the expected return, σ the standard deviation and A the risk aversion. This one is on the formula sheet.</div></div>
+<p>Take the wild fund and use decimals. The standard deviation is 0.20, so the variance is 0.04. For Nora the penalty is one half times 2 times 0.04, which is 0.04. Her utility is 0.11 minus 0.04, which is 7%. For her father the penalty is four times as large, 0.16. His utility is minus 5%.</p>
+<p>Now the calm fund. The variance is 0.01. Nora gets 0.05 minus 0.01, which is 4%. Her father gets 0.05 minus 0.04, which is 1%.</p>
+<p>You can read utility as a safe interest rate. To her father, the calm fund is worth as much as a bank account that pays 1%. The real bank pays 3%, so he would rather leave the money there.</p>
+
+<h3>1.3 What does A measure?</h3>
+<p>A tells how much extra return you ask for when the risk goes up. You cannot find it in the market, because it belongs to the person. The spring exam likes to give 2 for one investor and 4 for the other.</p>
+<p>If A is zero, the penalty disappears. Such an investor is risk neutral and only looks at the expected return. If A is positive, the investor is risk averse. She says no to a risky bet that pays nothing extra for the risk.</p>
+
+<h3>1.4 All the money in one fund</h3>
+<p>Suppose first that each of them must put everything in one of the two funds. Then the highest utility wins. Nora takes the wild fund, 7% against 4%. Her father takes the calm fund, 1% against minus 5%.</p>
+<p>The same two funds, two opposite rankings. A higher A moves the ranking towards the safe funds. The spring exam likes to start here, with three funds instead of two.</p>
+
+<h3>1.5 The bank changes everything</h3>
+<p>Now they may split the money between a fund and the bank. What happens if the father puts one quarter in the wild fund and the rest in the bank?</p>
+<p>Let us count. The wild fund pays 8 percentage points more than the bank. One quarter of 8 is 2, so his expected return is 3 plus 2, which is 5%. The risk comes only from the fund. One quarter of 20% is 5%, so his risk is also 5%.</p>
+<p>Compare this with the calm fund. It also had an expected return of 5%, but a risk of 10%. With the wild fund and the bank he gets the same return with half the risk. The careful man should own the wild fund, just not very much of it.</p>
+<p>Why does this work? Because the wild fund pays better for each unit of risk. The calm fund gives 2% more than the bank for a risk of 10%. That is 0.2. The wild fund gives 8% more for a risk of 20%. That is 0.4. This number is called the Sharpe ratio. What a fund is expected to pay above the risk-free rate is called the risk premium. So the Sharpe ratio is the risk premium divided by the standard deviation.</p>
+<div class="formula"><div class="eq">S<sub>P</sub> = [E(r<sub>P</sub>) − r<sub>f</sub>]/σ<sub>P</sub></div>
+<div class="where">P is the risky fund. r<sub>f</sub> is the risk-free rate, which the bank pays in our story. On the formula sheet.</div></div>
+
+<h3>1.6 Why everybody picks the same fund</h3>
+<p>Imagine a chart. Risk goes to the right and expected return goes up. The bank is a point at 3% on the axis to the left, where there is no risk. Each fund is a point further out. Draw a straight line from the bank to a fund. When you split your money between the two, you can stand anywhere on that line. It is called the capital allocation line.</p>
+<p>The Sharpe ratio is how steep the line is. The one to the wild fund climbs twice as fast as the one to the calm fund. So whatever risk you are willing to take, the steep line gives you a higher return. That is why all risk-averse investors combine the bank with the same fund: the one with the highest Sharpe ratio.</p>
+<p>The spring exam wants this in words. Which fund do you recommend? Does it depend on the Sharpe ratio or on the utility function? Here is an answer that takes the points. I choose the fund with the highest Sharpe ratio. It has the steepest capital allocation line, so it gives the highest utility to every risk-averse investor, whatever the risk aversion is.</p>
+<p>So keep two situations apart. If all the money must go into one fund, utility picks it. If there is a risk-free asset, the Sharpe ratio picks it. Utility comes back in the next step, when you decide how much.</p>
+
+<h3>1.7 How much in the fund?</h3>
+<p>Call the share in the fund y. A larger share gives more return, but the penalty for risk grows faster and faster, because it follows the square. At some point the two balance. The best share is the risk premium divided by the risk aversion times the variance. It is called y star.</p>
+<div class="formula"><div class="eq">y<sup>*</sup> = [E(r<sub>P</sub>) − r<sub>f</sub>]/(Aσ<sub>P</sub>²)</div>
+<div class="where">On the formula sheet. It only fits the utility function above. Notice that there is no one half here.</div></div>
+<p>The risk premium of the wild fund is 0.08. For Nora the number below is 2 times 0.04, which is also 0.08. Her share is 1, so all her money goes into the wild fund. For her father the number below is 8 times 0.04, which is 0.32. His share is one quarter. The split we tried was the best one for him.</p>
+<p>Here is a quick check. He is four times as risk averse as Nora, so he holds one fourth of her share.</p>
+
+<h3>1.8 What the whole portfolio gives</h3>
+<p>The fund and the bank together are called the complete portfolio. Its expected return is the risk-free rate plus the share times the risk premium. Its standard deviation is the share times the standard deviation of the fund.</p>
+<div class="formula"><div class="eq">E(r<sub>C</sub>) = r<sub>f</sub> + y[E(r<sub>P</sub>) − r<sub>f</sub>]</div>
+<div class="eq">σ<sub>C</sub> = yσ<sub>P</sub></div>
+<div class="eq">E(r<sub>C</sub>) = r<sub>f</sub> + S<sub>P</sub>σ<sub>C</sub></div>
+<div class="where">C is the complete portfolio. The last line is the equation of the capital allocation line. None of the three is on the formula sheet.</div></div>
+<p>With our numbers the line is 3% plus 0.4 times the risk. Put in the father's risk of 5% and you get 5%. Put in Nora's risk of 20% and you get 11%. They stand at different places on the same line, so both have a Sharpe ratio of 0.4. The share scales the risk premium and the risk by the same factor, so it cancels.</p>
+
+<h3>1.9 When the share is above one</h3>
+<p>Nora has a brother, Jonas. He is also risk averse, but his A is only 1.6. His best share is 0.08 divided by 0.064. That is 1.25. He has 100 000 kroner, so he should have 125 000 in the wild fund. He borrows the last 25 000.</p>
+<p>This is not a mistake. The share in the risk-free asset is minus 25% and a negative share is a loan. His expected return is 3% plus 1.25 times 8%, which is 13%. His risk is 25%. The formula has already taken away the interest he pays.</p>
+<p>What if the bank takes 5% for a loan, but still pays 3% on a deposit? Then the line becomes flatter once you have used all your own money. Calculate again for Jonas with 5%. The fund pays only 6% more than the loan costs. 0.06 divided by 0.064 is about 0.94. That is less than one, so the loan is not worth it. With the deposit rate he wanted more than one. So he stops at exactly one and takes no loan.</p>
+
+<h3>1.10 When the utility function looks different</h3>
+<p>The exam likes to change the function. In spring 2023 the return counted only one quarter and there was no A at all. In autumn 2025 the return counted 1.4 times. Then the y star on the sheet gives a wrong answer.</p>
+<p>The method is always the same. Write down the utility of the complete portfolio, with y in it. Take the derivative with respect to y, set it equal to zero and solve. Call the number in front of the return a and everything in front of the variance b. The best share is then a times the risk premium, divided by two times b times the variance. The two comes from the derivative of y squared.</p>
+<div class="formula"><div class="eq">U = a × E(r) − b × σ²</div>
+<div class="eq">y<sup>*</sup> = a[E(r<sub>P</sub>) − r<sub>f</sub>]/(2bσ<sub>P</sub>²)</div>
+<div class="where">a and b are the numbers in the function you are given. Not on the formula sheet.</div></div>
+<p>Try it on the wild fund. Let a be 2 and b be 4. On top you have 2 times 0.08, which is 0.16. Below you have 2 times 4 times 0.04, which is 0.32. The share is one half.</p>
+<p>There is a shortcut. You may divide a utility function by any positive number, because that changes no ranking. Divide this one by 2 and the variance gets the factor 2. In the usual function that factor is one half times A, so A must be 4. The formula on the sheet then gives 0.08 divided by 0.16. That is one half again.</p>
+<p>In spring 2026 you had to say what a new function does to the ranking, without calculating. If the return counts more and the risk counts less, the fund with the highest return and the highest risk can climb. That is most likely for the investor with the low A, because risk costs her least. But the fund to combine with the bank stays the same. There is no utility function in the Sharpe ratio.</p>
+
+<h3>1.11 Three small tools for returns</h3>
+<p><b>One period.</b> You buy a share for 200, get 6 in dividend and sell it for 208. You earned 8 on the price and 6 in dividend, 14 in total. Divide by the 200 you paid. This holding-period return is 7%. The formula is on the sheet.</p>
+<p><b>Several years.</b> A fund rises 50% one year and falls 50% the next. The simple average is zero. But 100 kroner became 150 and then 75. The geometric average tells what really happened: the square root of 0.75, minus one. That is minus 13.4% a year. The simple average is a guess for next year. The geometric one describes the past.</p>
+<p><b>Monthly data.</b> Multiply the average return by 12. Multiply the standard deviation by the square root of 12, which is about 3.46. The Sharpe ratio is also multiplied by the square root of 12. If the returns are monthly, the risk-free rate must be monthly too.</p>
+
+<h3>1.12 What the exam asks</h3>
+<p><b>Three funds and two investors.</b> This opened both spring 2024 and spring 2026. It goes in four steps. First, all the money in one fund: six utilities and two rankings. Second, the risk-free asset with only one fund: three Sharpe ratios, the highest one and the sentence about the steepest line. Third, the best mix: y star for each investor. Fourth, the Sharpe ratios of the two mixes, which are equal. In 2024 you also had to draw the line and write its equation.</p>
+<p><b>First Excel, then a share.</b> In 2023 and 2025 the risky fund was a portfolio of stocks that Solver had found. Put its expected return and its standard deviation into the formula for y star. Multiply the weight of every stock by y star. The rest, one minus y star, goes into the risk-free asset.</p>
+<p><b>The formula turned around.</b> In autumn 2019 the question was which risk aversion makes an investor put exactly all the money in the fund. Set y star equal to one and solve for A. For the wild fund you get 0.08 divided by 0.04, which is 2. That is Nora.</p>
+
+<h3>1.13 Where people lose points</h3>
+<ul>
+<li><b>They combine the bank with the fund that has the highest utility.</b> For the father that was the calm fund. The Sharpe ratio decides, for him too.</li>
+<li><b>They put the one half in the wrong place.</b> It belongs in the utility, not in y star.</li>
+<li><b>They forget to square the standard deviation.</b> Or the table gives the variance and they square it once more.</li>
+<li><b>They forget the risk-free rate,</b> in the Sharpe ratio, in y star or in the return of the complete portfolio.</li>
+<li><b>They use the formula on the sheet for another utility function.</b> Read the function before you do anything else.</li>
+<li><b>They skip the words.</b> When the question asks what the answer depends on, a number is not enough.</li>
+</ul>
+
+<h3>1.14 Pause and answer</h3>
+<ul>
+<li><b>All the money must go into one fund. How do you choose?</b> Take the highest utility. It depends on the risk aversion.</li>
+<li><b>Now there is also a risk-free asset. How do you choose the fund?</b> Take the highest Sharpe ratio. It is the same fund for every risk-averse investor.</li>
+<li><b>A fund has an expected return of 10% and a standard deviation of 30%. The risk-free rate is 4%. What is the Sharpe ratio?</b> 6 divided by 30, which is 0.2.</li>
+<li><b>The same fund and an investor with a risk aversion of 2. What share goes into the fund?</b> 0.06 divided by 2 times 0.09. That is one third.</li>
+<li><b>One investor is twice as risk averse as another. What happens to the share in the fund?</b> It is cut in half. The fund is the same.</li>
+<li><b>y star is 1.4. What do you do?</b> You borrow 40% of your own wealth and put everything in the fund.</li>
+<li><b>The utility is the expected return minus the variance. What is A?</b> 2, because one half times 2 is the 1 in front of the variance.</li>
+<li><b>A fund rises 20% and then falls 20%. Are you back at the start?</b> No. 100 becomes 120 and then 96.</li>
+</ul>
+</section>

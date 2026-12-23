@@ -1,0 +1,95 @@
+<section id="k5">
+<h2 class="chap">5 · APT, factor models and arbitrage</h2>
+
+<p class="lead-in">Most stocks move because of the same few things, such as growth, interest rates or the price of oil. This chapter builds on that. If two broad portfolios react to those things in the same way, they must have the same expected return. If they do not, you can earn money without risk. The exam gives you three portfolios and asks you to find everything else.</p>
+
+<h3>5.1 What moves a return?</h3>
+<p>Think of a fund with hundreds of stocks. In January it was expected to earn 7% this year. That number already contains what everybody expected, for example that the economy would grow by 2%. Then growth came out at only 1%. The bad news is the point that is missing, not the 1% itself.</p>
+<p>In a factor model only the surprise counts. A factor is something that moves many stocks at the same time. The surprise is what happened minus what was expected. On average it is zero. The factor beta says how strongly a portfolio reacts. With a beta of 1.5 on growth, a surprise of minus one point takes 1.5 points off the return. The fund earns 5.5% instead of 7%.</p>
+<p>A single company also has news of its own: a new contract, a strike, a fire. This is called firm-specific news. In a fund with hundreds of stocks it evens out. Then we say that the fund is well diversified. The whole theory depends on that.</p>
+<p>In words, the return is the expected return, plus beta times the surprise for each factor, plus the firm-specific news.</p>
+<div class="formula"><div class="eq">r<sub>i</sub> = E(r<sub>i</sub>) + β<sub>i1</sub>F<sub>1</sub> + β<sub>i2</sub>F<sub>2</sub> + e<sub>i</sub></div>
+<div class="where">F is the surprise in a factor, β the factor beta and e the firm-specific news. e is zero for a well-diversified portfolio. The equation is on the formula sheet.</div></div>
+
+<h3>5.2 Two funds that always move together</h3>
+<p>Meet Ingrid, who trades for a bank. Growth is the only factor. She finds two well-diversified funds, North and South. Both have a beta of 1.5 on growth. North is expected to earn 9.5% and South 9%.</p>
+<p>She buys North for 10 million kroner. At the same time she sells South short for 10 million. That means that she borrows the fund, sells it and owes whatever it earns. The sale pays for the purchase, so she has used no money of her own.</p>
+<p>Then the economy disappoints by two points. Both funds lose three points, so North earns 6.5% and South 6%. Ingrid gains 650 000 on North and owes 600 000 on South. She keeps 50 000. In a boom both funds would have earned more and she would still have kept 50 000.</p>
+<p>This is an arbitrage: no money in, no risk and a sure profit. It cannot last. Everyone who sees it buys North and sells South until the gap is gone. So well-diversified portfolios with the same betas must have the same expected return. That sentence is the arbitrage pricing theory, APT for short.</p>
+<p>The profit is the amount on each side times the gap in expected return.</p>
+<div class="formula"><div class="eq">Profit = amount × [E(r<sub>bought</sub>) − E(r<sub>sold</sub>)]</div>
+<div class="where">Both sides have the same amount and the same betas. Not on the formula sheet.</div></div>
+
+<h3>5.3 Different betas: build a copy</h3>
+<p>What if the betas are different? Then you make them equal. Say that the bank pays 3%. A fund with a beta of one is expected to earn 7%. Put half of your money in the fund and half in the bank. The bank has a beta of zero, so the mix has a beta of one half. It earns half of 7 plus half of 3, which is 5%. So every well-diversified fund with a beta of one half must earn 5%. If one of them is expected to earn 5.6%, you buy it and sell the mix.</p>
+<p>Do you want a beta of two? For every krone of your own you borrow one more and put both in the fund. You earn 14 and pay 3, which leaves 11%.</p>
+<p>Look at the pattern. A beta of zero gives 3%, a beta of one gives 7% and a beta of two gives 11%. Every unit of beta adds four points. That is the factor premium, the pay for carrying one unit of the factor.</p>
+<p>In words, the expected return is the risk-free rate, plus beta times the premium for each factor.</p>
+<div class="formula"><div class="eq">E(r<sub>i</sub>) = r<sub>f</sub> + β<sub>i1</sub>λ<sub>1</sub> + β<sub>i2</sub>λ<sub>2</sub></div>
+<div class="where">r<sub>f</sub> is the risk-free rate and λ, lambda, the factor premium. The formula sheet writes λ<sub>0</sub> where this line has r<sub>f</sub>. It does not say that they are the same.</div></div>
+
+<h3>5.4 Two factors and three funds</h3>
+<p>Now the exam version. There are two factors, growth and oil. Three well-diversified funds are correctly priced. Fund A has a beta of one on growth and one on oil. It is expected to earn 9%. Fund B has two on growth and one on oil. It earns 13%. Fund C has one on growth and two on oil. It earns 11%. Nobody tells you the risk-free rate. Can you find it?</p>
+<p>Yes. A mix that reacts to neither growth nor oil has no risk left. So it must earn the risk-free rate. How much do you need of each fund? The growth beta of the mix must be zero. The oil beta must be zero. The weights must sum to one.</p>
+<p>Here the answer is three of A, minus one of B and minus one of C. Test it. Growth: three minus two minus one is zero. Oil: three minus one minus two is zero. The weights: three minus one minus one is one. The return is three times 9, minus 13, minus 11. That is 27 minus 24, so 3%. There is the risk-free rate.</p>
+<p>In words, take weight times beta for each fund and add them up, once for each factor. Then add up the weights. That gives three equations. Subtract them from each other until only one weight is left.</p>
+<div class="formula"><div class="eq">w<sub>A</sub>β<sub>A1</sub> + w<sub>B</sub>β<sub>B1</sub> + w<sub>C</sub>β<sub>C1</sub> = 0</div>
+<div class="eq">w<sub>A</sub>β<sub>A2</sub> + w<sub>B</sub>β<sub>B2</sub> + w<sub>C</sub>β<sub>C2</sub> = 0</div>
+<div class="eq">w<sub>A</sub> + w<sub>B</sub> + w<sub>C</sub> = 1</div>
+<div class="where">w is the weight in each fund. A negative weight means that you sell the fund short. Not on the formula sheet.</div></div>
+
+<h3>5.5 The pure factor portfolio</h3>
+<p>What does one unit of growth pay? Build a mix with a growth beta of one and an oil beta of zero. This is the pure factor portfolio for growth. The equations are the same as before. Only the right side changes, from zero, zero, one to one, zero, one.</p>
+<p>The answer is two of A minus one of C. Growth: two minus one is one. Oil: two minus two is zero. The mix earns 18 minus 11, which is 7%. But the bank would have given you 3 of those points without any risk. So the premium on growth is 4%.</p>
+<p>For oil the right side is zero, one, one. The answer is two of A minus one of B. It earns 18 minus 13, which is 5%. Take away 3 and the premium on oil is 2%.</p>
+<p>In words, the premium is what the pure factor portfolio earns above the risk-free rate.</p>
+<div class="formula"><div class="eq">λ<sub>j</sub> = E(r) of the pure factor portfolio for factor j − r<sub>f</sub></div>
+<div class="where">Not on the formula sheet.</div></div>
+<p>Why does a factor pay at all? Because it hurts at a bad time. A portfolio that follows growth falls when people lose their jobs. Investors want extra pay for that. A portfolio with a negative beta does the opposite. It rises when times are bad. It works like insurance, so it can be expected to earn less than the bank and even less than zero. A negative expected return in an exam is not a misprint.</p>
+
+<h3>5.6 The fourth fund and the trade</h3>
+<p>Then fund D turns up. It is well diversified, with a beta of 1.5 on growth and one half on oil. The market expects it to earn 10.4%. Is that right? Start with 3. Add 1.5 times 4, which is 6. Add one half times 2, which is 1. The fair return is 10%. D earns 0.4 points too much. It is too cheap, so you buy it.</p>
+<p>What do you sell? The copy. It has 150% in the growth portfolio and 50% in the oil portfolio. That is 200% in total, so it borrows 100% from the bank. In words, the betas are the weights in the pure factor portfolios. The risk-free asset gets what is missing up to one.</p>
+<div class="formula"><div class="eq">Copy of D: β<sub>1</sub> in portfolio 1, β<sub>2</sub> in portfolio 2, 1 − β<sub>1</sub> − β<sub>2</sub> risk-free</div>
+<div class="where">Portfolio 1 and 2 are the pure factor portfolios. Not on the formula sheet.</div></div>
+<p>You sell the copy, so you turn everything around. Take 10 million kroner. Buy D for 10. Sell the growth portfolio for 15 and the oil portfolio for 5. That brings in 20. You have paid 10 for D and you lend the last 10 to the bank.</p>
+<p>What do you earn if growth surprises with minus 6% and oil with minus 4%? Take D first. 1.5 times minus 6 is minus 9. One half times minus 4 is minus 2. D loses 11 points and ends at minus 0.6%. The copy loses the same 11 points and ends at minus 1%. The gap is still 0.4 points. On 10 million that is 40 000 kroner. In a boom it is 40 000 too.</p>
+
+<h3>5.7 One stock is different</h3>
+<p>Autumn 2026 had a trap here. It gave the betas of one single stock and asked if you could find its expected return. You cannot. Why not? Take the stock of a ferry company. It has the same betas as fund D, but it is expected to earn 12%. You buy the stock and sell the copy. The factors cancel. Then a ferry runs aground and the stock falls by 30%. The copy does not care. Your sure profit was not sure at all.</p>
+<p>So nothing forces the price of one stock into line. With hundreds of unrelated stocks that all earned too much, the firm-specific news would even out and you would be back at an arbitrage. That is why the equation is exact for well-diversified portfolios, roughly right for most stocks and no promise for the one you are looking at.</p>
+
+<h3>5.8 APT against the CAPM</h3>
+<p>Both theories give a line that starts at the risk-free rate and rises with beta. The reason behind the line is different. In the CAPM all investors think alike and hold the same risky portfolio, the market. In the APT it is enough that returns follow a few factors and that some alert traders remove free money. Nobody has to know the true market portfolio. Any well-diversified portfolio can be the benchmark.</p>
+<p>The APT gives up two things. It is exact only for well-diversified portfolios, while the CAPM covers every stock. It also does not say which factors matter.</p>
+
+<h3>5.9 Reading a factor regression</h3>
+<p>Many people use factors built from stock returns. One is the market. SMB is small minus big: what small firms earn more than big ones. HML is high minus low: value stocks, which are cheap compared with their book value, minus growth stocks. WML is winners minus losers: stocks that have done well lately minus those that have done badly.</p>
+<p>You run a regression of the fund's return above the risk-free rate on these factors. Each loading is a beta. A positive loading on SMB means that the fund behaves like small firms. A negative one means big firms. Then look at the t-value. If it is above two in absolute value, the loading counts. If not, you cannot tell it from zero, however large it looks.</p>
+<p>What is left after the factors is alpha. Say that a fund has an alpha of 0.4% a month when you use the market alone. Then you add SMB and alpha drops to zero. The manager held small firms and was paid for that. It was exposure, not skill.</p>
+
+<h3>5.10 What the exam asks</h3>
+<p><b>The big one.</b> It gave 15 points in spring 2023 and 20 in autumn 2026. Three portfolios and two factors. Find the risk-free rate. Find the two premiums. Price a fourth portfolio. Describe the trade. Write the three equations once and change the right side for each question. End with what you buy, what you sell and for how much.</p>
+<p><b>The short one.</b> This was spring 2025. One factor, two portfolios and a risk-free rate. Is there an arbitrage? Say that the bank pays 3%. The first portfolio has a beta of one and earns 9%. The second has a beta of 0.6 and earns 6.6%. Put 60% in the first and 40% in the bank. You get 5.4 plus 1.2, which is 6.6%. That is what the second one earns, so the answer is no. Show the mix and you are done.</p>
+<p><b>Three factors.</b> This was autumn 2021 and 2024. The first two portfolios react only to the first factor, so they give the risk-free rate and the first premium. The third portfolio adds the second factor and the fourth adds the last one. Take one premium at a time.</p>
+<p><b>Which fund suits the client?</b> This was autumn 2020, with regressions for five funds. The client wants a certain style and a positive alpha. Check the signs first. Then cross out every fund where something the client asks for has a t-value below two. One fund is left.</p>
+
+<h3>5.11 Where people lose points</h3>
+<ul>
+<li><b>The premium.</b> They forget to subtract the risk-free rate from what the pure factor portfolio earns.</li>
+<li><b>The signs.</b> When you sell the copy, everything turns. If the copy is short a portfolio, you buy it. If the copy borrows, you lend.</li>
+<li><b>The single stock.</b> They give a number when the answer is that it cannot be determined.</li>
+<li><b>The ending.</b> They write that there is an arbitrage and stop. The examiner wants the trade.</li>
+</ul>
+
+<h3>5.12 Pause and answer</h3>
+<ul>
+<li><b>Growth was expected to be 2% and came out at 3%. A fund has a beta of two on growth. What does the surprise add to its return?</b> Two points. The surprise is one point and beta doubles it.</li>
+<li><b>A mix of three well-diversified portfolios has no exposure to any factor. What must it earn?</b> The risk-free rate, because there is no risk left in it.</li>
+<li><b>A pure factor portfolio earns 9% and the bank pays 4%. What is the factor premium?</b> 5%. The first four points are pay for waiting, not for risk.</li>
+<li><b>The risk-free rate is 2% and the premiums are 5% and 3%. What must a well-diversified portfolio with betas of one and minus one earn?</b> 2 plus 5 minus 3, which is 4%.</li>
+<li><b>The copy has minus 40% in a pure factor portfolio and you sell the copy. What do you do with that portfolio?</b> You buy it, for 40% of the amount you trade.</li>
+<li><b>A single stock has the same betas as a fund. Must it have the same expected return?</b> No. The stock has news of its own that you cannot hedge, so a gap is not a sure profit.</li>
+<li><b>The day after your trade the whole market crashes. What happens to the profit?</b> Nothing. Both sides have the same betas, so they lose the same.</li>
+</ul>
+</section>

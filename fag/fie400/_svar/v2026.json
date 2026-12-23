@@ -1,0 +1,498 @@
+{
+ "v2026:1:a": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Highest utility, A = 2",
+    "verdi": 0.039999999999999994,
+    "enhet": "",
+    "abs": 0.0005
+   },
+   {
+    "navn": "Highest utility, A = 4",
+    "verdi": 0.019999999999999997,
+    "enhet": "",
+    "abs": 0.0005
+   }
+  ],
+  "tallPoeng": 2,
+  "tekstLedd": "Rank the funds for A = 2 and for A = 4",
+  "merknad": "Den høyeste nytten avslører om formelen er brukt riktig. Rangeringen rettes som tekst."
+ },
+ "v2026:1:b": {
+  "type": "tekst",
+  "merknad": "Spørsmålet skal besvares uten regning."
+ },
+ "v2026:1:c": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Sharpe ratio, fund A",
+    "verdi": 0.19999999999999998,
+    "enhet": ""
+   },
+   {
+    "navn": "Sharpe ratio, fund B",
+    "verdi": 0.3,
+    "enhet": ""
+   },
+   {
+    "navn": "Sharpe ratio, fund C",
+    "verdi": 0.26666666666666666,
+    "enhet": ""
+   }
+  ],
+  "tallPoeng": 1,
+  "tekstLedd": "Which fund do you recommend? Does it depend on the Sharpe ratio or on the utility function? Why?"
+ },
+ "v2026:1:d": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Share in the fund from (c), A = 2",
+    "verdi": 75.0,
+    "enhet": "%"
+   },
+   {
+    "navn": "Share in the fund from (c), A = 4",
+    "verdi": 37.5,
+    "enhet": "%"
+   },
+   {
+    "navn": "Sharpe ratio, A = 2",
+    "verdi": 0.3,
+    "enhet": ""
+   },
+   {
+    "navn": "Sharpe ratio, A = 4",
+    "verdi": 0.3,
+    "enhet": ""
+   }
+  ]
+ },
+ "v2026:1:e": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Weight of fund A",
+    "verdi": 100.0,
+    "enhet": "%"
+   },
+   {
+    "navn": "Weight of fund B",
+    "verdi": -22.22222222222222,
+    "enhet": "%"
+   },
+   {
+    "navn": "Weight of fund C",
+    "verdi": 22.22222222222222,
+    "enhet": "%"
+   },
+   {
+    "navn": "Sharpe ratio",
+    "verdi": 0.3279566366999692,
+    "enhet": ""
+   }
+  ]
+ },
+ "v2026:1:f": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Weight of fund A",
+    "verdi": 69.6969696969697,
+    "enhet": "%"
+   },
+   {
+    "navn": "Weight of fund B",
+    "verdi": 3.0303030303030245,
+    "enhet": "%",
+    "abs": 0.1
+   },
+   {
+    "navn": "Weight of fund C",
+    "verdi": 27.272727272727277,
+    "enhet": "%"
+   },
+   {
+    "navn": "Sharpe ratio",
+    "verdi": 0.4066120181860509,
+    "enhet": ""
+   }
+  ],
+  "tallPoeng": 3,
+  "tekstLedd": "Does the mix depend on the Sharpe ratio or on the utility function? Why?"
+ },
+ "v2026:1:g": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Weight of fund A",
+    "verdi": 69.6969696969697,
+    "enhet": "%"
+   },
+   {
+    "navn": "Weight of fund B",
+    "verdi": 3.0303030303030245,
+    "enhet": "%",
+    "abs": 0.1
+   },
+   {
+    "navn": "Weight of fund C",
+    "verdi": 27.272727272727277,
+    "enhet": "%"
+   },
+   {
+    "navn": "Sharpe ratio",
+    "verdi": 0.4066120181860509,
+    "enhet": ""
+   }
+  ],
+  "merknad": "Samme svar som f), fordi ingen vekt er negativ der."
+ },
+ "v2026:1:h": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Fund A, A = 2",
+    "verdi": 153.33333333333337,
+    "enhet": "%"
+   },
+   {
+    "navn": "Risk-free asset, A = 2",
+    "verdi": -120.00000000000006,
+    "enhet": "%"
+   },
+   {
+    "navn": "Fund A, A = 4",
+    "verdi": 76.66666666666669,
+    "enhet": "%"
+   },
+   {
+    "navn": "Risk-free asset, A = 4",
+    "verdi": -10.000000000000032,
+    "enhet": "%",
+    "abs": 0.2
+   },
+   {
+    "navn": "Sharpe ratio of both portfolios",
+    "verdi": 0.4066120181860509,
+    "enhet": ""
+   }
+  ],
+  "merknad": "Oppgaven spør etter åtte vekter. Fond A og den risikofrie andelen er nok til å avsløre feil y* eller feil tangentportefølje."
+ },
+ "v2026:2:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Weight of fund A",
+    "verdi": 51.0783200908059,
+    "enhet": "%"
+   },
+   {
+    "navn": "Weight of fund B",
+    "verdi": 7.264472190692393,
+    "enhet": "%",
+    "abs": 0.1
+   },
+   {
+    "navn": "Weight of the market portfolio",
+    "verdi": 41.6572077185017,
+    "enhet": "%"
+   },
+   {
+    "navn": "Sharpe ratio",
+    "verdi": 0.3575572992154157,
+    "enhet": ""
+   }
+  ]
+ },
+ "v2026:2:b": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Weight of fund A",
+    "verdi": 51.0783200908059,
+    "enhet": "%"
+   },
+   {
+    "navn": "Weight of fund B",
+    "verdi": 7.264472190692393,
+    "enhet": "%",
+    "abs": 0.1
+   },
+   {
+    "navn": "Weight of the market portfolio",
+    "verdi": 41.6572077185017,
+    "enhet": "%"
+   },
+   {
+    "navn": "Sharpe ratio",
+    "verdi": 0.3575572992154157,
+    "enhet": ""
+   }
+  ],
+  "tallPoeng": 7,
+  "tekstLedd": "Does the result match (a)? How do you know that no other mix has a higher Sharpe ratio?",
+  "merknad": "Offisielt 0,072 for fond B og 0,357 i Sharpe-rate på grunn av avrunding. Begge er innenfor toleransen."
+ },
+ "v2026:3:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Yield, 1 year",
+    "verdi": 1.0,
+    "enhet": "%",
+    "abs": 0.04
+   },
+   {
+    "navn": "Yield, 2 years",
+    "verdi": 1.6,
+    "enhet": "%",
+    "abs": 0.04
+   },
+   {
+    "navn": "Yield, 3 years",
+    "verdi": 1.9,
+    "enhet": "%",
+    "abs": 0.04
+   },
+   {
+    "navn": "Duration of the 3-year ZCB",
+    "verdi": 3,
+    "enhet": "years"
+   }
+  ]
+ },
+ "v2026:3:b": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Value",
+    "verdi": 290.39502615076384,
+    "enhet": "NOK",
+    "tol": 0.002
+   },
+   {
+    "navn": "Duration",
+    "verdi": 1.9845039715746187,
+    "enhet": "years",
+    "tol": 0.003
+   }
+  ],
+  "merknad": "Toleransen på durasjonen holder det uveide snittet 2 utenfor."
+ },
+ "v2026:3:c": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Exact new value",
+    "verdi": 287.58311539790077,
+    "enhet": "NOK",
+    "tol": 4e-05
+   },
+   {
+    "navn": "New value from the duration approximation",
+    "verdi": 287.5602038239727,
+    "enhet": "NOK",
+    "tol": 4e-05
+   },
+   {
+    "navn": "YTM before the change",
+    "verdi": 1.6448327775868354,
+    "enhet": "%"
+   }
+  ],
+  "merknad": "Stram toleranse (0,01 NOK), fordi de to verdiene bare skiller 0,023 NOK. Offisielt 287,559 for tilnærmingen, som godtas."
+ },
+ "v2026:3:d": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Total face value, 1-year ZCB",
+    "verdi": 682.0529835489232,
+    "enhet": "NOK",
+    "tol": 0.002
+   },
+   {
+    "navn": "Total face value, 2-year ZCB (negative if short)",
+    "verdi": -494.8788956299775,
+    "enhet": "NOK",
+    "tol": 0.002
+   }
+  ],
+  "tallPoeng": 3,
+  "tekstLedd": "Is the portfolio from (b) immune? Why or why not?",
+  "merknad": "Offisielt 682,198 og −495,027, fordi durasjonen er avrundet til 1,985. Innenfor toleransen."
+ },
+ "v2026:3:e": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Exact y<sub>3</sub> from Solver",
+    "verdi": 2.6342209723065446,
+    "enhet": "%",
+    "abs": 0.04
+   },
+   {
+    "navn": "Best guess without Solver",
+    "verdi": 2.4,
+    "enhet": "%",
+    "abs": 0.04
+   }
+  ],
+  "tallPoeng": 3,
+  "tekstLedd": "Why is that your best guess?",
+  "merknad": "Offisielt 2,617 % med avrundede pålydende fra d). Uavrundet er svaret 2,634 %. Begge godtas."
+ },
+ "v2026:3:f": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Duration one year from now",
+    "verdi": 0.7535633935950388,
+    "enhet": "years"
+   }
+  ],
+  "tallPoeng": 2,
+  "tekstLedd": "Is the portfolio still immune? Why or why not?"
+ },
+ "v2026:3:g": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Price",
+    "verdi": 106.66944848741183,
+    "enhet": "NOK",
+    "tol": 0.0001
+   },
+   {
+    "navn": "Duration",
+    "verdi": 1.953590319255385,
+    "enhet": "years",
+    "tol": 0.002
+   },
+   {
+    "navn": "Yield",
+    "verdi": 1.5857473180035608,
+    "enhet": "%",
+    "tol": 0.003
+   }
+  ],
+  "merknad": "Stram toleranse på prisen, så 106,640 (1,6 % på begge betalingene) ikke godtas."
+ },
+ "v2026:3:h": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Value",
+    "verdi": 397.0644746381757,
+    "enhet": "NOK",
+    "tol": 0.002
+   },
+   {
+    "navn": "Duration",
+    "verdi": 1.9761991685659155,
+    "enhet": "years",
+    "tol": 0.002
+   }
+  ],
+  "tallPoeng": 2,
+  "tekstLedd": "Is the duration higher or lower than in (b)? Why?"
+ },
+ "v2026:3:i": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Fair price of the coupon bond",
+    "verdi": 1235.4950000000001,
+    "enhet": "NOK",
+    "tol": 0.002
+   },
+   {
+    "navn": "Arbitrage profit today (0 if there is none)",
+    "verdi": 35.49500000000012,
+    "enhet": "NOK"
+   }
+  ],
+  "tallPoeng": 2,
+  "tekstLedd": "Is there an arbitrage opportunity? Why or why not? If there is one, which trades do you make?"
+ },
+ "v2026:4:a": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Bought put when S<sub>T</sub> = 0",
+    "verdi": 80,
+    "enhet": "$"
+   },
+   {
+    "navn": "Sold put when S<sub>T</sub> = 0",
+    "verdi": -80,
+    "enhet": "$"
+   },
+   {
+    "navn": "Sum of the two payoffs",
+    "verdi": 0,
+    "enhet": "$",
+    "abs": 0.5
+   }
+  ],
+  "tallPoeng": 4,
+  "tekstLedd": "Why is the sum what it is?",
+  "merknad": "Selve diagrammene sammenlignes med figurene i løsningen."
+ },
+ "v2026:4:b": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Bought put when S<sub>T</sub> = 0",
+    "verdi": 100,
+    "enhet": "$"
+   },
+   {
+    "navn": "Sold put when S<sub>T</sub> = 0",
+    "verdi": -80,
+    "enhet": "$"
+   },
+   {
+    "navn": "Sum when S<sub>T</sub> = 0",
+    "verdi": 20,
+    "enhet": "$"
+   },
+   {
+    "navn": "Stock price where the sum reaches 0",
+    "verdi": 100,
+    "enhet": "$"
+   }
+  ],
+  "tallPoeng": 4,
+  "tekstLedd": "What is the strategy called? What is its purpose?",
+  "merknad": "Selve diagrammet sammenlignes med figuren i løsningen."
+ },
+ "v2026:4:c": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Price of the portfolio today",
+    "verdi": 2.333579881656804,
+    "enhet": "$",
+    "tol": 0.005
+   }
+  ]
+ },
+ "v2026:4:d": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "New price of the portfolio",
+    "verdi": 1.9646819526627208,
+    "enhet": "$",
+    "tol": 0.005
+   }
+  ],
+  "tallPoeng": 5,
+  "tekstLedd": "Is the price higher or lower than in (c)? Why?"
+ }
+}

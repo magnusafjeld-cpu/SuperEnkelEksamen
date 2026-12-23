@@ -66,6 +66,10 @@ window.EDU = window.EDU || {};
   const antallRiktig = (g) => (g.steps || []).filter(riktig).length;
   const nesteSteg = (g) => { const i = (g.steps || []).findIndex((s) => !riktig(s)); return i < 0 ? null : i; };
   const påbegynt = (g) => (g.steps || []).some((s) => typeof st(s).forste === "number");
+  /* Temaene stigen hører til, i fag med temaoversikt (js/bundle-temakart.js). Ellers tomt. */
+  const temaer = (g) => (S.views.temakart ? S.views.temakart.temaerFor(g.chapters) : []);
+  const flytKnapp = (g) => (S.hasModule("/flyt") && temaer(g).length
+    ? el("a.btn.primary", { href: "#/flyt?temaer=" + temaer(g).map((t) => t.id).join(",") }, "Øv med nye tall i Flyt →") : null);
 
   function statusChip(s) {
     if (riktig(s)) return el(".chip.green", el(".dot"), førsteRiktig(s) ? "Riktig" : "Riktig etter nytt forsøk");
@@ -151,10 +155,12 @@ window.EDU = window.EDU || {};
     const forrige = i > 0 ? el("a.btn.ghost", { href: `#/sjangre/${g.id}/${i}` }, "← Forrige steg") : null;
     const igjen = svart(s) && !riktig(s)
       ? el("button.btn", { onclick: () => { prøvIgjen(s); S.app.refresh(); } }, "Prøv igjen") : null;
+    /* Er hele stigen riktig, er neste skritt øving med nye tall. */
+    const flyt = i === steg.length - 1 && nesteSteg(g) === null ? flytKnapp(g) : null;
     const neste = i < steg.length - 1
       ? el("a.btn" + (svart(s) ? ".primary" : ".ghost"), { href: `#/sjangre/${g.id}/${i + 2}` }, "Neste steg →")
-      : el("a.btn" + (svart(s) ? ".primary" : ".ghost"), { href: "#/sjangre/" + g.id }, "Tilbake til stigen");
-    wrap.appendChild(el(".row.wrap", { style: { gap: "10px", marginTop: "14px" } }, forrige, el(".spacer"), igjen, neste));
+      : el("a.btn" + (svart(s) && !flyt ? ".primary" : ".ghost"), { href: "#/sjangre/" + g.id }, "Tilbake til stigen");
+    wrap.appendChild(el(".row.wrap", { style: { gap: "10px", marginTop: "14px" } }, forrige, el(".spacer"), igjen, neste, flyt));
     return wrap;
   }
 
@@ -188,13 +194,17 @@ window.EDU = window.EDU || {};
     if (g.intro) topp.appendChild(prosa(g.intro));
     const meta = [];
     if (g.exam) meta.push(el("span", el("b", "På eksamen: "), g.exam));
-    if ((g.chapters || []).length) meta.push(el("span", el("b", "Pensum: "),
+    /* I fag uten lange kapitler går lenken til den korte delen i kjernepensum. */
+    if ((g.chapters || []).length && S.hasModule("/curriculum")) meta.push(el("span", el("b", "Pensum: "),
       ...g.chapters.map((c, k) => { const kap = S.data.chapter(c); return [k ? ", " : "", el("a", { href: "#/chapter/" + c }, kap ? `k${c} ${kap.title}` : "k" + c)]; }).flat()));
+    else if (temaer(g).length) meta.push(el("span", el("b", "Kjernepensum: "),
+      ...temaer(g).map((t, k) => [k ? ", " : "", el("a", { href: "#/kjerne/" + t.kjerne }, t.navn)]).flat()));
     if (meta.length) topp.appendChild(el(".sg-meta", meta));
     topp.appendChild(el(".row.wrap", { style: { gap: "12px", alignItems: "center", marginTop: "14px" } },
       el(".sg-framdrift", S.u.bar(steg.length ? r / steg.length * 100 : 0, { green: r === steg.length }),
         el("span.tiny.muted", `${r} av ${steg.length} steg riktig`)),
       el(".spacer"),
+      neste === null ? flytKnapp(g) : null,
       neste === null
         ? el("a.btn.ghost", { href: `#/sjangre/${g.id}/1` }, "Gå gjennom på nytt")
         : el("a.btn.primary", { href: `#/sjangre/${g.id}/${neste + 1}` }, påbegynt(g) ? `Fortsett med steg ${neste + 1}` : "Start på steg 1")));
@@ -248,10 +258,10 @@ window.EDU = window.EDU || {};
       [tellord(hoved.length, "sjanger", "sjangre"), korte ? tellord(korte, "kort stige", "korte stiger") : null,
         `${antSteg} steg · fra null til eksamensnivå`].filter(Boolean).join(" · ")));
     wrap.appendChild(el("p.sub", { style: { maxWidth: "64ch", margin: "0 0 22px" } },
-      "Hver sjanger er én type eksamensoppgave, lært som en stige. Hvert steg tar ett nytt begrep: kort teori, "
+      sh().copy("sjangreIntro", "Hver sjanger er én type eksamensoppgave, lært som en stige. Hvert steg tar ett nytt begrep: kort teori, "
       + "et lite eksempel med pene tall og én flervalgsoppgave. Etter svaret får du utregningen, en kontroll "
       + "og hvilken feil hvert galt alternativ er laget av. Første steg forutsetter ingenting; siste steg er "
-      + "en oppgave på eksamensnivå. Sjangrene står etter hvor ofte de kommer på eksamen."));
+      + "en oppgave på eksamensnivå. Sjangrene står etter hvor ofte de kommer på eksamen.")));
 
     const kort = el(".card.pad-lg", { style: { marginBottom: "18px" } });
     kort.appendChild(el(".kap-liste", hoved.map((g) => rad(g, g.num))));

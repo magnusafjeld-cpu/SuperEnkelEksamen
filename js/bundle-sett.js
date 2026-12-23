@@ -483,8 +483,8 @@ window.EDU = window.EDU || {};
         : svakDel
         ? "Nye oppgaver bare på temaene du har svart feil på eller merket som usikre. Kjør dem på tid med minuspoeng, og les fasiten på hvert feil svar etterpå."
         : prøveDel
-        ? "Prøveeksamener laget i formatet du møter, bygd på det de tidligere eksamenene faktisk spør om. De er ikke gitt av kurset. Kjør dem på tid med minuspoeng, og les fasiten på hvert feil svar etterpå."
-        : "Hele sett, slik de ble gitt. Kjør dem som øving med fasit underveis, eller som ekte eksamen på tid der fasiten først åpner seg når du leverer."));
+        ? sh().copy("proveIntro", "Prøveeksamener laget i formatet du møter, bygd på det de tidligere eksamenene faktisk spør om. De er ikke gitt av kurset. Kjør dem på tid med minuspoeng, og les fasiten på hvert feil svar etterpå.")
+        : sh().copy("settIntro", "Hele sett, slik de ble gitt. Kjør dem som øving med fasit underveis, eller som ekte eksamen på tid der fasiten først åpner seg når du leverer.")));
 
     if (prøver.length || mockGrupper.length || deler.length || egneFaner.length || svake.length || fl.length || kart.length) wrap.appendChild(faner());
 
@@ -637,7 +637,7 @@ window.EDU = window.EDU || {};
       el("button.btn", { onclick: () => { openSet = set.id; mode = "exam"; S.app.refresh(); } }, "⏱ Eksamensmodus"),
       kopierKnapp([set]),
       (done || started || anyTouched(set)) ? el("button.btn.ghost.sm", { onclick: () => {
-        if (confirm(`Nullstille «${set.label}» — leveringen, svarene og alle vurderinger? Usikker-merkene og feilene i oversikten beholdes. Kan ikke angres.`)) { resetRun(set.id); S.app.refresh(); }
+        if (confirm(`Nullstille «${set.label}»? Leveringen, svarene og alle vurderinger blir borte. Usikker-merkene og feilene i oversikten beholdes. Kan ikke angres.`)) { resetRun(set.id); S.app.refresh(); }
       } }, "Nullstill settet") : null));
     return card;
   }
@@ -819,12 +819,17 @@ window.EDU = window.EDU || {};
      (scoreKilde: "retting"); knappene i poengraden overstyrer som før. */
   const OPUS = "claude-opus-5-5", SONNET = "claude-sonnet-5-5";
   const harNøkkel = () => !!(S.claude && S.claude.harNøkkel && S.claude.harNøkkel());
+  /* Et regnefag (copy.rettUtenNokkel, som FIE400) får feltene og tallrettingen også uten
+     nøkkel. Forklaringene gir du da poeng selv mot kriteriene, og en følgefeil godkjenner
+     du selv. Uten feltet er alt som før: fasitknapp og selvvurdering. */
+  const utenNøkkel = () => !harNøkkel() && !!((window.EDU_SUBJECT || {}).copy || {}).rettUtenNokkel;
+  const kanRette = () => harNøkkel() || utenNøkkel();
   function svarData(set, ex, etikett) {
     const d = (window.EDU_DATA.svar || {})[`${ex.kildeId || set.id}:${ex.kildeN || ex.n}:${etikett || ""}`];
     return d && d.type && d.type !== "ingen" ? d : null;
   }
   function retting(set, ex, etikett) {
-    if (!harNøkkel() || erKart(set) || erMC(ex)) return null;
+    if (!kanRette() || erKart(set) || erMC(ex)) return null;
     return svarData(set, ex, etikett);
   }
   /* Deloppgavene, eller hele oppgaven som én del når den ikke har deloppgaver. */
@@ -834,7 +839,7 @@ window.EDU = window.EDU || {};
     if (!helDel.has(ex)) helDel.set(ex, [{ label: "", points: ex.points, body: "", solution: ex.solution, criteria: ex.criteria, _hel: true }]);
     return helDel.get(ex);
   }
-  const rettingPå = (set) => harNøkkel() && !erKart(set) && (set.exercises || []).some((ex) => delerAv(ex).some((p) => retting(set, ex, p.label)));
+  const rettingPå = (set) => kanRette() && !erKart(set) && (set.exercises || []).some((ex) => delerAv(ex).some((p) => retting(set, ex, p.label)));
   const innFor = (set, ex, e) => ((exState(set.id, ex.n).inn || {})[e]) || {};
   const rettFor = (set, ex, e) => ((exState(set.id, ex.n).rett || {})[e]) || null;
   function lagreInn(set, ex, e, patch) {
@@ -913,8 +918,14 @@ window.EDU = window.EDU || {};
   }
   const visTall = (v, enhet) => v.toLocaleString("nb-NO", { maximumFractionDigits: 4 }).replace("-", "−") + (enhet ? (enhet === "%" ? " %" : " " + enhet) : "");
 
+  /* Ingen svar ført inn? Uten nøkkel kan forklaringen stå på papiret, så da teller bare tallene. */
+  function erTom(set, ex, part) {
+    const i = innFor(set, ex, part.label), d = svarData(set, ex, part.label);
+    if (utenNøkkel() && d && d.type === "tekst") return false;
+    return !(i.t || []).some((x) => String(x || "").trim()) && !String(i.x || "").trim() && !String(i.b || "").trim();
+  }
   /* Retter tallene og bokstaven i en del. Tekstdelen venter på Claude (cp: null),
-     men et tomt tekstfelt gir 0 uten å spørre. */
+     men et tomt tekstfelt gir 0 uten å spørre. Uten nøkkel venter den på deg. */
   function rettAutomatisk(set, ex, part) {
     const d = retting(set, ex, part.label); if (!d) return;
     const e = part.label, inn = innFor(set, ex, e), maks = delPoeng(ex, part);
@@ -928,7 +939,7 @@ window.EDU = window.EDU || {};
     const ok = (d.tall || []).map((t, i) => tallRiktig((inn.t || [])[i], t));
     const tp = Math.round(ok.filter(Boolean).length * per * 100) / 100;
     const cm = harTekst(d) ? maks - tm : 0;
-    lagreRett(set, ex, e, { tall: ok, tp, cm, cp: cm ? (x ? null : 0) : 0, følge: false, ft: null, tb: null, ...svarNå(inn) });
+    lagreRett(set, ex, e, { tall: ok, tp, cm, cp: cm ? (x || utenNøkkel() ? null : 0) : 0, følge: false, ft: null, tb: null, ...svarNå(inn) });
   }
 
   /* Status for oppgaven: summen av det som er rettet, og om alt er rettet. */
@@ -1002,7 +1013,7 @@ window.EDU = window.EDU || {};
     });
     if (harTekst(d)) {
       const ta = el("textarea.svar-tekst", { rows: d.type === "tekst" ? 7 : 3, maxlength: 6000, "data-svar": nøkkel("x"),
-        placeholder: låst ? "" : "Write your answer in English, as on the exam.",
+        placeholder: låst ? "" : utenNøkkel() ? "Write your answer in English, here or on paper." : "Write your answer in English, as on the exam.",
         oninput: (ev) => { lagreInn(set, ex, e, { x: ev.target.value }); etter(true); } });
       ta.value = inn.x || ""; if (låst) ta.readOnly = true;
       boks.appendChild(el(".svar-tekst-hode.tiny.muted", d.type === "blandet" ? (d.tekstLedd || "Kommentar") : "Svaret ditt"));
@@ -1023,7 +1034,7 @@ window.EDU = window.EDU || {};
     }).filter(Boolean).join("\n");
     const tallLinjer = d.type === "blandet" ? d.tall.map((t, i) => `- ${ren(t.navn)}: skrev ${(inn.t || [])[i] || "(tomt)"}${t.enhet ? " " + t.enhet : ""}, fasit ${visTall(t.verdi, t.enhet)} (${r.tall && r.tall[i] ? "riktig" : "feil"})`).join("\n") : "";
     const krit = (part.criteria || []).map((c, i) => `${i + 1}. ${ren(c)}`).join("\n");
-    return `Du er sensor på FIE402 Corporate Finance ved NHH (eksamen satt av Andrey Kurbatov). Jeg øver til eksamen og vil ha poengene en sensor ville gitt, med en konkret begrunnelse, ikke oppmuntring.
+    return `Du er sensor på ${S.claude.sensor().fag}. Jeg øver til eksamen og vil ha poengene en sensor ville gitt, med en konkret begrunnelse, ikke oppmuntring.
 
 ## Oppgaven: ${set.label}, oppgave ${nrAv(ex)}${ex.title ? " (" + ex.title + ")" : ""}
 ${ren(ex.body || "")}
@@ -1040,9 +1051,9 @@ ${krit ? "\n## Kriteriene sensor ser etter\n" + krit + "\n" : ""}
 - Rett som en sensor, ikke som en sjekkliste. Et svar som besvarer det spørsmålet faktisk spør om, med riktig konklusjon og en riktig mekanisme, får full pott, også når det er kort, bruker andre ord eller ikke dekker hver linje i kriteriene. Løsningen og kriteriene beskriver et svar på toppnivå: bruk dem til å se hva som er kjernen.
 - Trekk bare for 1) noe som er feil, 2) noe spørsmålet uttrykkelig ber om som mangler, og 3) en konklusjon uten begrunnelse der spørsmålet ber om en forklaring. Ikke trekk for at en kanal, et begrep, en kildehenvisning eller en kontroll ikke er navngitt når innholdet er der.
 - Det løsningen kaller «minimum accepted answer» eller «accepted», gir full pott. Ikke trekk for detaljer som bare står i løsningen eller i kriterier merket «Optional» eller «Bonus». Ta dem heller med i toppsvaret.
-- Kurbatov har sagt at sensorene ikke trekker hardt for småting. Er du i tvil mellom to poengsummer, gir du den høyeste.
+- ${S.claude.sensor().tvil}
 - Før du kaller en formulering feil, sjekk om den stemmer økonomisk, gjerne med tallene. Er den riktig, men upresis, trekker du høyst et halvt poeng for den.
-- Kurbatovs sensorer belønner mekanismen, ikke merkelappen: «value creation» eller «it signals» uten hvorfor gir lite. Nøkkelfraser teller når de brukes riktig, for eksempel «wealth transfer» og «the firm forgoes positive-NPV projects».
+- ${S.claude.sensor().mekanisme}
 - Følgefeil gir ikke trekk: bygger svaret riktig videre på mine egne tidligere tall, er det riktig.
 - Eksamen besvares på engelsk. Skriver jeg på norsk, retter du innholdet som vanlig og minner meg på det i én setning.
 - Ikke gjenta løsningen. Jeg har den foran meg.
@@ -1077,7 +1088,7 @@ Avslutt med en egen linje nøyaktig slik: POENG: x av ${cm}`;
       return dd && dd.tall ? dd.tall.map((t, i) => `  ${ren(t.navn)}: studenten ${(ii.t || [])[i] || "(tomt)"}, fasit ${visTall(t.verdi, t.enhet)}`).join("\n") : "  (ingen tall)";
     };
     const deler = delerAv(ex), i = deler.indexOf(part);
-    return `En student har regnet en eksamensoppgave i FIE402 Corporate Finance. Sjekk om et feil tall er en følgefeil: riktig metode brukt på studentens egne, feile tall fra tidligere deloppgaver.
+    return `En student har regnet en eksamensoppgave i ${S.claude.sensor().kort}. Sjekk om et feil tall er en følgefeil: riktig metode brukt på studentens egne, feile tall fra tidligere deloppgaver.
 
 ## Oppgaven
 ${ren(ex.body || "")}
@@ -1101,7 +1112,7 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
     if (!d || følgeKjører.has(id)) return;
     følgeKjører.add(id); oppfrisk();
     try {
-      const r = await S.claude.strøm({ system: "Du er en nøyaktig sensor i bedriftsfinans. Regn sjekken i hodet og svar kort.",
+      const r = await S.claude.strøm({ system: `Du er en nøyaktig sensor i ${S.claude.sensor().felt}. Regn sjekken i hodet og svar kort.`,
         messages: [{ role: "user", content: følgePrompt(set, ex, part, d) }], modell: SONNET, effort: "medium", maxTokens: 8000 });
       const tekst = r.content.filter((b) => b.type === "text").map((b) => b.text || "").join("").trim();
       const ja = /FØLGEFEIL:\s*JA/i.test(tekst);
@@ -1122,19 +1133,37 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
     const maks = delPoeng(ex, part), tm = d.type === "bokstav" ? maks : tallMaks(d, maks);
     const biter = [];
     if (d.type !== "tekst") biter.push(`${d.type === "bokstav" ? "Svaret" : "Tallene"}: ${pts(r.tp || 0)} av ${pts(tm)}${r.følge ? " (følgefeil godkjent)" : ""}`);
-    if (harTekst(d)) biter.push(r.cp == null ? `Teksten: venter på Claude (${pts(r.cm)} p)` : `Teksten: ${pts(r.cp)} av ${pts(r.cm)}`);
+    if (harTekst(d) && !(utenNøkkel() && r.cp == null)) biter.push(r.cp == null ? `Teksten: venter på Claude (${pts(r.cm)} p)` : `Teksten: ${pts(r.cp)} av ${pts(r.cm)}`);
     const ferdig = r.cp != null;
     wrap.appendChild(el(".row.wrap", { style: { gap: "8px", alignItems: "center" } },
-      el(ferdig ? ".chip.green" : ".chip.amber", ferdig ? `${pts((r.tp || 0) + (r.cp || 0))} av ${pts(maks)} p` : "Delvis rettet"),
+      el(ferdig ? ".chip.green" : ".chip.amber", ferdig ? `${pts((r.tp || 0) + (r.cp || 0))} av ${pts(maks)} p` : utenNøkkel() && d.type === "tekst" ? "Ikke vurdert" : "Delvis rettet"),
       el("span.tiny.muted", biter.join(" · "))));
-    if (kanFølgefeil(set, ex, part)) {
+    /* Et tomt felt kan ikke være en følgefeil. */
+    const skrevetFeil = (r.tall || []).some((ok, i) => ok === false && String((innFor(set, ex, e).t || [])[i] || "").trim());
+    if (utenNøkkel() && !r.følge && !skrevetFeil) { /* ingenting å godkjenne */ }
+    else if (utenNøkkel() && (r.følge || kanFølgefeil(set, ex, part))) {
+      const n = (r.tall || []).length, riktige = (r.tall || []).filter(Boolean).length;
+      wrap.appendChild(el(".row.wrap", { style: { gap: "8px", alignItems: "center", marginTop: "8px" } },
+        el("button.btn.sm.ghost", { type: "button", onclick: () => {
+          lagreRett(set, ex, e, r.følge ? { følge: false, tp: Math.round((tm * riktige / (n || 1)) * 100) / 100 } : { følge: true, tp: tm });
+          oppdaterSum(set, ex); oppfrisk();
+        } }, r.følge ? "Angre følgefeil" : "Godkjenn som følgefeil"),
+        r.følge ? null : el("span.tiny.muted", { style: { flex: "1 1 220px", lineHeight: 1.5 } }, "Et tidligere tall i oppgaven er feil. Er dette riktig regnet på ditt eget tall, får du full uttelling på eksamen.")));
+    } else if (kanFølgefeil(set, ex, part)) {
       const kjører = følgeKjører.has(vurderingsId(set, ex, e));
       wrap.appendChild(el(".row.wrap", { style: { gap: "8px", alignItems: "center", marginTop: "8px" } },
         el("button.btn.sm" + (kjører ? "" : ".ghost"), { type: "button", disabled: kjører, onclick: () => sjekkFølgefeil(set, ex, part) }, kjører ? "Sjekker …" : "Sjekk følgefeil"),
         el("span.tiny.muted", "Et tidligere tall i oppgaven er feil. Sonnet 5.5 sjekker om dette er riktig regnet på ditt eget grunnlag (rundt 2 cent).")));
     }
     if (r.ft) wrap.appendChild(el("p.tiny", { style: { margin: "8px 0 0" } }, el("b", r.følge ? "Følgefeil godkjent. " : "Ikke følgefeil. "), r.ft));
-    if (harTekst(d) && String(innFor(set, ex, e).x || "").trim()) {
+    if (harTekst(d) && utenNøkkel() && r.cm > 0) {
+      wrap.appendChild(el(".row.wrap", { style: { gap: "8px", alignItems: "center", marginTop: "8px" } },
+        el("span.tiny.muted", `Forklaringen (${pts(r.cm)} p), mot «Dette må være med»:`),
+        ...[[0, "Mangler"], [r.cm / 2, "Delvis"], [r.cm, "Alt er med"]].map(([poeng, navn]) =>
+          el("button.btn.sm" + (r.cp === poeng ? ".primary" : ".ghost"), { type: "button", onclick: () => {
+            lagreRett(set, ex, e, { cp: poeng, tb: null }); oppdaterSum(set, ex); oppfrisk();
+          } }, navn))));
+    } else if (harTekst(d) && String(innFor(set, ex, e).x || "").trim()) {
       wrap.appendChild(el("div", { style: { marginTop: "10px" } }, S.claude.vurdering({
         id: vurderingsId(set, ex, e), modell: OPUS, effort: "high", lagret: r.tb || null,
         prompt: () => rettePrompt(set, ex, part, d),
@@ -1155,8 +1184,7 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
      teksten til Claude. */
   function rettDel(set, ex, part) {
     const d = retting(set, ex, part.label); if (!d) return;
-    const inn = innFor(set, ex, part.label);
-    const tomt = !(inn.t || []).some((x) => String(x || "").trim()) && !String(inn.x || "").trim() && !String(inn.b || "").trim();
+    const tomt = erTom(set, ex, part);
     const navn = part._hel ? "oppgaven" : `${part.label})`;
     if (tomt && !confirm(`Du har ikke ført inn noe svar på ${navn}. Det gir 0 poeng. Rette og vise løsningen likevel?`)) return;
     rettAutomatisk(set, ex, part);
@@ -1164,7 +1192,7 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
     oppdaterSum(set, ex);
     oppfrisk();
     const r = rettFor(set, ex, part.label);
-    if (r && r.cp == null) køVurdering(vurderingsId(set, ex, part.label));
+    if (r && r.cp == null && harNøkkel()) køVurdering(vurderingsId(set, ex, part.label));
   }
   /* Etter hvert tastetrykk i et rettet svar i øving. Tegner delen på nytt bare når
      et felt går fra likt til endret eller tilbake, ikke for hvert tegn. */
@@ -1186,7 +1214,7 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
     oppdaterSum(set, ex);
     oppfrisk();
     const ny = rettFor(set, ex, e);
-    if (ny && ny.cp == null) køVurdering(vurderingsId(set, ex, e));
+    if (ny && ny.cp == null && harNøkkel()) køVurdering(vurderingsId(set, ex, e));
   }
   function påNyttRad(set, ex, part) {
     const e = part.label, d = retting(set, ex, e), r = rettFor(set, ex, e), inn = innFor(set, ex, e);
@@ -1196,20 +1224,20 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
       el("button.btn.sm.primary", { type: "button", onclick: () => rettPåNytt(set, ex, part) }, part._hel ? "Rett svaret på nytt" : `Rett ${e}) på nytt`),
       el("span.tiny.muted", { style: { flex: "1 1 220px", lineHeight: 1.5 } },
         "Du har endret svaret. Resultatet under gjelder det forrige."
-        + (nyTekst ? " Claude retter teksten på nytt." : "")
+        + (nyTekst && harNøkkel() ? " Claude retter teksten på nytt." : "")
         + (blirMed ? " Det første svaret blir likevel med i «Kopier det jeg ikke kunne»." : "")));
   }
   /* «Rett alle deloppgavene» / «Rett resten»: alle delene som ikke er rettet. */
   function rettResten(set, ex) {
     const igjen = delerAv(ex).filter((p) => retting(set, ex, p.label) && !rettFor(set, ex, p.label));
-    const tomme = igjen.filter((p) => { const i = innFor(set, ex, p.label); return !(i.t || []).some((x) => String(x || "").trim()) && !String(i.x || "").trim() && !String(i.b || "").trim(); });
+    const tomme = igjen.filter((p) => erTom(set, ex, p));
     if (tomme.length && !confirm(`${tomme.map((p) => p.label + ")").join(", ")} ${tomme.length === 1 ? "er tom" : "er tomme"} og gir 0 poeng. Rette og vise løsningen likevel?`)) return;
     const ids = [];
     igjen.forEach((p) => { rettAutomatisk(set, ex, p); const r = rettFor(set, ex, p.label); if (r && r.cp == null) ids.push(vurderingsId(set, ex, p.label)); });
     reveal(set.id, ex.n); mcLagreScore(set, ex);
     oppdaterSum(set, ex);
     oppfrisk();
-    ids.forEach(køVurdering);
+    if (harNøkkel()) ids.forEach(køVurdering);
   }
   /* Etter levering: tallene i hele settet rettes med en gang. */
   function rettSettAutomatisk(set) {
@@ -1226,10 +1254,20 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
   function rettingKort(set, levert) {
     if (!rettingPå(set)) return null;
     const kort = el(".card", { style: { marginBottom: "16px", background: "var(--accent-soft)", border: "1px solid var(--accent-soft-2)" } });
+    const des = S.claude.sensor().desimaler;
+    if (utenNøkkel()) {
+      const venter = levert ? ventendeTekst(set).length : 0;
+      if (levert && !venter) return null;
+      kort.appendChild(el("p.tiny", { style: { margin: 0, lineHeight: 1.55 } }, el("b", levert ? "Tallene er rettet. " : "Tallene rettes for deg. "),
+        levert ? `${venter} ${venter === 1 ? "forklaring gjenstår" : "forklaringer gjenstår"}. Les «Dette må være med» under løsningen og velg «Mangler», «Delvis» eller «Alt er med».`
+          : mode === "exam" ? `Regn på papir eller i Excel og før inn svarene her (${des}). Ingenting rettes før du leverer. Forklaringene gir du poeng selv etterpå.`
+          : `Før inn svaret (${des}) og trykk «Rett». Forklaringene gir du poeng selv mot kriteriene.`));
+      return kort;
+    }
     if (!levert) {
       kort.appendChild(el("p.tiny", { style: { margin: 0, lineHeight: 1.55 } }, el("b", "Retting er på. "),
-        mode === "exam" ? "Regn på papir og før inn sluttsvarene (små tall med fire desimaler) og tekstsvarene her. Ingenting rettes før du leverer: da rettes tallene automatisk, og tekstsvarene kan du sende til Claude Opus 5.5."
-          : "Før inn svaret og trykk «Rett». Tall rettes automatisk og gratis, små tall med fire desimaler som på eksamen. Tekst rettes av Claude Opus 5.5, rundt 4–8 cent per svar."));
+        mode === "exam" ? `Regn på papir og før inn sluttsvarene (${des}) og tekstsvarene her. Ingenting rettes før du leverer: da rettes tallene automatisk, og tekstsvarene kan du sende til Claude Opus 5.5.`
+          : `Før inn svaret og trykk «Rett». Tall rettes automatisk og gratis, ${des} som på eksamen. Tekst rettes av Claude Opus 5.5, rundt 4–8 cent per svar.`));
       return kort;
     }
     const ids = ventendeTekst(set);
@@ -1269,7 +1307,7 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
         el(".spacer"),
         mc && ex.topic ? el(".chip.slate", ex.topic) : null,
         mc && !(ex.parts || []).length ? usikkerKnapp(set, ex, "") : null,
-        el(".chip" + (riktige > 0 ? ".green" : ""), `${riktige} av ${rettet} riktige`)));
+        rettet ? el(".chip" + (riktige > 0 ? ".green" : ""), `${riktige} av ${rettet} riktige`) : null));
   }
 
   /* Hurtigtaster i øving (10. desember 2026), som i eksamenstreningen. På en
@@ -1409,7 +1447,7 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
         el("p", { style: { margin: "0 0 12px", fontSize: "14.5px", lineHeight: 1.55 } },
           el("b", mc ? "Velg svaret ditt først. " : "Skriv svaret først. "),
           mc ? (set.practiceNote || "Regn på papir og velg alternativet før du åpner fasiten. Et alternativ du velger etter å ha sett løsningen, har du ikke lært noe av.")
-             : (set.practiceNote || "Eksamen er penn og papir, så gjør det på papir her også — hele utregningen, ikke bare svaret. Å lese en løsning du ikke har forsøkt på gir gjenkjennelse, ikke kunnskap.")),
+             : (set.practiceNote || "Eksamen er penn og papir, så gjør det på papir her også: hele utregningen, ikke bare svaret. Å lese en løsning du ikke har forsøkt på gir gjenkjennelse, ikke kunnskap.")),
         el(".row.wrap", { style: { gap: "8px", alignItems: "center" } },
           dHel ? el("button.btn.primary", { onclick: () => rettDel(set, ex, hel) }, "Rett svaret")
           : delerAv(ex).some((p) => retting(set, ex, p.label)) ? el("button.btn.primary", { onclick: () => rettResten(set, ex) },
@@ -1417,7 +1455,7 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
           : el("button.btn.primary", { onclick: () => {
             if (ubesvart && !confirm("Du har ikke svart på alle leddene. Ubesvart gir 0 poeng. Vise løsningen likevel?")) return;
             reveal(set.id, ex.n); mcLagreScore(set, ex); S.app.refresh();
-          } }, !(ex.parts || []).length ? (mc ? "Rett svaret mitt" : "Jeg har skrevet svaret — vis løsningen")
+          } }, !(ex.parts || []).length ? (mc ? "Rett svaret mitt" : "Jeg har skrevet svaret, vis løsningen")
             : noenÅpne ? (mc ? "Rett resten" : "Vis fasit for resten")
             : (mc ? "Rett alle leddene" : "Jeg har skrevet svarene, vis hele løsningen")),
           /* Har du åpnet noen av delene, kan du lukke dem igjen og regne på nytt. */
@@ -1463,6 +1501,9 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
           const c = S.data.chapter(n);
           return el(".chip", { style: { cursor: "pointer" }, onclick: sh().go(`#/chapter/${n}`) }, `K${n}${c ? " · " + c.title.slice(0, 28) : ""}`);
         }))));
+    } else if (S.views.temakart) {
+      const mer = S.views.temakart.øvMer(ex.chapters);
+      if (mer) wrap.appendChild(mer);
     }
     return wrap;
   }
@@ -1537,7 +1578,7 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
         el("p", { style: { margin: "0 0 14px", fontSize: "15px", lineHeight: 1.55 } },
           el("b", "Ferdig? "), erKart(set) ? "Når du leverer, rettes alt og du får en rapport over hva som sitter og hva du må øve på. Løsningene åpnes samtidig."
             : harMC ? "Når du leverer, rettes flervalgene automatisk og alle løsningene åpnes." : "Når du leverer, åpnes alle løsningene samtidig, og du poengsetter deg selv oppgave for oppgave."),
-        blanke ? el("p.tiny.muted", { style: { margin: "0 0 12px" } }, `${blanke} ${blanke === 1 ? "ledd står" : "ledd står"} ubesvart` + (wrongFactor(set) ? " — det gir 0, som er bedre enn et feil svar hvis du er i tvil" : "")) : null,
+        blanke ? el("p.tiny.muted", { style: { margin: "0 0 12px" } }, `${blanke} ${blanke === 1 ? "ledd står" : "ledd står"} ubesvart` + (wrongFactor(set) ? ". Det gir 0, som er bedre enn et feil svar hvis du er i tvil" : "")) : null,
         el("button.btn.primary.lg", { onclick: () => {
           if (confirm("Levere besvarelsen? Løsningene åpnes, og du kan ikke lukke dem igjen uten å nullstille settet.")) { submitRun(set.id); mcRettAlle(set); rettSettAutomatisk(set); stopTicker(); S.app.refresh(); }
         } }, "Lever besvarelsen")));
@@ -1550,7 +1591,7 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
      derfor kan settet overstyre den. */
   const STANDARD_FAKTA = [
     "Penn og papir. Kalkulator og tospråklig ordbok er tillatt; ingenting annet.",
-    "Formelarket får du utlevert på eksamen — ha det tilgjengelig, men ikke annet.",
+    "Formelarket får du utlevert på eksamen. Ha det tilgjengelig, men ikke annet.",
     "Skriv på engelsk, som på ekte eksamen.",
   ];
   function startCard(set) {
@@ -1560,7 +1601,7 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
       `Hele settet vises samtidig med nedtelling fra ${set.minutes} minutter. Ingen fasit er tilgjengelig noe sted før du leverer.`));
     const facts = el("ul", { style: { fontSize: "14.5px", lineHeight: 1.7, color: "var(--ink-2)", paddingLeft: "20px" } });
     [
-      `${set.points} poeng på ${set.minutes} minutter — det er ${(set.minutes / set.points).toFixed(1).replace(".", ",")} minutter per poeng.`,
+      `${set.points} poeng på ${set.minutes} minutter, altså ${(set.minutes / set.points).toFixed(1).replace(".", ",")} minutter per poeng.`,
       ...(set.facts || STANDARD_FAKTA),
       "Nedtellingen overlever at du lukker fanen, så en uhellsvangert oppfriskning ødelegger ingenting.",
     ].forEach((t) => facts.appendChild(el("li", frag(t))));
@@ -1579,7 +1620,7 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
       boks.appendChild(cb);
       boks.appendChild(el("div",
         el("div", { style: { fontWeight: 620 } }, "Minuspoeng for feil svar"),
-        el(".tiny.muted", "Som på eksamen høsten 2026: feil svar trekker en tredel av oppgavens poeng, ubesvart gir null. Forventet verdi av å gjette blindt blant fire er da null — og positiv først når du har utelukket ett alternativ.")));
+        el(".tiny.muted", "Som på eksamen høsten 2026: feil svar trekker en tredel av oppgavens poeng, ubesvart gir null. Forventet verdi av å gjette blindt blant fire er da null, og den blir positiv først når du har utelukket ett alternativ.")));
       card.appendChild(boks);
     }
 
@@ -1617,6 +1658,21 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
     return bar;
   }
 
+  /* Poengene i det som alt er rettet: tallene, og forklaringene du har vurdert. Har du satt
+     poeng på en hel oppgave selv, gjelder de. */
+  function såLangt(set) {
+    const s = { got: 0, of: 0 };
+    (set.exercises || []).forEach((ex) => {
+      const st = exState(set.id, ex.n);
+      if (typeof st.score === "number") { s.got += st.score; s.of += ex.points || 0; return; }
+      delerAv(ex).forEach((p) => {
+        const d = retting(set, ex, p.label), r = d && rettFor(set, ex, p.label); if (!r) return;
+        const maks = delPoeng(ex, p), tm = d.type === "bokstav" ? maks : tallMaks(d, maks);
+        s.got += (r.tp || 0) + (r.cp || 0); s.of += tm + (harTekst(d) && r.cp != null ? r.cm || 0 : 0);
+      });
+    });
+    return { got: Math.round(s.got * 100) / 100, of: Math.round(s.of * 100) / 100 };
+  }
   function resultCard(set) {
     const sum = scoreSum(set);
     const harMC = settHarMC(set);
@@ -1625,14 +1681,19 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
     const medRetting = rettingPå(set);
     card.appendChild(el("h3", { style: { fontSize: "18px", marginBottom: "6px" } }, bareMC || medRetting ? "Resultat" : "Selvvurdering"));
     card.appendChild(el("p.tiny.muted", { style: { marginTop: 0 } },
-      medRetting ? "Tallene du førte inn er rettet automatisk, og tekstsvarene retter Claude når du ber om det. En oppgave får poeng når alle delene er rettet. Det som ikke kan rettes, vurderer du selv mot fasitens kriterier."
-      : bareMC ? "Flervalgene er rettet automatisk. Gå gjennom hver oppgave og les fasiten der du bommet — det er der læringen ligger."
-      : harMC ? "Flervalgene er rettet automatisk. De åpne oppgavene poengsetter du selv mot fasitens kriterier. Vær streng — sensor er det."
-      : "Gå gjennom oppgave for oppgave og gi deg selv poeng mot fasitens kriterier. Vær streng — sensor er det."));
-    const pct = sum.of ? Math.max(0, Math.round((sum.got / sum.of) * 100)) : 0;
+      medRetting && utenNøkkel() ? "Tallene er rettet automatisk. Forklaringene gir du poeng selv mot «Dette må være med». En oppgave får poeng når alle delene er vurdert."
+      : medRetting ? "Tallene du førte inn er rettet automatisk, og tekstsvarene retter Claude når du ber om det. En oppgave får poeng når alle delene er rettet. Det som ikke kan rettes, vurderer du selv mot fasitens kriterier."
+      : bareMC ? "Flervalgene er rettet automatisk. Gå gjennom hver oppgave og les fasiten der du bommet. Det er der læringen ligger."
+      : harMC ? "Flervalgene er rettet automatisk. De åpne oppgavene poengsetter du selv mot fasitens kriterier. Vær streng, for det er sensor."
+      : "Gå gjennom oppgave for oppgave og gi deg selv poeng mot fasitens kriterier. Vær streng, for det er sensor."));
+    /* Uten nøkkel står forklaringene igjen til deg. Da vises det som er rettet så langt, ikke
+       en andel av hele settet som ser ut som et dårlig resultat. */
+    const hittil = medRetting && utenNøkkel() && sum.scored < sum.total ? såLangt(set) : null;
+    const vis = hittil && hittil.of ? hittil : sum;
+    const pct = vis.of ? Math.max(0, Math.round((vis.got / vis.of) * 100)) : 0;
     const info = el("div",
-      el("div", { style: { fontSize: "22px", fontWeight: 680 } }, `${pts(sum.got)} / ${sum.of} poeng`),
-      el(".tiny.muted", bareMC ? `${sum.total} oppgaver rettet` : `${sum.scored} av ${sum.total} oppgaver vurdert`));
+      el("div", { style: { fontSize: "22px", fontWeight: 680 } }, `${pts(vis.got)} / ${pts(vis.of)} poeng`),
+      el(".tiny.muted", vis === hittil ? `Rettet så langt, av ${sum.of} poeng i settet` : bareMC ? `${sum.total} oppgaver rettet` : `${sum.scored} av ${sum.total} oppgaver vurdert`));
     if (harMC) {
       const wf = wrongFactor(set);
       const tell = (set.exercises || []).reduce((a, ex) => { const r = mcRett(set, ex, wf); a.rett += r.rett; a.galt += r.galt; a.blank += r.blank; return a; }, { rett: 0, galt: 0, blank: 0 });
@@ -1646,7 +1707,7 @@ Svar på norsk med to til tre setninger, med tallet du fikk. Avslutt med en egen
         "Poengsummen er din egen vurdering, ikke en karakter. Den er verdt noe bare hvis du trekker fra der utregningen manglet eller mekanismen ikke ble navngitt."));
     }
     card.appendChild(el(".row.wrap", { style: { gap: "18px", alignItems: "center", marginTop: "10px" } },
-      S.u.ring(pct, 92, `${pct}%`, "av maks"), info));
+      S.u.ring(pct, 92, `${pct}%`, vis === hittil ? "så langt" : "av maks"), info));
     const kopi = kopierRad([set]);
     if (kopi) card.appendChild(el("div", { style: { marginTop: "16px", paddingTop: "14px", borderTop: "1px solid var(--line)" } }, kopi));
     return card;

@@ -1,0 +1,347 @@
+{
+  "h2025:1:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight in SCX",
+        "verdi": 0.06682723140104659,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in PKE",
+        "verdi": 0.6632383821662068,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in FSTR",
+        "verdi": 0.18447847464475414,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in FRD",
+        "verdi": 0.08545591178799264,
+        "enhet": ""
+      }
+    ]
+  },
+  "h2025:1:b": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight in SCX",
+        "verdi": 0.17151814381626168,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in PKE",
+        "verdi": 0.4,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in FSTR",
+        "verdi": 0.028481856183738274,
+        "enhet": "",
+        "abs": 0.0006
+      },
+      {
+        "navn": "Weight in FRD",
+        "verdi": 0.4,
+        "enhet": ""
+      }
+    ],
+    "merknad": "Vekten i FSTR er liten, så den har absolutt toleranse. Da godtas også svaret med tre desimaler (0,028)."
+  },
+  "h2025:1:c": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight in SCX",
+        "verdi": -0.2791707122108694,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in PKE",
+        "verdi": 0.16160251692790797,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in FSTR",
+        "verdi": -0.5878659099523952,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in FRD",
+        "verdi": 1.7054341052353568,
+        "enhet": "",
+        "alt": [
+          170.5434105235
+        ]
+      }
+    ],
+    "merknad": "alt er vekten i prosent. Appen godtar prosent av seg selv bare når vekten er under 1."
+  },
+  "h2025:1:d": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight in SCX",
+        "verdi": -0.23324079838880843,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in PKE",
+        "verdi": 0.13501523770672477,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in FSTR",
+        "verdi": -0.491148634815574,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in FRD",
+        "verdi": 1.4248515152411123,
+        "enhet": "",
+        "alt": [
+          142.4851515241
+        ]
+      },
+      {
+        "navn": "Weight in the risk-free asset",
+        "verdi": 0.1645226802565456,
+        "enhet": ""
+      }
+    ],
+    "merknad": "alt er vekten i prosent. Appen godtar prosent av seg selv bare når vekten er under 1."
+  },
+  "h2025:1:e": {
+    "type": "tekst"
+  },
+  "h2025:1:f": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight in PKE",
+        "verdi": 0.08931676748023352,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in FSTR",
+        "verdi": 0.20932623339120585,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in FRD",
+        "verdi": 0.13766589898232615,
+        "enhet": ""
+      },
+      {
+        "navn": "Weight in the market portfolio",
+        "verdi": 0.5862776792564184,
+        "enhet": ""
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.16106312692740538,
+        "enhet": ""
+      }
+    ],
+    "merknad": "Høyst fem tall per deloppgave. Vekten i SCX (−0,0226) står i kriteriene."
+  },
+  "h2025:2:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Yield, 1-year ZCB",
+        "verdi": 2.0408163265306145,
+        "enhet": "%"
+      },
+      {
+        "navn": "Yield, 2-year ZCB",
+        "verdi": 2.5978352085153977,
+        "enhet": "%"
+      },
+      {
+        "navn": "Yield, 3-year ZCB",
+        "verdi": 3.1936251301859286,
+        "enhet": "%"
+      },
+      {
+        "navn": "Yield, 4-year ZCB",
+        "verdi": 3.3946307914341167,
+        "enhet": "%"
+      },
+      {
+        "navn": "Yield, 5-year ZCB",
+        "verdi": 3.922410156720635,
+        "enhet": "%"
+      }
+    ]
+  },
+  "h2025:2:b": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Forward rate f<sub>2,5</sub>",
+        "verdi": 4.814946962807354,
+        "enhet": "%"
+      },
+      {
+        "navn": "Amount you receive in year 5",
+        "verdi": 1151.5151515151515,
+        "enhet": "NOK"
+      }
+    ],
+    "tallPoeng": 2,
+    "tekstLedd": "Which ZCBs do you buy and sell today? Give the face values.",
+    "merknad": "Det offisielle svaret trykker 1.151,15 ett sted. Det er en trykkfeil for 1 151,515."
+  },
+  "h2025:2:c": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Annual payment X",
+        "verdi": 3639.846743295019,
+        "enhet": "NOK"
+      }
+    ],
+    "tallPoeng": 2.5,
+    "tekstLedd": "Which ZCBs do you buy and sell today? Give the face values.",
+    "merknad": "Det offisielle svaret er 3 639,871 (regnet med renter og en trykkfeil i en mellomregning). Fasiten sier at begge godtas."
+  },
+  "h2025:2:d": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Face value, 3-year ZCB (negative = sell)",
+        "verdi": 203.2967032967033,
+        "enhet": "NOK m"
+      },
+      {
+        "navn": "Face value, 4-year ZCB (negative = sell)",
+        "verdi": -200.0,
+        "enhet": "NOK m"
+      }
+    ]
+  },
+  "h2025:3:a": {
+    "type": "tekst"
+  },
+  "h2025:3:b": {
+    "type": "tekst"
+  },
+  "h2025:3:c": {
+    "type": "tekst"
+  },
+  "h2025:3:d": {
+    "type": "tekst"
+  },
+  "h2025:3:e": {
+    "type": "tekst"
+  },
+  "h2025:4:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Scenario 2, growth in year 3",
+        "verdi": 12.0,
+        "enhet": "%"
+      },
+      {
+        "navn": "Scenario 2, growth in year 8",
+        "verdi": 7.2,
+        "enhet": "%"
+      },
+      {
+        "navn": "Scenario 2, growth in year 12",
+        "verdi": 5.4,
+        "enhet": "%"
+      },
+      {
+        "navn": "Scenario 3, growth in year 10",
+        "verdi": 4.5,
+        "enhet": "%"
+      },
+      {
+        "navn": "Scenario 3, growth in year 15",
+        "verdi": 5.0,
+        "enhet": "%"
+      }
+    ],
+    "merknad": "Høyst fem tall per deloppgave. Scenario 1 (0 %) og scenario 3 år 1 til 8 (12 %) står i kriteriene. Feltene spør om enkeltår, så navnene ikke røper hvor periodene skifter."
+  },
+  "h2025:4:b": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Price, scenario 1",
+        "verdi": 100.0,
+        "enhet": "NOK"
+      },
+      {
+        "navn": "Price, scenario 2",
+        "verdi": 168.6829799648768,
+        "enhet": "NOK"
+      },
+      {
+        "navn": "PVGO, scenario 2",
+        "verdi": 68.68297996487681,
+        "enhet": "NOK"
+      },
+      {
+        "navn": "Price, scenario 3",
+        "verdi": 174.01643248307136,
+        "enhet": "NOK"
+      },
+      {
+        "navn": "PVGO, scenario 3",
+        "verdi": 74.01643248307136,
+        "enhet": "NOK"
+      }
+    ],
+    "tallPoeng": 6,
+    "tekstLedd": "Which scenario do you recommend? Why?"
+  },
+  "h2025:4:c": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Price, scenario 2",
+        "verdi": 86.7452828945934,
+        "enhet": "NOK"
+      },
+      {
+        "navn": "Price, scenario 3",
+        "verdi": 87.16887492282325,
+        "enhet": "NOK"
+      }
+    ],
+    "tallPoeng": 3,
+    "tekstLedd": "6% or 10%? Does your recommendation change? Justify and quantify.",
+    "merknad": "Det offisielle svaret kaller prisene minus 100 for PVGO (−13,254 og −12,831). Med 8/0,10 = 80 som verdi uten vekst er PVGO +6,745 og +7,169. Anbefalingen er den samme."
+  },
+  "h2025:5:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Price today",
+        "verdi": 43.96195684657223,
+        "enhet": "NOK"
+      }
+    ],
+    "merknad": "Feil som ikke skal godtas: 39,583 (glemt tidlig innløsning) og 32,808 (glemt 30 i node u)."
+  },
+  "h2025:5:b": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Arbitrage profit today per share (0 if there is none)",
+        "verdi": 0.75,
+        "enhet": "NOK"
+      }
+    ],
+    "tallPoeng": 4,
+    "tekstLedd": "Is there an arbitrage opportunity? Explain exactly which securities you buy and sell and what you get in one year.",
+    "merknad": "4 poeng for tallet dekker nåverdien av strike og prisen på den syntetiske aksjen."
+  }
+}

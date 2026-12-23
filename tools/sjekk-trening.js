@@ -59,13 +59,15 @@ const temaer = new Map((T.temaer || []).map((t) => [t.id, t]));
 const ALLE = T.sporsmal || [];
 
 /* ---------- tekst ---------- */
-const ren = (s) => String(s || "").replace(/<[^>]+>/g, " ").replace(/&[a-z]+;|&#\d+;/g, " ").replace(/\s+/g, " ").trim();
+/* Tall og bokstaver inne i en figur er ikke løpende tekst og telles ikke som ord. */
+const ren = (s) => String(s || "").replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/&[a-z]+;|&#\d+;/g, " ").replace(/\s+/g, " ").trim();
 const ord = (s) => { const t = ren(s); return t ? t.split(" ").length : 0; };
 
 const LOVLIGE = new Set(["p", "b", "i", "em", "strong", "sub", "sup", "br", "ul", "ol", "li", "table", "thead", "tbody",
-  "tr", "th", "td", "span", "div", "code"]);
+  "tr", "th", "td", "span", "div", "code", "figure", "figcaption",
+  "svg", "g", "line", "path", "text", "tspan", "circle", "rect", "polyline", "polygon", "ellipse", "defs", "marker", "title"]);
 const TOMME = new Set(["br"]);
-const KLASSER = new Set(["data", "n", "formula", "eq", "where", "callout", "mech", "tip", "warn", "h", "worked", "wh"]);
+const KLASSER = new Set(["data", "n", "excel", "formula", "eq", "where", "callout", "mech", "tip", "warn", "h", "worked", "wh"]);
 function sjekkHtml(html, hvor) {
   if (/<(?![a-zA-Z\/!])/.test(html)) feil.push(`${hvor}: rå «<» i teksten. Skriv &lt;`);
   const stabel = [];
@@ -291,10 +293,13 @@ for (const s of ALLE) {
   }
 }
 
-/* ---------- hurtiginnføringen per tema ---------- */
+/* ---------- hurtiginnføringen per tema ----------
+   Den vises bare i Eksamenstrening (/trening). Et fag som bare har Flyt og Kjernespørsmål,
+   skriver ingen, og da er det ikke noe å advare om. */
+const harIntro = [...temaer.values()].some((t) => t.intro);
 for (const [id, t] of temaer) {
   const i = t.intro;
-  if (!i) { advarsel.push(`tema ${id}: mangler hurtiginnføring (intro)`); continue; }
+  if (!i) { if (harIntro) advarsel.push(`tema ${id}: mangler hurtiginnføring (intro)`); continue; }
   if (!(i.tester || []).length) feil.push(`tema ${id}: intro.tester er tom`);
   if (!(i.formler || []).length) feil.push(`tema ${id}: intro.formler er tom`);
   const tekster = [...(i.tester || []).map((x, n) => [x, `tester[${n}]`]),

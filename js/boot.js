@@ -125,12 +125,27 @@ window.EDU = window.EDU || {};
     if (Array.isArray(m)) return m.indexOf(match) > -1;   // eksplisitt liste vinner
     return true;                                          // modules: null = alle
   }
-  function nav() { return NAV.map((g) => ({ group: g.group, items: g.items.concat(UTV.filter((u) => (u.group || "Studieløp") === g.group)).filter((i) => has(i.match)) })).filter((g) => g.items.length); }
+  /* Et fag kan gi en modul et eget navn (copy.modulnavn), eget ikon (copy.modulikon) og en
+     egen rekkefølge i øvingsgruppa (copy.modulrekke). Uten dem er menyen som før. */
+  const omdøpt = (i, felt) => {
+    const c = sub().copy || {}, n = (c[felt] || {})[i.match], ico = (c.modulikon || {})[i.match];
+    return n || ico ? Object.assign({}, i, n ? { label: n } : null, ico ? { ico } : null) : i;
+  };
+  function ordnet(items) {
+    const r = (sub().copy || {}).modulrekke;
+    if (!r) return items;
+    const plass = (i) => { const k = r.indexOf(i.match); return k < 0 ? r.length : k; };
+    return items.map((i, n) => [i, n]).sort((a, b) => plass(a[0]) - plass(b[0]) || a[1] - b[1]).map((x) => x[0]);
+  }
+  function nav() { return NAV.map((g) => ({ group: g.group, items: ordnet(g.items.concat(UTV.filter((u) => (u.group || "Studieløp") === g.group)).filter((i) => has(i.match)).map((i) => omdøpt(i, "modulnavn"))) })).filter((g) => g.items.length); }
   /* Seks er det som får plass på en telefon. Har et fag alle, faller de siste bort. */
   /* Utvidelser med mobil: { label, ico } står rett etter Hjem i bunnmenyen. */
   function mobileNav() {
     const utv = UTV.filter((u) => u.mobil).map((u) => Object.assign({ route: u.route, match: u.match, label: u.label, ico: u.ico }, u.mobil));
-    const m = MOBILE.filter((i) => has(i.match));
+    /* copy.mobilnav: faget velger selv hva som står nederst på telefonen, i den rekkefølgen. */
+    const egne = (sub().copy || {}).mobilnav, alle = NAV.flatMap((g) => g.items);
+    const vis = (liste) => liste.filter((i) => i && has(i.match)).map((i) => omdøpt(i, "modulnavnKort"));
+    const m = egne ? vis(egne.map((r) => MOBILE.find((i) => i.match === r) || alle.find((i) => i.match === r))) : ordnet(vis(MOBILE));
     m.splice(1, 0, ...utv);
     return m.length > 1 ? m.slice(0, 6) : [];
   }
@@ -299,7 +314,7 @@ window.EDU = window.EDU || {};
     when("/sjangre", "/sjangre", () => setView(() => V.sjangre.render()));
     when("/sjangre", "/sjangre/:id", (p) => setView(() => V.sjangre.render(p.id)));
     when("/sjangre", "/sjangre/:id/:n", (p) => setView(() => V.sjangre.render(p.id, p.n)));
-    when("/notebooklm", "/notebooklm", () => setView(() => V.notebooklm.render()));
+    when("/notebooklm", "/notebooklm", (p, q) => { setView(() => V.notebooklm.render(q.kap)); V.notebooklm.rullTil(); });
     when("/trening", "/trening", () => setView(() => V.trening.render()));
     when("/flyt", "/flyt", () => setView(() => V.trening.renderFlyt()));
     when("/sorter", "/sorter", () => setView(() => V.sorter.render()));

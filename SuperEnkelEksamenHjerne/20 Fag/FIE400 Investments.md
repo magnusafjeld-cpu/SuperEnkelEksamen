@@ -1,0 +1,82 @@
+---
+tags: [fag, fie400, innhold]
+oppdatert: 2026-12-23
+---
+
+# FIE400 Investments
+
+Fag nummer seks. Id `fie400` (lagringsnøkkel, endres aldri), aksentfarge `#b5521b`, logo «IN». Emnekoden er
+FIE400E, og eksamen er våren 2027. **Fagteksten er på engelsk, appen rundt er norsk**, som i
+[[FIE402 Corporate Finance]].
+
+**Oppgaver først, lite å lese.** Faget har bare det som faktisk blir brukt: kort kjernepensum, sjangertrening, Kjerneoppgaver, Flyt, hele eksamensoppgaver, prøveeksamener og
+podkastkilder. Spill, flashcards, quiz, dybdetrening, lang manual, søk og dagsplan er **utelatt med vilje**. De ligger
+urørt i de andre fagene.
+
+## Kursfakta
+
+| | |
+|---|---|
+| Kurs | FIE400E Investments, 7,5 sp, på engelsk, A til F |
+| Kursansvarlig | Våren: Elizaveta Sizova. Høsten: Francisco Santos. Kildefilene er Santos sitt høstopplegg 2026 |
+| Eksamen | 4 timer digital skoleeksamen, lukket bok, formelark på to sider vedlagt. Datoen for 2027 er ikke kunngjort (tidligere: 4. mai 2023, 2. mai 2024, 20. mai 2025, 22. mai 2026) |
+| Format 2026 | Fire oppgaver (25, 15, 30, 30 p). Låst PC med WISEflow og utdelt Excel-fil. Bare deler merket [EXCEL] løses der, resten med penn. Poeng bare per oppgave |
+| Kilder | `../8. Semester/Investments/` (utenfor repoet). Kart over alle eksamener og hele pensum: `_claude/kart/` der |
+
+Våreksamen er målet. Vår 2024 og vår 2026 har tre av fire oppgaver på samme form med nye tall. Fordelingen av poeng
+per tema, faste spørsmålsformer og det som sjelden kommer, står i `docs/fie400-forfatterspek.md` § 12.
+
+## Hva faget har
+
+| Modul | Innhold | Kilde |
+|---|---|---|
+| Forside | Temakart: 13 temaer i fem deler, hvert med Les (kjernepensum), Hør (podkastkilden), Lær (sjanger) og Øv (Flyt), pluss en rad for eksamen | `fag/fie400/data.js` (`temakart`) |
+| Kjernepensum | kj0 til kj13, 450 til 750 ord per del, tre sjekker og en minicase | `_kjerne/kjN.js` |
+| Sjangertrening | 16 stiger med 7 til 9 steg | `_sjangre/NN-<id>.js` |
+| Kjerneoppgaver og Flyt | Én familie = én oppgavetype på eksamen, med nye tall hver gang. «Regn selv først» er på | `_trening/<tema>.py` |
+| Eksamensoppgaver (`/ov`) | Hele oppgaver på 15 til 30 poeng med nye tall | `_ov/<pakke>.py` |
+| Eksamenssett | Fire prøveeksamener og åtte tidligere eksamener, omskrevet med samme tall. Tallene rettes automatisk også uten Claude-nøkkel (`rettUtenNokkel`), og forklaringene gir du poeng selv | `_sett/NN-<id>.js`, `_svar/<id>.json` |
+| Podkastkilder | Én kilde per tema, skrevet for øret, med «Kopier prompt» | `_fragmenter/kN.html` |
+| Formelarket | Knapp i Flyt og Kjerneoppgaver, samme ark som på eksamen | `tools/fie400-bygg-formelark.py` |
+
+## Slik bygges det
+
+```bash
+/usr/local/bin/python3 tools/bygg-trening.py fie400 && node tools/sjekk-trening.js fie400
+/usr/local/bin/python3 tools/fie400-typer.py              # antall oppgavetyper per tema inn i temakartet
+/usr/local/bin/python3 tools/bygg-kjerne.py fie400 && node tools/sjekk-kjerne.js fie400
+/usr/local/bin/python3 tools/bygg-sjangre.py fie400 && node tools/sjekk-sjangre.js fie400
+/usr/local/bin/python3 tools/bygg-ov.py fie400
+/usr/local/bin/python3 tools/bygg-sett.py fie400 && node tools/sjekk-sett.js fie400
+/usr/local/bin/python3 tools/bygg-svar.py fie400 && node tools/sjekk-svar.js fie400
+/usr/local/bin/python3 tools/fie400-bygg-manual.py --kilder   # manualen og .md-kopier i emnemappen
+/usr/local/bin/python3 tools/fie400-bygg-formelark.py
+node tools/sjekk-symboler.js fie400
+```
+
+> [!warning] Bruk Python 3.14
+> `python3` i skallet er 3.9 og stopper på f-strenger i familiene. `/usr/local/bin/python3` virker.
+
+## Når semesteret starter (januar 2027)
+
+- **Formelarket.** Appen viser arket fra høsten 2026. PVGO og g = b × ROE sto på arket til og med våren 2026, men ikke på det
+  nye. Sjekk hvilket ark våren 2027 får, og bygg det på nytt med `tools/fie400-bygg-formelark.py`.
+- **Eksamensdatoen og kursplanen.** Rett tabellen over når datoen er kjent. Appen viser ingen nedtelling i dette faget.
+- **Vektene.** Legger våren vekt på andre temaer, endres `vekt` i `data.js` og `_trening/temaer.py`.
+
+**Ikke prøvd i ekte Excel:** formlene og Solver-oppskriftene er regnet i egen regnemotor, celle for celle.
+Kontrollen av fagstoffet står i `docs/fie400-plan.md`.
+
+## Valg som ikke skal reverseres i vanvare
+
+- **Ingen dagsplan.** `plan` mangler med vilje, og motoren tåler det. Forsiden er temakartet.
+- **Hver familie er sitt eget «delemne»**, så «Hva mangler jeg?» viser oppgavetyper og ikke forelesninger.
+- **Eksamenssettene er omskrevet.** Repoet er offentlig, så originalteksten limes aldri inn. Tallene er de samme.
+- **Kjerneoppgaver** er oppgavetypene som går igjen på våreksamen (`KJERNE` i hver modul). `TOPP` er de tyngste.
+- **Manualen er podkastkildene.** Den leses ikke i appen, bare kopieres eller lastes opp i NotebookLM. «Hør» på forsiden
+  åpner riktig kilde (`#/notebooklm?kap=N`).
+- **Ikke `/search`.** Treffene går til `#/chapter/N`, og faget har ingen lange kapitler.
+- **Temavekten styrer trekket** (`FLYT.temavekt`). Vektene følger poengene på våreksamenene: porteføljer, trær, opsjoner,
+  durasjon og nytte 5, aksjer 4, CAPM, APT, indeksmodell og obligasjoner 3, rentekurve og terminer 2, effisiens 1.
+
+Se [[Moduler og visninger]], [[Eksamenssett-modulen]] og [[Fagregisteret]].

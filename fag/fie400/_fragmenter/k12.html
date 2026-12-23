@@ -1,0 +1,103 @@
+<section id="k12">
+<h2 class="chap">12 · Binomial trees, exotic options and Black-Scholes</h2>
+
+<p class="lead-in">Every spring exam from 2023 to 2026 has asked for the price of an option in a tree that lasts two years. The contract changes, but the method never does. If you can solve three small problems in the right order, you can price almost anything they invent.</p>
+
+<h3>12.1 What should the right cost?</h3>
+<p>A share costs 100 kroner today. In one year it costs 120 or 90. Nothing else can happen. The bank pays and charges 5 percent interest.</p>
+<p>A customer wants to buy a call from you with a strike price of 99. That is the right to buy the share for 99 in one year. If the share rises to 120, the right is worth 21. If the share falls to 90, it is worth nothing. What should the customer pay today?</p>
+<p>Most people start to guess how likely the rise is. You do not need that. You need a copy.</p>
+
+<h3>12.2 The copy</h3>
+<p>Buy 0.7 of a share for 70 kroner. Borrow 60 of them in the bank. You pay 10 from your own pocket. In one year you owe the bank 63.</p>
+<p>Say that the share rises. Your part of it is worth 84. You pay the bank 63 and have 21 left. Now say that it falls. Your part is worth 63. You pay the bank and have nothing left. So you get 21 or nothing. That is exactly what the call pays.</p>
+<p>Two things that always pay the same must cost the same. The copy costs 10, so the call costs 10. The copy is called the replicating portfolio.</p>
+<p>How do you find 0.7 and 60? Ask two questions. First, how much does the option move when the share moves? The call moves by 21. The share moves by 30, from 90 to 120. 21 divided by 30 is 0.7. That number is called delta. It is the number of shares in the copy. Then ask how much you must owe. After a fall, 0.7 shares are worth 63, but the call is worth nothing. So you must owe 63 in one year. Today that is 63 divided by 1.05, which is 60. The exam uses the letter B for the money in the risk-free asset. A loan is a negative B.</p>
+<div class="formula"><div class="eq">Δ = (Z<sub>u</sub> − Z<sub>d</sub>)/(S<sub>u</sub> − S<sub>d</sub>)<br>B = (Z<sub>d</sub> − S<sub>d</sub>Δ)/(1 + r<sub>f</sub>)<br>Z<sub>0</sub> = S<sub>0</sub>Δ + B</div>
+<div class="where">Z is the value of the option and S the price of the share. The small u means after a rise and d means after a fall. r<sub>f</sub> is the risk-free rate. All three are on the formula sheet.</div></div>
+
+<h3>12.3 A put is the mirror</h3>
+<p>A put with a strike price of 99 pays nothing after a rise and 9 after a fall. It gains when the share falls, so the copy must also gain when the share falls. You do that by selling borrowed shares. Delta is minus 9 divided by 30, which is minus 0.3.</p>
+<p>You sell 0.3 shares and get 30 kroner. After a rise it costs 36 to buy them back. So you need 36 in the bank in one year and that is 34.29 today. You already have 30 from the sale. The rest is the price of the put: 4.29.</p>
+<p>So learn two pictures. A call is shares bought with a loan. A put is shares sold short with money in the bank.</p>
+
+<h3>12.4 A faster road to the same price</h3>
+<p>Ask a strange question. How likely must the rise be if the share is to earn 5 percent on average, just like the bank? The average price in one year must then be 105. That is exactly in the middle between 90 and 120. So the weight on a rise is one half.</p>
+<p>This weight is called the risk-neutral probability and the letter is pi. In words, you take today's share price with interest, subtract the low price and divide by the distance between the high and the low price. Use the weight on the call. Half of 21 is 10.50. Discount with 5 percent and you get 10. The same price again.</p>
+<div class="formula"><div class="eq">π = ((1 + r<sub>f</sub>)S<sub>0</sub> − S<sub>d</sub>)/(S<sub>u</sub> − S<sub>d</sub>)<br>Z<sub>0</sub> = (πZ<sub>u</sub> + (1 − π)Z<sub>d</sub>)/(1 + r<sub>f</sub>)</div>
+<div class="where">The formula sheet writes π with the two factors u = S<sub>u</sub>/S<sub>0</sub> and d = S<sub>d</sub>/S<sub>0</sub>. It is the same number.</div></div>
+<p>Pi is not a forecast. It comes from the tree and the interest rate and from nothing else. Solve with delta and B and check with pi, or the other way round.</p>
+
+<h3>12.5 Nobody asks how likely it is</h3>
+<p>In spring 2023 the exam gave the real chance of a rise and asked if the price of the call changed. It does not.</p>
+<p>Think of the customer again. All her friends say that the share will rise. Will she pay 15 for the call? No, because 0.7 shares and a loan give her the same money for 10. The copy works both after a rise and after a fall. So it does not matter which one is more likely.</p>
+<p>Where does the optimism go? Into the share itself. If everybody expects a rise, they buy the share and it no longer costs 100. That can move the option. The chance alone cannot.</p>
+
+<h3>12.6 Two years are three small problems</h3>
+<p>Now let the share move twice. From 120 it goes to 168 or 108. From 90 it goes to 108 or 63.</p>
+<p>Start at the end, because in year 2 you know what the option pays. Stand in the place where the share costs 120. From there you see only two outcomes, so this is the one-year problem you just solved. Then stand where the share costs 90 and do it again. Now you have two values for year 1. They play the part of the payoffs in the last small problem, which is today.</p>
+<p>These places are called nodes. The moves are different in every node. So each one has its own delta, its own B and its own pi.</p>
+
+<h3>12.7 A strike price that moves</h3>
+<p>In spring 2025 and spring 2026 the strike price was a percentage of the highest share price in years 0, 1 and 2. Let us price a call with 75 percent. First you make a table with one line for each path.</p>
+<p>Two rises: 100, 120 and 168. The highest is 168, so the strike price is 126. The call pays 42. A rise and then a fall: 100, 120 and 108. The highest is 120, the strike price is 90 and the call pays 18. A fall and then a rise: 100, 90 and 108. The highest is 108, the strike price is 81 and the call pays 27. Two falls: 100, 90 and 63. The highest is today's price of 100, the strike price is 75 and the call pays nothing.</p>
+<table class="data"><tr><th>Path</th><th class="n">Highest</th><th class="n">Strike price</th><th class="n">Call</th></tr>
+<tr><td>Up, up</td><td class="n">168</td><td class="n">126</td><td class="n">42</td></tr>
+<tr><td>Up, down</td><td class="n">120</td><td class="n">90</td><td class="n">18</td></tr>
+<tr><td>Down, up</td><td class="n">108</td><td class="n">81</td><td class="n">27</td></tr>
+<tr><td>Down, down</td><td class="n">100</td><td class="n">75</td><td class="n">0</td></tr></table>
+<p>Look at the two paths in the middle. The share ends at 108 both times. Still the call pays 18 on one and 27 on the other. The road matters and not only the end. That is why it is called exotic.</p>
+<div class="worked"><span class="wh">The three small problems</span>
+<p><b>At 120.</b> The call pays 42 or 18 and the share is worth 168 or 108. 24 divided by 60 gives a delta of 0.4. After a fall, 0.4 shares are worth 43.20 and the call 18. So you owe 25.20, which is 24 one year earlier. 0.4 shares cost 48. The value is 48 minus 24, so 24.</p>
+<p><b>At 90.</b> The call pays 27 or nothing and the share is worth 108 or 63. 27 divided by 45 gives a delta of 0.6. You owe 37.80, which is 36 one year earlier. 0.6 shares cost 54. The value is 54 minus 36, so 18.</p>
+<p><b>Today.</b> The option is worth 24 or 18 in one year. 6 divided by 30 gives a delta of 0.2. After a fall, 0.2 shares are worth 18 and so is the option. Here you owe nothing. The price is 0.2 times 100, so 20 kroner.</p></div>
+
+<h3>12.8 The copy changes on the way</h3>
+<p>You sold this call and hold 0.2 shares. After a year the share has risen to 120. Your shares are worth 24, just like the option. But in this node the copy needs 0.4 shares. So you buy 0.2 more. They cost 24 and you borrow all of it. You add nothing from your own pocket. This is called dynamic hedging. On the exam, give the change in the number of shares and the change in the loan.</p>
+
+<h3>12.9 Extra rules and what they are worth</h3>
+<p>The last sub-question often adds a rule. In a year when the return is strictly lower than minus 30 percent, you receive 20 kroner. What happens to the price?</p>
+<p>Find the return in each year. Measure from the price one year before and not from today. The worst year is from 90 to 63. That is a fall of exactly 30 percent. Strictly lower means that exactly 30 is not enough. So the money is never paid and the price stays the same. Spring 2025 had this trap.</p>
+<p>Now move the limit to minus 25 percent. Then two falls give you 20 kroner. Price only the new money. The weight of the first fall is one half. In the node at 90 the weight of a fall is 0.3. Together that is 0.15. 0.15 times 20 is 3 kroner. They come in two years, so you discount twice and get 2.72. The contract now costs 22.72.</p>
+<p>Money you receive makes the contract dearer. Money you pay makes it cheaper. If the cash comes in year 1, add it to the value in that node. Do not carry it on to year 2.</p>
+
+<h3>12.10 A wrong price and a missing bank</h3>
+<p>Go back to the call that should cost 10. Somebody wants to pay 12 for it. Sell it, buy the copy for 10 and keep 2 kroner. In one year the copy pays what you owe, whatever the share does. If the call costs only 8, turn everything around. Buy the call, sell 0.7 shares short and put 60 in the bank.</p>
+<p>What if there is no bank? Spring 2023 asked that. Then you copy with two shares. The second share costs 170 and goes to 270 when the first one rises and to 90 when it falls. A contract pays 150 after a rise and nothing after a fall. Buy one share of the second and sell one of the first. After a fall you have 90 minus 90, which is nothing. After a rise you have 270 minus 120, which is 150. The contract costs 170 minus 100, so 70. On the exam you write one equation for the rise and one for the fall and solve them.</p>
+
+<h3>12.11 The American put</h3>
+<p>The owner of an American option can use it at any time. So in every node you compare two numbers: what it is worth if she waits and what she gets if she uses it now.</p>
+<p>Take an American put with a strike price of 105 in our tree. The share has fallen to 90. If she uses the put now, she gets 15. If she waits, she gets nothing after a rise and 42 after a fall. The weight of a fall is 0.3. 0.3 times 42 is 12.60 and one year earlier that is 12. So she uses it now and you take 15 back to today.</p>
+<p>Why not wait? A put gives you the strike price. Money that comes early earns interest. With a call you pay the strike price, so you want to pay late. Without dividends you never use a call early.</p>
+
+<h3>12.12 Black-Scholes in one minute</h3>
+<p>Cut the years into thousands of tiny steps. Then the tree becomes the Black-Scholes formula. It is on the formula sheet, but no exam since 2019 has asked for it. In words, the call costs the share price times one number minus the discounted strike price times another number. The first number is delta. The second part is the loan. It is the same copy again.</p>
+<div class="formula"><div class="eq">C<sub>0</sub> = S<sub>0</sub>N(d<sub>1</sub>) − K e<sup>−r<sub>f</sub>T</sup>N(d<sub>2</sub>)</div>
+<div class="where">K is the strike price, T the time in years and r<sub>f</sub> a continuous rate. N gives a probability from the normal distribution. d<sub>1</sub> and d<sub>2</sub> are on the formula sheet.</div></div>
+<p>It needs five numbers: the share price, the strike price, the time, the interest rate and the volatility. The expected return is not one of them, for the same reason as before. Higher volatility makes the option dearer, because you gain on large moves one way and never pay for large moves the other way.</p>
+
+<h3>12.13 What the exam asks</h3>
+<p><b>A portfolio with a moving strike price.</b> In spring 2026 you bought a put at 75 percent of the highest price and sold a put at 50 percent. You do not have to price each option. Give each one a column in the table and add them on each line. A sold option counts as negative. Then price the sum: up, down and today.</p>
+<p><b>A new rule on the same contract.</b> What is the impact? Write the six yearly returns, find the paths that trigger the rule and price the extra money. Then say if the price goes up or down and why.</p>
+<p><b>A question in words.</b> Does the price depend on the real probabilities? Two or three sentences are enough, as long as the copy is in them.</p>
+
+<h3>12.14 Where people lose points</h3>
+<ul>
+<li><b>One pi for the whole tree.</b> The moves are new in every node, so pi is new too.</li>
+<li><b>The two middle paths get the same payoff.</b> The share price is the same, but the strike price may not be.</li>
+<li><b>Today's price is left out.</b> After two falls the highest price is today's price.</li>
+<li><b>The cash in year 1 is forgotten.</b> Delta and B in a node cover only what comes later.</li>
+<li><b>Exactly on the limit.</b> Strictly lower than minus 30 percent does not include minus 30 percent.</li>
+</ul>
+
+<h3>12.15 Pause and answer</h3>
+<ul>
+<li><b>An option is worth 12 after a rise and nothing after a fall. The share costs 110 or 80. What is delta?</b> 12 divided by 30. That is 0.4.</li>
+<li><b>You have a positive B and a negative delta. What have you copied?</b> A put.</li>
+<li><b>A share goes from 100 to 110, then to 95. A strike price is 80 percent of the highest price. What is it?</b> The highest price is 110, so it is 88.</li>
+<li><b>The analysts now believe more in a rise. Today's share price is the same. What happens to the call?</b> Nothing. The copy still costs the same.</li>
+<li><b>An American put is worth 9 if you wait and 11 if you use it. Which number do you take back?</b> 11.</li>
+<li><b>You sold a call for 12 and the copy costs 10. How much do you earn?</b> 2 kroner today. Next year the copy pays for the call.</li>
+<li><b>In a node in year 1 the option is worth 18 and you also receive 5. What do you take back to today?</b> 23.</li>
+</ul>
+</section>

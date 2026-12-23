@@ -1,0 +1,91 @@
+<section id="k11">
+<h2 class="chap">11 · Option payoffs, strategies and parity</h2>
+
+<p class="lead-in">The last problem on the spring exam is worth 30 points. Since 2024 it has opened in the same way. You draw two payoffs, give a strategy its name and say what it is for. These are some of the easiest points on the exam, if you have practised. After the drawings comes one equation that ties a share, two options and a bond together. When the prices break it, you can earn money without risk.</p>
+
+<h3>11.1 A right, not a duty</h3>
+<p>In this chapter the share costs 100 kroner today. A call gives you the right to buy the share for a fixed price. A put gives you the right to sell it for a fixed price. The fixed price is called the strike price. The last day you can use the right is called the expiry date. A European option can only be used on that day. An American option can be used on any day until then.</p>
+<p>Say that you have a call with a strike price of 100. The share ends at 130. You buy for 100 something that is worth 130, so you get 30. If the share ends at 80, you do nothing. You get zero, not minus 20.</p>
+<p>In words, a call pays the stock price minus the strike price and a put pays the strike price minus the stock price. Neither ever pays less than zero.</p>
+<div class="formula"><div class="eq">call: max(S<sub>T</sub> − K, 0) &nbsp;and&nbsp; put: max(K − S<sub>T</sub>, 0)</div>
+<div class="where">S<sub>T</sub> is the stock price on the expiry date and K the strike price. Not on the formula sheet.</div></div>
+
+<h3>11.2 Payoff is not profit</h3>
+<p>A right costs money. Our call costs 9 kroner. That price is called the premium. Say that the share ends at 105. Your payoff is 5. Your profit is 5 minus 9, which is minus 4. Do you still use the option? Yes. The 9 kroner are gone whatever you do. If you use it, you lose 4. If you do not, you lose 9.</p>
+<p>Payoff means the cash on the last day, so leave the premium out of the drawing. Only when the exam says profit do you move the whole line down by what you paid.</p>
+
+<h3>11.3 The person on the other side</h3>
+<p>Somebody sold you that call. The seller gets the premium today and must do what you decide on the last day. If you get 30, the seller pays 30. If you get nothing, the seller pays nothing. So the seller's line is your line turned upside down. It never goes above zero.</p>
+<p>In spring 2026 you had to plot a bought put and the same put sold on separate charts. What is their sum? Zero at every stock price. Why? Because it is the same money. What one gets, the other pays. This is called a zero-sum game.</p>
+
+<h3>11.4 How to draw anything</h3>
+<p>Walk along the axis from left to right. Start where the stock price is zero and ask what you get there. Then stop at every strike price and ask: from here on, does my line go up, go down or stay flat?</p>
+<p>A bought put with a strike price of 100 starts at 100. It falls one krone for every krone the stock rises and reaches zero when the stock is at 100. After that it is flat. A sold call with the same strike price is flat at zero until 100. Then it falls one for one and never stops. A share is a straight line that starts at zero and climbs one for one.</p>
+<p>With several positions you add them zone by zone. A zone is the stretch between two strike prices. Write down what each position pays in the zone and add. Then draw, with numbers on both axes wherever the line bends.</p>
+
+<h3>11.5 You own the share</h3>
+<p>Anna owns the share and is afraid of a fall. She buys a put with a strike price of 90 for 4 kroner. If the share ends at 60, the put pays 30 and together she has 90. She can never end below 90 and she keeps every gain above it. This is a <b>protective put</b>. Say the reason too: you own the stock and want protection when the price falls.</p>
+<p>Her brother owns the same share, but thinks that it will stand still this year. He sells a call with a strike price of 110 and gets 4 kroner as extra income. In return all gains above 110 go to the buyer. This is a <b>covered call</b>. Covered means that he already has the share he may have to deliver.</p>
+<p>Do both and you have a <b>collar</b>. The put costs 4 and the call brings in 4, so the protection is free. You end between 90 and 110 whatever happens.</p>
+
+<h3>11.6 A big move or no move</h3>
+<p>An oil company gets the result from a new well tomorrow. The share will jump, but you do not know which way. Buy a call and a put, both with a strike price of 100. The call costs 9 and the put 7, so you pay 16. If the share ends at 130 or at 70, one of them pays 30 and you earn 14. If it stays at 100, you lose all 16. This is a <b>straddle</b>. You use it to bet on large swings or to protect yourself against them.</p>
+<p>A <b>strangle</b> is the cheaper cousin. You buy a put at 90 and a call at 110 for 4 kroner each. You pay only 8. But the share must move by 10 before anything happens and by 18 before you have your money back.</p>
+<p>What if you think that nothing will happen? Then you want a small mountain. Buy one call at 90, sell two calls at 100 and buy one at 110. It pays 10 if the share ends at exactly 100. Below 90 and above 110 it pays nothing. This is a <b>butterfly</b>.</p>
+
+<h3>11.7 A small move in one direction</h3>
+<p>You think that the share will fall, but not far. A put at 100 costs 7. So you sell a put at 90 at the same time and get 4 back. Now you have paid only 3. If the share ends at 90 or lower, you get 10. You have given up what happens below 90, but you did not expect that anyway. This is a <b>bear spread</b>.</p>
+<p>The opposite view gives a <b>bull spread</b>. Buy a call at 100 for 9 and sell a call at 110 for 4. You pay 5 and get at most 10. The bull buys the low strike price and sells the high one. The bear does the opposite.</p>
+
+<h3>11.8 Reading a drawing backwards</h3>
+<p>In autumn 2026 the exam gave the drawing and asked what to buy and sell. It is only counting. Walk from the left again.</p>
+<p>First look at the height where the stock price is zero. That is the face value of the bond you need. If the line starts below zero, you sell the bond. Next look at the slope. One up for one means one share. Then stop at every bend and ask how much the slope changes. If it grows by one, buy one call with that strike price. If it drops by two, sell two calls.</p>
+<p>Try a triangle. The line starts at zero and climbs to 100 when the share is at 100. Then it falls back to zero when the share is at 200 and stays there. It starts at zero, so you need no bond. The slope is one, so you buy one share. At 100 the slope goes from plus one to minus one. That is a drop of two, so you sell two calls at 100. At 200 it goes from minus one to zero, so you buy one call at 200. Many forget that last step.</p>
+
+<h3>11.9 Two bags with the same content</h3>
+<p>Imagine two bags. In the first you put a share and a put with a strike price of 100. In the second you put a call with the same strike price and a bond that pays 100 on the expiry date. Open them on that day. If the share ends at 70, the first bag has a share worth 70 and a put worth 30. That is 100. The second has a worthless call and 100 from the bond. Also 100. If the share ends at 130, the first bag has 130. The second has 30 from the call and 100 from the bond. Also 130.</p>
+<p>The bags always hold the same, so they must cost the same today. In words, the stock price plus the put equals the call plus the present value of the strike price. This is put-call parity. Test it on our numbers. The share and the put cost 107. The call and the bond cost 9 plus 98, which is also 107.</p>
+<div class="formula"><div class="eq">S + P = C + PV(K)</div>
+<div class="where">On the formula sheet: C − P = S − PV(div) − PV(K). PV means present value, div the dividends before expiry and K the strike price.</div></div>
+<p>The exam has a favourite trap here. The bond pays 100, but the strike price is 120. Then the bag needs 1.2 bonds. If the options last for two years, use the two-year bond. Never use a company bond, because it may not pay.</p>
+
+<h3>11.10 When one bag is cheap</h3>
+<p>Say that the call costs 11 and not 9. Then the second bag costs 109 and the first still 107. Buy the cheap bag and sell the dear one. So you buy the share and the put, sell the call and sell the bond. You pay 107 and receive 109. Two kroner are yours today.</p>
+<p>Is it really without risk? Let the share end at 70. Your share and your put give you 100 and you owe 100 on the bond. The call you sold is worthless. The sum is zero. Let it end at 130. Your share is worth 130. You owe 100 on the bond and 30 to the owner of the call. Zero again. That is an arbitrage.</p>
+<p>On the exam you write this as a table with one row for each trade, one column for today and one for each side of the strike price. The last row must be 2, zero and zero.</p>
+
+<h3>11.11 How low can a call go?</h3>
+<p>A put is never worth less than zero. Parity then says that a call is worth at least the stock price minus the present value of the strike price. Here that is 100 minus 98, so 2. Our call costs 9. The other 7 is the price of the put, the price of being allowed to say no.</p>
+<p>Notice that the call costs more than the put, although both strike prices equal the stock price. That has nothing to do with a belief that the stock will rise. The buyer of the call pays the 100 later and keeps the interest until then.</p>
+<p>A higher strike price makes a call cheaper and a put dearer. Autumn 2024 used this to ask which put price was possible. Parity turns puts into calls and back, so you can test the price against both the puts and the calls.</p>
+
+<h3>11.12 Should you use an American call early?</h3>
+<p>You own an American call with a strike price of 90. The share costs 100 and pays no dividends. A friend says: use it now and take your 10 kroner. Should you? No. The present value of 90 is 88.20, so the call is worth at least 11.80 when you keep it alive. In our market it costs 15.80. If you need the money, sell it.</p>
+<p>There are two reasons. When you wait, you pay the 90 later and keep the interest. You also keep the right to say no if the share falls. So nobody uses such a call early and an American call costs the same as a European one.</p>
+<p>Dividends can change this. The owner of a call does not get them, so it can pay to use the call right before a large one. A put is different too. It gives you the strike price and that is money you want early. So an American put can be worth more than a European one. That is why parity only holds exactly for European options.</p>
+
+<h3>11.13 What the exam asks</h3>
+<p><b>Draw and name.</b> Spring 2024 is the pattern. First you plot a bought put and the same put sold. Then you own a share and buy a put. You plot the two together, name the strategy and say why you would use it. In 2025 you bought a call and a put. In 2026 you bought one put and sold another with a lower strike price. The method is the same. Add zone by zone, draw with numbers on both axes, give the name and say who would use it.</p>
+<p><b>Parity and arbitrage.</b> This came in 2024 and 2025. You know the prices of a share, a call, a put and a bond. Can you earn money without risk? Find the present value of the strike price. Add up both bags. Buy the cheap one, sell the dear one and show the table. If a price is missing, solve the equation for it. If there are several expiry dates, test one at a time.</p>
+<p><b>The American twist.</b> Spring 2024 also asked what an American call is worth. Without dividends it costs the same as the European one. Say why: alive it is worth more than what you get by using it.</p>
+
+<h3>11.14 Where people lose points</h3>
+<ul>
+<li><b>The premium sneaks into the payoff.</b> Then the whole drawing sits at the wrong height.</li>
+<li><b>A sold option is drawn above zero.</b> The seller never receives anything on the last day.</li>
+<li><b>The strategy has a name but no reason.</b> The question asks for both.</li>
+<li><b>The strike price is not discounted.</b> It is paid on the expiry date, so use its present value.</li>
+<li><b>The arbitrage goes the wrong way.</b> Add up both bags before you trade.</li>
+</ul>
+
+<h3>11.15 Pause and answer</h3>
+<ul>
+<li><b>You have sold a put with a strike price of 50 and the share ends at 40. What is your payoff?</b> Minus 10. The buyer gets 10 and you pay it.</li>
+<li><b>You buy a call and a put with the same strike price. What is it called and what do you hope for?</b> A straddle. A large move, up or down.</li>
+<li><b>You own a share and have sold a call on it. When do you regret that?</b> When the share ends far above the strike price, because that gain goes to the buyer.</li>
+<li><b>A payoff is zero up to 80, rises to 20 at 100 and is flat after that. What is it?</b> A bull spread. Buy a call at 80 and sell a call at 100.</li>
+<li><b>A share costs 50 and a put 4. The present value of the strike price is 49. What must the call cost?</b> 50 plus 4 minus 49. That is 5.</li>
+<li><b>The strike price is 80 and a bond that pays 100 costs 95. What is the present value of the strike price?</b> You need 0.8 bonds. 0.8 times 95 is 76.</li>
+<li><b>Share and put cost 62 together. Call and bond cost 60. What do you do?</b> Buy the call and the bond, sell the put and short the share. You earn 2 today.</li>
+</ul>
+</section>

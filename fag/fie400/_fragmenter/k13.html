@@ -1,0 +1,91 @@
+<section id="k13">
+<h2 class="chap">13 · Forwards, futures and currency</h2>
+
+<p class="lead-in">A forward contract fixes a price today for a trade that happens later. This chapter shows what the fair price is, why the contract costs nothing and how you earn money without risk when the price is wrong. Of the spring exams from 2023 to 2026 only 2025 had it, for five points. But the recipe is short and it is the same for shares, goods and currencies.</p>
+
+<h3>13.1 A price you fix today</h3>
+<p>Picture a company on the west coast that sells salmon to France. A customer will pay one million euros in one year. The workers and the boats are paid in kroner. Today one euro costs 10 kroner, so the deal looks like ten million kroner. But if the euro falls to 9, one million kroner is gone.</p>
+<p>The owner calls her bank. They agree today that the bank will buy one million euros from her in one year, at 10.20 kroner per euro. This is a <b>forward</b>. Nobody pays anything today. In one year she hands over the euros and gets 10.2 million kroner, whatever the euro costs on that day.</p>
+<p>Both sides are bound. The one who will buy is called long and the one who will sell is called short. Say the euro ends at 11. Then the owner sells for 10.20 something that is worth 11. She loses 80 øre per euro on the contract and the bank gains the same. In words: the buyer gets the price on the delivery day minus the agreed price. The seller gets the opposite.</p>
+<p>She cannot walk away when the euro goes up. That right is an option and an option costs money.</p>
+
+<h3>13.2 Where the price comes from</h3>
+<p>Why 10.20 and not 10 or 11? Start with a share. It costs 100 kroner and pays no dividends. The interest rate is 5%. You promise to deliver the share in one year. Which price do you ask for?</p>
+<p>You do not need to guess where the share is going. Borrow 100 kroner, buy the share today and put it in a drawer. In one year you hand it over and pay back the loan, which has grown to 105. If you get 105 for the share, you end at exactly zero. So 105 is the fair forward price.</p>
+<p>In words: the forward price is today's price plus interest until delivery. If delivery is two years away, you add interest twice and get about 110.</p>
+<div class="formula"><div class="eq">F<sub>0</sub> = S<sub>0</sub>(1 + r<sub>f</sub>)<sup>T</sup></div>
+<div class="where">F<sub>0</sub> is the forward price, S<sub>0</sub> the price today, r<sub>f</sub> the risk-free rate and T the number of years. The formula sheet has the version with dividends.</div></div>
+
+<h3>13.3 Free and not a forecast</h3>
+<p>Why is the contract free? You will get a share that is worth 100 today. You will pay 105 in one year. That payment is also worth 100 today, because 100 kroner in the bank grow to 105. What you get and what you give are worth the same. So the contract is worth zero and nobody has to pay to enter it.</p>
+<p>Does the market believe that the share will cost 105? No. Say investors expect a return of 9%, because the share is risky. Then they expect a price of 109. The forward price is still 105. The gap of 4 kroner is what the buyer can expect to earn for carrying the risk.</p>
+<p>What happens if everybody becomes more optimistic about next year? If the share still costs 100 today, the forward price is still 105. Good news reaches the forward price through today's price and in no other way.</p>
+
+<h3>13.4 Dividends and storage</h3>
+<p>Now replace the share with a stock index that stands at 100 and pays 2% in dividends over the year. The one who holds the index gets the dividends. The buyer of the forward does not. Holding the index costs 5% in interest but gives back 2%. The forward price is about 103.</p>
+<p>The formula sheet says it exactly. Take one plus the interest rate and divide it by one plus the dividend yield. Raise that to the number of years and multiply by the index today.</p>
+<div class="formula"><div class="eq">F<sub>0</sub> = S<sub>0</sub>((1 + r<sub>f</sub>)/(1 + d))<sup>T</sup></div>
+<div class="where">d is the dividend yield per year. On the formula sheet.</div></div>
+<p>Sometimes you get amounts instead of a yield. Say the share at 100 pays 4 kroner just before delivery. The loan grows to 105 and the dividend covers 4 of it. The forward price is 101. Storage works the other way. A barrel of oil costs 100 dollars, the interest is 5 dollars and storage costs 3. The forward price is 108.</p>
+<p>One rule covers all of this. What it costs to hold the asset raises the forward price. What you earn by holding it lowers the price.</p>
+
+<h3>13.5 Currency is the same formula</h3>
+<p>Back to the salmon and the euros. A euro in a euro account earns interest. That interest plays the part of the dividend. So the story has two interest rates: one for the loan in kroner and one for the deposit in euros.</p>
+<p>The rate is 4% in Norway and 2% in the euro area. Borrow 10 kroner and buy one euro. In one year you owe 10.40 kroner and have 1.02 euros. Divide the kroner by the euros and you get about 10.20 kroner per euro. That is the rate the bank gave her.</p>
+<p>In words: take today's exchange rate and multiply by one plus the home rate. Then divide by one plus the foreign rate. Do this once for each year.</p>
+<div class="formula"><div class="eq">F<sub>0</sub> = x<sub>0</sub>((1 + r<sub>h</sub>)/(1 + r<sub>u</sub>))<sup>T</sup></div>
+<div class="where">x<sub>0</sub> is the price today of one unit of foreign currency, r<sub>h</sub> the home rate and r<sub>u</sub> the foreign rate. On the formula sheet.</div></div>
+<p>Which rate goes on top? Look at how the price is written. EUR/NOK 10 means ten kroner for one euro. The price is in kroner, so the Norwegian rate goes on top.</p>
+<p>A quick check: the currency with the lower interest rate is more expensive forward than today. If you could buy euros forward at 10, you would borrow euros at 2%, earn 4% in kroner and buy the euros back. That would be free money.</p>
+
+<h3>13.6 When the price is wrong</h3>
+<p>This is the task the exam likes. The market has a forward price that is not the fair one. You must show how to earn money on it without any risk. That is called an <b>arbitrage</b>.</p>
+<p>Say another bank pays 10.50 for euros in one year. The fair rate is 10.20. So euros are too expensive in the forward market. Sell what is expensive: sell euros forward. You have no euros, so get them the cheap way: today, with a loan in kroner.</p>
+<p>Follow the money for one euro. Borrow 10 kroner. Buy one euro and put it in the bank. You have not used any money of your own. In one year the euro has become 1.02 euros. You sell all of it at 10.50 and get 10.71 kroner. The loan has become 10.40. You are left with 31 øre. With one million euros that is 310 000 kroner.</p>
+<table class="data"><tr><th>Trade</th><th>Today</th><th>In one year</th></tr>
+<tr><td>Borrow 10 kroner at 4%</td><td>+10 NOK</td><td>−10.40 NOK</td></tr>
+<tr><td>Buy one euro and deposit it at 2%</td><td>−10 NOK</td><td>+1.02 EUR</td></tr>
+<tr><td>Sell 1.02 euros forward at 10.50</td><td>0</td><td>−1.02 EUR and +10.71 NOK</td></tr>
+<tr><td>Total</td><td>0</td><td>+0.31 NOK</td></tr></table>
+<p>Where did the risk go? The euros you deliver come from your own deposit. What a euro costs in one year never enters. That is the difference between an arbitrage and a bet. If you only sold euros forward and waited, you would lose money when the euro goes up.</p>
+<p>If the forward rate is too low, turn everything around. Borrow euros, change them into kroner, put the kroner in the bank and buy the euros back forward.</p>
+
+<h3>13.7 What an old contract is worth</h3>
+<p>The contract is worth zero on the first day, but not afterwards. Say you bought a share forward at 110. One year before delivery, new contracts for the same day are signed at 120. Sell the share forward at 120 and you are sure to get 10 kroner at delivery. At 5% that is worth about 9.50 today.</p>
+<p>In words: take the new forward price, subtract the old one and discount the difference back from the delivery day. For the seller the sign is opposite.</p>
+<div class="formula"><div class="eq">V<sub>t</sub> = (F<sub>t</sub> − F<sub>0</sub>)/(1 + r<sub>f</sub>)<sup>T−t</sup></div>
+<div class="where">V<sub>t</sub> is the value for the buyer at date t and F<sub>t</sub> the forward price then, for the same delivery day. Not on the formula sheet.</div></div>
+
+<h3>13.8 Futures: the same deal on an exchange</h3>
+<p>A forward is a private agreement. You choose the amount and the date yourself, but you must trust the other side. A <b>future</b> is the standard version. It is traded on an exchange with fixed sizes and fixed dates. A clearing house stands between the buyer and the seller. In this course you price a future like a forward.</p>
+<p>The clearing house protects itself with daily settlement. You put money in a margin account. Every evening the gain or the loss of that day goes in or out. Say you have sold oil futures at 80 dollars and the price rises to 82. Then you pay 2 dollars per barrel that same evening. If the account falls below a limit, you get a margin call and must fill it up again to where it started.</p>
+<p>One more word belongs here: the <b>basis</b>. It is the futures price minus the price for delivery now. On the delivery day it is zero. If you close a hedge earlier, you end at the old futures price minus the basis on that day. Sold at 80 and closed at a basis of 1 means 79 dollars per barrel, wherever the oil price has gone.</p>
+
+<h3>13.9 Hedge or bet</h3>
+<p>The salmon company sold euros forward because it will receive euros. The contract gains exactly when the business loses. That is a <b>hedge</b>. Sell forward what you will receive and buy forward what you must pay. A fund without any euros can sign the very same contract. For the fund it is a bet on a weaker euro.</p>
+<p>One year later the euro costs 11 and somebody on the board complains. The company could have had 800 000 kroner more. Was the hedge a mistake? No. A hedge removes the risk and the good surprises go with it. Judge it by the risk it took away and not by what happened afterwards.</p>
+
+<h3>13.10 What the exam asks</h3>
+<p><b>The first type is a currency forward with the wrong price.</b> This was the task in spring 2025. You get the exchange rate, two interest rates and a forward rate. You must say whether there is an arbitrage, describe the trades precisely and find the profit. Start with the fair rate. Compare it with the rate in the market and say which side is too expensive. Then draw the table: one row for each trade, one column for today and one for delivery.</p>
+<p><b>The second type is a good that must be stored.</b> In spring 2019 it was a barrel of oil. First the forward price was above the fair one. Then you buy oil with a loan, store it and sell it forward. Next the price was below the fair one. Then you sell oil from your own tank, put the money in the bank and buy the oil back forward. The storage you save is part of the profit. Without oil in a tank you cannot do this trade.</p>
+<p><b>The third type hides the years.</b> It came on a fall exam. The forward rate looks fair, but it is the fair rate for one year and the contract runs for two. So read the delivery date first. Count the interest for every year, both on the loan and on the deposit.</p>
+<p>A small question can come as well. What is the most the seller of a forward can gain? The agreed price, if the share ends at zero. What is the most she can lose? There is no limit, because there is no highest price for a share.</p>
+
+<h3>13.11 Where points are lost</h3>
+<ul>
+<li><b>The two interest rates change places.</b> The currency the price is written in belongs on top.</li>
+<li><b>The forward price is compared with today's price.</b> Compare it with the fair forward price.</li>
+<li><b>Only one euro is sold forward.</b> The deposit has grown, so sell 1.02 euros.</li>
+<li><b>The profit ends up on the wrong date.</b> In the table it comes at delivery. If you want it today, discount it.</li>
+</ul>
+
+<h3>13.12 Pause and answer</h3>
+<ul>
+<li><b>A share costs 200 kroner and the interest rate is 5%. What is the one-year forward price?</b> 210 kroner.</li>
+<li><b>The same share pays 6 kroner just before delivery. What is the price now?</b> 204, because the buyer of the forward does not get the dividend.</li>
+<li><b>The interest rate is higher in Norway than in the US. Is the dollar cheaper or more expensive forward than today?</b> More expensive. Otherwise you could borrow dollars and earn the Norwegian rate for free.</li>
+<li><b>The fair forward rate for the euro is 10.20 and a bank sells at 10. What do you do?</b> Buy euros forward. Today you borrow euros, change them and put the kroner in the bank.</li>
+<li><b>Why does it cost nothing to enter a forward?</b> What you will get is worth as much today as what you will pay.</li>
+<li><b>You bought forward at 100. New contracts for the same day are signed at 95. Is your contract worth more or less than zero?</b> Less, because you are bound to a price that is too high.</li>
+</ul>
+</section>

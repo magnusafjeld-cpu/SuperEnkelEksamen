@@ -41,6 +41,70 @@ window.EDU_PLATFORM = {
 };
 
 window.EDU_SUBJECTS = [
+  /* Vårens fag først i velgeren. */
+  {
+    id: "fie400",
+    /* Bygget 22. desember 2026 for våren 2027 rundt det som faktisk ble brukt i FIE402 og
+       FIE459: kort kjernepensum, podkast, sjangertrening, oppgaver om og om igjen med nye
+       tall og eksamenssett. Ingen spill, flashcards, quiz, dybdetrening eller lang manual,
+       og ingen datert studieplan. Se docs/fie400-forfatterspek.md. */
+    name: "FIE400 Investments",
+    short: "FIE400",
+    tagline: "NHH · vår 2027",
+    logo: "IN",
+    blurb: "Porteføljer, CAPM og APT, obligasjoner, aksjer og derivater: kort kjernepensum, sjangertrening, oppgaver med nye tall hver gang og alle eksamenssettene.",
+    /* Kobber: den eneste varme fargen i velgeren, så den skilles fra blått, grønt og lilla. */
+    accent: "#b5521b", accentInk: "#8a3d12", accentSoft: "#fbeee5", accentSoft2: "#f5dccb",
+    scripts: ["fag/fie400/data.js", "fag/fie400/kjerne.js", "fag/fie400/sjangre.js", "fag/fie400/sett.js", "fag/fie400/svar.js", "fag/fie400/formelark.js", "fag/fie400/symboler.js"],
+    wrongFactor: 0,
+    /* Tabellhodene har symboler (σ, r, β). Uten dette settes de i store bokstaver, og σ blir Σ. */
+    symbolhoder: true,
+    manual: {
+      candidates: ["FIE400_Manual.html", "fag/fie400/manual.html", "../FIE400_Manual.html"],
+      label: "FIE400_Manual.html",
+      hint: "podkastkildene lastes inn og lagres lokalt (du slipper å velge igjen)",
+      refSections: {},                      // ingen formelsamling i manualen; arket ligger bak knappen
+    },
+    /* Manualen er podkastkildene, ett kapittel per tema. k0 er eksamen selv. */
+    coreChapters: { from: 0, to: 13 },
+    parts: [
+      { id: 0, tag: "Part 0", name: "The exam", chapters: [0] },
+      { id: 1, tag: "Part I", name: "Portfolio choice", chapters: [1, 2, 3] },
+      { id: 2, tag: "Part II", name: "Equilibrium and efficiency", chapters: [4, 5, 6] },
+      { id: 3, tag: "Part III", name: "Fixed income", chapters: [7, 8, 9] },
+      { id: 4, tag: "Part IV", name: "Equity", chapters: [10] },
+      { id: 5, tag: "Part V", name: "Derivatives", chapters: [11, 12, 13] },
+    ],
+    copy: {
+      /* Løsningene i alle settene svarer på «why» og «justify» med én årsakssetning. */
+      sensor: {
+        fag: "FIE400E Investments ved NHH", kort: "FIE400E Investments", felt: "investeringer og finansmarkeder",
+        desimaler: "tre desimaler",
+        mekanisme: "De offisielle løsningene svarer på «why» og «justify» med én til to setninger som sier årsaken. En riktig konklusjon med den årsaken er nok. Lengde gir ikke poeng. Konklusjonen alene gir lite når spørsmålet ber om en begrunnelse.",
+      },
+      rettUtenNokkel: true,                 // tallene i eksamenssettene rettes også uten Claude-nøkkel
+      modulnavn: { "/kjernesporsmal": "Kjerneoppgaver", "/ov": "Eksamensoppgaver", "/notebooklm": "Podkastkilder" },
+      modulnavnKort: { "/kjernesporsmal": "Kjerne", "/sjangre": "Sjangre", "/sett": "Eksamen" },
+      modulikon: { "/ov": "target" },      // Flyt har alt «repeat»
+      /* Nederst på telefonen: øvingen først, ikke lesingen. */
+      mobilnav: ["/", "/sjangre", "/kjernesporsmal", "/flyt", "/sett"],
+      /* Rekkefølgen i menyen følger løpet: lær, kjerne, alt, eksamen. */
+      modulrekke: ["/", "/kjerne", "/sjangre", "/kjernesporsmal", "/flyt", "/ov", "/sett", "/notebooklm"],
+      notebooklmTall: ["Desimaltegnet er punktum og tusenskillet mellomrom: «1 000.5» er tusen komma fem."],
+      notebooklmIntro: "Én podkastkilde per tema, skrevet for å høres. Trykk «Kopier», lim inn som kilde i NotebookLM og lag en lydoversikt. Hver kilde går gjennom ideen, oppskriften, hva eksamen spør om og hvor folk mister poeng, med spørsmål og svar til slutt.",
+      /* Lydoversikten: format «Dybdedykk», lengde «Lengre», språk engelsk. {tema} byttes med tittelen. */
+      notebooklmPrompt: "Make a long and thorough conversation about {tema} for a master's student in finance who listens on a walk without a screen and has an exam in this. Follow the order of the source and cover every section. Explain the intuition first, then say each formula in words and walk through one example slowly with round numbers. Go through the typical exam questions step by step: what is given, what to compute first, what to check at the end. Name the mistakes that cost points and why people make them. Stop often, ask the listener a question, leave a short pause and then give the answer with the reason. End with the questions and answers from the source as a quick oral test. No small talk, no jokes about the topic being hard and nothing that is not in the source.",
+      kjerneIntro: "Det viktigste i FIE400, én kort del per tema. Hver del har oppskriften for oppgavetypene, formlene slik de står på formelarket, de vanligste feilene, tre raske sjekker og en minicase. Teksten er på engelsk, som eksamen.",
+      sjangreIntro: "Én type eksamensoppgave per stige, i samme rekkefølge som temaene. Hvert steg tar ett nytt begrep. Det siste er en oppgave på eksamensnivå.",
+      kjernesporsmalIntro: "Oppgavetypene som kommer på nesten hver eksamen, med nye tall hver gang. Hold på til alle sitter.",
+      flytIntro: "Oppgave etter oppgave så lenge du vil. Appen tar det du har bommet på først, så temaene der du er svakest.",
+      proveIntro: "Prøveeksamener i formatet fra våren 2026, med oppgavetypene som kommer oftest på våreksamen. De er ikke gitt av kurset. Kjør dem på tid. Tallene rettes når du leverer, og forklaringene vurderer du selv mot løsningen.",
+      settIntro: "Ekte eksamener med samme tall og spørsmål som ble gitt, men skrevet med egne ord. Kjør dem som øving med fasit underveis, eller på tid, der fasiten først åpner seg når du leverer.",
+      ovIntro: "Hele eksamensoppgaver med nye tall hver gang. Appen husker hva du kan og velger den oppgaven som er best å øve på nå.",
+    },
+    lazy: { "/trening": ["fag/fie400/trening.js"], "/ov": ["fag/fie400/ov.js"] },
+    modules: ["/kjerne", "/sjangre", "/kjernesporsmal", "/flyt", "/ov", "/sett", "/notebooklm"],
+  },
   {
     id: "sam3",
     name: "SAM3 Makroøkonomi",
@@ -179,6 +243,14 @@ window.EDU_SUBJECTS = [
         tip: "Eierstyring er nesten sikker egen teorioppgave. Ha minst åtte tiltak du kan forklare på tre setninger hver. Øv på eierens verktøykasse: tre tiltak som ikke skremmer lederen." },
     ],
     copy: {
+      /* Den strenge sensoren i eksamenssettene og i «Øv uten stopp» (S.claude.sensor). */
+      sensor: {
+        fag: "FIE402 Corporate Finance ved NHH (eksamen satt av Andrey Kurbatov)",
+        felt: "bedriftsfinans",
+        tvil: "Kurbatov har sagt at sensorene ikke trekker hardt for småting. Er du i tvil mellom to poengsummer, gir du den høyeste.",
+        mekanisme: "Kurbatovs sensorer belønner mekanismen, ikke merkelappen: «value creation» eller «it signals» uten hvorfor gir lite. Nøkkelfraser teller når de brukes riktig, for eksempel «wealth transfer» og «the firm forgoes positive-NPV projects».",
+        mekanismeKort: "Kurbatovs sensorer belønner mekanismen, ikke merkelappen: et begrep uten hvorfor gir lite.",
+      },
       /* NotebookLM-teksten sier hvordan tall leses. Manualen har punktum som
          desimaltegn og både komma og mellomrom som tusenskille. */
       notebooklmTall: ["Desimaltegnet er punktum: «8.0000 %» er åtte prosent, «21.25» er tjueen komma tjuefem.\n  Tusenskillet er komma eller mellomrom: «1,000» og «2 400» er tusen og to tusen fire hundre."],

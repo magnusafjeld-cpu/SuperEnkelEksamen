@@ -25,11 +25,12 @@ const ROT = path.join(__dirname, "..");
 
 const TOMME = new Set(["br", "hr", "img", "wbr"]);
 const LOVLIGE = new Set(["p", "h4", "div", "span", "b", "i", "em", "strong", "sub", "sup", "ul", "ol", "li",
-  "table", "thead", "tbody", "tr", "th", "td", "br", "code"]);
+  "table", "thead", "tbody", "tr", "th", "td", "br", "code", "figure", "figcaption",
+  "svg", "g", "line", "path", "text", "tspan", "circle", "rect", "polyline", "polygon", "ellipse", "defs", "marker", "title"]);
 const INLINE = new Set(["b", "i", "em", "strong", "sub", "sup", "br", "span"]);
-const KLASSER = new Set(["formula", "eq", "where", "worked", "wh", "callout", "tip", "warn", "mech", "h", "data", "n"]);
+const KLASSER = new Set(["formula", "eq", "where", "worked", "wh", "callout", "tip", "warn", "mech", "h", "data", "n", "excel"]);
 
-const ren = (s) => String(s || "").replace(/<\/?(sub|sup)>/g, "").replace(/<[^>]+>/g, " ")
+const ren = (s) => String(s || "").replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<\/?(sub|sup)>/g, "").replace(/<[^>]+>/g, " ")
   .replace(/&[a-z]+;|&#\d+;/g, " ").replace(/\s+/g, " ").trim();
 const ord = (s) => { const t = ren(s); return t ? t.split(" ").length : 0; };
 
@@ -95,7 +96,7 @@ function main() {
   const feil = [], advarsel = [], rader = [];
   const ider = new Set();
   const pos = [0, 0, 0, 0];
-  let lengst = 0, antall = 0, tekststeg = 0;
+  let lengst = 0, antall = 0, tekststeg = 0, klart = 0, klartRett = 0;
 
   alle.forEach((g, gi) => {
     const hvor = g && g.id ? g.id : `sjanger ${gi}`;
@@ -141,6 +142,10 @@ function main() {
           tekststeg++;
           const l = s.options.map((o) => ren(o).length);
           if (l[s.answer] > Math.max(...l.filter((_, k) => k !== s.answer))) lengst++;
+          /* Den andre veien avslører lengden bare noe når ett alternativ skiller seg ut. Er alle
+             omtrent like lange, sier det ingenting at fasiten ikke er strengt lengst. */
+          const sortert = l.slice().sort((x, y) => y - x);
+          if (sortert[0] > 1.15 * sortert[1]) { klart++; if (l[s.answer] === sortert[0]) klartRett++; }
         }
         const p = plan && plan[g.id];
         /* Fasitplanen er nummerert etter id-nummeret, ikke plassen i stigen. */
@@ -166,7 +171,7 @@ function main() {
   if (tekststeg >= 12) {
     const andel = lengst / tekststeg;
     if (andel > 0.4) feil.push(`fasiten er det lengste alternativet i ${lengst} av ${tekststeg} utsagnssteg (${Math.round(andel * 100)} %); hold det under 40 % (fallgruve 7y)`);
-    else if (andel < 0.1) feil.push(`fasiten er det lengste alternativet i bare ${lengst} av ${tekststeg} utsagnssteg; sikt mot rundt 25 % (fallgruve 7y)`);
+    else if (klart >= 12 && klartRett / klart < 0.1) feil.push(`fasiten er klart lengst i bare ${klartRett} av ${klart} utsagnssteg der ett alternativ skiller seg ut; sikt mot rundt 25 % (fallgruve 7y)`);
   }
   console.log(rader.join("\n"));
   console.log(`\n  ${alle.length} sjangre · ${antall} steg · fasit ${pos.join("/")} · fasiten lengst i ${lengst} av ${tekststeg} utsagnssteg`);

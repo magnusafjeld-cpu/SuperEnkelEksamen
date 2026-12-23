@@ -1,0 +1,96 @@
+<section id="k3">
+<h2 class="chap">3 · The single-index model</h2>
+
+<p class="lead-in">You follow two stocks closely and think that both are a little too cheap. You can also buy a plain index fund. How much money do you dare to put into the two stocks and how much into the fund? If you bet everything on your favourites, one bad piece of news can ruin your year. If you only buy the fund, your knowledge is wasted. The single-index model finds the balance. It comes with a recipe of ten steps and all of them are on the formula sheet.</p>
+
+<h3>3.1 Too many numbers</h3>
+<p>You want the best mix of 100 stocks. The ordinary way needs an expected return and a variance for each stock. That is 200 numbers. It also needs the covariance of every pair and there are 4 950 pairs. Nobody can guess more than five thousand numbers well.</p>
+<p>The index model takes a shortcut. It says that stocks move together for one reason only: they all follow the market. So you compare each stock with the market and not with every other stock. Three numbers per stock are enough, plus two for the market. With 100 stocks that is 302.</p>
+
+<h3>3.2 A man, a dog and a leash</h3>
+<p>Picture a man who walks his dog in a park. The man is the market. The dog is your stock. When the man speeds up, the dog speeds up too. A wild dog runs twice as far. A lazy one barely moves. How strongly the dog follows is beta.</p>
+<p>Now and then the dog runs after a cat. That has nothing to do with the man. For a stock this is news about that firm alone: a fire at the factory or a big new contract. We call it the surprise. On average it is zero.</p>
+<p>Some dogs also gain a little ground all the time, even when the man stands still. That is alpha. It is what the stock gives when the market gives nothing.</p>
+<p>Everything here is an excess return: the return minus the risk-free rate. The formula sheet writes it with a capital R. In words, the excess return of a stock is alpha, plus beta times the excess return of the market, plus the surprise.</p>
+<div class="formula"><div class="eq">R<sub>i</sub> = α<sub>i</sub> + β<sub>i</sub>R<sub>M</sub> + e<sub>i</sub></div>
+<div class="where">R<sub>i</sub> is the excess return of stock i, R<sub>M</sub> that of the market and e<sub>i</sub> the surprise. On the formula sheet.</div></div>
+<p>Take a stock with an alpha of 0.5% a month and a beta of 1.5. One month the market gives an excess return of 2%. The model says 0.5 plus 3, which is 3.5%. The stock gave only 2.5%. So the surprise was minus 1%.</p>
+<p>An exam may show this as a picture, with one dot for each month and a line through the dots. The slope of the line is beta. The point where it crosses the vertical axis is alpha. If the dots lie close to the line, the firm has little risk of its own. If they are spread out, it has a lot.</p>
+
+<h3>3.3 Two kinds of risk</h3>
+<p>The risk of a stock has two parts. One comes from the man and the other from the cats. The market part is beta times the standard deviation of the market. The other part is the firm-specific standard deviation. Exams also call it residual or idiosyncratic.</p>
+<p>How do you add the two? Not straight. They have nothing to do with each other, so sometimes they pull in opposite directions. You add the squares, just like the sides of a right-angled triangle. Say that the market part is 30% and the firm part 40%. The total is 50% and not 70%. In words, the variance of a stock is beta squared times the variance of the market, plus the firm-specific variance.</p>
+<div class="formula"><div class="eq">σ<sub>i</sub><sup>2</sup> = β<sub>i</sub><sup>2</sup>σ<sub>M</sub><sup>2</sup> + σ<sup>2</sup>(e<sub>i</sub>)</div>
+<div class="where">σ<sup>2</sup>(e<sub>i</sub>) is the firm-specific variance. On the formula sheet.</div></div>
+<p>How much of the risk comes from the market? Compare the squares. 900 out of 2 500 is 36%. This share is called R squared.</p>
+<p>And two stocks? Picture two dogs on two leashes, held by the same man. They move together because he moves. They never look at each other. So the covariance of two stocks is the product of their betas times the variance of the market. If you need the correlation, divide by both total standard deviations.</p>
+<div class="formula"><div class="eq">Cov(r<sub>i</sub>, r<sub>j</sub>) = β<sub>i</sub>β<sub>j</sub>σ<sub>M</sub><sup>2</sup></div>
+<div class="where">For two different stocks i and j. On the formula sheet. The correlation is not.</div></div>
+
+<h3>3.4 Why not everything in the best stock?</h3>
+<p>Back to your favourites. The index fund already gives you the market and the reward for holding it. You add a stock for one reason: its alpha. But you pay for it with risk that the fund does not have. In the fund the surprises of hundreds of firms cancel out. In your stock they do not.</p>
+<p>So do not ask which stock has the highest alpha. Ask how much alpha you get for the risk you take on. The answer is alpha divided by the firm-specific variance. That is step 1 and the heart of the recipe.</p>
+<p>What if alpha is zero? Then the position is zero. The stock is not bad. You own a little of it through the index and there is no reason to own more. What if alpha is negative? Then the position is negative. You sell the stock short and earn on it being too expensive.</p>
+
+<h3>3.5 The ten steps as a story</h3>
+<p>Ingrid follows a salmon farmer and a software firm. The salmon farmer has an alpha of 2% and a firm-specific standard deviation of 20%. The software firm has an alpha of 4.5% and a firm-specific standard deviation of 30%. The betas are 0.4 and 0.6. The index has an expected excess return of 4.5% and a standard deviation of 15%.</p>
+<p><b>First, the stocks against each other.</b> Square the standard deviation, then divide. For the salmon farmer 0.02 divided by 0.04 is a half. For the software firm 0.045 divided by 0.09 is also a half. The software firm has more than twice the alpha, but so much more risk that the position is the same. Then you scale the positions so that they sum to one. Ingrid gets 50% and 50%.</p>
+<div class="formula"><div class="eq">w<sub>i</sub><sup>0</sup> = α<sub>i</sub>/σ<sup>2</sup>(e<sub>i</sub>), &nbsp; w<sub>i</sub> = w<sub>i</sub><sup>0</sup>/Σw<sub>i</sub><sup>0</sup></div>
+<div class="where">Steps 1 and 2. On the formula sheet.</div></div>
+<p><b>Second, treat the pair as one stock.</b> It is called the active portfolio. Its alpha is the average of 2 and 4.5, which is 3.25%. Its beta is the average of 0.4 and 0.6, which is 0.5. For the variance you square the weights too. A quarter of 0.04 is 0.01. A quarter of 0.09 is 0.0225. Together that is 0.0325, or a standard deviation of 18%. The pair is safer than either stock, because bad news rarely hits both firms at once.</p>
+<div class="formula"><div class="eq">α<sub>A</sub> = Σw<sub>i</sub>α<sub>i</sub>, &nbsp; β<sub>A</sub> = Σw<sub>i</sub>β<sub>i</sub>, &nbsp; σ<sup>2</sup>(e<sub>A</sub>) = Σw<sub>i</sub><sup>2</sup>σ<sup>2</sup>(e<sub>i</sub>)</div>
+<div class="where">Steps 3, 6 and 4. A is the active portfolio. On the formula sheet.</div></div>
+<p><b>Third, the pair against the index.</b> Compare the two offers. The pair gives 3.25% of alpha for a variance of 0.0325. That ratio is 1. The index gives 4.5% for a variance of 0.0225. That ratio is 2. One divided by two is a half. In words, the first weight is alpha per variance in the pair divided by excess return per variance in the index.</p>
+<div class="formula"><div class="eq">w<sub>A</sub><sup>0</sup> = [α<sub>A</sub>/σ<sup>2</sup>(e<sub>A</sub>)]/[E(R<sub>M</sub>)/σ<sub>M</sub><sup>2</sup>]</div>
+<div class="where">Step 5. E(R<sub>M</sub>) is an excess return. On the formula sheet.</div></div>
+<p><b>Fourth, correct for beta.</b> The first weight is right only if the pair has a beta of one. Ingrid's pair has a beta of a half. It gives her little market risk. But market risk is well paid, so she needs more of the index and less of the pair. In words, you divide the first weight by one plus a correction. The correction is one minus beta, times the first weight. For Ingrid it is a half times a half, a quarter. So 0.5 divided by 1.25 is 0.4.</p>
+<div class="formula"><div class="eq">w<sub>A</sub><sup>*</sup> = w<sub>A</sub><sup>0</sup>/[1 + (1 − β<sub>A</sub>)w<sub>A</sub><sup>0</sup>]</div>
+<div class="where">Step 7. On the formula sheet.</div></div>
+<p>With a beta above one it goes the other way. The stocks bring so much market risk that you need less of the index.</p>
+<p><b>Fifth, the final weights.</b> 40% goes to the pair, so 20% to each stock. The other 60% goes to the index. That is step 8.</p>
+
+<h3>3.6 Is it the best mix?</h3>
+<p>First the beta of the whole portfolio. It is 0.6 from the index plus 0.4 times a half from the pair, so 0.8. The expected excess return is 0.8 times 4.5%, which is 3.6%, plus 40% of the alpha, which is 1.3%. Together that is 4.9%.</p>
+<p>The risk has two parts again. The market part is 0.8 times 15%, which is 12%. The firm part is 0.4 times 18%, which is 7.2%. Square them, add and take the root. You get 14%.</p>
+<div class="formula"><div class="eq">E(R<sub>P</sub>) = β<sub>P</sub>E(R<sub>M</sub>) + w<sub>A</sub><sup>*</sup>α<sub>A</sub>, &nbsp; σ<sub>P</sub><sup>2</sup> = β<sub>P</sub><sup>2</sup>σ<sub>M</sub><sup>2</sup> + [w<sub>A</sub><sup>*</sup>σ(e<sub>A</sub>)]<sup>2</sup></div>
+<div class="where">Steps 9 and 10. β<sub>P</sub> is the beta of the whole portfolio, w<sub>M</sub><sup>*</sup> + w<sub>A</sub><sup>*</sup>β<sub>A</sub>. The sheet writes this out in full.</div></div>
+<p>The Sharpe ratio is 4.9 divided by 14, which is 0.35. The index alone has 4.5 divided by 15, which is 0.30.</p>
+<p>How do you know that no other mix is better? There is a neat rule. Square the Sharpe ratio of the index. For each stock, divide alpha by its firm-specific standard deviation and square that too. Add everything and take the root. That is the highest Sharpe ratio anybody can reach. Ingrid has 0.30 for the index, 0.10 for the salmon farmer and 0.15 for the software firm. The squares are 0.09, 0.01 and 0.0225. They sum to 0.1225 and the root is 0.35. She is there.</p>
+<div class="formula"><div class="eq">S<sub>P</sub><sup>2</sup> = S<sub>M</sub><sup>2</sup> + Σ[α<sub>i</sub>/σ(e<sub>i</sub>)]<sup>2</sup></div>
+<div class="where">S<sub>P</sub> is the highest Sharpe ratio and S<sub>M</sub> the one of the index. Not on the formula sheet.</div></div>
+<p>The rule tells you two more things. A negative alpha helps as much as a positive one if you may sell short, because the square is always positive. And the best mix never has a lower Sharpe ratio than the index.</p>
+<p>So compare the two at the end. The slides say it like this. If yours is higher, you have the optimal risky portfolio. If it is lower, there is no optimal risky portfolio. That can only happen when the number you divide by in step 7 is negative. Then your Sharpe ratio is negative too. If it is positive but below the index, look for a slip.</p>
+
+<h3>3.7 From the best mix to one investor</h3>
+<p>The best mix is the same for everybody. How much of it you want depends on how much risk you can live with. In words, the share of the money in the risky portfolio is its expected excess return divided by risk aversion times its variance.</p>
+<div class="formula"><div class="eq">y<sup>*</sup> = E(R<sub>P</sub>)/(Aσ<sub>P</sub><sup>2</sup>)</div>
+<div class="where">A is the risk aversion in U = E(r) − ½Aσ<sup>2</sup>. The sheet writes the numerator as E(r<sub>P</sub>) − r<sub>f</sub>. That is the same number.</div></div>
+<p>Ingrid has a risk aversion of 5. The variance is 0.0196 and five times that is 0.098. So 0.049 divided by 0.098 is a half. Half her money stays risk-free. The rest follows the recipe: 30% of all her money in the index and 10% in each stock.</p>
+<p>Some exams give the investor an unusual utility function, like 0.4 times the expected return minus the variance. Her risk aversion is twice the number in front of the variance divided by the number in front of the return. Two divided by 0.4 is 5. She is just Ingrid in disguise.</p>
+
+<h3>3.8 What the exam asks</h3>
+<p><b>The ten steps by hand.</b> Spring 2026 gave 15 points for two funds and the market portfolio. Part one used Solver and part two wanted the same by hand, with proof that the Sharpe ratio is the highest. Make a table with one column per stock for steps 1 to 4 and step 6. Then do 5, 7 and 8 on one line each. Find the return, the risk and the Sharpe ratio. Compare it with the index and finish with the rule about the squares. Why does Solver agree? Both look for the highest Sharpe ratio with weights that sum to one.</p>
+<p><b>The same in Excel.</b> The index gets a column of its own: an alpha of zero, a beta of one and no firm-specific risk. From the weights you find the alpha, the beta and the firm-specific variance of the whole portfolio, just as in steps 3, 4 and 6. They give you the return, the risk and the Sharpe ratio. Start with equal weights and let Solver make the Sharpe ratio as high as it can.</p>
+<p><b>A whole portfolio for one investor.</b> Spring 2023 gave eight stocks in Excel, one of them with a negative alpha. Then came an investor with the utility function 0.25 times the expected return minus two times the variance. Twice two is four and four divided by 0.25 is a risk aversion of 16. Find her share in the risky portfolio, multiply every weight by it and keep the rest risk-free.</p>
+<p><b>What are the stocks worth?</b> Fall 2023 asked how much more you earn than the index at the same risk. Take the difference in Sharpe ratio and multiply by the standard deviation of the index. Ingrid gets 0.05 times 15%, which is 0.75% a year.</p>
+
+<h3>3.9 Where people lose points</h3>
+<ul>
+<li><b>The standard deviation is not squared in step 1.</b> The recipe wants a variance. But read the table: if it says residual variance, the square is already taken.</li>
+<li><b>The weights are not squared in step 4.</b> Then the active portfolio looks far too risky.</li>
+<li><b>Step 7 is forgotten.</b> The first weight is not the final one unless beta is one.</li>
+<li><b>The minus sign is lost.</b> A negative alpha gives a short position. Carry the sign through every step.</li>
+<li><b>The risk-free rate is subtracted twice.</b> The return from step 9 is already an excess return.</li>
+<li><b>Small alphas are dropped.</b> You may hear that only significant alphas count. The exam solutions use every alpha in the table, so do the same.</li>
+</ul>
+
+<h3>3.10 Pause and answer</h3>
+<ul>
+<li><b>A stock has an alpha of 0.2% and a beta of 2. The market has an excess return of 1%. What does the model expect the stock to give?</b> 0.2 plus 2 times 1. That is 2.2% more than the risk-free rate.</li>
+<li><b>Two stocks have the same alpha. One has twice the firm-specific standard deviation. How large is its position?</b> A quarter of the other one. Twice the standard deviation is four times the variance.</li>
+<li><b>The first weight is 0.4 and the active portfolio has a beta of 1.5. What is the final weight?</b> One minus 1.5 is minus a half. Times 0.4 is minus 0.2. So 0.4 divided by 0.8 is a half.</li>
+<li><b>The index has a Sharpe ratio of 0.4. One stock has an alpha of 3% and a firm-specific standard deviation of 10%. What is the highest Sharpe ratio?</b> 0.4 squared is 0.16 and 0.3 squared is 0.09. The sum is 0.25 and the root is 0.5.</li>
+<li><b>Your portfolio has a Sharpe ratio of 0.28 and the index 0.33. What happened?</b> It is not the best mix, because the index alone does better. The number is positive, so look for a slip.</li>
+<li><b>The utility function is 0.5 times the expected return minus the variance. What is the risk aversion?</b> Two times 1 divided by 0.5. That is 4.</li>
+</ul>
+</section>

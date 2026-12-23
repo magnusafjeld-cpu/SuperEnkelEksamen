@@ -1,0 +1,450 @@
+{
+  "prove1:1:a": {
+    "type": "tekst"
+  },
+  "prove1:1:b": {
+    "type": "tekst"
+  },
+  "prove1:1:c": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "S<sub>F</sub>",
+        "verdi": 0.3,
+        "enhet": ""
+      },
+      {
+        "navn": "S<sub>G</sub>",
+        "verdi": 0.3333333333333333,
+        "enhet": ""
+      },
+      {
+        "navn": "S<sub>H</sub>",
+        "verdi": 0.4,
+        "enhet": ""
+      }
+    ],
+    "tallPoeng": 1.5,
+    "tekstLedd": "Which fund do you recommend and is it the same for both investors? Why?"
+  },
+  "prove1:1:d": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "y* in the fund, A = 2",
+        "verdi": 80.0,
+        "enhet": "%"
+      },
+      {
+        "navn": "y* in the fund, A = 4",
+        "verdi": 40.0,
+        "enhet": "%"
+      },
+      {
+        "navn": "Sharpe ratio of both",
+        "verdi": 0.4,
+        "enhet": ""
+      }
+    ]
+  },
+  "prove1:1:e": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight F",
+        "verdi": 104.1196388261851,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Weight G",
+        "verdi": -18.340857787810375,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Weight H",
+        "verdi": 14.221218961625281,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.3603265821429863,
+        "enhet": ""
+      }
+    ]
+  },
+  "prove1:1:f": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Weight F",
+        "verdi": 66.33906633906632,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Weight G",
+        "verdi": -6.142506142506135,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Weight H",
+        "verdi": 39.80343980343981,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.4594682917363407,
+        "enhet": ""
+      }
+    ],
+    "tallPoeng": 2,
+    "tekstLedd": "Does the combination depend on the risk aversion of the investor? Why?"
+  },
+  "prove1:1:g": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Weight F",
+        "verdi": 44.91837443556794,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Weight G",
+        "verdi": 20.0,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Weight H",
+        "verdi": 35.08162556443211,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.44751967195394526,
+        "enhet": ""
+      }
+    ],
+    "tallPoeng": 2,
+    "tekstLedd": "Is the Sharpe ratio higher or lower than in part f)? Why?"
+  },
+  "prove1:1:h": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Weight F, A = 2",
+        "verdi": 124.99999999999993,
+        "enhet": "%",
+        "abs": 0.5
+      },
+      {
+        "navn": "Risk-free asset, A = 2",
+        "verdi": -88.42592592592588,
+        "enhet": "%",
+        "abs": 0.6
+      },
+      {
+        "navn": "Weight F, A = 4",
+        "verdi": 62.499999999999964,
+        "enhet": "%",
+        "abs": 0.3
+      },
+      {
+        "navn": "Risk-free asset, A = 4",
+        "verdi": 5.787037037037058,
+        "enhet": "%",
+        "abs": 0.4
+      },
+      {
+        "navn": "Sharpe ratio of both",
+        "verdi": 0.4594682917363407,
+        "enhet": ""
+      }
+    ],
+    "tallPoeng": 2.5,
+    "tekstLedd": "Does each investor borrow or lend? Give the weights in G and H as well."
+  },
+  "prove1:2:a": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Weight K",
+        "verdi": 100.00000000000007,
+        "enhet": "%",
+        "abs": 0.4
+      },
+      {
+        "navn": "Weight L",
+        "verdi": -16.666666666666675,
+        "enhet": "%",
+        "abs": 0.4
+      },
+      {
+        "navn": "Weight market",
+        "verdi": 16.66666666666663,
+        "enhet": "%",
+        "abs": 0.4
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.35496478698597694,
+        "enhet": ""
+      }
+    ]
+  },
+  "prove1:2:b": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Weight K",
+        "verdi": 100.00000000000007,
+        "enhet": "%",
+        "abs": 0.4
+      },
+      {
+        "navn": "Weight L",
+        "verdi": -16.666666666666675,
+        "enhet": "%",
+        "abs": 0.3
+      },
+      {
+        "navn": "Weight market",
+        "verdi": 16.66666666666663,
+        "enhet": "%",
+        "abs": 0.3
+      },
+      {
+        "navn": "Sharpe ratio",
+        "verdi": 0.35496478698597694,
+        "enhet": ""
+      },
+      {
+        "navn": "Expected excess return of K",
+        "verdi": 7.199999999999999,
+        "enhet": "%"
+      }
+    ],
+    "tallPoeng": 7.5,
+    "tekstLedd": "Same answers as in part a)? Is it the maximum? What is the expected excess return of L? Why do K and L get so different weights?"
+  },
+  "prove1:3:a": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "y<sub>1</sub>",
+        "verdi": 4.0,
+        "enhet": "%",
+        "abs": 0.05
+      },
+      {
+        "navn": "y<sub>2</sub>",
+        "verdi": 3.5,
+        "enhet": "%",
+        "abs": 0.05
+      },
+      {
+        "navn": "y<sub>3</sub>",
+        "verdi": 3.2,
+        "enhet": "%",
+        "abs": 0.05
+      }
+    ],
+    "tallPoeng": 2,
+    "tekstLedd": "What are the three durations and why?"
+  },
+  "prove1:3:b": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Value",
+        "verdi": 472.7957457854151,
+        "enhet": "NOK",
+        "tol": 0.001
+      },
+      {
+        "navn": "Duration",
+        "verdi": 1.5823177282480656,
+        "enhet": "years",
+        "tol": 0.003
+      }
+    ]
+  },
+  "prove1:3:c": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Exact value",
+        "verdi": 476.43314845428927,
+        "enhet": "NOK",
+        "tol": 2e-05
+      },
+      {
+        "navn": "Initial YTM",
+        "verdi": 3.583864439752238,
+        "enhet": "%",
+        "tol": 0.004
+      },
+      {
+        "navn": "Value with the approximation",
+        "verdi": 476.4068926297754,
+        "enhet": "NOK",
+        "tol": 2e-05
+      }
+    ],
+    "tallPoeng": 4,
+    "tekstLedd": "Is the approximated value too high or too low? Why?"
+  },
+  "prove1:3:d": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Total face value, 1-year ZCB",
+        "verdi": 689.0188070061945,
+        "enhet": "NOK",
+        "tol": 0.002
+      },
+      {
+        "navn": "Total face value, 3-year ZCB (minus if short)",
+        "verdi": -311.12733232901945,
+        "enhet": "NOK",
+        "tol": 0.003,
+        "alt": [
+          311.12733232901945
+        ],
+        "merknad": "Begge fortegn godtas, siden oppgaven sier at posisjonen er kort."
+      }
+    ],
+    "tallPoeng": 3,
+    "tekstLedd": "Is the portfolio from part b) immune to interest rate risk? Why or why not?"
+  },
+  "prove1:3:e": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Exact y<sub>3</sub>",
+        "verdi": 3.4017386499425095,
+        "enhet": "%",
+        "abs": 0.05
+      },
+      {
+        "navn": "Best guess for y<sub>3</sub>",
+        "verdi": 3.6999999999999997,
+        "enhet": "%",
+        "tol": 0.004
+      }
+    ],
+    "tallPoeng": 3,
+    "tekstLedd": "Why is that your best guess?"
+  },
+  "prove1:3:f": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Duration one year from now",
+        "verdi": 2.494906614969161,
+        "enhet": "years",
+        "tol": 0.004
+      }
+    ],
+    "tallPoeng": 1.5,
+    "tekstLedd": "Is the portfolio still immune? How can its duration be longer or shorter than the longest maturity?"
+  },
+  "prove1:3:g": {
+    "type": "tall",
+    "tall": [
+      {
+        "navn": "Price",
+        "verdi": 104.7213650080695,
+        "enhet": "NOK",
+        "tol": 0.001
+      },
+      {
+        "navn": "Duration",
+        "verdi": 1.9449087512487426,
+        "enhet": "years",
+        "tol": 0.003
+      },
+      {
+        "navn": "YTM",
+        "verdi": 3.5141638807668185,
+        "enhet": "%",
+        "tol": 0.002
+      }
+    ]
+  },
+  "prove1:3:h": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Value",
+        "verdi": 577.5171107934846,
+        "enhet": "NOK",
+        "tol": 0.001
+      },
+      {
+        "navn": "Duration",
+        "verdi": 1.6480664760490316,
+        "enhet": "years",
+        "tol": 0.003
+      }
+    ],
+    "tallPoeng": 1,
+    "tekstLedd": "Is the duration higher or lower than in part b)? Why?"
+  },
+  "prove1:3:i": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Arbitrage profit of the smallest trade (0 if there is none)",
+        "verdi": 29.85199999999986,
+        "enhet": "NOK",
+        "tol": 0.004,
+        "alt": [
+          14.92599999999993
+        ],
+        "merknad": "Halvparten er gevinsten per kupongobligasjon. Den godtas når handelen er riktig forklart."
+      }
+    ],
+    "tallPoeng": 1,
+    "tekstLedd": "Is there an arbitrage opportunity? How do you exploit it?"
+  },
+  "prove1:4:a": {
+    "type": "tekst"
+  },
+  "prove1:4:b": {
+    "type": "tekst"
+  },
+  "prove1:4:c": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "Today's price of the portfolio",
+        "verdi": 12.401380670611442,
+        "enhet": "$",
+        "tol": 0.005
+      }
+    ],
+    "tallPoeng": 4,
+    "tekstLedd": "Show the strikes and the payoffs in the four states and Δ, B and the value in both nodes in year 1."
+  },
+  "prove1:4:d": {
+    "type": "blandet",
+    "tall": [
+      {
+        "navn": "New price of the portfolio",
+        "verdi": 11.1612426035503,
+        "enhet": "$",
+        "tol": 0.005
+      }
+    ],
+    "tallPoeng": 3,
+    "tekstLedd": "Show the returns and the extra cash flows. Is the price higher or lower than in part c)? Why?"
+  }
+}

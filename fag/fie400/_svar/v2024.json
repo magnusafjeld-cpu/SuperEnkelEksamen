@@ -1,0 +1,390 @@
+{
+ "v2024:1:a": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "U of AAA, A = 2",
+    "verdi": 0.027500000000000004,
+    "enhet": "",
+    "abs": 0.0006
+   },
+   {
+    "navn": "U of CCC, A = 2",
+    "verdi": 0.02750000000000001,
+    "enhet": "",
+    "abs": 0.0006
+   },
+   {
+    "navn": "U of AAA, A = 4",
+    "verdi": 0.0050000000000000044,
+    "enhet": "",
+    "abs": 0.0006
+   },
+   {
+    "navn": "U of CCC, A = 4",
+    "verdi": -0.09499999999999997,
+    "enhet": "",
+    "abs": 0.0006
+   }
+  ],
+  "tallPoeng": 2,
+  "tekstLedd": "The ranking for A = 2 and for A = 4",
+  "merknad": "Tallene er nyttene som avgjør andre- og tredjeplassen. BBB er først for begge. Det står i rangeringen."
+ },
+ "v2024:1:b": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Sharpe ratio, AAA",
+    "verdi": 0.2,
+    "enhet": ""
+   },
+   {
+    "navn": "Sharpe ratio, BBB",
+    "verdi": 0.39999999999999997,
+    "enhet": ""
+   },
+   {
+    "navn": "Sharpe ratio, CCC",
+    "verdi": 0.37142857142857144,
+    "enhet": ""
+   }
+  ],
+  "tallPoeng": 1.5,
+  "tekstLedd": "Which stock do you recommend? Does it depend on the Sharpe ratio or the utility function? Why?"
+ },
+ "v2024:1:c": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Intercept of the CAL",
+    "verdi": 2.0,
+    "enhet": "%"
+   },
+   {
+    "navn": "Slope of the CAL",
+    "verdi": 0.39999999999999997,
+    "enhet": ""
+   }
+  ],
+  "merknad": "Selve plottet sammenlignes med figuren i løsningen."
+ },
+ "v2024:1:d": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Share in the stock from (b), A = 2",
+    "verdi": 99.99999999999997,
+    "enhet": "%"
+   },
+   {
+    "navn": "Share in the stock from (b), A = 4",
+    "verdi": 49.999999999999986,
+    "enhet": "%"
+   },
+   {
+    "navn": "Sharpe ratio of both portfolios",
+    "verdi": 0.39999999999999997,
+    "enhet": ""
+   }
+  ]
+ },
+ "v2024:1:e": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Weight of AAA",
+    "verdi": -0.1473684210526316,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Weight of BBB",
+    "verdi": 0.7473684210526315,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Weight of CCC",
+    "verdi": 0.4000000000000002,
+    "enhet": "",
+    "abs": 0.005
+   }
+  ],
+  "tallPoeng": 3,
+  "tekstLedd": "Does the mix depend on the Sharpe ratio or the utility function? Why?",
+  "merknad": "abs 0,005 fordi Solver kan stoppe litt før optimum. Eksakte vekter: −14/95, 71/95 og 38/95."
+ },
+ "v2024:1:f": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Risk-free, A = 2",
+    "verdi": -0.6379310344827578,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "BBB, A = 2",
+    "verdi": 1.224137931034482,
+    "enhet": "",
+    "abs": 0.005,
+    "alt": [
+     122.4137931034
+    ]
+   },
+   {
+    "navn": "CCC, A = 2",
+    "verdi": 0.6551724137931034,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "Risk-free, A = 4",
+    "verdi": 0.1810344827586211,
+    "enhet": "",
+    "abs": 0.005
+   },
+   {
+    "navn": "BBB, A = 4",
+    "verdi": 0.612068965517241,
+    "enhet": "",
+    "abs": 0.005
+   }
+  ],
+  "merknad": "Oppgaven spør om åtte vekter. Fem av dem er nok til å avsløre feil y* eller feil tangentportefølje."
+ },
+ "v2024:2:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "β<sub>M</sub>",
+    "verdi": 1,
+    "enhet": ""
+   }
+  ]
+ },
+ "v2024:2:b": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "r<sub>f</sub>",
+    "verdi": 2.0000000000000004,
+    "enhet": "%"
+   }
+  ]
+ },
+ "v2024:2:c": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "E(r<sub>A</sub>)",
+    "verdi": 14.000000000000002,
+    "enhet": "%"
+   },
+   {
+    "navn": "E(r<sub>B</sub>)",
+    "verdi": 6.000000000000001,
+    "enhet": "%"
+   }
+  ]
+ },
+ "v2024:2:d": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Expected price of A",
+    "verdi": 9.400000000000002,
+    "enhet": "$"
+   },
+   {
+    "navn": "Expected price of B",
+    "verdi": 12.9,
+    "enhet": "$"
+   }
+  ]
+ },
+ "v2024:2:e": {
+  "type": "tekst"
+ },
+ "v2024:3:a": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "1-year ZCB",
+    "verdi": 99.00990099009901,
+    "enhet": "$",
+    "tol": 0.001
+   },
+   {
+    "navn": "2-year ZCB",
+    "verdi": 97.06617486471404,
+    "enhet": "$",
+    "tol": 0.001
+   },
+   {
+    "navn": "3-year ZCB",
+    "verdi": 94.23223345470444,
+    "enhet": "$",
+    "tol": 0.001
+   }
+  ],
+  "merknad": "Toleranse 0,1 %, så 100 ikke godtas for den ettårige."
+ },
+ "v2024:3:b": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Duration, 1-year ZCB",
+    "verdi": 1,
+    "enhet": "years"
+   },
+   {
+    "navn": "Duration, 2-year ZCB",
+    "verdi": 2,
+    "enhet": "years"
+   },
+   {
+    "navn": "Duration, 3-year ZCB",
+    "verdi": 3,
+    "enhet": "years"
+   }
+  ]
+ },
+ "v2024:3:c": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Value of the portfolio",
+    "verdi": 290.3083093095175,
+    "enhet": "$",
+    "tol": 0.001
+   }
+  ]
+ },
+ "v2024:3:d": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Duration",
+    "verdi": 1.983542780615691,
+    "enhet": "years",
+    "tol": 0.003
+   }
+  ],
+  "merknad": "Toleranse 0,3 %, så det uveide snittet 2 ikke godtas."
+ },
+ "v2024:3:e": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Total face value, 1-year ZCB",
+    "verdi": 390.7986702972384,
+    "enhet": "$"
+   },
+   {
+    "navn": "Total face value, 3-year ZCB (negative if short)",
+    "verdi": -205.54245080078397,
+    "enhet": "$"
+   }
+  ],
+  "tallPoeng": 6,
+  "tekstLedd": "Is the portfolio from (d) immune? Why or why not?",
+  "merknad": "Offisielt 390,866 og −205,613, fordi durasjonen er avrundet til 1,984. Innenfor toleransen."
+ },
+ "v2024:3:f": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Duration with the new yields",
+    "verdi": 0.016044450964768038,
+    "enhet": "years",
+    "abs": 0.003
+   }
+  ],
+  "tallPoeng": 3,
+  "tekstLedd": "Is the portfolio still immune? Why or why not?",
+  "merknad": "Med de offisielle, avrundede pålydendene blir durasjonen 0,0156."
+ },
+ "v2024:4:a": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Bought put meets the vertical axis at",
+    "verdi": 175,
+    "enhet": "$"
+   },
+   {
+    "navn": "Bought put reaches zero at a share price of",
+    "verdi": 175,
+    "enhet": "$"
+   },
+   {
+    "navn": "Sold put meets the vertical axis at",
+    "verdi": -175,
+    "enhet": "$"
+   },
+   {
+    "navn": "Sold put reaches zero at a share price of",
+    "verdi": 175,
+    "enhet": "$"
+   }
+  ],
+  "tallPoeng": 2,
+  "tekstLedd": "Describe the two graphs below and above the strike price"
+ },
+ "v2024:4:b": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "The put meets the vertical axis at",
+    "verdi": 175,
+    "enhet": "$"
+   },
+   {
+    "navn": "The put reaches zero at a share price of",
+    "verdi": 175,
+    "enhet": "$"
+   },
+   {
+    "navn": "Share and put together meet the vertical axis at",
+    "verdi": 175,
+    "enhet": "$"
+   }
+  ],
+  "tallPoeng": 1.5,
+  "tekstLedd": "Describe the combined payoff. What is the strategy called and what is its purpose?"
+ },
+ "v2024:4:c": {
+  "type": "tall",
+  "tall": [
+   {
+    "navn": "Price of the put",
+    "verdi": 46.48452518262205,
+    "enhet": "$"
+   }
+  ],
+  "merknad": "Offisielt 46,482 fordi Δ er avrundet til −0,809. En amerikansk put ville kostet 50 (innløst med en gang) og godtas ikke."
+ },
+ "v2024:4:d": {
+  "type": "blandet",
+  "tall": [
+   {
+    "navn": "Arbitrage-free call price",
+    "verdi": 3.2799884659746112,
+    "enhet": "$"
+   },
+   {
+    "navn": "Arbitrage profit per call today (0 if there is none)",
+    "verdi": 1.7200115340253888,
+    "enhet": "$"
+   }
+  ],
+  "tallPoeng": 3,
+  "tekstLedd": "Is there an arbitrage opportunity? If so, which positions do you take today?",
+  "merknad": "Offisielt 3,277 og 1,723, fordi putten er avrundet til 46,482."
+ },
+ "v2024:4:e": {
+  "type": "tekst"
+ }
+}

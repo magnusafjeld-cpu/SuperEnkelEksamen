@@ -1,6 +1,6 @@
 ---
 tags: [prosjekt, historikk]
-oppdatert: 2026-12-05
+oppdatert: 2026-12-23
 ---
 
 # Tidslinje
@@ -125,5 +125,6 @@ ikke står i commit-meldingene.
 | 2. desember 2026 | [[FIE402 Corporate Finance]]: prediksjon 7 | Det som er sannsynlig, men ikke fikk plass i prediksjon 6: lederkontrakt, bruk av fri kontantstrøm, brannsalg og gjeldsoverheng, CDS, utgang mot gebyr og fusjon av belånte firmaer. Bygg 243 |
 | 4. desember 2026 | Ny modul: Oppgavetyper | Oppslagsverk over alt som kan komme i FIE402: 35 typer i fem kategorier med steg, feller og setningen å skrive, rangert etter sannsynlighet og med merking «Kan» eller «Må øves». Bygg 248 |
 | 5. desember 2026 | Oppgavetyper bygd om med øvemodus | Delt i de fire delene av pensum etter podkastkilden, med en egen side per type som forklarer oppgaven skritt for skritt. Ny øvemodus: en case per type som løses ett steg om gangen med «Hva gjør du nå?», «Vis steget» og egenvurdering. Bygg 249 |
+| 23. desember 2026 | Nytt fag: [[FIE400 Investments]] for våren 2027 | Bygd rundt oppgaver: Flyt med nye tall, sjangertrening, hele oppgaver, prøveeksamener, kort kjernepensum og podkastkilder. Spill, kort og quiz er utelatt i dette faget. Forsiden er en temaoversikt uten dagsplan. Flyt fikk nytt startkort og kompakt oppgavekort på telefon i alle fag. Bygg 310. Se [[Moduler og visninger]] |
 
 Lest ovenfra og ned er fortellingen: *ett fag → en plattform*.
