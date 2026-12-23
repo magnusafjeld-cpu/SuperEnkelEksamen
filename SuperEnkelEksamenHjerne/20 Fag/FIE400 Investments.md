@@ -5,7 +5,7 @@ oppdatert: 2026-12-23
 
 # FIE400 Investments
 
-Fag nummer seks. Id `fie400` (lagringsnøkkel, endres aldri), aksentfarge `#b5521b`, logo «IN». Emnekoden er
+Fag nummer seks. Id `fie400` (lagringsnøkkel, endres aldri), aksentfarge `#2251ff` på marineblå `#051c2c` (var kobber til bygg 312), logoen er en kurslinje med markør. Emnekoden er
 FIE400E, og eksamen er våren 2027. **Fagteksten er på engelsk, appen rundt er norsk**, som i
 [[FIE402 Corporate Finance]].
 

@@ -128,5 +128,6 @@ ikke står i commit-meldingene.
 | 23. desember 2026 | Nytt fag: [[FIE400 Investments]] for våren 2027 | Bygd rundt oppgaver: Flyt med nye tall, sjangertrening, hele oppgaver, prøveeksamener, kort kjernepensum og podkastkilder. Spill, kort og quiz er utelatt i dette faget. Forsiden er en temaoversikt uten dagsplan. Flyt fikk nytt startkort og kompakt oppgavekort på telefon i alle fag. Bygg 310. Se [[Moduler og visninger]] |
 | 23. desember 2026 | [[FIE400 Investments]]: De fire store | Fire eksamensoppgaver har gitt 75 til 85 av 100 poeng hver vår siden 2023. De står nå øverst med hver sin side: veien gjennom dem, oppgaven del for del, øving på bare de oppgavetypene og hele oppgaver med oppsummering. Egen podkastkilde om alle fire. «Øv» på et tema åpner ikke lenger en annen økt som er i gang. Bygg 311 |
 | 23. desember 2026 | [[FIE400 Investments]]: nytt dashbord og logo | Farget toppfelt med det neste steget, ett kort med tegning per stor oppgave og tynne målere i stedet for bokser. Fag kan ha en tegning i logoflisen (`merke`) i stedet for bokstaver, og Investments har en kurslinje med markør på mørk bunn. Bygg 312 |
+| 23. desember 2026 | [[FIE400 Investments]]: blått i stedet for kobber | Marineblå og elektrisk blå i logo, dashbord og manual. Bygg 313 |
 
 Lest ovenfra og ned er fortellingen: *ett fag → en plattform*.

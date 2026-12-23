@@ -672,7 +672,7 @@ body.tr-modal-åpen{overflow:hidden;}
 .tk-trinn.ferdig .tk-tall{color:#1d7a47;font-weight:600;}
 @media (hover:hover) and (pointer:fine){.tk-trinn:hover .tk-navn{color:var(--accent-ink);}.tk-stor{transition:box-shadow .16s ease-out,border-color .16s ease-out;}.tk-stor:hover{box-shadow:var(--shadow-md);border-color:var(--accent-soft-2);}.tk-hode:hover .tk-pil{transform:translateX(3px);}}
 /* Toppfeltet i fagets farge. Første linje er reserve for nettlesere uten color-mix. */
-.hero.tk-topp{background:linear-gradient(135deg,var(--accent-ink),var(--accent));background:linear-gradient(135deg,color-mix(in srgb,var(--accent-ink) 58%,#17100c) 0%,var(--accent-ink) 52%,var(--accent) 100%);display:flex;align-items:flex-end;gap:28px;padding:32px 34px;margin-bottom:30px;box-shadow:var(--shadow-md);}
+.hero.tk-topp{background:linear-gradient(135deg,var(--accent-ink),var(--accent));background:linear-gradient(135deg,color-mix(in srgb,var(--accent-ink) 58%,#03141f) 0%,var(--accent-ink) 52%,var(--accent) 100%);display:flex;align-items:flex-end;gap:28px;padding:32px 34px;margin-bottom:30px;box-shadow:var(--shadow-md);}
 .tk-topp h1{font-size:32px;font-weight:700;letter-spacing:-.025em;margin:8px 0 8px;}
 .tk-topp .eyebrow{text-transform:uppercase;}
 .tk-topp p{line-height:1.5;}
@@ -1604,8 +1604,8 @@ window.EDU_DATA = {};
 
 <!-- Fag + oppsett. Fagets egne datafiler (fag/<id>/*.js) lastes dynamisk når
      faget er valgt — derfor må motoren under aldri snapshotte EDU_DATA. -->
-<script src="js/subjects.js?v=312"></script>
-<script src="js/config.js?v=312"></script>
+<script src="js/subjects.js?v=313"></script>
+<script src="js/config.js?v=313"></script>
 
 <!-- Motoren. Hver bundle er internt organisert som IIFE-komponenter:
      bundle-core  = pensumparser + utils + store + srs + søk + repetisjon + metrics + router
@@ -1623,35 +1623,35 @@ window.EDU_DATA = {};
      privat       = private fag fra en privat Supabase-bøtte, bare for eieren
      picker       = fag-velger, tema og dynamisk lasting av fagdata
      boot         = app-skall, ruting og innholdslasting -->
-<script src="js/bundle-core.js?v=312"></script>
-<script src="js/bundle-views.js?v=312"></script>
-<script src="js/bundle-lyn.js?v=312"></script>
-<script src="js/bundle-dybde.js?v=312"></script>
-<script src="js/bundle-sett.js?v=312"></script>
-<script src="js/bundle-case.js?v=312"></script>
-<script src="js/bundle-mock.js?v=312"></script>
-<script src="js/bundle-historier.js?v=312"></script>
-<script src="js/bundle-kapitteloppgaver.js?v=312"></script>
-<script src="js/bundle-problemsett.js?v=312"></script>
-<script src="js/bundle-oppgavetyper.js?v=312"></script>
-<script src="js/bundle-sjangre.js?v=312"></script>
-<script src="js/bundle-notebooklm.js?v=312"></script>
-<script src="js/bundle-kjerne.js?v=312"></script>
-<script src="js/bundle-temakart.js?v=312"></script>
-<script src="js/bundle-formelark.js?v=312"></script>
-<script src="js/bundle-symboler.js?v=312"></script>
-<script src="js/bundle-trening.js?v=312"></script>
-<script src="js/bundle-sorter.js?v=312"></script>
-<script src="js/bundle-forstaelse.js?v=312"></script>
-<script src="js/bundle-ov.js?v=312"></script>
-<script src="js/bundle-sjekkliste.js?v=312"></script>
-<script src="js/bundle-forelesninger.js?v=312"></script>
-<script src="js/bundle-claude.js?v=312"></script>
-<script src="js/sjakk-kjerne.js?v=312"></script>
-<script src="js/bundle-sjakk.js?v=312"></script>
-<script src="js/account.js?v=312"></script>
-<script src="js/privat.js?v=312"></script>
-<script src="js/picker.js?v=312"></script>
-<script src="js/boot.js?v=312"></script>
+<script src="js/bundle-core.js?v=313"></script>
+<script src="js/bundle-views.js?v=313"></script>
+<script src="js/bundle-lyn.js?v=313"></script>
+<script src="js/bundle-dybde.js?v=313"></script>
+<script src="js/bundle-sett.js?v=313"></script>
+<script src="js/bundle-case.js?v=313"></script>
+<script src="js/bundle-mock.js?v=313"></script>
+<script src="js/bundle-historier.js?v=313"></script>
+<script src="js/bundle-kapitteloppgaver.js?v=313"></script>
+<script src="js/bundle-problemsett.js?v=313"></script>
+<script src="js/bundle-oppgavetyper.js?v=313"></script>
+<script src="js/bundle-sjangre.js?v=313"></script>
+<script src="js/bundle-notebooklm.js?v=313"></script>
+<script src="js/bundle-kjerne.js?v=313"></script>
+<script src="js/bundle-temakart.js?v=313"></script>
+<script src="js/bundle-formelark.js?v=313"></script>
+<script src="js/bundle-symboler.js?v=313"></script>
+<script src="js/bundle-trening.js?v=313"></script>
+<script src="js/bundle-sorter.js?v=313"></script>
+<script src="js/bundle-forstaelse.js?v=313"></script>
+<script src="js/bundle-ov.js?v=313"></script>
+<script src="js/bundle-sjekkliste.js?v=313"></script>
+<script src="js/bundle-forelesninger.js?v=313"></script>
+<script src="js/bundle-claude.js?v=313"></script>
+<script src="js/sjakk-kjerne.js?v=313"></script>
+<script src="js/bundle-sjakk.js?v=313"></script>
+<script src="js/account.js?v=313"></script>
+<script src="js/privat.js?v=313"></script>
+<script src="js/picker.js?v=313"></script>
+<script src="js/boot.js?v=313"></script>
 </body>
 </html>

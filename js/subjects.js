@@ -56,10 +56,10 @@ window.EDU_SUBJECTS = [
     tagline: "NHH · vår 2027",
     logo: "IN",
     /* Tegningen i logoflisen, i et felt på 48 × 48. Strekene er hvite. «logo» over er reserve. */
-    merke: "<path d='M-3 36L5 30L10 33L17 22L23 27L32 15L38 19L51 7V50H-3Z' fill='#fff' opacity='0.13' stroke='none'/><path d='M32 -2V50' stroke='#e8894a' stroke-width='2' stroke-linecap='butt'/><path d='M-3 36L5 30L10 33L17 22L23 27L32 15L38 19L51 7' stroke='#fff' stroke-width='3.1'/><circle cx='32' cy='15' r='4' fill='#e8894a' stroke='none'/>", merkeBunn: "#161618",
+    merke: "<path d='M-3 36L5 30L10 33L17 22L23 27L32 15L38 19L51 7V50H-3Z' fill='#fff' opacity='0.13' stroke='none'/><path d='M32 -2V50' stroke='#00a9f4' stroke-width='2' stroke-linecap='butt'/><path d='M-3 36L5 30L10 33L17 22L23 27L32 15L38 19L51 7' stroke='#fff' stroke-width='3.1'/><circle cx='32' cy='15' r='4' fill='#00a9f4' stroke='none'/>", merkeBunn: "#051c2c",
     blurb: "Porteføljer, CAPM og APT, obligasjoner, aksjer og derivater: kort kjernepensum, sjangertrening, oppgaver med nye tall hver gang og alle eksamenssettene.",
-    /* Kobber: den eneste varme fargen i velgeren, så den skilles fra blått, grønt og lilla. */
-    accent: "#b5521b", accent2: "#dd843a", accentInk: "#8a3d12", accentSoft: "#fbeee5", accentSoft2: "#f5dccb",
+    /* Dyp marineblå og elektrisk blå, i stil med McKinsey (var kobber til og med bygg 312). */
+    accent: "#2251ff", accent2: "#00a9f4", accentInk: "#0b3182", accentSoft: "#eaefff", accentSoft2: "#d0dbff",
     scripts: ["fag/fie400/data.js", "fag/fie400/kjerne.js", "fag/fie400/sjangre.js", "fag/fie400/sett.js", "fag/fie400/svar.js", "fag/fie400/formelark.js", "fag/fie400/symboler.js"],
     wrongFactor: 0,
     /* Tabellhodene har symboler (σ, r, β). Uten dette settes de i store bokstaver, og σ blir Σ. */
