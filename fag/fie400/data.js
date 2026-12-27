@@ -41,6 +41,9 @@ window.EDU_DATA.temakart = {
         id: "portefolje", navn: "Portefølje", poeng: "15 til 25 p", naar: "hver vår",
         tegning: "<path d='M4 28.4L44 5.1' stroke-width='2.8' opacity='.72'/><path d='M38.5 9.8Q-5 26 32 43.4' stroke-width='4'/><circle cx='25.3' cy='16' r='4.8' fill='currentColor' stroke='none'/>",
         intro: "Tre fond eller noen aksjer, en risikofri rente og én eller to investorer. Du rangerer fondene, finner den beste blandingen og sier hvor mye hver investor skal legge i den. Delene merket Excel løses med Solver.",
+        /* Podkast 15 og runden rett etterpå, i samme rekkefølge som podkasten. */
+        kapittel: 15,
+        runde: ["nytte-rang-09", "nytte-sharpe-07", "nytte-ystar-09", "marko-minvar-09", "marko-tangent-06", "marko-tak-01", "marko-maal-01", "marko-endelig-03", "nytte-annen-06", "marko-optimal-03"],
         steg: [{ les: 1 }, { laer: "allokering" }, { les: 2 }, { laer: "tangent" }, { laer: "excel" }],
         oppgaver: [
           { id: "ov-nytte1", navn: "Three funds and two investors", p: 22 },

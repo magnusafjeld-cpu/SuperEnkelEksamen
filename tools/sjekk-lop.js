@@ -39,6 +39,10 @@ const ider = new Set(), temaIder = new Set((K.temaer || []).map((t) => t.id)), a
     if (o.navn !== x.tittel) si(`${hvor}: ${o.id} heter «${x.tittel}», ikke «${o.navn}»`);
     if (!!o.excel !== excel) si(`${hvor}: ${o.id} ${excel ? "har" : "har ikke"} Excel-deler`);
   });
+  if (l.kapittel != null && !kapitler.includes(l.kapittel)) si(`${hvor}: podkasten peker på kapittel ${l.kapittel}, som ikke står i parts i js/subjects.js`);
+  const iLøpet = new Set((l.deler || []).flatMap((d) => d.typer || [])), ider2 = new Set(((D.trening || {}).sporsmal || []).map((s) => s.id));
+  (l.runde || []).forEach((id) => { if (!ider2.has(id)) si(`${hvor}: runden peker på ${id}, som ikke finnes`); else if (!iLøpet.has(id.replace(/-s?\d+$/, ""))) si(`${hvor}: ${id} i runden hører ikke til noen av delene`); });
+  if ((l.runde || []).length && l.runde.length !== (l.deler || []).length) si(`${hvor}: runden har ${l.runde.length} oppgaver, men oppgaven har ${l.deler.length} deler`);
   const sett = new Set();
   (l.deler || []).forEach((d, i) => {
     const her = `${hvor} del ${i + 1} (${d.navn})`;

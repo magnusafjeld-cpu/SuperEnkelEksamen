@@ -832,6 +832,12 @@ window.EDU = window.EDU || {};
     const f = o.flyt;
     const pool = flytPool(o.temaer, o.fokus);
     if (!pool.length) return null;
+    /* Runden rett etter podkasten: de faste oppgavene i rekkefølge, uten trekning. Har du
+       svart på den som står i planen før, får du en annen med nye tall. */
+    if (o.runde && (f.plan || []).length) {
+      const fast = pool.find((sp) => sp.id === f.plan[0]);
+      if (fast) return { sp: flytLogg(fast.id) ? annenFormulering(fast, new Set(f.hist || []), fast.id) : fast, hvorfor: "runde" };
+    }
     const nå = S.u.nowTs();
     const hist = f.hist || [];
     const nylig = new Set(hist.slice(-25));
@@ -843,7 +849,7 @@ window.EDU = window.EDU || {};
        ikke har sett, og når alt er sett, de som sitter og har minst TILFELDIG_MARGIN
        kort igjen til repetisjon. Køen og det svake venter ett kort. Slik kommer det
        heller aldri to kjente på rad mens noe er usett (regelen fra bygg 288). */
-    if (f.hvorfor && f.hvorfor !== "tilfeldig") {
+    if (f.hvorfor && f.hvorfor !== "tilfeldig" && f.hvorfor !== "runde") {
       const usette = [], faste = [], tatt = new Set();
       /* Ikke noe du har sett blant de siste 25 kortene. */
       const settNylig = new Set(hist.slice(-25).map((id) => { const x = pool.find((q) => q.id === id); return x ? nøkkel(x) : id; }));
@@ -979,7 +985,7 @@ window.EDU = window.EDU || {};
       hist: (f.hist || []).concat(sp.id).slice(-40),
       siste: (f.siste || []).concat(sp.tema).slice(-3),
       sidenRep: hvorfor === "repetisjon" ? 0 : (f.sidenRep || 0) + 1,
-      stil, hvorfor,
+      stil, hvorfor, plan: hvorfor === "runde" ? f.plan.slice(1) : f.plan || null,
     });
     return Object.assign({}, o, { ids, pos: ids.length - 1, flyt, angre: null,
       svar: uten(o.svar), forsok: uten(o.forsok), losst: uten(o.losst), gitt: uten(o.gitt), tall: uten(o.tall), vistAlt: uten(o.vistAlt), hjelp: uten(o.hjelp), gjett: uten(o.gjett), usikker: uten(o.usikker), ganske: uten(o.ganske) });
@@ -1009,8 +1015,9 @@ window.EDU = window.EDU || {};
     if ((location.hash || "").indexOf(fHash()) !== 0) history.replaceState(null, "", location.pathname + location.search + fHash());
     utkast = { id: null, tekst: "", feil: "" };
     visFull = false;
-    const o = { ids: [], svar: {}, temaer, fokus, lop: opt.lop || null, del: opt.del || null, modus: "flyt", igjen: valg().feil === "igjen", regn: regnefag() && !!valg().regn, start: S.u.nowTs(), slutt: null, pos: 0,
-      flyt: { teller: 0, n: 0, r: 0, g: 0, per: {}, ko: [], hist: [], siste: [], stil: [0, 0, 0, 0], sidenRep: 0 } };
+    const plan = (opt.plan || []).filter((id) => flytPool(temaer, fokus).some((sp) => sp.id === id));
+    const o = { ids: [], svar: {}, temaer, fokus, lop: opt.lop || null, del: opt.del || null, runde: plan.length || null, modus: "flyt", igjen: valg().feil === "igjen", regn: regnefag() && !!valg().regn, start: S.u.nowTs(), slutt: null, pos: 0,
+      flyt: { teller: 0, n: 0, r: 0, g: 0, per: {}, ko: [], hist: [], siste: [], stil: [0, 0, 0, 0], sidenRep: 0, plan: plan.length ? plan : null } };
     o.flyt.m0 = flytTall(temaer, fokus).mestret;
     svarRekke();
     const v = flytVelg(o);
@@ -1018,7 +1025,7 @@ window.EDU = window.EDU || {};
     S.app.refresh(); window.scrollTo({ top: 0 });
   }
   /* Utvalgene fra temaoversikten: de store eksamensoppgavene, hele eller én del av dem. */
-  const løpUtvalg = (id, del) => (S.views.temakart && S.views.temakart.utvalg ? S.views.temakart.utvalg(id, del) : null);
+  const løpUtvalg = (id, del, runde) => (S.views.temakart && S.views.temakart.utvalg ? S.views.temakart.utvalg(id, del, runde) : null);
   const løpFor = (o) => (o && o.lop ? løpUtvalg(o.lop, o.del) : null);
   function startLøp(id, del) {
     const u = løpUtvalg(id, del), o = økt();
@@ -1027,7 +1034,7 @@ window.EDU = window.EDU || {};
     startFlyt(u.temaer, u.fokus, u);
   }
   const likeMengder = (a, b) => { const x = new Set(a || []), y = new Set(b || []); return x.size === y.size && [...x].every((k) => y.has(k)); };
-  const sammeUtvalg = (o, v) => likeMengder(o.temaer, v.temaer) && likeMengder(o.fokus, v.fokus);
+  const sammeUtvalg = (o, v) => !!o.runde === !!(v.plan || []).length && likeMengder(o.temaer, v.temaer) && likeMengder(o.fokus, v.fokus);
   /* Det som står i køen når en økt er over, er ikke lært ennå. Det forfaller med en gang,
      så det kommer igjen tidlig i neste økt. Skrives rett i lagringen, uten å melde fra. */
   function køForfaller(o) {
@@ -1035,6 +1042,9 @@ window.EDU = window.EDU || {};
     ((o.flyt || {}).ko || []).forEach((e) => { const g = ex[LP() + e.id]; if (g) ex[LP() + e.id] = Object.assign({}, g, { f: nå, c: Math.min(g.c != null ? g.c : 0, kortNå()) }); });
   }
   function flytVidere(o) {
+    /* Runden rett etter podkasten er over når planen er tom. Resultatet viser hva som satt,
+       og «Øv videre» går over i vanlig øving, der det du bommet på, kommer igjen. */
+    if (o.runde && !((o.flyt || {}).plan || []).length) { lagreØkt(Object.assign({}, o, { slutt: S.u.nowTs(), runde: null, rundeFerdig: true })); S.app.refresh(); window.scrollTo({ top: 0 }); return; }
     const v = flytVelg(o);
     if (!v) { lagreØkt(Object.assign({}, o, { slutt: S.u.nowTs() })); S.app.refresh(); return; }
     visFull = false;
@@ -1274,12 +1284,12 @@ window.EDU = window.EDU || {};
     const wrap = el(".fade-in");
     const pct = f.n ? Math.round(100 * f.r / f.n) : 0;
     const løp = løpFor(o), app = document.documentElement.classList.contains("flyt-app");
-    wrap.appendChild(sh().pageHead(fNavn() + (løp ? " · " + løp.navn : ""), "Økta er avsluttet", null));
+    wrap.appendChild(sh().pageHead(fNavn() + (løp ? " · " + løp.navn : ""), o.rundeFerdig ? "Runden etter podkasten er ferdig" : "Økta er avsluttet", null));
     const kort = el(".card.pad-lg");
     const t = flytTall(o.temaer, o.fokus);
     /* Knappene står øverst, så Fortsett er synlig uten å bla (Magnus, 11. des. 2026). */
     kort.appendChild(el(".row.wrap", { style: { gap: "10px", marginBottom: "20px" } },
-      el("button.btn.primary", { onclick: () => { lagreØkt(Object.assign({}, o, { slutt: null })); flytVidere(økt()); } }, kjerne() ? "Fortsett" : "Fortsett Flyt"),
+      el("button.btn.primary", { onclick: () => { lagreØkt(Object.assign({}, o, { slutt: null, runde: null, rundeFerdig: null })); flytVidere(økt()); } }, o.rundeFerdig ? "Øv videre" : kjerne() ? "Fortsett" : "Fortsett Flyt"),
       /* Kom du fra et av løpene, går veien tilbake dit. Flyt som egen app har bare denne siden. */
       løp && !app ? el("button.btn", { onclick: () => { forkastØkt(); S.router.navigate(løp.href); } }, "Tilbake til " + løp.hjem) : null,
       el("button.btn.ghost", { onclick: () => { forkastØkt(); S.app.refresh(); } }, løp && !app ? "Andre oppgaver i Flyt" : "Tilbake til oppsettet")));
@@ -1616,7 +1626,8 @@ window.EDU = window.EDU || {};
       const t = flytTall(o.temaer, o.fokus);
       const hull = t.bommet, lærer = t.usikker, ko = (f.ko || []).length;
       const HVORFOR = { igjen: "Kommer igjen fordi du bommet", igjenUsikker: "Kommer igjen fordi du var usikker", igjenGjettet: "Kommer igjen fordi du gjettet", igjenHjelp: "Kommer igjen fordi du brukte hjelp",
-        repetisjon: "Repetisjon av noe du kunne", hull: "Et hull fra før", laerer: "Noe du var usikker på", ny: "Nytt spørsmål", tilfeldig: "Tilfeldig oppgave", ajour: "Du er à jour. Repetisjon før tiden" };
+        repetisjon: "Repetisjon av noe du kunne", hull: "Et hull fra før", laerer: "Noe du var usikker på", ny: "Nytt spørsmål", tilfeldig: "Tilfeldig oppgave", ajour: "Du er à jour. Repetisjon før tiden",
+        runde: `Etter podkasten: ${(o.runde || 0) - (f.plan || []).length} av ${o.runde || 0}` };
       /* Bare i appen: én tynn linje med grunnen og «Mer». */
       kortEl.appendChild(el(".tr-apphode",
         el("span.tiny.muted", HVORFOR[f.hvorfor] || ""),
@@ -2211,7 +2222,8 @@ window.EDU = window.EDU || {};
     /* #/flyt?pakker=a,b   fra en studieplan: fortsetter økta som er i gang, ellers en ny
        #/flyt?temaer=x,y   bare disse temaene
        #/flyt?lop=<id>     oppgavetypene i en av de store eksamensoppgavene, med &del=<nr>
-                           bare én del av den. lop=alle er alle sammen
+                           bare én del av den. lop=alle er alle sammen. &runde=1 er
+                           runden rett etter podkasten: faste oppgaver i rekkefølge
        De to siste fortsetter bare en økt med nøyaktig samme utvalg. Før 23. desember 2026
        åpnet de økta som var i gang uansett, så du fikk et annet tema enn du trykket på. */
     if (!kjerne() && (q.pakker || q.temaer || q.lop)) {
@@ -2223,7 +2235,7 @@ window.EDU = window.EDU || {};
         const pk = String(q.pakker || "").split(",").map((x) => x.trim()).filter(Boolean);
         const fraPakker = (FLYT().pakker || []).filter((p) => pk.includes(p.id)).flatMap((p) => p.temaer);
         const fraTemaer = String(q.temaer || "").split(",").map((x) => x.trim()).filter((x) => temaFor(x));
-        const v = (q.lop && løpUtvalg(q.lop, q.del))
+        const v = (q.lop && løpUtvalg(q.lop, q.del, q.runde))
           || (fraPakker.length ? { temaer: fraPakker } : fraTemaer.length ? { temaer: fraTemaer, husk: false } : { temaer: flytStandard() });
         if (pågår && sammeUtvalg(o, v)) { S.app.refresh(); return; }
         if (pågår) køForfaller(o);

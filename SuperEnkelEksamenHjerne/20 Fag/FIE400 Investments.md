@@ -1,6 +1,6 @@
 ---
 tags: [fag, fie400, innhold]
-oppdatert: 2026-12-23
+oppdatert: 2026-12-26
 ---
 
 # FIE400 Investments
@@ -37,8 +37,8 @@ per tema, faste spørsmålsformer og det som sjelden kommer, står i `docs/fie40
 | Kjerneoppgaver og Flyt | Én familie = én oppgavetype på eksamen, med nye tall hver gang. «Regn selv først» er på | `_trening/<tema>.py` |
 | Eksamensoppgaver (`/ov`) | Hele oppgaver på 15 til 30 poeng med nye tall | `_ov/<pakke>.py` |
 | Eksamenssett | Fire prøveeksamener og åtte tidligere eksamener, omskrevet med samme tall. Tallene rettes automatisk også uten Claude-nøkkel (`rettUtenNokkel`), og forklaringene gir du poeng selv | `_sett/NN-<id>.js`, `_svar/<id>.json` |
-| Podkastkilder | Én kilde per tema og én om de fire store samlet (k14), skrevet for øret, med «Kopier prompt» | `_fragmenter/kN.html` |
-| Formelarket | Knapp i Flyt og Kjerneoppgaver, samme ark som på eksamen | `tools/fie400-bygg-formelark.py` |
+| Podkastkilder | Én kilde per tema, én om de fire store samlet (k14) og én om porteføljeoppgaven alene (k15), skrevet for øret, med «Kopier prompt» | `_fragmenter/kN.html` |
+| Formelarket | Fast knapp nederst til høyre på alle sider, som i FIE402. På telefon ligger den i linja øverst mens du øver i Flyt og Kjerneoppgaver. Ordrett arket fra høsten 2026, pluss «i»-forklaringer og en liste over det som ikke står der | `tools/fie400-bygg-formelark.py` |
 
 ## Slik bygges det
 
@@ -78,6 +78,12 @@ til en A alene.
 
 Poengene per del i `temakart.lop` er anslag, fordi eksamen bare oppgir poeng per oppgave. Endrer en ny våreksamen bildet,
 rettes `poeng`, `naar` og `aar` der, teksten i `_fragmenter/k14.html` og innledningen på forsiden.
+
+**Rett etter podkasten** (bygg 315). En av de store kan ha sin egen podkast (`kapittel`) og en runde (`runde`): én fast
+oppgave per del, i samme rekkefølge som podkasten. Portefølje har begge. Runden ligger som steg to i veien, før
+lesingen. Den er ferdig når alle typene er prøvd, og avbrutt midtveis tar den bare resten. Etterpå går «Øv videre» over i
+vanlig Flyt, der det du bommet på, kommer først. Når de tre andre får egne podkaster, legges `kapittel` og `runde` til
+der på samme måte. `tools/sjekk-lop.js` kontrollerer at id-ene finnes og at runden har én oppgave per del.
 
 ## Valg som ikke skal reverseres i vanvare
 

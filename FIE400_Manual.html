@@ -51,6 +51,7 @@
 <ol>
 <li style="list-style:none;margin-top:.7em"><b>Part 0 · The exam</b></li>
 <li><a href="#k14">14 · The four big exam problems</a></li>
+<li><a href="#k15">15 · The portfolio problem</a></li>
 <li><a href="#k0">0 · The exam and how to take the points</a></li>
 <li style="list-style:none;margin-top:.7em"><b>Part I · Portfolio choice</b></li>
 <li><a href="#k1">1 · Utility and capital allocation</a></li>
@@ -304,6 +305,314 @@
 <li><b>How long can you spend on 25 points?</b> One hour.</li>
 <li><b>You cannot solve one part and the next part needs the answer. What do you do?</b> Assume a number, say so and go on.</li>
 </ul>
+</section>
+
+<hr class="sec">
+
+<section id="k15">
+<h2 class="chap">15 · The portfolio problem</h2>
+
+<p class="lead-in">The first of the four big problems in the Investments exam is about one question: how should a person place their money when there is a bank and a few risky things to buy? It has come every spring since 2023 and gives 15 to 25 of the 100 points. This chapter takes one example from start to finish. By the end you have solved a whole exam problem in your head.</p>
+
+<h3>15.1 The map before the walk</h3>
+
+<p>The problem always has the same characters. There is a bank with a safe interest rate. There are some risky things to buy, funds or shares. And there is one investor or two, who do not feel the same about risk.</p>
+
+<p>It also has the same path. First you score each fund alone. Then the bank comes in and you choose one fund. Then you decide how much of it to buy. After that you may mix all the funds and you let Excel find the best mix. At the end you say exactly what each investor should own.</p>
+
+<p>In spring 2024 and spring 2026 the problem was built in just this way, with three funds and two investors. It gave 25 points both times. In spring 2023 and spring 2025 the whole problem was in Excel, with eight shares one year and five the other. Then you go more or less straight to the mixes.</p>
+
+<p>Hold on to one sentence all the way. The market decides what you should mix. You decide only how much. Almost every question in this problem is a version of that sentence.</p>
+
+<h3>15.2 The example: three funds, two people</h3>
+
+<p>Meet Lisa and Henrik. They work in the same office and have saved the same amount. Lisa does not mind if her savings go up and down. Henrik checks his account every morning and hates to see a minus.</p>
+
+<p>The bank pays 3% a year and there is no risk in that. We call it the risk-free rate.</p>
+
+<p>They can buy three funds. Harbour lends money to solid firms. City owns shares in shops and restaurants. Gold owns mines.</p>
+
+<p>Each fund has two numbers. The expected return is what it gives in an average year. The standard deviation tells you how far a normal year lands from the average. A high standard deviation means a bumpy ride.</p>
+
+<ul>
+<li>Harbour has an expected return of 5% and a standard deviation of 10%.</li>
+<li>City has an expected return of 10% and a standard deviation of 20%.</li>
+<li>Gold has an expected return of 10% and a standard deviation of 30%.</li>
+</ul>
+
+<p>Look at City and Gold for a second. They have the same expected return, but Gold is much more bumpy. It seems that nobody should ever want Gold. Remember that thought. It is wrong and the reason is the heart of this problem.</p>
+
+<h3>15.3 Step one: give each fund a score</h3>
+
+<p>Suppose first that there is no bank and no mixing. Each person must put everything in one fund. Which one?</p>
+
+<p>It depends on the person, so we need a score that depends on the person. The score is called utility. Begin with the expected return. Then take away a penalty for risk.</p>
+
+<p>The penalty has three pieces. One half, times the risk aversion of the investor, times the variance. The variance is the standard deviation multiplied by itself. The risk aversion is a number called A. If A is high, risk hurts a lot. The exam likes to use 2 and 4, so Lisa has 2 and Henrik has 4.</p>
+
+<div class="formula"><div class="eq">U = E(r) − ½Aσ²</div>
+<div class="where">U is the utility, E(r) the expected return, A the risk aversion and σ the standard deviation. Write percentages as decimals. On the formula sheet.</div></div>
+
+<p>Start with the variances. For Harbour it is 0.10 times 0.10, which is 0.01. For City it is 0.20 times 0.20, which is 0.04. For Gold it is 0.30 times 0.30, which is 0.09. Notice how fast it grows. Gold has three times the standard deviation of Harbour, but nine times the variance.</p>
+
+<p>Now Lisa. Her A is 2, so one half times A is simply 1. Her penalty is the variance itself. Harbour gets 5% minus 1%, which is 4%. City gets 10% minus 4%, which is 6%. Gold gets 10% minus 9%, which is 1%. Her ranking is City, Harbour, Gold.</p>
+
+<p>Then Henrik. His A is 4, so one half times A is 2. His penalties are twice as large. Harbour gets 5% minus 2%, which is 3%. City gets 10% minus 8%, which is 2%. Gold gets 10% minus 18%, which is minus 8%. His ranking is Harbour, City, Gold.</p>
+
+<p>Same funds, same numbers, different winners. That is what the first question is after.</p>
+
+<p>What does a score of 3% mean? It means that Harbour is worth just as much to Henrik as a bank account that pays 3% for sure. Gold is as bad for him as losing 8% for sure.</p>
+
+<h3>15.4 The question without numbers</h3>
+
+<p>In spring 2026 the next question changed the utility function and said that you should not calculate. The new function had 1.5 in front of the return. In front of the risk it had one quarter instead of one half. What may happen to the rankings?</p>
+
+<p>Think of a judge who gives points for speed and takes away points for mistakes. Now the judge gives more for speed and takes away less for mistakes. Who gains? The fast and careless ones.</p>
+
+<p>It is the same here. The return counts more and the risk counts less. So the funds with a high return and a high risk may climb. With our numbers Gold passes Harbour for Lisa. For Henrik City passes Harbour. But you should not calculate this in the exam. You should say who can climb and why.</p>
+
+<p>Here is an answer that works. The new function puts more weight on return and less weight on risk. Risky funds with a high expected return may move up in the ranking. This is most likely for the investor with the low risk aversion, because she minds risk the least.</p>
+
+<h3>15.5 Step two: the bank comes in and the rule changes</h3>
+
+<p>Now each person may split the money between the bank and one fund. Only one fund. Which one?</p>
+
+<p>Many students take the fund with the highest utility. For Henrik that was Harbour. It is the wrong answer. Let us see why.</p>
+
+<p>Ask what each fund pays you for the trouble. Harbour gives 2 percentage points more than the bank and has a risk of 10. That is 0.20 for each unit of risk. City gives 7 more than the bank for a risk of 20. That is 0.35. Gold also gives 7 more, but for a risk of 30. That is 0.23. This number is the Sharpe ratio.</p>
+
+<div class="formula"><div class="eq">S = [E(r) − r<sub>f</sub>]/σ</div>
+<div class="where">S is the Sharpe ratio and r<sub>f</sub> the risk-free rate, here 3%. On the formula sheet.</div></div>
+
+<p>City wins. Now watch what Henrik can do with it. Harbour has a risk of 10%. City has twice that risk. So he puts half of his money in City and leaves half in the bank. His risk is now 10%, just like with Harbour. What does he earn? The average of 10% and 3%, which is 6.5%. Harbour gives 5%. He has the same risk and gets one and a half percentage points more.</p>
+
+<p>So even the careful man should own City. He should just own less of it.</p>
+
+<p>Now see it as a picture. Risk goes to the right and expected return goes up. The bank is a point on the wall at 3%, because it has no risk. City is a point further out and higher up. Draw a straight line from the bank to City. When you split your money between the two, you stand somewhere on that line. It is called the capital allocation line. The Sharpe ratio tells you how steep it is.</p>
+
+<p>A steeper line is better for everybody. Whatever risk you choose, you stand higher up. That is why the choice of fund has nothing to do with how brave you are.</p>
+
+<p>In spring 2024 you also had to draw this line and write its equation. It starts at the bank rate and climbs with the Sharpe ratio.</p>
+
+<div class="formula"><div class="eq">E(r) = 3% + 0.35σ</div>
+<div class="where">The capital allocation line with City. In general it is the risk-free rate plus the Sharpe ratio times the risk. Not on the formula sheet.</div></div>
+
+<p>The exam then asks: does your choice depend on the Sharpe ratio or on the utility function? This is where the words give points. Say it like this. I choose City because it has the highest Sharpe ratio. It gives the steepest capital allocation line. So it is the best choice for every risk-averse investor, whatever the utility function is.</p>
+
+<h3>15.6 Step three: how much?</h3>
+
+<p>Lisa and Henrik have both chosen City. Now they part ways. How much should each of them buy?</p>
+
+<p>The first kroner in City are good. They give extra return and almost no extra risk. But the penalty for risk grows with the square, so each new krone hurts more than the one before. At some point it is no longer worth it. That point is called y star. It is the best share of your money to put in the fund.</p>
+
+<p>In words: take the extra return above the bank. Divide it by the risk aversion times the variance.</p>
+
+<div class="formula"><div class="eq">y<sup>*</sup> = [E(r) − r<sub>f</sub>]/(Aσ²)</div>
+<div class="where">y<sup>*</sup> is the share in the risky fund. The rest is in the bank. There is no one half here. On the formula sheet.</div></div>
+
+<p>The extra return of City is 0.07. The variance is 0.04. For Lisa the number below is 2 times 0.04, which is 0.08. Then 0.07 divided by 0.08 is 0.875. She puts 87.5% in City and 12.5% in the bank.</p>
+
+<p>For Henrik the number below is 4 times 0.04, which is 0.16. His share is 0.4375, so 43.75% in City and 56.25% in the bank. He is twice as risk averse and buys half as much. That is a check you can always do in your head.</p>
+
+<p>The question then asks for the Sharpe ratio of these two portfolios. Do not start to calculate. Both are 0.35. When you put half of your money in a fund, you get half of the extra return and half of the risk. The ratio between them does not move. Lisa and Henrik stand at two different places on the same line.</p>
+
+<h3>15.7 Why a mix can beat all three funds</h3>
+
+<p>Until now they could pick only one fund. Now they may mix all three. This is where the big points are.</p>
+
+<p>Remember that nobody seemed to want Gold. It has the same return as City and more risk. But we have not asked the most important question. When does Gold have its bad years?</p>
+
+<p>People buy gold when they are worried. Then they stay away from shops and restaurants. So Gold tends to do well when City does badly. The two smooth each other out. And Harbour does not care about any of this. It goes its own way.</p>
+
+<p>There is a number for how two funds move together. It is called covariance. If it is positive, they tend to go up and down together. If it is zero, they have nothing to do with each other. If it is negative, one tends to be up when the other is down. In our example Harbour has a covariance of zero with both of the others. City and Gold have a covariance of minus 0.01.</p>
+
+<p>The exam often gives you covariances. Be careful, because there is a similar number called correlation. The correlation is always between minus one and plus one. To go from correlation to covariance, you multiply it by both standard deviations. For City and Gold the correlation is about minus 0.17. Times 0.20 and times 0.30 gives minus 0.01.</p>
+
+<p>Now build a mix. Put 40% in Harbour, 40% in City and 20% in Gold.</p>
+
+<p>The expected return is easy. It is the weighted average. 40% of 5 is 2. 40% of 10 is 4. 20% of 10 is 2. Together that is 8%.</p>
+
+<p>The risk is not an average. You count the variance in pieces. Each fund gives one piece: its weight squared times its variance.</p>
+
+<ul>
+<li>Harbour: 0.16 times 0.01 is 0.0016.</li>
+<li>City: 0.16 times 0.04 is 0.0064.</li>
+<li>Gold: 0.04 times 0.09 is 0.0036.</li>
+</ul>
+
+<p>Together the three pieces are 0.0116. Then every pair of funds gives a piece: two times both weights times the covariance. Only City and Gold have a covariance that is not zero. Two times 0.4 times 0.2 times minus 0.01 is minus 0.0016. So the variance is 0.0116 minus 0.0016, which is exactly 0.01. The standard deviation is the square root of that. It is 10%.</p>
+
+<p>Stop and look at this. Harbour alone has a risk of 10% and gives 5%. This mix also has a risk of 10%, but it gives 8%. The Sharpe ratio is 8 minus 3, divided by 10. That is 0.50. The best single fund had 0.35.</p>
+
+<p>And one fifth of the mix is Gold, the fund that nobody wanted. This is called diversification. Do not judge a fund by how it looks alone. Judge it by what it does to the whole.</p>
+
+<h3>15.8 The sheet you build in Excel</h3>
+
+<p>With three funds you can still do this by hand. With five or eight shares you cannot. So this part is marked for Excel. You build a small sheet once and use it for every question.</p>
+
+<p>Imagine the sheet from top to bottom.</p>
+
+<ul>
+<li>One row with the expected returns.</li>
+<li>One row with the weights. These are the cells Excel may change. Start with the same weight in each.</li>
+<li>One cell with the sum of the weights.</li>
+<li>One cell with the expected return of the mix.</li>
+<li>One cell with the variance of the mix.</li>
+<li>One cell with the standard deviation, which is the square root of the variance.</li>
+<li>One cell with the Sharpe ratio.</li>
+</ul>
+
+<p>For the variance you need a square table with all the covariances. The variance of each fund stands on the diagonal. Each covariance stands in two places, once above the diagonal and once below. If you forget one of them, the risk will be wrong. The function that multiplies such tables is called MMULT.</p>
+
+<p>Test the sheet before you go on. Put one third in each of our three funds. The expected return should be 8.33%, the risk 11.5% and the Sharpe ratio 0.46. If your first numbers look crazy, the mistake is in the sheet. Then no tool can help you.</p>
+
+<p>The tool that finds the weights is called Solver. You always tell it three things. What should be as large or as small as possible? Which cells may you change? Which rules must hold? One rule is always there: the weights must sum to one.</p>
+
+<p>There is a trap in the Solver window. A small box says that variables without a limit should not be negative. It is ticked when you open Solver. With that box ticked you have banned negative weights without knowing it. Untick it, unless the question says that short sales are not allowed.</p>
+
+<h3>15.9 Two mixes you must find</h3>
+
+<p>The first one is the mix with the lowest risk. Its name is the minimum variance portfolio. Tell Solver to make the standard deviation as small as possible.</p>
+
+<p>For our funds you get 70% in Harbour, 20% in City and 10% in Gold. The expected return is 6.5% and the risk is about 8.4%. That is lower than the risk of Harbour, the safest fund of the three. You make a safe portfolio safer when you add a little of two risky funds. That sounds strange the first time, but it is the same idea as before. Their bad years do not come at the same time.</p>
+
+<p>The Sharpe ratio is 3.5 divided by 8.4, which is about 0.42.</p>
+
+<p>The second one is the mix with the highest Sharpe ratio. Its name is the tangent portfolio. Tell Solver to make the Sharpe ratio as large as possible. The answer is the mix we already built: 40% Harbour, 40% City and 20% Gold, with a Sharpe ratio of 0.50.</p>
+
+<p>Why the name? Go back to the picture. All the mixes with the best return for their risk form a curve that bends to the right. Start at the bank on the wall and swing a line upwards until it only just touches the curve. The point where it touches is the tangent portfolio. No line that starts at the bank can be steeper and still reach something you can buy.</p>
+
+<p>Now the exam asks why the second mix has a higher Sharpe ratio than the first. Say it like this. The minimum variance portfolio only looks at risk. The tangent portfolio looks for the best trade-off between return and risk.</p>
+
+<p>It also asks again whether the best mix depends on the utility function. The answer is the same as for one fund. It depends only on the Sharpe ratio. Lisa and Henrik should hold the same mix.</p>
+
+<h3>15.10 When somebody adds a rule</h3>
+
+<p>Then comes a rule about the weights. There are two kinds.</p>
+
+<p>The first is that short sales are not allowed. To sell short means that you borrow something, sell it and buy it back later. In the table it shows up as a negative weight. If it is banned, all the weights must be zero or higher.</p>
+
+<p>What is the best mix of our funds now? Before you touch Solver, look at the weights you have. 40, 40 and 20. They are all positive. So the rule takes nothing away from you and the answer is the same as before. This is exactly what happened in spring 2026. It was enough to see it and say it.</p>
+
+<p>It is not always like that. Suppose that Harbour is expected to give only 2%, less than the bank. Now Solver wants to sell Harbour short. You get minus 50% in Harbour, 100% in City and 50% in Gold. The Sharpe ratio is 0.469. Ban short sales and Harbour drops to zero. Then two thirds is in City and one third in Gold. The Sharpe ratio falls to 0.458.</p>
+
+<p>The second kind is a limit on each weight. In spring 2025 every weight had to be between minus 25% and plus 25%. Try it on our three funds with the old numbers. Say that no fund can have more than 35%. The best mix had 40% in Harbour and 40% in City, so both must come down. Now you get 35, 35 and 30. The expected return goes up to 8.25%, but the risk goes up to 11%. The Sharpe ratio falls from 0.50 to 0.48.</p>
+
+<p>Notice the trap. The expected return went up and the portfolio still got worse. Always compare the Sharpe ratios.</p>
+
+<p>The exam asks if the Sharpe ratio with the rule is higher or lower and why. The sentence is this. A restriction can never improve the best solution. The Sharpe ratio falls, or it stays the same if the rule does not bind. If your Solver says that it went up, your first answer was not the best one. Go back and run it again.</p>
+
+<h3>15.11 The curve and the target</h3>
+
+<p>In 2023 and 2025 you also had to draw the efficient frontier. That is the curve with the highest expected return for each level of risk, using only the risky funds.</p>
+
+<p>You need five points. The first one is the minimum variance portfolio. Then you raise the risk a little and ask Solver for the highest expected return with exactly that risk. Raise it again and repeat. In 2025 the step was one percentage point. In 2023 it was two. Put risk along the bottom and expected return up the side.</p>
+
+<p>Sometimes you get a target for the return instead. Say that somebody wants an expected return of 9.5% from our three funds, without using the bank. Now you turn it around. Ask Solver for the lowest risk and add a rule that the expected return must be 9.5%. The answer is 10% Harbour, 60% City and 30% Gold. The risk is 13.8%.</p>
+
+<p>Is that a good idea? Compare it with the bank and the best mix. To get 9.5% you need 6.5 above the bank. The best mix gives 5 above the bank. So you put 130% in the best mix and borrow 30%. The risk is 130% of 10, which is 13%. You reach the same target with less risk. The bank makes everyone better off.</p>
+
+<h3>15.12 Step four: what Lisa and Henrik should own</h3>
+
+<p>Here is the last step. Many people stop one step too early. The best mix is not the answer for an investor. You must also say how much of it.</p>
+
+<p>Use the formula for y star again, now with the numbers of the mix. The extra return is 0.05 and the variance is 0.01.</p>
+
+<p>Henrik first. 4 times 0.01 is 0.04. Then 0.05 divided by 0.04 is 1.25. He should have 125% of his money in the mix. That surprises people. Henrik is the careful one and he should take a loan? Yes, because the mix is so well spread that it is no riskier than Harbour. When risk gets better paid, even a careful person buys more.</p>
+
+<p>Now multiply 1.25 by each weight in the mix. 1.25 times 40% is 50%. So he has 50% in Harbour, 50% in City and 25% in Gold. That sums to 125%. The bank gets minus 25%, which means a loan. Together it is 100%.</p>
+
+<p>Then Lisa. 2 times 0.01 is 0.02. 0.05 divided by 0.02 is 2.5. She has 100% in Harbour, 100% in City and 50% in Gold. The bank gets minus 150%. In the exam the loan has the same interest rate as the bank account, unless it says something else.</p>
+
+<p>Look at the proportions. In both portfolios there is as much Harbour as City and half as much Gold. Same mix, different amounts.</p>
+
+<p>What do they get? Henrik earns 3% plus 1.25 times 5%, which is 9.25%. His risk is 1.25 times 10%, which is 12.5%. The extra return is 6.25. Divide by 12.5 and the Sharpe ratio is 0.50. Lisa earns 15.5% with a risk of 25%. Her Sharpe ratio is 0.50 too. Taking a loan does not make you smarter. It only moves you further out on the same line.</p>
+
+<p>Now follow Henrik from the start. With only Harbour his score was 3%. With City and the bank it was about 4.5%. With the best mix and the bank it is about 6.1%. Each new choice made him better off and none of them changed who he is.</p>
+
+<h3>15.13 When the utility function is strange</h3>
+
+<p>Sometimes the function is not the usual one. In spring 2023 it was one quarter of the expected return minus the variance. There was no A in it at all. The y star on the formula sheet does not fit any more.</p>
+
+<p>Do not panic. The mix is still the same, because the Sharpe ratio knows nothing about utility. Only the last step changes. You find y yourself in three moves.</p>
+
+<p>Say that the utility is one half of the expected return minus two times the variance. Use our best mix.</p>
+
+<p>Move one. Write the return and the variance of the whole portfolio with y in them. The return is 0.03 plus 0.05 times y. The variance is 0.01 times y squared.</p>
+
+<p>Move two. Put them into the function. One half of the return is 0.015 plus 0.025 times y. Two times the variance is 0.02 times y squared.</p>
+
+<p>Move three. Take the derivative with respect to y and set it equal to zero. The first part gives 0.025. The second part gives 0.04 times y. So 0.025 must be equal to 0.04 times y and y is 0.625. This person puts 62.5% in the mix and 37.5% in the bank.</p>
+
+<div class="formula"><div class="eq">U = aE(r) − cσ²  gives  y<sup>*</sup> = a[E(r) − r<sub>f</sub>]/(2cσ²)</div>
+<div class="where">a is the number in front of the return and c is everything in front of the variance. Not on the formula sheet.</div></div>
+
+<p>The two below the line is what people forget. It comes from the derivative of y squared.</p>
+
+<h3>15.14 The detective question</h3>
+
+<p>In spring 2025 the last question turned everything around. You got a finished portfolio and had to say if it could be the best one for somebody.</p>
+
+<p>Here is one. 30% in the bank, 28% in Harbour, 28% in City and 14% in Gold. Can this be right for anybody?</p>
+
+<p>Your first idea may be to add up the weights. They sum to 100%. That proves nothing, because every portfolio does.</p>
+
+<p>Look only at the risky part. It is 70% of the money. Divide each weight by 70%. 28 divided by 70 is 40%. The next is also 40%. 14 divided by 70 is 20%. That is the tangent portfolio. So yes, it is the best portfolio for somebody. That person has a risk aversion of about 7.</p>
+
+<p>Here is another one. 30% in the bank, 28% in Harbour, 24% in City and 18% in Gold. Divide by 70% again. You get 40, 34 and 26. That is not the best mix. So it is wrong for everybody. No level of risk aversion can explain wrong proportions, because risk aversion only decides how much.</p>
+
+<h3>15.15 How to work in the exam</h3>
+
+<p>You have four hours for 100 points. That is a little less than two and a half minutes for each point. If the problem gives 25 points, you can use one hour on it.</p>
+
+<ul>
+<li>Read the utility function first. Is it the usual one?</li>
+<li>Look at the interest rate. If the returns are for one month, the bank rate must also be for one month.</li>
+<li>Answer the questions on single funds with a calculator. They are quick points.</li>
+<li>Build the sheet once. Test it with equal weights. Then copy it for each new question.</li>
+<li>Go in this order: lowest risk, best mix, best mix with the rule, the portfolio of each investor.</li>
+<li>Write one sentence for each why. Give three decimals and do not round on the way.</li>
+</ul>
+
+<p>If Solver refuses to work, assume some weights that sum to one, say that you do it and go on. You can still show how you find y and the final portfolio.</p>
+
+<h3>15.16 Where people lose points</h3>
+
+<ul>
+<li>They square the wrong way. 0.20 squared is 0.04 and not 0.40.</li>
+<li>They put the one half into y star. It belongs in the utility and nowhere else.</li>
+<li>They choose the fund with the highest utility when there is a bank. Then the Sharpe ratio decides, also for the careful one.</li>
+<li>They forget to subtract the bank rate in the Sharpe ratio or in y star.</li>
+<li>They divide by the standard deviation in y star. It must be the variance. In the Sharpe ratio it is the other way round.</li>
+<li>They leave the box in Solver ticked and get no negative weights.</li>
+<li>They give the careful investor the minimum variance portfolio. Henrik should own the same mix as Lisa, only less of it.</li>
+<li>They stop at the best mix and forget to multiply by y star.</li>
+<li>They forget the loan. If the funds sum to 125%, the bank is minus 25%.</li>
+<li>They give a number when the question asks why.</li>
+</ul>
+
+<h3>15.17 The whole problem in one breath</h3>
+
+<p>Without a bank, utility picks the fund and people disagree. With a bank, the Sharpe ratio picks the fund and everybody agrees. When you may mix, the tangent portfolio is the best fund you can build. A rule can never make it better. Risk aversion decides only how much each person buys and the rest is in the bank or borrowed from it.</p>
+
+<h3>15.18 Pause and answer</h3>
+
+<ul>
+<li>A fund has an expected return of 9% and a standard deviation of 20%. The investor has a risk aversion of 3. What is the utility? The variance is 0.04. One half times 3 times 0.04 is 0.06. So the utility is 9% minus 6%, which is 3%.</li>
+<li>All the money must go into one fund. What decides the choice? The utility. Two people can choose differently.</li>
+<li>Now there is also a bank. What decides the choice of fund? The Sharpe ratio. Everybody chooses the same fund.</li>
+<li>The bank pays 2%. A fund has an expected return of 8% and a standard deviation of 15%. What is the Sharpe ratio? 6 divided by 15, which is 0.40.</li>
+<li>A mix gives 6% more than the bank and has a variance of 0.02. The investor has a risk aversion of 4. What is y star? 4 times 0.02 is 0.08. Then 0.06 divided by 0.08 is 0.75. She puts 75% in the mix and 25% in the bank.</li>
+<li>The same mix, but an investor with a risk aversion of 2. What is y star now? Twice as much, 150%. This investor borrows half of what they own.</li>
+<li>Whose portfolio has the higher Sharpe ratio, the one with 75% or the one with 150%? Neither. They stand on the same line.</li>
+<li>What do you ask Solver to do when you look for the lowest risk? Make the standard deviation as small as possible by changing the weights. The weights must sum to one.</li>
+<li>What do you ask Solver to do when you look for the best mix? Make the Sharpe ratio as large as possible. The weights must still sum to one.</li>
+<li>The best mix has a weight of minus 10% in one share. Then short sales are banned. What happens to the Sharpe ratio? It falls, because the best mix is no longer allowed.</li>
+<li>All the weights in the best mix are positive. Then short sales are banned. What changes? Nothing.</li>
+<li>The best mix is 60% in one share and 40% in another. A person has 50% in the bank, 30% in the first and 20% in the second. Can that be the best portfolio for somebody? Yes. 30 out of 50 is 60% and 20 out of 50 is 40%.</li>
+<li>Why can a fund with a low Sharpe ratio still belong in the best mix? Because it may do well when the others do badly. Then it takes away risk from the whole.</li>
+</ul>
+
 </section>
 
 <hr class="sec">

@@ -28,12 +28,15 @@
            lop?: { navn, note?, kapittel?: <podkasten om alle>, fotnote?,
                    liste: [{ id, navn, poeng?, naar?, intro?, tegning?: <innholdet i en svg på 48 × 48>,
                      steg: [{ les: <kjernedel> } | { laer: <sjanger-id> }],
+                     kapittel?: <podkasten om bare denne oppgaven>,
+                     runde?: [<spørsmåls-id>]  rett etter podkasten: én oppgave per del, i rekkefølge,
                      oppgaver: [{ id: <oppgave i EDU_DATA.ov>, navn, p, excel? }],
                      deler: [{ navn, poeng?, aar?: [<år>], excel?, slik: <html>,
                                typer: [<oppgavetype>] }] }] } }
    Familiene i Flyt må ha id-er som begynner med «<tema-id>-», så kan statusen leses av
    svarloggen uten å laste hele oppgavebanken.
-   Lagring: exams["tk:<tema-id>"] = { hort: 1 | 0, t }. «tk:lop» er podkasten om alle
+   Lagring: exams["tk:<tema-id>"] = { hort: 1 | 0, t }. «tk:lop» er podkasten om alle,
+            «tk:lop-<id>» podkasten om én av oppgavene
             exams["tk:sist"] = { id, t }     løpet du åpnet sist
             exams["ovhel:<oppgave-id>"]      hele oppgaver, skrives av js/bundle-ov.js
    ================================================================================== */
@@ -91,17 +94,26 @@ window.EDU = window.EDU || {};
     typer.forEach((x) => { const g = siste[x]; if (!g) return; t.sett++; if (sitterDen(g)) t.sitter++; else if (g.s !== 1) t.bom++; });
     return t;
   }
+  const typeAv = (id) => id.replace(/-s?\d+$/, "");
+  /* Runden rett etter podkasten. Avbrutt midtveis tar den bare det du ikke har prøvd; er alt
+     prøvd, går den fra start med nye tall. */
+  function rundePlan(l) {
+    const siste = sisteSvar(), igjen = (l.runde || []).filter((x) => !siste[typeAv(x)]);
+    return igjen.length ? igjen : l.runde || null;
+  }
   /* Utvalget i Flyt for #/flyt?lop=<id>[&del=<nr>] og #/flyt?lop=alle. Fokus er
      «tema/oppgavetype», som ellers i Flyt. */
-  function utvalg(id, del) {
+  function utvalg(id, del, runde) {
     const alle = id === "alle" && !!LOP(), l = alle ? null : finnLøp(id);
     if (!alle && !l) return null;
     const d = l && del ? l.deler[Number(del) - 1] || null : null;
     const typer = d ? d.typer : alle ? alleLøp().flatMap(typerI) : typerI(l);
     const fokus = [...new Set(typer)].filter(temaAv).map((x) => temaAv(x) + "/" + x);
-    return { lop: id, del: d ? Number(del) : null, fokus, temaer: [...new Set(fokus.map((k) => k.split("/")[0]))],
+    return { lop: id, del: d ? Number(del) : null, plan: runde && l && !d ? rundePlan(l) : null, fokus, temaer: [...new Set(fokus.map((k) => k.split("/")[0]))],
       navn: d ? d.navn : alle ? LOP().navn : l.navn, hjem: alle ? LOP().navn : l.navn, href: alle ? "#/" : "#/lop/" + l.id };
   }
+  /* Podkasten til oppgaven: dens egen når den finnes, ellers den om alle. */
+  const podkastFor = (l) => (l.kapittel != null ? { id: "lop-" + l.id, kapittel: l.kapittel } : { id: "lop", kapittel: LOP().kapittel });
   const helLogg = (id) => { const g = exams()["ovhel:" + id]; return g && g.n ? g : null; };
   const poeng = (x) => String(Math.round(x * 2) / 2).replace(".", ",");
   const godHel = (id) => { const g = helLogg(id); return !!g && g.p >= 0.8 * g.maks; };
@@ -116,9 +128,15 @@ window.EDU = window.EDU || {};
      du på tur. Resten skal ikke vente på den. */
   function veien(l, siste) {
     const ut = [];
-    if (LOP().kapittel != null && S.hasModule("/notebooklm")) {
-      const på = hørt({ id: "lop" });
-      ut.push({ type: "hør", tekst: "Hør: podkasten om " + alleOrd(), tall: på ? "hørt" : "på tur", ferdig: på, href: "#/notebooklm?kap=" + LOP().kapittel });
+    if ((l.kapittel != null || LOP().kapittel != null) && S.hasModule("/notebooklm")) {
+      const pod = podkastFor(l), på = hørt(pod);
+      ut.push({ type: "hør", tekst: "Hør: podkasten om " + (l.kapittel != null ? "denne oppgaven" : alleOrd()), tall: på ? "hørt" : "på tur", ferdig: på, href: "#/notebooklm?kap=" + pod.kapittel });
+    }
+    /* Rett etter podkasten: én oppgave per del, i rekkefølgen podkasten tar dem. Den er
+       ferdig når du har svart på alle typene. Hva som sitter, viser «Øv» lenger nede. */
+    if ((l.runde || []).length && S.hasModule("/flyt")) {
+      const typer = l.runde.map(typeAv), n = typer.filter((x) => siste[x]).length;
+      ut.push({ type: "runde", tekst: "Rett etter podkasten: én oppgave av hver del", tall: `${n} av ${typer.length} prøvd`, ferdig: n >= typer.length, igang: n > 0, href: `#/flyt?lop=${l.id}&runde=1` });
     }
     (l.steg || []).forEach((x) => {
       if (x.les != null && S.hasModule("/kjerne")) {
@@ -258,7 +276,7 @@ window.EDU = window.EDU || {};
     const f = typeTall(typerI(l), siste);
     wrap.appendChild(toppfelt({ over: [l.poeng, l.naar].filter(Boolean).join(" · "), navn: l.navn, tekst: l.intro,
       liten: true, kunst: l.tegning ? tegning(l.tegning).innerHTML : null, tall: { sitter: f.sitter, antall: f.antall, navn: "oppgavetyper sitter" }, knapper: el(".row.wrap",
-      neste ? el("a.btn.primary", { href: neste.type === "hel" ? "#/ov?lop=" + l.id : neste.href }, (neste.type === "hel" ? "Ta en hel oppgave" : neste.tekst) + " →") : null,
+      neste ? el("a.btn.primary", { href: neste.type === "hel" ? "#/ov?lop=" + l.id : neste.href }, (neste.type === "hel" ? "Ta en hel oppgave" : neste.type === "runde" ? (neste.igang ? "Fortsett runden etter podkasten" : "Oppgavene etter podkasten") : neste.tekst) + " →") : null,
       øv && (!neste || neste.type !== "øv") ? el("a.btn" + (neste ? ".ghost" : ".primary"), { href: øv.href }, "Øv på denne oppgaven") : null,
       hel && (!neste || neste.type !== "hel") ? el("a.btn.ghost", { href: "#/ov?lop=" + l.id }, "Hel oppgave") : null) }));
 
@@ -267,7 +285,7 @@ window.EDU = window.EDU || {};
       el("span.tk-nr", x.ferdig ? HAKE : String(i + 1)),
       el("span.tk-stegtekst", x.tekst + (x.excel ? " " : ""), x.excel ? el("span.chip.tk-excel", "Excel") : null),
       el("span.tk-stegtall", x.tall),
-      x.type === "hør" ? hørMerke({ id: "lop" }) : null)));
+      x.type === "hør" ? hørMerke(podkastFor(l)) : null)));
     wrap.appendChild(kort);
 
     const del = el(".card.tk-kort", el(".row", el("h3", { style: { fontSize: "16px", margin: 0 } }, "Oppgaven del for del"), el(".spacer"),
