@@ -2,6 +2,7 @@
 window.EDU_DATA.sjangre.push({
   id: "excel",
   num: 3,
+  kort: [2, 3, 4, 5, 6, 7],
   title: "The Solver sheet, cell by cell",
   summary: "From monthly returns to the best portfolio with limits and the final weights of two investors",
   chapters: [2],

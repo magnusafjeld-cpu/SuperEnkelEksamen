@@ -111,6 +111,9 @@ function main() {
     /* Så få steg som trengs (typisk 8–12), ikke et fast tall. Bare ytterpunktene varsles. */
     /* Korte stiger i en seksjon (del 3 i korte stiger): typisk 4–6 steg. */
     if (g.seksjon !== undefined && !seksjoner.includes(g.seksjon)) feil.push(`${hvor}: seksjon «${g.seksjon}» står ikke i _sjangre/seksjoner.json`);
+    /* kort: stegene som er selve stigen. Resten vises som ekstra steg. */
+    if (g.kort !== undefined && (!Array.isArray(g.kort) || !g.kort.length || new Set(g.kort).size !== g.kort.length
+      || g.kort.some((n, k) => !steg[n - 1] || (k && n <= g.kort[k - 1])))) feil.push(`${hvor}: kort må være stigende, ulike stegnumre som finnes`);
     const [min, maks] = g.seksjon ? [3, 8] : [5, 16];
     if (steg.length < min || steg.length > maks) advarsel.push(`${hvor}: ${steg.length} steg; er stigen for tynn eller for lang?`);
     const gpos = [0, 0, 0, 0];

@@ -2,11 +2,12 @@
 window.EDU_DATA.sjangre.push({
   id: "paritet",
   num: 13,
+  kort: [2, 4, 5, 8],
   title: "Put-call parity: from one missing price to an arbitrage table",
   summary: "Find a missing price, prove an arbitrage with cash flows, set limits for a price and value an American call",
   chapters: [11],
   exam: "Spring 2021 IV, Spring 2023 P4, Spring 2024 P4, Spring 2025 P1 · Fall 2021 P5, Fall 2024 P5, Fall 2025 P4",
-  intro: `<p>Put-call parity ties four prices together: a share, a call, a put and a risk-free bond. The exam uses it in two ways. Either one price is missing and you calculate it, or one price is wrong and you show how to earn money from it. Then the exam wants the trades and a table with the cash flows. Spring 2024 also asked what an American call is worth. You start with two packages that pay the same. At the top you find the wrong price among two maturities. The equation is on the formula sheet, but the trades are not.</p>`,
+  intro: `<p>Put-call parity ties four prices together: a share, a call, a put and a risk-free bond. The exam uses it in two ways. Either one price is missing and you calculate it, or one price is wrong and you show how to earn money from it. Then the exam wants the trades and a table with the cash flows. Spring 2024 also asked what an American call is worth. The equation is on the formula sheet, but the trades are not.</p>`,
   steps: [
     {
       id: "paritet-1",

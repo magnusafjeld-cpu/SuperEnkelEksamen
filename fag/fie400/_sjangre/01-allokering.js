@@ -2,11 +2,12 @@
 window.EDU_DATA.sjangre.push({
   id: "allokering",
   num: 1,
+  kort: [2, 3, 4, 7],
   title: "Utility, the Sharpe ratio and how much to put at risk",
   summary: "From the utility of one fund to two investors, three funds and an unusual utility function",
   chapters: [1],
   exam: "Spring 2024 P1, Spring 2026 P1, Spring 2023 and 2025 Excel P1 · Fall 2021 P2, Fall 2022 Excel P1, Fall 2025 Excel P1, Fall 2026 P1",
-  intro: `<p>Every one of the last ten exams asked for utility, the Sharpe ratio or the best share in a risky fund. In spring 2024 and spring 2026 the first four parts of problem 1 were only this. You start with one number for one fund. At the top you pick one of three funds, turn an unusual utility function into a share and answer in NOK for two investors. Three formulas in this ladder are on the sheet. The rest are not, so you must know them.</p>`,
+  intro: `<p>Every one of the last ten exams asked for utility, the Sharpe ratio or the best share in a risky fund. In spring 2024 and spring 2026 the first four parts of problem 1 were only this. Three formulas in this ladder are on the sheet. The rest are not, so you must know them.</p>`,
   steps: [
     {
       id: "allokering-1",

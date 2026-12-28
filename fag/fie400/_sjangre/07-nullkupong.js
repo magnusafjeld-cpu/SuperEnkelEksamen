@@ -2,11 +2,12 @@
 window.EDU_DATA.sjangre.push({
   id: "nullkupong",
   num: 7,
+  kort: [3, 4, 5, 7],
   title: "Zeros, coupon bonds and replication arbitrage",
   summary: "From the value of one payment to a riskless profit on a mispriced bond",
   chapters: [7],
   exam: "Spring 2021 II.1, Spring 2023 P2, Spring 2024 P3, Spring 2025 P1, Spring 2026 P3 · Fall 2023 P4, Fall 2024 P2",
-  intro: `<p>All six spring exams since 2019 price or copy something with zero-coupon bonds. Three of them (2021, 2025 and 2026) end in the same place: a coupon bond trades at the wrong price, so how do you earn the difference without risk? You start with one payment and what it is worth today. At the top you can price a coupon bond from a few zeros, find its yield to maturity, say which side is cheap and set up the trade in a table. The formula sheet does not have this method, so you must know it.</p>`,
+  intro: `<p>All six spring exams since 2019 price or copy something with zero-coupon bonds. Three of them (2021, 2025 and 2026) end in the same place: a coupon bond trades at the wrong price, so how do you earn the difference without risk? The formula sheet does not have this method, so you must know it.</p>`,
   steps: [
     {
       id: "nullkupong-1",
@@ -134,7 +135,7 @@ window.EDU_DATA.sjangre.push({
       theory: `<p>A full answer has three parts: the positions with units, the profit and proof that nothing is left to pay. A cash-flow table gives you all three. Money in has a plus and money out has a minus. What you buy costs money today and pays later. What you sell brings money today and costs later. When every later column sums to zero, the sum for today is your profit, whatever interest rates do.</p>
 <div class="formula"><div class="eq">profit today = price of what you sell − price of what you buy</div>
 <div class="where">Show the table on the exam. It proves that the trade is riskless and it catches wrong units.</div></div>`,
-      example: `<div class="worked"><span class="wh">Example</span><p>The bond from the last example costs 106.00 and its copy 104.65. Sell the bond and buy the zeros.</p>
+      example: `<div class="worked"><span class="wh">Example</span><p>A two-year bond with a face value of 100 and a 5% coupon costs 106.00 and its copy 104.65. Sell the bond and buy the zeros.</p>
 <table class="data"><tr><th>Position</th><th>Today</th><th>Year 1</th><th>Year 2</th></tr>
 <tr><td>Sell the bond</td><td class="n">106.00</td><td class="n">−5</td><td class="n">−105</td></tr>
 <tr><td>Buy 0.05 one-year zeros</td><td class="n">−4.90</td><td class="n">5</td><td class="n">0</td></tr>

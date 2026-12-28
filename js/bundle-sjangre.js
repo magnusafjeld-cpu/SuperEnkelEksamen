@@ -26,6 +26,9 @@
    Data: EDU_DATA.sjangre = [{ id, num, title, summary, chapters, exam, intro,
          seksjon?, emne?, symboler?,
          steps: [{ id, title, theory, example, q, options, answer, solution, check, traps }] }]
+   kort: [<stegnumre>] (29. desember 2026): stegene som er selve stigen, i rekkefølge.
+   Resten står under som valgfrie ekstra steg og teller ikke med. Uten kort er alle med.
+   Adressen #/sjangre/<id>/<n> bruker alltid plassen i steps.
    Bygget fra fag/<fag>/_sjangre/*.js med tools/bygg-sjangre.py og kontrollert
    med tools/sjekk-sjangre.js. id-ene er lagringsnøkler og må aldri endres.
 
@@ -63,9 +66,15 @@ window.EDU = window.EDU || {};
      ser at svaret er tatt bort. */
   const prøvIgjen = (s) => S.store.setExam(nøkkel(s), { v: null, t: Date.now() });
 
-  const antallRiktig = (g) => (g.steps || []).filter(riktig).length;
-  const nesteSteg = (g) => { const i = (g.steps || []).findIndex((s) => !riktig(s)); return i < 0 ? null : i; };
-  const påbegynt = (g) => (g.steps || []).some((s) => typeof st(s).forste === "number");
+  /* Plassene i steps: selve stigen og de valgfrie ekstra stegene. */
+  const stigen = (g) => ((g.kort || []).length ? g.kort.map((n) => n - 1) : (g.steps || []).map((_, i) => i));
+  const ekstra = (g) => { const k = stigen(g); return (g.steps || []).map((_, i) => i).filter((i) => !k.includes(i)); };
+  const kjerneSteg = (g) => stigen(g).map((i) => g.steps[i]);
+  /* Naboen i samme gruppe (d = 1 eller -1), eller null på enden. */
+  const nabo = (g, i, d) => { const k = stigen(g).includes(i) ? stigen(g) : ekstra(g), n = k[k.indexOf(i) + d]; return n === undefined ? null : n; };
+  const antallRiktig = (g) => kjerneSteg(g).filter(riktig).length;
+  const nesteSteg = (g) => { const i = stigen(g).find((k) => !riktig(g.steps[k])); return i === undefined ? null : i; };
+  const påbegynt = (g) => kjerneSteg(g).some((s) => typeof st(s).forste === "number");
   /* Temaene stigen hører til, i fag med temaoversikt (js/bundle-temakart.js). Ellers tomt. */
   const temaer = (g) => (S.views.temakart ? S.views.temakart.temaerFor(g.chapters) : []);
   const flytKnapp = (g) => (S.hasModule("/flyt") && temaer(g).length
@@ -129,9 +138,9 @@ window.EDU = window.EDU || {};
   }
 
   function prikker(g, aktivIndeks) {
-    return el(".sg-prikker", (g.steps || []).map((s, i) =>
+    return el(".sg-prikker", stigen(g).map((i, nr) => [g.steps[i], i, nr + 1]).map(([s, i, nr]) =>
       el("a.sg-prikk" + (riktig(s) ? ".rett" : svart(s) ? ".galt" : "") + (i === aktivIndeks ? ".her" : ""),
-        { href: `#/sjangre/${g.id}/${i + 1}`, title: `Steg ${i + 1}: ${s.title}`, "aria-label": `Steg ${i + 1}: ${s.title}` }, String(i + 1))));
+        { href: `#/sjangre/${g.id}/${i + 1}`, title: `Steg ${nr}: ${s.title}`, "aria-label": `Steg ${nr}: ${s.title}` }, String(nr))));
   }
 
   function renderSteg(g, nStr) {
@@ -141,11 +150,12 @@ window.EDU = window.EDU || {};
     const wrap = el("div");
     if (!s) return wrap;
     aktivt = { g, i };
+    const rekke = stigen(g), plass = rekke.indexOf(i), før = nabo(g, i, -1), etter = nabo(g, i, 1);
 
     wrap.appendChild(el(".row.wrap", { style: { gap: "10px", marginBottom: "12px", alignItems: "center" } },
       el("a.btn.ghost.sm", { href: "#/sjangre/" + g.id }, "← " + g.title),
       el(".spacer"),
-      el("span.tiny.muted", `Steg ${i + 1} av ${steg.length}`)));
+      el("span.tiny.muted", plass < 0 ? "Ekstra steg" : `Steg ${plass + 1} av ${rekke.length}`)));
     wrap.appendChild(prikker(g, i));
     wrap.appendChild(el("h2.sg-tittel", s.title));
 
@@ -159,13 +169,13 @@ window.EDU = window.EDU || {};
        de felles: S er aksjekursen i opsjoner, men synergiene i fusjoner. */
     if (S.symboler) S.symboler.merk(wrap, "sg-" + (g.symboler || g.id), { overalt: true });
 
-    const forrige = i > 0 ? el("a.btn.ghost", { href: `#/sjangre/${g.id}/${i}` }, "← Forrige steg") : null;
+    const forrige = før !== null ? el("a.btn.ghost", { href: `#/sjangre/${g.id}/${før + 1}` }, "← Forrige steg") : null;
     const igjen = svart(s) && !riktig(s)
       ? el("button.btn", { onclick: () => { prøvIgjen(s); S.app.refresh(); } }, "Prøv igjen") : null;
     /* Er hele stigen riktig, er neste skritt øving med nye tall. */
-    const flyt = i === steg.length - 1 && nesteSteg(g) === null ? videreKnapp(g) || flytKnapp(g) : null;
-    const neste = i < steg.length - 1
-      ? el("a.btn" + (svart(s) ? ".primary" : ".ghost"), { href: `#/sjangre/${g.id}/${i + 2}` }, "Neste steg →")
+    const flyt = etter === null && nesteSteg(g) === null ? videreKnapp(g) || flytKnapp(g) : null;
+    const neste = etter !== null
+      ? el("a.btn" + (svart(s) ? ".primary" : ".ghost"), { href: `#/sjangre/${g.id}/${etter + 1}` }, "Neste steg →")
       : el("a.btn" + (svart(s) && !flyt ? ".primary" : ".ghost"), { href: "#/sjangre/" + g.id }, "Tilbake til stigen");
     wrap.appendChild(el(".row.wrap", { style: { gap: "10px", marginTop: "14px" } }, forrige, el(".spacer"), igjen, neste, flyt));
     return wrap;
@@ -182,14 +192,15 @@ window.EDU = window.EDU || {};
     const k = e.key.toUpperCase();
     const valg = "ABCD".indexOf(k) > -1 ? "ABCD".indexOf(k) : "1234".indexOf(k);
     if (valg > -1 && valg < (s.options || []).length && !svart(s)) { e.preventDefault(); svar(s, valg); S.app.refresh(); return; }
-    if ((k === "N" || e.key === "ArrowRight") && i < g.steps.length - 1) { e.preventDefault(); location.hash = `#/sjangre/${g.id}/${i + 2}`; return; }
-    if ((k === "P" || e.key === "ArrowLeft") && i > 0) { e.preventDefault(); location.hash = `#/sjangre/${g.id}/${i}`; }
+    const gå = (til) => { if (til !== null) { e.preventDefault(); location.hash = `#/sjangre/${g.id}/${til + 1}`; } };
+    if (k === "N" || e.key === "ArrowRight") return gå(nabo(g, i, 1));
+    if (k === "P" || e.key === "ArrowLeft") gå(nabo(g, i, -1));
   });
 
   /* ---------- stigen i én sjanger ---------- */
   function renderSjanger(g) {
     aktivt = null;
-    const steg = g.steps || [];
+    const steg = g.steps || [], rekke = stigen(g), flere = ekstra(g), nr = (i) => rekke.indexOf(i) + 1;
     const wrap = el(".fade-in");
     wrap.appendChild(el(".row.wrap", { style: { gap: "10px", marginBottom: "16px" } },
       løpet(g) ? el("a.btn.ghost.sm", { href: løpet(g).href }, "← " + løpet(g).navn) : null,
@@ -209,34 +220,32 @@ window.EDU = window.EDU || {};
       ...temaer(g).map((t, k) => [k ? ", " : "", el("a", { href: "#/kjerne/" + t.kjerne }, t.navn)]).flat()));
     if (meta.length) topp.appendChild(el(".sg-meta", meta));
     topp.appendChild(el(".row.wrap", { style: { gap: "12px", alignItems: "center", marginTop: "14px" } },
-      el(".sg-framdrift", S.u.bar(steg.length ? r / steg.length * 100 : 0, { green: r === steg.length }),
-        el("span.tiny.muted", `${r} av ${steg.length} steg riktig`)),
+      el(".sg-framdrift", S.u.bar(rekke.length ? r / rekke.length * 100 : 0, { green: r === rekke.length }),
+        el("span.tiny.muted", `${r} av ${rekke.length} steg riktig`)),
       el(".spacer"),
       neste === null ? videreKnapp(g) || flytKnapp(g) : null,
       neste === null
-        ? el("a.btn.ghost", { href: `#/sjangre/${g.id}/1` }, "Gå gjennom på nytt")
-        : el("a.btn.primary", { href: `#/sjangre/${g.id}/${neste + 1}` }, påbegynt(g) ? `Fortsett med steg ${neste + 1}` : "Start på steg 1")));
+        ? el("a.btn.ghost", { href: `#/sjangre/${g.id}/${(rekke[0] || 0) + 1}` }, "Gå gjennom på nytt")
+        : el("a.btn.primary", { href: `#/sjangre/${g.id}/${neste + 1}` }, påbegynt(g) ? `Fortsett med steg ${nr(neste)}` : "Start på steg 1")));
     wrap.appendChild(topp);
 
-    const kort = el(".card.pad-lg", { style: { marginBottom: "18px" } });
-    kort.appendChild(el(".eyebrow", "Stigen"));
-    const liste = el(".kap-liste", { style: { marginTop: "10px" } });
-    steg.forEach((s, i) => {
-      const href = `#/sjangre/${g.id}/${i + 1}`;
-      liste.appendChild(el(".kap-rad",
+    const liste = (plasser, medNr) => el(".kap-liste", { style: { marginTop: "10px" } }, plasser.map((i) => {
+      const s = steg[i], href = `#/sjangre/${g.id}/${i + 1}`;
+      return el(".kap-rad",
         el("a.kap-radtekst", { href, style: { color: "inherit", textDecoration: "none" } },
-          el(".kap-radnavn", `${i + 1}. ${s.title}`)),
+          el(".kap-radnavn", (medNr ? nr(i) + ". " : "") + s.title)),
         el(".kap-radhoyre", statusChip(s),
-          el("a.btn.sm" + (i === neste ? ".primary" : ".ghost"), { href }, riktig(s) ? "Se igjen" : svart(s) ? "Prøv igjen" : "Åpne"))));
-    });
-    kort.appendChild(liste);
+          el("a.btn.sm" + (i === neste ? ".primary" : ".ghost"), { href }, riktig(s) ? "Se igjen" : svart(s) ? "Prøv igjen" : "Åpne")));
+    }));
+    const kort = el(".card.pad-lg", { style: { marginBottom: "18px" } }, el(".eyebrow", "Stigen"), liste(rekke, true));
+    if (flere.length) kort.appendChild(el("details.sg-ekstra", el("summary", tellord(flere.length, "ekstra steg", "ekstra steg") + ", hvis du vil ha mer"), liste(flere, false)));
     wrap.appendChild(kort);
     return wrap;
   }
 
   /* ---------- alle sjangrene ---------- */
   function rad(g, nr) {
-    const n = (g.steps || []).length, r = antallRiktig(g), neste = nesteSteg(g), igang = påbegynt(g);
+    const n = stigen(g).length, r = antallRiktig(g), neste = nesteSteg(g), igang = påbegynt(g);
     const href = "#/sjangre/" + g.id;
     return el(".kap-rad",
       el("a.kap-radtekst", { href, style: { color: "inherit", textDecoration: "none" } },
@@ -261,7 +270,7 @@ window.EDU = window.EDU || {};
     }
     const hoved = alle.filter((g) => !seksjonAv(g));
     const korte = alle.length - hoved.length;
-    const antSteg = alle.reduce((a, g) => a + (g.steps || []).length, 0);
+    const antSteg = alle.reduce((a, g) => a + stigen(g).length, 0);
     wrap.appendChild(sh().pageHead("Øving", "Sjangertrening",
       [tellord(hoved.length, "sjanger", "sjangre"), korte ? tellord(korte, "kort stige", "korte stiger") : null,
         `${antSteg} steg · fra null til eksamensnivå`].filter(Boolean).join(" · ")));
@@ -304,5 +313,5 @@ window.EDU = window.EDU || {};
     return n === undefined ? renderSjanger(g) : renderSteg(g, n);
   }
 
-  S.views.sjangre = { render, finnes: () => ALLE().length > 0 };
+  S.views.sjangre = { render, stigen, finnes: () => ALLE().length > 0 };
 })(window.EDU);

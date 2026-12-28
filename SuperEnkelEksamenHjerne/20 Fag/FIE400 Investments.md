@@ -1,6 +1,6 @@
 ---
 tags: [fag, fie400, innhold]
-oppdatert: 2026-12-26
+oppdatert: 2026-12-29
 ---
 
 # FIE400 Investments
@@ -31,9 +31,9 @@ per tema, faste spørsmålsformer og det som sjelden kommer, står i `docs/fie40
 | Modul | Innhold | Kilde |
 |---|---|---|
 | Forside | Farget toppfelt med neste steg (bygg 312), så «De fire store» med én tegning per kort, så temaene som varierer og de sjeldne. Hvert tema har Les (kjernepensum), Hør (podkastkilden), Lær (sjanger) og Øv (Flyt). Nederst en rad for eksamen | `fag/fie400/data.js` (`temakart`) |
-| De fire store (`/lop/<id>`) | Portefølje, Opsjoner, Obligasjonsportefølje og Aksjer med vekstprosjekter. Én side per eksamensoppgave: veien gjennom den, oppgaven del for del med oppskrift og «Øv på dette», og temaene under | `temakart.lop` i samme fil |
+| De fire store (`/lop/<id>`) | Portefølje, Opsjoner, Obligasjonsportefølje og Aksjer med vekstprosjekter. Én side per eksamensoppgave: veien gjennom den (hvert steg kan krysses av), oppgaven del for del med oppskrift og «Øv på dette», og temaene under | `temakart.lop` i samme fil |
 | Kjernepensum | kj0 til kj13, 450 til 750 ord per del, tre sjekker og en minicase | `_kjerne/kjN.js` |
-| Sjangertrening | 16 stiger med 7 til 9 steg | `_sjangre/NN-<id>.js` |
+| Sjangertrening | 16 stiger med 3 til 6 steg, 68 i alt (bygg 316). `kort` i hver fil velger stegene. De 76 andre ligger som valgfrie ekstra steg, særlig grunnsteg og hele eksamensoppgaver, som `/kjerne` og `/ov` alt dekker | `_sjangre/NN-<id>.js` |
 | Kjerneoppgaver og Flyt | Én familie = én oppgavetype på eksamen, med nye tall hver gang. «Regn selv først» er på | `_trening/<tema>.py` |
 | Eksamensoppgaver (`/ov`) | Hele oppgaver på 15 til 30 poeng med nye tall | `_ov/<pakke>.py` |
 | Eksamenssett | Fire prøveeksamener og åtte tidligere eksamener, omskrevet med samme tall. Tallene rettes automatisk også uten Claude-nøkkel (`rettUtenNokkel`), og forklaringene gir du poeng selv | `_sett/NN-<id>.js`, `_svar/<id>.json` |

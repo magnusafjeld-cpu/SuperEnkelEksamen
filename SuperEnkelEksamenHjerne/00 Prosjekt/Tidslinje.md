@@ -1,6 +1,6 @@
 ---
 tags: [prosjekt, historikk]
-oppdatert: 2026-12-26
+oppdatert: 2026-12-29
 ---
 
 # Tidslinje
@@ -131,5 +131,7 @@ ikke står i commit-meldingene.
 | 23. desember 2026 | [[FIE400 Investments]]: blått i stedet for kobber | Marineblå og elektrisk blå i logo, dashbord og manual. Bygg 313 |
 | 23. desember 2026 | Tegnede logoer til alle fagene | Samme familie: mørk bunn, hvit tegning og én detalj i farge. Makro har kryssende kurver, Corporate Finance verditoppen, caseintervjuet et problemtre, Personlig økonomi et hus og Sustainable Finance et blad. Bygg 314 |
 | 26. desember 2026 | [[FIE400 Investments]]: runden rett etter podkasten og podkastkilde 15 om porteføljeoppgaven (bygg 315) | Oppgavene fantes, men veien begynte med lesing. Nå er steg to én oppgave av hver del, i samme rekkefølge som podkasten |
+| 29. desember 2026 | [[FIE400 Investments]]: sjangertreningen kortet fra 144 til 68 steg (bygg 316) | Magnus ville ha færre. Portefølje gikk fra 27 til 14. Ingenting er slettet, resten er valgfrie ekstra steg |
+| 29. desember 2026 | Alle stegene i veien kan krysses av (bygg 316) | Før gjaldt det bare podkasten. Tallene for hva som sitter, regnes fortsatt bare av svarene |
 
 Lest ovenfra og ned er fortellingen: *ett fag → en plattform*.

@@ -2,11 +2,12 @@
 window.EDU_DATA.sjangre.push({
   id: "indeks",
   num: 4,
+  kort: [4, 5, 6, 7],
   title: "The single-index model and the ten steps",
   summary: "From a regression line to the best risky portfolio by hand and the full portfolio of an investor",
   chapters: [3],
   exam: "Spring 2016, Spring 2023 Excel 2, Spring 2026 Q2 · Fall 2016, Fall 2017, Fall 2019 and every fall from 2022 to 2026",
-  intro: `<p>You get a table with alpha, beta and firm-specific risk for a few stocks. You must find the best mix of those stocks and a market index. Two of the last four spring exams had this task: in Excel in 2023 and both with Solver and by hand in 2026, for 15 points. The formula sheet lists all ten steps, so the points lie in doing them without a slip and in showing that the answer is the best one. You start with what one regression line says. At the top you do the whole task by hand, also for an investor with a utility function of her own.</p>`,
+  intro: `<p>You get a table with alpha, beta and firm-specific risk for a few stocks. You must find the best mix of those stocks and a market index. Two of the last four spring exams had this task: in Excel in 2023 and both with Solver and by hand in 2026, for 15 points. The formula sheet lists all ten steps, so the points lie in doing them without a slip and in showing that the answer is the best one.</p>`,
   steps: [
     {
       id: "indeks-1",

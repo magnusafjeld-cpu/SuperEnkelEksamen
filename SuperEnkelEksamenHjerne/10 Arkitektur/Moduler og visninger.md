@@ -1,6 +1,6 @@
 ---
 tags: [arkitektur, moduler, pedagogikk]
-oppdatert: 2026-12-23
+oppdatert: 2026-12-29
 ---
 
 # Moduler og visninger
@@ -1242,6 +1242,11 @@ tegning (`temakart.tegning`). Hver stor oppgave har `tegning` i `lop.liste`. `tr
 - Veien er podkasten, stegene, Øv og hele oppgaver. Det første som ikke er ferdig, er «neste» og får hovedknappen. Podkasten
   er aldri «neste», og Øv regnes som godt nok når 80 % av oppgavetypene sitter. Kjernedeler og sjangerstiger i et løp får en
   lenke tilbake og en knapp videre til neste steg (`videre()`).
+- Hvert steg har en rund hake til høyre (bygg 316). Den lagres i `exams["tk:steg-<steg>"] = { ferdig, t }`. «Les» bruker det
+  samme lest-merket som kjernepensum, og «Hør» bruker `hort`. Haken flytter «neste» videre, men endrer ikke tallene for hva
+  som sitter. Et steg appen selv ser er ferdig, har haken fast.
+- En sjangerstige kan ha `kort: [<stegnumre>]` (bygg 316). Da er bare de stegene stigen, og resten står som «ekstra steg» som
+  ikke teller med. `stigen(g)` i `js/bundle-sjangre.js` gir plassene, og temaoversikten bruker den samme. Uten `kort` er alt som før.
 - `utvalg(id, del)` oversetter løpet til fokus i Flyt. `#/flyt?lop=<id>` øver på oppgavetypene i det, `&del=<n>` på én del og
   `lop=alle` på alle løpene. Økta husker `lop` og `del`, så navnet står i metalinja og «Tilbake til …» på resultatsiden.
 - `#/ov?lop=<id>` gir en hel eksamensoppgave derfra, og `&oppgave=<id>` velger hvilken. Økta har `bare` og `hel`. Etter siste

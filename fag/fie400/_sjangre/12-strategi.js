@@ -2,11 +2,12 @@
 window.EDU_DATA.sjangre.push({
   id: "strategi",
   num: 12,
+  kort: [3, 4, 5, 7],
   title: "Option strategies: from one payoff line to any drawn payoff",
   summary: "Draw the payoff, name the strategy, say what it is for and find the positions behind a chart",
   chapters: [11],
   exam: "Spring 2024 P4, Spring 2025 P3, Spring 2026 P4 · Fall 2026 P5",
-  intro: `<p>Every spring exam since 2024 has opened its last problem, worth 30 points, with drawings. You plot the payoff of an option that you buy and sell, plot a combination and say what the strategy is called and what it is for. Fall 2026 turned it around: four payoffs were drawn and you had to find the positions. You start with one option. At the top you do both. Draw every line on paper before you look at the answers. None of this is on the formula sheet, except put-call parity.</p>`,
+  intro: `<p>Every spring exam since 2024 has opened its last problem, worth 30 points, with drawings. You plot the payoff of an option that you buy and sell, plot a combination and say what the strategy is called and what it is for. Fall 2026 turned it around: four payoffs were drawn and you had to find the positions. Draw every line on paper before you look at the answers. None of this is on the formula sheet, except put-call parity.</p>`,
   steps: [
     {
       id: "strategi-1",

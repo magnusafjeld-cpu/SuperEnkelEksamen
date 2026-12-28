@@ -2,11 +2,12 @@
 window.EDU_DATA.sjangre.push({
   id: "vekst",
   num: 10,
+  kort: [1, 2, 5, 8],
   title: "What growth is worth: ROE, PVGO and the right to stop",
   summary: "From the return hidden in a price to the choice between stopping, going on and pausing",
   chapters: [10],
   exam: "Spring 2023 P3, Spring 2025 P2 · Fall 2024 P3, Fall 2025 P3, Fall 2026 P4",
-  intro: `<p>A firm pays out all its earnings and can start one new project. Should it? Spring 2023 and spring 2025 gave 20 and 25 points for that problem. The last three fall exams gave 20 points each for the same idea. You start with the return hidden in the price of a firm that never grows. At the top you decide whether a project should be stopped halfway. Almost none of these formulas are on the formula sheet, so you must know them.</p>`,
+  intro: `<p>A firm pays out all its earnings and can start one new project. Should it? Spring 2023 and spring 2025 gave 20 and 25 points for that problem. The last three fall exams gave 20 points each for the same idea. Almost none of these formulas are on the formula sheet, so you must know them.</p>`,
   steps: [
     {
       id: "vekst-1",

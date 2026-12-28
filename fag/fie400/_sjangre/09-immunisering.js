@@ -2,11 +2,12 @@
 window.EDU_DATA.sjangre.push({
   id: "immunisering",
   num: 9,
+  kort: [2, 4, 5, 6, 8],
   title: "Duration and the immune bond portfolio",
   summary: "From the duration of one zero to a long and short pair that costs nothing",
   chapters: [9],
   exam: "Spring 2023 P2, Spring 2024 P3, Spring 2026 P3 · Fall 2025 P1, Fall 2026 P2",
-  intro: `<p>The spring exams of 2023, 2024 and 2026 have the same bond problem, worth 15 to 24 points. You get a few zero-coupon bonds, find the value and the duration of a portfolio and make it immune to interest rate risk without changing its value. Then a year passes or a new bond comes in. Here you start with one single payment. At the top you solve the whole problem with a coupon bond in the portfolio. The method is not on the formula sheet, so you must know it.</p>`,
+  intro: `<p>The spring exams of 2023, 2024 and 2026 have the same bond problem, worth 15 to 24 points. You get a few zero-coupon bonds, find the value and the duration of a portfolio and make it immune to interest rate risk without changing its value. Then a year passes or a new bond comes in. The method is not on the formula sheet, so you must know it.</p>`,
   steps: [
     {
       id: "immunisering-1",

@@ -168,6 +168,7 @@ Avvik for dette faget:
 - **7 til 9 steg.** Steg 1 forutsetter ingenting. De to siste stegene er ekte eksamensdeloppgaver med nye tall,
   det siste den vanskeligste varianten som har kommet.
 - `chapters: [N]`, `exam: "Spring 2024 Q3, Spring 2025 Q1 …"` fra kartene.
+- `kort: [<stegnumre>]` velger stegene som er selve stigen (3 til 6). Steg i `kort` viser bare til andre steg i `kort`, som «the last step».
 - Fasitposisjon for steg n: plass n i `_sjangre/fasitplan.json`.
 - Kontroll: `node tools/sjekk-sjangre.js fag/fie400/_sjangre/NN-<id>.js`
 

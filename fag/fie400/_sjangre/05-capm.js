@@ -2,11 +2,12 @@
 window.EDU_DATA.sjangre.push({
   id: "capm",
   num: 5,
+  kort: [2, 4, 6, 7],
   title: "CAPM: from beta to next year's price and numbers that cannot exist",
   summary: "What beta measures, expected returns and prices, two investors and numbers that do not fit the model",
   chapters: [4],
   exam: "Spring 2024 P2, Fall 2025 P2 · Fall 2019 I, Fall 2021 P4, Fall 2023 P5",
-  intro: `<p>Spring 2024 gave 20 points for one chain of short questions: the beta of the market, the risk-free rate, expected returns, expected prices next year and two investors with different risk aversion. Fall 2025 gave 17.5 points for five small tables where you decide if the numbers can exist when the CAPM holds. You start with what beta measures. At the top you solve both types. The formula sheet has the CAPM, beta from a covariance, the holding-period return and the Sharpe ratio. It also has y, the share of the money in the risky portfolio. You must know how to turn the formulas around.</p>`,
+  intro: `<p>Spring 2024 gave 20 points for one chain of short questions: the beta of the market, the risk-free rate, expected returns, expected prices next year and two investors with different risk aversion. Fall 2025 gave 17.5 points for five small tables where you decide if the numbers can exist when the CAPM holds. The formula sheet has the CAPM, beta from a covariance, the holding-period return and the Sharpe ratio. It also has y, the share of the money in the risky portfolio. You must know how to turn the formulas around.</p>`,
   steps: [
     {
       id: "capm-1",

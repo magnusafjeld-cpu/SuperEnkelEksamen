@@ -2,11 +2,12 @@
 window.EDU_DATA.sjangre.push({
   id: "tangent",
   num: 2,
+  kort: [3, 5, 7, 9],
   title: "Minimum variance, the tangent portfolio and the complete portfolio",
   summary: "From two standard deviations to the best portfolio for two investors",
   chapters: [2],
   exam: "Spring 2019 I.1, Spring 2023 Excel 1, Spring 2024 P1, Spring 2025 Excel 1, Spring 2026 P1",
-  intro: `<p>Every spring exam since 2023 asks for the mix of risky assets with the highest Sharpe ratio and the whole portfolio of an investor with a given utility function. Three of the four also ask for the mix with the lowest risk. With two assets you use the formula sheet. With three or more, Solver finds the weights and you do the rest. You start with two standard deviations. At the top you set up the complete portfolio for two investors and tell which portfolios can be optimal and which cannot.</p>`,
+  intro: `<p>Every spring exam since 2023 asks for the mix of risky assets with the highest Sharpe ratio and the whole portfolio of an investor with a given utility function. Three of the four also ask for the mix with the lowest risk. With two assets you use the formula sheet. With three or more, Solver finds the weights and you do the rest.</p>`,
   steps: [
     {
       id: "tangent-1",

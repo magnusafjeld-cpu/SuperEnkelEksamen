@@ -37,6 +37,7 @@
    svarloggen uten å laste hele oppgavebanken.
    Lagring: exams["tk:<tema-id>"] = { hort: 1 | 0, t }. «tk:lop» er podkasten om alle,
             «tk:lop-<id>» podkasten om én av oppgavene
+            exams["tk:steg-<steg>"] = { ferdig: 1 | 0, t }  steg i veien du har krysset av selv
             exams["tk:sist"] = { id, t }     løpet du åpnet sist
             exams["ovhel:<oppgave-id>"]      hele oppgaver, skrives av js/bundle-ov.js
    ================================================================================== */
@@ -52,9 +53,10 @@ window.EDU = window.EDU || {};
   function kjerneId(num) { const d = ((window.EDU_DATA || {}).kjerne || []).find((x) => x.num === num); return d ? d.id : "kj" + num; }
   const hørt = (t) => (exams()["tk:" + t.id] || {}).hort === 1;
   const settHørt = (t, på) => S.store.setExam("tk:" + t.id, { hort: på ? 1 : 0, t: S.u.nowTs() });
+  const stigen = (g) => (S.views.sjangre ? S.views.sjangre.stigen(g) : (g.steps || []).map((_, i) => i));   // uten de ekstra stegene
   function sjanger(t) {
     const alle = (window.EDU_DATA || {}).sjangre || [];
-    const steg = (t.sjangre || []).map((id) => alle.find((g) => g.id === id)).filter(Boolean).flatMap((g) => g.steps || []);
+    const steg = (t.sjangre || []).map((id) => alle.find((g) => g.id === id)).filter(Boolean).flatMap((g) => stigen(g).map((i) => g.steps[i]));
     return { antall: steg.length, rett: steg.filter((s) => (exams()["sg:" + s.id] || {}).v === s.answer).length };
   }
   /* Siste svar per oppgavetype, lest fra svarloggen: «tr:<tema>-<type>-<nn>». Samme regel
@@ -121,39 +123,44 @@ window.EDU = window.EDU || {};
   const sjangerNavn = (id) => (((window.EDU_DATA || {}).sjangre || []).find((x) => x.id === id) || {}).title || id;
   function sjangerLenke(id) {
     const g = ((window.EDU_DATA || {}).sjangre || []).find((x) => x.id === id);
-    const i = g ? (g.steps || []).findIndex((s) => (exams()["sg:" + s.id] || {}).v !== s.answer) : -1;
-    return "#/sjangre/" + id + (i > 0 ? "/" + (i + 1) : "");
+    const rekke = g ? stigen(g) : [], i = rekke.findIndex((k) => (exams()["sg:" + g.steps[k].id] || {}).v !== g.steps[k].answer);
+    return "#/sjangre/" + id + (i > 0 ? "/" + (rekke[i] + 1) : "");
   }
+  /* Hvert steg kan krysses av for hånd. Haken flytter bare veien videre: tallene for hva som
+     sitter, regnes fortsatt av svarene. Et steg appen selv ser er ferdig, har haken fast. */
+  const krysset = (id) => (exams()["tk:steg-" + id] || {}).ferdig === 1;
+  const settKrysset = (id, på) => S.store.setExam("tk:steg-" + id, { ferdig: på ? 1 : 0, t: S.u.nowTs() });
+  const medKryss = (x, id) => Object.assign(x, { fast: x.ferdig, ferdig: x.ferdig || krysset(id), kryss: (på) => settKrysset(id, på) });
   /* Veien gjennom løpet, steg for steg. Podkasten er med, men er aldri «neste»: den hører
      du på tur. Resten skal ikke vente på den. */
   function veien(l, siste) {
     const ut = [];
     if ((l.kapittel != null || LOP().kapittel != null) && S.hasModule("/notebooklm")) {
       const pod = podkastFor(l), på = hørt(pod);
-      ut.push({ type: "hør", tekst: "Hør: podkasten om " + (l.kapittel != null ? "denne oppgaven" : alleOrd()), tall: på ? "hørt" : "på tur", ferdig: på, href: "#/notebooklm?kap=" + pod.kapittel });
+      ut.push({ type: "hør", tekst: "Hør: podkasten om " + (l.kapittel != null ? "denne oppgaven" : alleOrd()), tall: på ? "hørt" : "på tur", ferdig: på, href: "#/notebooklm?kap=" + pod.kapittel, kryss: (v) => settHørt(pod, v) });
     }
     /* Rett etter podkasten: én oppgave per del, i rekkefølgen podkasten tar dem. Den er
        ferdig når du har svart på alle typene. Hva som sitter, viser «Øv» lenger nede. */
     if ((l.runde || []).length && S.hasModule("/flyt")) {
       const typer = l.runde.map(typeAv), n = typer.filter((x) => siste[x]).length;
-      ut.push({ type: "runde", tekst: "Rett etter podkasten: én oppgave av hver del", tall: `${n} av ${typer.length} prøvd`, ferdig: n >= typer.length, igang: n > 0, href: `#/flyt?lop=${l.id}&runde=1` });
+      ut.push(medKryss({ type: "runde", tekst: "Rett etter podkasten: én oppgave av hver del", tall: `${n} av ${typer.length} prøvd`, ferdig: n >= typer.length, igang: n > 0, href: `#/flyt?lop=${l.id}&runde=1` }, l.id + "-runde"));
     }
     (l.steg || []).forEach((x) => {
       if (x.les != null && S.hasModule("/kjerne")) {
         const på = lest({ kjerne: x.les });
-        ut.push({ type: "les", tekst: "Les: " + kjerneNavn(x.les), tall: på ? "lest" : "kort del", ferdig: på, href: "#/kjerne/" + x.les });
+        ut.push({ type: "les", tekst: "Les: " + kjerneNavn(x.les), tall: på ? "lest" : "kort del", ferdig: på, href: "#/kjerne/" + x.les, kryss: (v) => S.store.setExam("kjerne-" + kjerneId(x.les), { lest: v }) });
       } else if (x.laer && S.hasModule("/sjangre")) {
         const g = sjanger({ sjangre: [x.laer] });
-        ut.push({ type: "lær", tekst: "Lær: " + sjangerNavn(x.laer), tall: `${g.rett} av ${g.antall} steg`, ferdig: g.antall > 0 && g.rett === g.antall, igang: g.rett > 0, href: sjangerLenke(x.laer) });
+        ut.push(medKryss({ type: "lær", tekst: "Lær: " + sjangerNavn(x.laer), tall: `${g.rett} av ${g.antall} steg`, ferdig: g.antall > 0 && g.rett === g.antall, igang: g.rett > 0, href: sjangerLenke(x.laer) }, "laer-" + x.laer));
       }
     });
     if (S.hasModule("/flyt")) {
       const f = typeTall(typerI(l), siste);
-      ut.push({ type: "øv", tekst: "Øv: oppgavetypene med nye tall", tall: `${f.sitter} av ${f.antall} sitter`, ferdig: f.sitter >= f.antall, nok: f.sitter >= 0.8 * f.antall, igang: f.sett > 0, href: "#/flyt?lop=" + l.id });
+      ut.push(medKryss({ type: "øv", tekst: "Øv: oppgavetypene med nye tall", tall: `${f.sitter} av ${f.antall} sitter`, ferdig: f.sitter >= f.antall, nok: f.sitter >= 0.8 * f.antall, igang: f.sett > 0, href: "#/flyt?lop=" + l.id }, l.id + "-ov"));
     }
     if (S.hasModule("/ov")) (l.oppgaver || []).forEach((o) => {
       const g = helLogg(o.id);
-      ut.push({ type: "hel", tekst: "Hel oppgave: " + o.navn, excel: o.excel, tall: g ? `sist ${poeng(g.p)} av ${poeng(g.maks)} p` : `${o.p} p`, ferdig: godHel(o.id), igang: !!g, href: `#/ov?lop=${l.id}&oppgave=${o.id}` });
+      ut.push(medKryss({ type: "hel", tekst: "Hel oppgave: " + o.navn, excel: o.excel, tall: g ? `sist ${poeng(g.p)} av ${poeng(g.maks)} p` : `${o.p} p`, ferdig: godHel(o.id), igang: !!g, href: `#/ov?lop=${l.id}&oppgave=${o.id}` }, "hel-" + o.id));
     });
     return ut;
   }
@@ -204,6 +211,11 @@ window.EDU = window.EDU || {};
   }
   const hørMerke = (t) => el("button.tk-merk", { type: "button", title: hørt(t) ? "Fjern haken" : "Merk som hørt", "aria-pressed": String(hørt(t)),
     onclick: (e) => { e.preventDefault(); e.stopPropagation(); settHørt(t, !hørt(t)); S.app.refresh(); } }, HAKE);
+  function stegMerke(x) {
+    const tittel = x.fast ? "Ferdig" : x.ferdig ? "Fjern haken" : x.type === "hør" ? "Merk som hørt" : "Merk som ferdig";
+    return el("button.tk-merk", { type: "button", title: tittel, "aria-label": tittel + ": " + x.tekst, "aria-pressed": String(!!x.ferdig), "aria-disabled": String(!!x.fast),
+      onclick: (e) => { e.preventDefault(); e.stopPropagation(); if (x.fast) return; x.kryss(!x.ferdig); S.app.refresh(); } }, HAKE);
+  }
   function hørTrinn(t) {
     const a = trinn("Hør", hørt(t) ? "hørt" : "podkast", hørt(t), false, "#/notebooklm?kap=" + t.kapittel);
     a.appendChild(hørMerke(t));
@@ -244,7 +256,7 @@ window.EDU = window.EDU || {};
         const g = sjanger({ sjangre: (l.steg || []).map((x) => x.laer).filter(Boolean) });
         rekke.appendChild(trinn("Lær", `${g.rett} av ${g.antall}`, g.rett === g.antall, g.rett > 0, mål(lær), "Steg i sjangertreningen du har fått riktig"));
       }
-      if (øv) { const f = typeTall(typerI(l), siste); rekke.appendChild(trinn("Øv", `${f.sitter} av ${f.antall}`, øv.ferdig, øv.igang, øv.href, "Oppgavetypene i denne oppgaven som sitter")); }
+      if (øv) { const f = typeTall(typerI(l), siste); rekke.appendChild(trinn("Øv", `${f.sitter} av ${f.antall}`, øv.fast, øv.igang, øv.href, "Oppgavetypene i denne oppgaven som sitter")); }
       if (hel.length) rekke.appendChild(trinn("Hel oppgave", `${hel.filter((x) => x.igang || x.ferdig).length} av ${hel.length}`, gjort(hel) === hel.length, hel.some((x) => x.igang), "#/ov?lop=" + l.id, "Hele eksamensoppgaver du har tatt, med nye tall hver gang"));
       r.appendChild(rekke);
       nett.appendChild(r);
@@ -285,7 +297,7 @@ window.EDU = window.EDU || {};
       el("span.tk-nr", x.ferdig ? HAKE : String(i + 1)),
       el("span.tk-stegtekst", x.tekst + (x.excel ? " " : ""), x.excel ? el("span.chip.tk-excel", "Excel") : null),
       el("span.tk-stegtall", x.tall),
-      x.type === "hør" ? hørMerke(podkastFor(l)) : null)));
+      stegMerke(x))));
     wrap.appendChild(kort);
 
     const del = el(".card.tk-kort", el(".row", el("h3", { style: { fontSize: "16px", margin: 0 } }, "Oppgaven del for del"), el(".spacer"),

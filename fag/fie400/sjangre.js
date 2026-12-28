@@ -15,11 +15,12 @@ window.EDU_DATA.sjangre = [];
 window.EDU_DATA.sjangre.push({
   id: "allokering",
   num: 1,
+  kort: [2, 3, 4, 7],
   title: "Utility, the Sharpe ratio and how much to put at risk",
   summary: "From the utility of one fund to two investors, three funds and an unusual utility function",
   chapters: [1],
   exam: "Spring 2024 P1, Spring 2026 P1, Spring 2023 and 2025 Excel P1 · Fall 2021 P2, Fall 2022 Excel P1, Fall 2025 Excel P1, Fall 2026 P1",
-  intro: `<p>Every one of the last ten exams asked for utility, the Sharpe ratio or the best share in a risky fund. In spring 2024 and spring 2026 the first four parts of problem 1 were only this. You start with one number for one fund. At the top you pick one of three funds, turn an unusual utility function into a share and answer in NOK for two investors. Three formulas in this ladder are on the sheet. The rest are not, so you must know them.</p>`,
+  intro: `<p>Every one of the last ten exams asked for utility, the Sharpe ratio or the best share in a risky fund. In spring 2024 and spring 2026 the first four parts of problem 1 were only this. Three formulas in this ladder are on the sheet. The rest are not, so you must know them.</p>`,
   steps: [
     {
       id: "allokering-1",
@@ -243,11 +244,12 @@ window.EDU_DATA.sjangre.push({
 window.EDU_DATA.sjangre.push({
   id: "tangent",
   num: 2,
+  kort: [3, 5, 7, 9],
   title: "Minimum variance, the tangent portfolio and the complete portfolio",
   summary: "From two standard deviations to the best portfolio for two investors",
   chapters: [2],
   exam: "Spring 2019 I.1, Spring 2023 Excel 1, Spring 2024 P1, Spring 2025 Excel 1, Spring 2026 P1",
-  intro: `<p>Every spring exam since 2023 asks for the mix of risky assets with the highest Sharpe ratio and the whole portfolio of an investor with a given utility function. Three of the four also ask for the mix with the lowest risk. With two assets you use the formula sheet. With three or more, Solver finds the weights and you do the rest. You start with two standard deviations. At the top you set up the complete portfolio for two investors and tell which portfolios can be optimal and which cannot.</p>`,
+  intro: `<p>Every spring exam since 2023 asks for the mix of risky assets with the highest Sharpe ratio and the whole portfolio of an investor with a given utility function. Three of the four also ask for the mix with the lowest risk. With two assets you use the formula sheet. With three or more, Solver finds the weights and you do the rest.</p>`,
   steps: [
     {
       id: "tangent-1",
@@ -454,6 +456,7 @@ window.EDU_DATA.sjangre.push({
 window.EDU_DATA.sjangre.push({
   id: "excel",
   num: 3,
+  kort: [2, 3, 4, 5, 6, 7],
   title: "The Solver sheet, cell by cell",
   summary: "From monthly returns to the best portfolio with limits and the final weights of two investors",
   chapters: [2],
@@ -688,11 +691,12 @@ window.EDU_DATA.sjangre.push({
 window.EDU_DATA.sjangre.push({
   id: "indeks",
   num: 4,
+  kort: [4, 5, 6, 7],
   title: "The single-index model and the ten steps",
   summary: "From a regression line to the best risky portfolio by hand and the full portfolio of an investor",
   chapters: [3],
   exam: "Spring 2016, Spring 2023 Excel 2, Spring 2026 Q2 · Fall 2016, Fall 2017, Fall 2019 and every fall from 2022 to 2026",
-  intro: `<p>You get a table with alpha, beta and firm-specific risk for a few stocks. You must find the best mix of those stocks and a market index. Two of the last four spring exams had this task: in Excel in 2023 and both with Solver and by hand in 2026, for 15 points. The formula sheet lists all ten steps, so the points lie in doing them without a slip and in showing that the answer is the best one. You start with what one regression line says. At the top you do the whole task by hand, also for an investor with a utility function of her own.</p>`,
+  intro: `<p>You get a table with alpha, beta and firm-specific risk for a few stocks. You must find the best mix of those stocks and a market index. Two of the last four spring exams had this task: in Excel in 2023 and both with Solver and by hand in 2026, for 15 points. The formula sheet lists all ten steps, so the points lie in doing them without a slip and in showing that the answer is the best one.</p>`,
   steps: [
     {
       id: "indeks-1",
@@ -953,11 +957,12 @@ window.EDU_DATA.sjangre.push({
 window.EDU_DATA.sjangre.push({
   id: "capm",
   num: 5,
+  kort: [2, 4, 6, 7],
   title: "CAPM: from beta to next year's price and numbers that cannot exist",
   summary: "What beta measures, expected returns and prices, two investors and numbers that do not fit the model",
   chapters: [4],
   exam: "Spring 2024 P2, Fall 2025 P2 · Fall 2019 I, Fall 2021 P4, Fall 2023 P5",
-  intro: `<p>Spring 2024 gave 20 points for one chain of short questions: the beta of the market, the risk-free rate, expected returns, expected prices next year and two investors with different risk aversion. Fall 2025 gave 17.5 points for five small tables where you decide if the numbers can exist when the CAPM holds. You start with what beta measures. At the top you solve both types. The formula sheet has the CAPM, beta from a covariance, the holding-period return and the Sharpe ratio. It also has y, the share of the money in the risky portfolio. You must know how to turn the formulas around.</p>`,
+  intro: `<p>Spring 2024 gave 20 points for one chain of short questions: the beta of the market, the risk-free rate, expected returns, expected prices next year and two investors with different risk aversion. Fall 2025 gave 17.5 points for five small tables where you decide if the numbers can exist when the CAPM holds. The formula sheet has the CAPM, beta from a covariance, the holding-period return and the Sharpe ratio. It also has y, the share of the money in the risky portfolio. You must know how to turn the formulas around.</p>`,
   steps: [
     {
       id: "capm-1",
@@ -1170,11 +1175,12 @@ window.EDU_DATA.sjangre.push({
 window.EDU_DATA.sjangre.push({
   id: "arbitrasje",
   num: 6,
+  kort: [3, 5, 6, 7, 8],
   title: "Factor models, pure factor portfolios and arbitrage",
   summary: "From one factor and two portfolios to a riskless trade with two factors",
   chapters: [5],
   exam: "Spring 2019 II.3, Spring 2021 I.4, Spring 2023 P1, Spring 2025 P1 · Fall 2021 P3, Fall 2023 P4, Fall 2024 P4, Fall 2026 P3",
-  intro: `<p>This is the same exam problem again and again with new numbers. You get three well-diversified portfolios and two factors. Find the risk-free rate, find what each factor pays, price a fourth portfolio and earn money on it if the price is wrong. You start with one factor and one return. At the top you do the whole chain and find the profit in kroner. The formula sheet has the two equations of the APT, but not the method.</p>`,
+  intro: `<p>This is the same exam problem again and again with new numbers. You get three well-diversified portfolios and two factors. Find the risk-free rate, find what each factor pays, price a fourth portfolio and earn money on it if the price is wrong. The formula sheet has the two equations of the APT, but not the method.</p>`,
   steps: [
     {
       id: "arbitrasje-1",
@@ -1217,7 +1223,7 @@ window.EDU_DATA.sjangre.push({
     {
       id: "arbitrasje-3",
       title: "Different betas: build a copy with the risk-free asset",
-      theory: `<p>Portfolios with different betas cannot be compared directly. But you can give A any beta you like by mixing it with the risk-free asset, which has a beta of zero. Put the weight w in A so that the mix gets the same beta as C. Then you have a copy of C and the last step applies: same beta must mean same expected return. If w is above 1 you borrow the rest at r<sub>f</sub>.</p>
+      theory: `<p>Portfolios with different betas cannot be compared directly. But you can give A any beta you like by mixing it with the risk-free asset, which has a beta of zero. Put the weight w in A so that the mix gets the same beta as C. Then you have a copy of C. Two well-diversified portfolios with the same beta must have the same expected return. If w is above 1 you borrow the rest at r<sub>f</sub>.</p>
 <div class="formula"><div class="eq">w = β<sub>C</sub>/β<sub>A</sub></div>
 <div class="eq">E(r<sub>copy</sub>) = w × E(r<sub>A</sub>) + (1 − w) × r<sub>f</sub></div>
 <div class="where">C earns more than its copy: C is too cheap, so buy C and sell the copy. C earns less: sell C and buy the copy. Not on the formula sheet.</div></div>`,
@@ -1360,11 +1366,12 @@ window.EDU_DATA.sjangre.push({
 window.EDU_DATA.sjangre.push({
   id: "nullkupong",
   num: 7,
+  kort: [3, 4, 5, 7],
   title: "Zeros, coupon bonds and replication arbitrage",
   summary: "From the value of one payment to a riskless profit on a mispriced bond",
   chapters: [7],
   exam: "Spring 2021 II.1, Spring 2023 P2, Spring 2024 P3, Spring 2025 P1, Spring 2026 P3 · Fall 2023 P4, Fall 2024 P2",
-  intro: `<p>All six spring exams since 2019 price or copy something with zero-coupon bonds. Three of them (2021, 2025 and 2026) end in the same place: a coupon bond trades at the wrong price, so how do you earn the difference without risk? You start with one payment and what it is worth today. At the top you can price a coupon bond from a few zeros, find its yield to maturity, say which side is cheap and set up the trade in a table. The formula sheet does not have this method, so you must know it.</p>`,
+  intro: `<p>All six spring exams since 2019 price or copy something with zero-coupon bonds. Three of them (2021, 2025 and 2026) end in the same place: a coupon bond trades at the wrong price, so how do you earn the difference without risk? The formula sheet does not have this method, so you must know it.</p>`,
   steps: [
     {
       id: "nullkupong-1",
@@ -1492,7 +1499,7 @@ window.EDU_DATA.sjangre.push({
       theory: `<p>A full answer has three parts: the positions with units, the profit and proof that nothing is left to pay. A cash-flow table gives you all three. Money in has a plus and money out has a minus. What you buy costs money today and pays later. What you sell brings money today and costs later. When every later column sums to zero, the sum for today is your profit, whatever interest rates do.</p>
 <div class="formula"><div class="eq">profit today = price of what you sell − price of what you buy</div>
 <div class="where">Show the table on the exam. It proves that the trade is riskless and it catches wrong units.</div></div>`,
-      example: `<div class="worked"><span class="wh">Example</span><p>The bond from the last example costs 106.00 and its copy 104.65. Sell the bond and buy the zeros.</p>
+      example: `<div class="worked"><span class="wh">Example</span><p>A two-year bond with a face value of 100 and a 5% coupon costs 106.00 and its copy 104.65. Sell the bond and buy the zeros.</p>
 <table class="data"><tr><th>Position</th><th>Today</th><th>Year 1</th><th>Year 2</th></tr>
 <tr><td>Sell the bond</td><td class="n">106.00</td><td class="n">−5</td><td class="n">−105</td></tr>
 <tr><td>Buy 0.05 one-year zeros</td><td class="n">−4.90</td><td class="n">5</td><td class="n">0</td></tr>
@@ -1579,11 +1586,12 @@ window.EDU_DATA.sjangre.push({
 window.EDU_DATA.sjangre.push({
   id: "kurve",
   num: 8,
+  kort: [2, 4, 6],
   title: "Yield curve and forward loans",
   summary: "From one forward rate to a loan with several repayments that costs nothing today",
   chapters: [8],
   exam: "Fall 2026 Q2, Fall 2025 Q1, Fall 2024 Q2, Fall 2021 Q1, Fall 2020 Q3, Fall 2019 III, Spring 2021 II.2",
-  intro: `<p>The fall exam gives you a yield curve and asks for a forward rate. Then it asks you to build a loan that starts in the future, using zero-coupon bonds only. The last question is usually about the interest rate hidden in that loan. The theme was not on the spring exams from 2023 to 2026, so learn the method and move on. At the end of the ladder you can price a plan with two receipts and growing repayments. You can also judge its rate without solving for it.</p>`,
+  intro: `<p>The fall exam gives you a yield curve and asks for a forward rate. Then it asks you to build a loan that starts in the future, using zero-coupon bonds only. The last question is usually about the interest rate hidden in that loan. The theme was not on the spring exams from 2023 to 2026, so learn the method and move on.</p>`,
   steps: [
     {
       id: "kurve-1",
@@ -1768,11 +1776,12 @@ window.EDU_DATA.sjangre.push({
 window.EDU_DATA.sjangre.push({
   id: "immunisering",
   num: 9,
+  kort: [2, 4, 5, 6, 8],
   title: "Duration and the immune bond portfolio",
   summary: "From the duration of one zero to a long and short pair that costs nothing",
   chapters: [9],
   exam: "Spring 2023 P2, Spring 2024 P3, Spring 2026 P3 · Fall 2025 P1, Fall 2026 P2",
-  intro: `<p>The spring exams of 2023, 2024 and 2026 have the same bond problem, worth 15 to 24 points. You get a few zero-coupon bonds, find the value and the duration of a portfolio and make it immune to interest rate risk without changing its value. Then a year passes or a new bond comes in. Here you start with one single payment. At the top you solve the whole problem with a coupon bond in the portfolio. The method is not on the formula sheet, so you must know it.</p>`,
+  intro: `<p>The spring exams of 2023, 2024 and 2026 have the same bond problem, worth 15 to 24 points. You get a few zero-coupon bonds, find the value and the duration of a portfolio and make it immune to interest rate risk without changing its value. Then a year passes or a new bond comes in. The method is not on the formula sheet, so you must know it.</p>`,
   steps: [
     {
       id: "immunisering-1",
@@ -1968,11 +1977,12 @@ window.EDU_DATA.sjangre.push({
 window.EDU_DATA.sjangre.push({
   id: "vekst",
   num: 10,
+  kort: [1, 2, 5, 8],
   title: "What growth is worth: ROE, PVGO and the right to stop",
   summary: "From the return hidden in a price to the choice between stopping, going on and pausing",
   chapters: [10],
   exam: "Spring 2023 P3, Spring 2025 P2 · Fall 2024 P3, Fall 2025 P3, Fall 2026 P4",
-  intro: `<p>A firm pays out all its earnings and can start one new project. Should it? Spring 2023 and spring 2025 gave 20 and 25 points for that problem. The last three fall exams gave 20 points each for the same idea. You start with the return hidden in the price of a firm that never grows. At the top you decide whether a project should be stopped halfway. Almost none of these formulas are on the formula sheet, so you must know them.</p>`,
+  intro: `<p>A firm pays out all its earnings and can start one new project. Should it? Spring 2023 and spring 2025 gave 20 and 25 points for that problem. The last three fall exams gave 20 points each for the same idea. Almost none of these formulas are on the formula sheet, so you must know them.</p>`,
   steps: [
     {
       id: "vekst-1",
@@ -2162,11 +2172,12 @@ window.EDU_DATA.sjangre.push({
 window.EDU_DATA.sjangre.push({
   id: "utbytte",
   num: 11,
+  kort: [3, 4, 5, 7],
   title: "Dividend models: from Gordon to projects in several phases",
   summary: "From the value of next year's dividend to the best of three projects with a right to stop",
   chapters: [10],
   exam: "Spring 2021 III.2, Spring 2023 P3, Spring 2025 P2 · Fall 2023 P5, Fall 2024 P3, Fall 2025 P3, Fall 2026 P4",
-  intro: `<p>What is the share worth with each of three projects? Spring 2023 gave 7 points and spring 2025 gave 8 points for that single question. Payout and growth change in several phases, but the method is always the same: draw a timeline, use one formula per phase and move each value back to today. You start with one dividend. At the top you value three projects, use the right to stop and pick the best. Gordon's formula and the growing annuity are on the formula sheet. The way from earnings to dividends is not.</p>`,
+  intro: `<p>What is the share worth with each of three projects? Spring 2023 gave 7 points and spring 2025 gave 8 points for that single question. Payout and growth change in several phases, but the method is always the same: draw a timeline, use one formula per phase and move each value back to today. Gordon's formula and the growing annuity are on the formula sheet. The way from earnings to dividends is not.</p>`,
   steps: [
     {
       id: "utbytte-1",
@@ -2370,11 +2381,12 @@ window.EDU_DATA.sjangre.push({
 window.EDU_DATA.sjangre.push({
   id: "strategi",
   num: 12,
+  kort: [3, 4, 5, 7],
   title: "Option strategies: from one payoff line to any drawn payoff",
   summary: "Draw the payoff, name the strategy, say what it is for and find the positions behind a chart",
   chapters: [11],
   exam: "Spring 2024 P4, Spring 2025 P3, Spring 2026 P4 · Fall 2026 P5",
-  intro: `<p>Every spring exam since 2024 has opened its last problem, worth 30 points, with drawings. You plot the payoff of an option that you buy and sell, plot a combination and say what the strategy is called and what it is for. Fall 2026 turned it around: four payoffs were drawn and you had to find the positions. You start with one option. At the top you do both. Draw every line on paper before you look at the answers. None of this is on the formula sheet, except put-call parity.</p>`,
+  intro: `<p>Every spring exam since 2024 has opened its last problem, worth 30 points, with drawings. You plot the payoff of an option that you buy and sell, plot a combination and say what the strategy is called and what it is for. Fall 2026 turned it around: four payoffs were drawn and you had to find the positions. Draw every line on paper before you look at the answers. None of this is on the formula sheet, except put-call parity.</p>`,
   steps: [
     {
       id: "strategi-1",
@@ -2541,11 +2553,12 @@ window.EDU_DATA.sjangre.push({
 window.EDU_DATA.sjangre.push({
   id: "paritet",
   num: 13,
+  kort: [2, 4, 5, 8],
   title: "Put-call parity: from one missing price to an arbitrage table",
   summary: "Find a missing price, prove an arbitrage with cash flows, set limits for a price and value an American call",
   chapters: [11],
   exam: "Spring 2021 IV, Spring 2023 P4, Spring 2024 P4, Spring 2025 P1 · Fall 2021 P5, Fall 2024 P5, Fall 2025 P4",
-  intro: `<p>Put-call parity ties four prices together: a share, a call, a put and a risk-free bond. The exam uses it in two ways. Either one price is missing and you calculate it, or one price is wrong and you show how to earn money from it. Then the exam wants the trades and a table with the cash flows. Spring 2024 also asked what an American call is worth. You start with two packages that pay the same. At the top you find the wrong price among two maturities. The equation is on the formula sheet, but the trades are not.</p>`,
+  intro: `<p>Put-call parity ties four prices together: a share, a call, a put and a risk-free bond. The exam uses it in two ways. Either one price is missing and you calculate it, or one price is wrong and you show how to earn money from it. Then the exam wants the trades and a table with the cash flows. Spring 2024 also asked what an American call is worth. The equation is on the formula sheet, but the trades are not.</p>`,
   steps: [
     {
       id: "paritet-1",
@@ -2714,11 +2727,12 @@ window.EDU_DATA.sjangre.push({
 window.EDU_DATA.sjangre.push({
   id: "tre",
   num: 14,
+  kort: [1, 2, 4, 5, 6],
   title: "Binomial trees: from one step to two years",
   summary: "Copy an option with shares and risk-free money, then price it node by node",
   chapters: [12],
   exam: "Spring 2023 P4, Spring 2024 P4 · Fall 2019, Fall 2023 P6",
-  intro: `<p>Every spring exam from 2023 to 2026 has a two-year tree. So does almost every fall exam. You find the price of an option by copying it with shares and risk-free money. Here you start with one step and one question: how many shares? At the top you price an American put in a tree with new moves in every node and a new interest rate in the second year. The formulas for Δ, B and π are on the formula sheet. What you train here is the order of the steps and what the numbers mean. Do every step with pen and calculator first.</p>`,
+  intro: `<p>Every spring exam from 2023 to 2026 has a two-year tree. So does almost every fall exam. You find the price of an option by copying it with shares and risk-free money. The formulas for Δ, B and π are on the formula sheet. What you train here is the order of the steps and what the numbers mean. Do every step with pen and calculator first.</p>`,
   steps: [
     {
       id: "tre-1",
@@ -2741,7 +2755,7 @@ window.EDU_DATA.sjangre.push({
       id: "tre-2",
       title: "The loan B and the price of a call",
       theory: `<p>Δ shares move like the call, but they are worth too much. The extra value is the same in both states, so you can remove it with a loan. B is the amount in the risk-free asset today. When B is negative, you borrow. Shares and loan together now pay exactly what the call pays. So the call must cost the same as the copy. If it did not, you could buy the cheap one, sell the expensive one and keep the difference without risk.</p><div class="formula"><div class="eq">B = (Z<sub>d</sub> − S<sub>d</sub>Δ)/(1 + r<sub>f</sub>)<br>Z<sub>0</sub> = S<sub>0</sub>Δ + B</div><div class="where">r<sub>f</sub> is the risk-free rate per year. You get the same B if you use Z<sub>u</sub> and S<sub>u</sub>. Both formulas are on the formula sheet.</div></div>`,
-      example: `<div class="worked"><span class="wh">Example</span><p>Take the call from step 1. The share costs 200 and goes to 240 or 190. The strike is 205, so Δ = 0.7. The risk-free rate is 4%.</p><p>After a fall the shares are worth 190 × 0.7 = 133, but the call pays 0. So you must owe 133 in one year. Today that is a loan of 133/1.04 = 127.885, so B = −127.885.</p><p>The call costs 200 × 0.7 − 127.885 = 12.115.</p></div>`,
+      example: `<div class="worked"><span class="wh">Example</span><p>Take the call you copied in the last step. The share costs 200 and goes to 240 or 190. The strike is 205, so Δ = 0.7. The risk-free rate is 4%.</p><p>After a fall the shares are worth 190 × 0.7 = 133, but the call pays 0. So you must owe 133 in one year. Today that is a loan of 133/1.04 = 127.885, so B = −127.885.</p><p>The call costs 200 × 0.7 − 127.885 = 12.115.</p></div>`,
       q: `<p>A share costs NOK 80 today. In one year it costs NOK 110 or NOK 70. The risk-free rate is 5% per year.</p><p>What is the price today of a European call with a strike of NOK 80 that expires in one year?</p>`,
       options: ["NOK 7.500", "NOK 10.000", "NOK 14.286", "NOK 60.000"],
       answer: 1,
@@ -2775,7 +2789,7 @@ window.EDU_DATA.sjangre.push({
       id: "tre-4",
       title: "The short way: the risk-neutral probability π",
       theory: `<p>There is a faster way to the same price. Find the weight π that makes the share earn exactly the risk-free rate. Then use the same weight on the payoffs of the option and discount with the risk-free rate. π is not a forecast. It comes from the tree and the interest rate only. So if the exam also gives you real probabilities, you do not use them.</p><div class="formula"><div class="eq">π = ((1 + r<sub>f</sub>) − d)/(u − d) = ((1 + r<sub>f</sub>)S<sub>0</sub> − S<sub>d</sub>)/(S<sub>u</sub> − S<sub>d</sub>)<br>Z<sub>0</sub> = (πZ<sub>u</sub> + (1 − π)Z<sub>d</sub>)/(1 + r<sub>f</sub>)</div><div class="where">u = S<sub>u</sub>/S<sub>0</sub> and d = S<sub>d</sub>/S<sub>0</sub> are the two moves. The first form of π and the price are on the formula sheet. The form with share prices is not on it, but it is quicker.</div></div>`,
-      example: `<div class="worked"><span class="wh">Example</span><p>Take the put from step 3. The share costs 120 and goes to 140 or 90. The put pays 0 or 35 and the rate is 4%.</p><p>π = (1.04 × 120 − 90)/(140 − 90) = 34.8/50 = 0.696.</p><p>Price = (0.696 × 0 + 0.304 × 35)/1.04 = 10.231. That is the same price as with Δ and B.</p></div>`,
+      example: `<div class="worked"><span class="wh">Example</span><p>A share costs 120 and goes to 140 or 90. A put with a strike of 125 pays 0 or 35 and the rate is 4%.</p><p>π = (1.04 × 120 − 90)/(140 − 90) = 34.8/50 = 0.696.</p><p>Price = (0.696 × 0 + 0.304 × 35)/1.04 = 10.231. That is the same price as with Δ and B.</p></div>`,
       q: `<p>A share costs NOK 160 today. In one year it costs NOK 200 or NOK 150. The risk-free rate is 4% per year. Analysts believe that the share price rises with a probability of 60%.</p><p>What is the price today of a European call with a strike of NOK 160 that expires in one year?</p>`,
       options: ["NOK 12.615", "NOK 13.120", "NOK 23.077", "NOK 25.846"],
       answer: 0,
@@ -2809,7 +2823,7 @@ window.EDU_DATA.sjangre.push({
       id: "tre-6",
       title: "Back to today: the whole two-year tree",
       theory: `<p>The two values in year 1 play the role of payoffs in the first step. So a two-year tree is three small problems: the node after a rise, the node after a fall and today. Keep the four paths apart. A rise and then a fall does not always give the same share price as a fall and then a rise.</p><div class="formula"><div class="eq">Δ = (Z<sub>u</sub> − Z<sub>d</sub>)/(S<sub>u</sub> − S<sub>d</sub>)<br>B = (Z<sub>d</sub> − S<sub>d</sub>Δ)/(1 + r<sub>f</sub>)<br>Z<sub>0</sub> = S<sub>0</sub>Δ + B</div><div class="where">Z<sub>u</sub> and Z<sub>d</sub> are now the option values that you found in year 1. Discount one year in each step.</div></div><div class="callout tip"><span class="h">On the exam</span><p>Write three lines: up, down and today. Each line has Δ, B and the value. Then you get points for the method even if one number is wrong.</p></div>`,
-      example: `<div class="worked"><span class="wh">Example</span><p>Finish the call from step 5. It is worth 53.846 after a rise and 10.096 after a fall. The share costs 125 today and goes to 150 or 100.</p><p>Δ = (53.846 − 10.096)/(150 − 100) = 0.875.</p><p>B = (10.096 − 100 × 0.875)/1.04 = −74.427.</p><p>Price = 125 × 0.875 − 74.427 = 34.948.</p></div>`,
+      example: `<div class="worked"><span class="wh">Example</span><p>Finish the call from the last step. It is worth 53.846 after a rise and 10.096 after a fall. The share costs 125 today and goes to 150 or 100.</p><p>Δ = (53.846 − 10.096)/(150 − 100) = 0.875.</p><p>B = (10.096 − 100 × 0.875)/1.04 = −74.427.</p><p>Price = 125 × 0.875 − 74.427 = 34.948.</p></div>`,
       q: `<p>The figure shows the price of a share today and in the next two years. The share pays no dividends and the risk-free rate is 4% per year.</p><figure><svg viewBox="0 0 296 158" width="330" role="img" aria-label="Share price today 140. Year 1: 170 or 90. Year 2: 230 or 130 after 170, 110 or 70 after 90."><g font-size="12" fill="#6e6e73" text-anchor="middle"><text x="26" y="12">Today</text><text x="148" y="12">Year 1</text><text x="268" y="12">Year 2</text></g><path d="M51 89L123 55M51 89L123 123M173 55L243 37M173 55L243 71M173 123L243 107M173 123L243 141" stroke="#a1a1a6" stroke-width="1.4" fill="none"/><g font-size="16" font-weight="600" fill="#1d1d1f" text-anchor="middle"><text x="26" y="94">140</text><text x="148" y="60">170</text><text x="148" y="128">90</text><text x="268" y="42">230</text><text x="268" y="76">130</text><text x="268" y="112">110</text><text x="268" y="146">70</text></g></svg></figure><p>What is the price today of a European put with a strike of NOK 150 that expires in year 2?</p>`,
       options: ["NOK 12.087", "NOK 18.640", "NOK 22.741", "NOK 26.251"],
       answer: 2,
@@ -2831,7 +2845,7 @@ window.EDU_DATA.sjangre.push({
       options: ["No. The copy pays the same as the put in every state, so the odds play no part", "No. The chances of a rise and a fall still add up to one, so the effect is zero", "Yes. The put pays after a fall, so it is worth less when a fall is less likely", "Yes, unless all investors are risk neutral. Only they ignore the probabilities"],
       answer: 0,
       solution: `<p><b>The price does not change.</b> A full answer has three short parts.</p><p>1. In every node you can copy the put with shares and risk-free money. The copy pays the same as the put in both states.</p><p>2. Two things that always pay the same must cost the same. If they did not, there would be a riskless profit.</p><p>3. The cost of the copy depends on today's share price, the future share prices and the interest rate. None of them has changed.</p>`,
-      check: `<p>Look back at step 6. You used share prices, the strike and the risk-free rate. There is no real probability in any line. π is only a weight and it comes from the same numbers.</p>`,
+      check: `<p>Look back at “Back to today: the whole two-year tree”. You used share prices, the strike and the risk-free rate. There is no real probability in any line. π is only a weight and it comes from the same numbers.</p>`,
       traps: [
         null,
         "The conclusion is right, but the reason is wrong. The chances always add up to one, also for things whose price does change.",
@@ -2848,7 +2862,7 @@ window.EDU_DATA.sjangre.push({
       options: ["NOK 30.070", "NOK 33.017", "NOK 75.767", "NOK 31.971"],
       answer: 1,
       solution: `<p>Let x be the number of Havbris shares and y the number of Lomvi shares.</p><p>Rise: 150x + 190y = 53.846. Fall: 100x + 65y = 10.096.</p><p>Multiply the first equation by 100 and the second by 150. Subtract, so that x disappears:</p><p>19 000y − 9 750y = 5 384.6 − 1 514.4, so y = 3 870.2/9 250 = 0.4184.</p><p>Put y into the second equation: x = (10.096 − 65 × 0.4184)/100 = −0.171. You sell Havbris short.</p><p>Price = −0.171 × 125 + 0.4184 × 130 = −21.375 + 54.392 = <b>NOK 33.017</b>.</p>`,
-      check: `<p>Rise: −0.171 × 150 + 0.4184 × 190 = 53.846. Fall: −0.171 × 100 + 0.4184 × 65 = 10.096. Both are right.</p><p>These are the values of the call in the example in step 6. There it cost 34.948, because you could borrow at 4%. Together these two shares imply a risk-free rate of only 1.37%. So the price is different.</p>`,
+      check: `<p>Rise: −0.171 × 150 + 0.4184 × 190 = 53.846. Fall: −0.171 × 100 + 0.4184 × 65 = 10.096. Both are right.</p><p>These are the values of the call in the example in “Back to today: the whole two-year tree”. There it cost 34.948, because you could borrow at 4%. Together these two shares imply a risk-free rate of only 1.37%. So the price is different.</p>`,
       traps: [
         "Swapped the two numbers: 0.4184 × 125 − 0.171 × 130 = 30.07. Each number belongs to its own share.",
         null,
@@ -2860,7 +2874,7 @@ window.EDU_DATA.sjangre.push({
       id: "tre-9",
       title: "Exam level: an American put and a new interest rate",
       theory: `<p>The owner of an American option can exercise at any time. So in every node she compares two numbers. One is the value alive, which is what the option is worth if she waits. The other is what she gets if she exercises now. The larger number is the value of the node. That is the number you take one step back. After a large fall it can pay to exercise a put early: there is little more to gain and the strike earns interest. A call on a share without dividends is never exercised early. If the interest rate changes, use the rate of the year you discount over.</p><div class="formula"><div class="eq">value of a put in a node = max(S<sub>t</sub>Δ + B, K − S<sub>t</sub>)</div><div class="where">The first number is the value alive. The second is what you get if you exercise now. Not on the formula sheet.</div></div>`,
-      example: `<div class="worked"><span class="wh">Example</span><p>Take the put from step 6, but let it be American. After a fall the share costs 90. Alive the put is worth 54.231. If you exercise, you get 150 − 90 = 60. So you exercise and the node is worth 60. After a rise you wait, because the strike of 150 is below the share price of 170.</p><p>Today: (0.695 × 10.231 + 0.305 × 60)/1.04 = 24.433. If you exercise today, you get 150 − 140 = 10. So the American put costs 24.433. The European one costs 22.741.</p></div>`,
+      example: `<div class="worked"><span class="wh">Example</span><p>Take the put from “Back to today: the whole two-year tree”, but let it be American. After a fall the share costs 90. Alive the put is worth 54.231. If you exercise, you get 150 − 90 = 60. So you exercise and the node is worth 60. After a rise you wait, because the strike of 150 is below the share price of 170.</p><p>Today: (0.695 × 10.231 + 0.305 × 60)/1.04 = 24.433. If you exercise today, you get 150 − 140 = 10. So the American put costs 24.433. The European one costs 22.741.</p></div>`,
       q: `<p>The figure shows the price of a share today and in the next two years. The share pays no dividends. The risk-free rate is 2% in the first year and 5% in the second.</p><figure><svg viewBox="0 0 296 158" width="330" role="img" aria-label="Share price today 130. Year 1: 150 or 100. Year 2: 210 or 110 after 150, 130 or 80 after 100."><g font-size="12" fill="#6e6e73" text-anchor="middle"><text x="26" y="12">Today</text><text x="148" y="12">Year 1</text><text x="268" y="12">Year 2</text></g><path d="M51 89L123 55M51 89L123 123M173 55L243 37M173 55L243 71M173 123L243 107M173 123L243 141" stroke="#a1a1a6" stroke-width="1.4" fill="none"/><g font-size="16" font-weight="600" fill="#1d1d1f" text-anchor="middle"><text x="26" y="94">130</text><text x="148" y="60">150</text><text x="148" y="128">100</text><text x="268" y="42">210</text><text x="268" y="76">110</text><text x="268" y="112">130</text><text x="268" y="146">80</text></g></svg></figure><p>An American put has a strike of NOK 160 and expires in year 2. You can exercise it today, in year 1 or in year 2. What is it worth today?</p>`,
       options: ["NOK 33.852", "NOK 36.451", "NOK 30.000", "NOK 38.331"],
       answer: 1,
@@ -2880,11 +2894,12 @@ window.EDU_DATA.sjangre.push({
 window.EDU_DATA.sjangre.push({
   id: "eksotisk",
   num: 15,
+  kort: [2, 3, 4, 5, 6],
   title: "Exotic options: a table before the tree",
   summary: "Strikes that follow the price path, cash rules and the right to swap",
   chapters: [12],
   exam: "Spring 2025 P3, Spring 2026 P4 · Fall 2020 P6, Fall 2022 P3, Fall 2024 P5, Fall 2025 P4",
-  intro: `<p>An exotic option is an ordinary option with one or more extra rules. Spring 2025 and spring 2026 both had one. So did most fall exams since 2019. The text looks long, but the tree works exactly as before. Only the payoffs are new. So every solution starts with the same table: one line for each path. Here you learn to fill in the table one rule at a time. Then you add cash rules. At the top you price a contract that also lets you swap a call for a put. If you are not sure how to go back through a tree, take the ladder “Binomial trees” first.</p>`,
+  intro: `<p>An exotic option is an ordinary option with one or more extra rules. Spring 2025 and spring 2026 both had one. So did most fall exams since 2019. The text looks long, but the tree works exactly as before. Only the payoffs are new. So every solution starts with the same table: one line for each path. Here you learn to fill in the table one rule at a time. Then you add cash rules. If you are not sure how to go back through a tree, take the ladder “Binomial trees” first.</p>`,
   steps: [
     {
       id: "eksotisk-1",
@@ -2907,7 +2922,7 @@ window.EDU_DATA.sjangre.push({
       id: "eksotisk-2",
       title: "A strike that is a percentage of the highest price",
       theory: `<p>Spring 2025 and spring 2026 used this rule: the strike is a percentage of the highest share price in years 0, 1 and 2. Today you do not know the strike, because it depends on the path. So the table gets two more columns: the strike and the payoff. When you have the strike on a line, the payoff is found as always.</p><div class="formula"><div class="eq">strike = percentage × highest price on the path<br>call: max(S<sub>T</sub> − K, 0)<br>put: max(K − S<sub>T</sub>, 0)</div><div class="where">S<sub>T</sub> is the share price in year 2 on that path and K is the strike on the same line. Not on the formula sheet.</div></div>`,
-      example: `<div class="worked"><span class="wh">Example</span><figure><svg viewBox="0 0 296 158" width="330" role="img" aria-label="Share price today 110. Year 1: 140 or 100. Year 2: 170 or 120 after 140, 120 or 80 after 100."><g font-size="12" fill="#6e6e73" text-anchor="middle"><text x="26" y="12">Today</text><text x="148" y="12">Year 1</text><text x="268" y="12">Year 2</text></g><path d="M51 89L123 55M51 89L123 123M173 55L243 37M173 55L243 71M173 123L243 107M173 123L243 141" stroke="#a1a1a6" stroke-width="1.4" fill="none"/><g font-size="16" font-weight="600" fill="#1d1d1f" text-anchor="middle"><text x="26" y="94">110</text><text x="148" y="60">140</text><text x="148" y="128">100</text><text x="268" y="42">170</text><text x="268" y="76">120</text><text x="268" y="112">120</text><text x="268" y="146">80</text></g></svg></figure><p>This is the tree from the example in step 1. The strike of a call is 80% of the highest price.</p><table class="data"><tr><th>Path</th><th>Highest</th><th>Strike</th><th>Call</th></tr><tr><td>Up, up</td><td class="n">170</td><td class="n">136</td><td class="n">34</td></tr><tr><td>Up, down</td><td class="n">140</td><td class="n">112</td><td class="n">8</td></tr><tr><td>Down, up</td><td class="n">120</td><td class="n">96</td><td class="n">24</td></tr><tr><td>Down, down</td><td class="n">110</td><td class="n">88</td><td class="n">0</td></tr></table><p>After a rise and then a fall the call pays 120 − 112 = 8. After a fall and then a rise it pays 120 − 96 = 24.</p></div>`,
+      example: `<div class="worked"><span class="wh">Example</span><figure><svg viewBox="0 0 296 158" width="330" role="img" aria-label="Share price today 110. Year 1: 140 or 100. Year 2: 170 or 120 after 140, 120 or 80 after 100."><g font-size="12" fill="#6e6e73" text-anchor="middle"><text x="26" y="12">Today</text><text x="148" y="12">Year 1</text><text x="268" y="12">Year 2</text></g><path d="M51 89L123 55M51 89L123 123M173 55L243 37M173 55L243 71M173 123L243 107M173 123L243 141" stroke="#a1a1a6" stroke-width="1.4" fill="none"/><g font-size="16" font-weight="600" fill="#1d1d1f" text-anchor="middle"><text x="26" y="94">110</text><text x="148" y="60">140</text><text x="148" y="128">100</text><text x="268" y="42">170</text><text x="268" y="76">120</text><text x="268" y="112">120</text><text x="268" y="146">80</text></g></svg></figure><p>The strike of a call on this share is 80% of the highest price.</p><table class="data"><tr><th>Path</th><th>Highest</th><th>Strike</th><th>Call</th></tr><tr><td>Up, up</td><td class="n">170</td><td class="n">136</td><td class="n">34</td></tr><tr><td>Up, down</td><td class="n">140</td><td class="n">112</td><td class="n">8</td></tr><tr><td>Down, up</td><td class="n">120</td><td class="n">96</td><td class="n">24</td></tr><tr><td>Down, down</td><td class="n">110</td><td class="n">88</td><td class="n">0</td></tr></table><p>After a rise and then a fall the call pays 120 − 112 = 8. After a fall and then a rise it pays 120 − 96 = 24.</p></div>`,
       q: `<p>The figure shows the price of a share today and in the next two years.</p><figure><svg viewBox="0 0 296 158" width="330" role="img" aria-label="Share price today 150. Year 1: 180 or 120. Year 2: 230 or 150 after 180, 150 or 70 after 120."><g font-size="12" fill="#6e6e73" text-anchor="middle"><text x="26" y="12">Today</text><text x="148" y="12">Year 1</text><text x="268" y="12">Year 2</text></g><path d="M51 89L123 55M51 89L123 123M173 55L243 37M173 55L243 71M173 123L243 107M173 123L243 141" stroke="#a1a1a6" stroke-width="1.4" fill="none"/><g font-size="16" font-weight="600" fill="#1d1d1f" text-anchor="middle"><text x="26" y="94">150</text><text x="148" y="60">180</text><text x="148" y="128">120</text><text x="268" y="42">230</text><text x="268" y="76">150</text><text x="268" y="112">150</text><text x="268" y="146">70</text></g></svg></figure><p>A European put expires in year 2. Its strike is 90% of the highest share price in years 0, 1 and 2.</p><p>What does the put pay on the four paths? The order is up and up, up and down, down and up, down and down.</p>`,
       options: ["0, 0, 0 and 65", "0, 30, 0 and 80", "0, 12, 0 and 65", "0, 57, 57 and 137"],
       answer: 2,
@@ -2924,8 +2939,8 @@ window.EDU_DATA.sjangre.push({
       id: "eksotisk-3",
       title: "Two options: one table and one sum",
       theory: `<p>The exam often gives you a portfolio of two options. You do not have to price them one by one. Give each option its own column and add them on each line. If you have bought an option, you receive its payoff. If you have sold it, you pay it, so it counts as negative. In the end you price only the sum.</p><div class="formula"><div class="eq">sum on a path = payoff of what you own − payoff of what you sold</div><div class="where">This works because two contracts together cost the sum of their prices. Not on the formula sheet.</div></div><div class="callout tip"><span class="h">On the exam</span><p>Write the sign in the head of the column, for example “Buy P” and “Sell Q”. Then you do not forget it when you add.</p></div>`,
-      example: `<div class="worked"><span class="wh">Example</span><p>Take the call from step 2's example. It pays 34, 8, 24 and 0. The strike is 80% of the highest price. You also sell a call with a strike of 90% of the highest price.</p><table class="data"><tr><th>Path</th><th>Buy 80%</th><th>Sell 90%</th><th>Sum</th></tr><tr><td>Up, up</td><td class="n">34</td><td class="n">−17</td><td class="n">17</td></tr><tr><td>Up, down</td><td class="n">8</td><td class="n">0</td><td class="n">8</td></tr><tr><td>Down, up</td><td class="n">24</td><td class="n">−12</td><td class="n">12</td></tr><tr><td>Down, down</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr></table><p>After two rises the share price is 170 and the sold strike is 0.9 × 170 = 153. The buyer gets 170 − 153 = 17 from you.</p></div>`,
-      q: `<p>You own the put from step 2. Its strike is 90% of the highest price. You also <b>sell</b> a put with a strike of 50% of the highest price. The tree is the same.</p><figure><svg viewBox="0 0 296 158" width="330" role="img" aria-label="Share price today 150. Year 1: 180 or 120. Year 2: 230 or 150 after 180, 150 or 70 after 120."><g font-size="12" fill="#6e6e73" text-anchor="middle"><text x="26" y="12">Today</text><text x="148" y="12">Year 1</text><text x="268" y="12">Year 2</text></g><path d="M51 89L123 55M51 89L123 123M173 55L243 37M173 55L243 71M173 123L243 107M173 123L243 141" stroke="#a1a1a6" stroke-width="1.4" fill="none"/><g font-size="16" font-weight="600" fill="#1d1d1f" text-anchor="middle"><text x="26" y="94">150</text><text x="148" y="60">180</text><text x="148" y="128">120</text><text x="268" y="42">230</text><text x="268" y="76">150</text><text x="268" y="112">150</text><text x="268" y="146">70</text></g></svg></figure><p>What do the two puts give you in total after two falls?</p>`,
+      example: `<div class="worked"><span class="wh">Example</span><p>Take the call from the example in the last step. It pays 34, 8, 24 and 0. The strike is 80% of the highest price. You also sell a call with a strike of 90% of the highest price.</p><table class="data"><tr><th>Path</th><th>Buy 80%</th><th>Sell 90%</th><th>Sum</th></tr><tr><td>Up, up</td><td class="n">34</td><td class="n">−17</td><td class="n">17</td></tr><tr><td>Up, down</td><td class="n">8</td><td class="n">0</td><td class="n">8</td></tr><tr><td>Down, up</td><td class="n">24</td><td class="n">−12</td><td class="n">12</td></tr><tr><td>Down, down</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr></table><p>After two rises the share price is 170 and the sold strike is 0.9 × 170 = 153. The buyer gets 170 − 153 = 17 from you.</p></div>`,
+      q: `<p>You own the put from the last step. Its strike is 90% of the highest price. You also <b>sell</b> a put with a strike of 50% of the highest price. The tree is the same.</p><figure><svg viewBox="0 0 296 158" width="330" role="img" aria-label="Share price today 150. Year 1: 180 or 120. Year 2: 230 or 150 after 180, 150 or 70 after 120."><g font-size="12" fill="#6e6e73" text-anchor="middle"><text x="26" y="12">Today</text><text x="148" y="12">Year 1</text><text x="268" y="12">Year 2</text></g><path d="M51 89L123 55M51 89L123 123M173 55L243 37M173 55L243 71M173 123L243 107M173 123L243 141" stroke="#a1a1a6" stroke-width="1.4" fill="none"/><g font-size="16" font-weight="600" fill="#1d1d1f" text-anchor="middle"><text x="26" y="94">150</text><text x="148" y="60">180</text><text x="148" y="128">120</text><text x="268" y="42">230</text><text x="268" y="76">150</text><text x="268" y="112">150</text><text x="268" y="146">70</text></g></svg></figure><p>What do the two puts give you in total after two falls?</p>`,
       options: ["NOK 60.000", "NOK 70.000", "NOK 65.000", "NOK 20.000"],
       answer: 0,
       solution: `<p>The path is 150, 120 and 70. The highest price is 150.</p><p>The put you own has a strike of 0.9 × 150 = 135. It pays you 135 − 70 = 65.</p><p>The put you sold has a strike of 0.5 × 150 = 75. You pay 75 − 70 = 5.</p><p>Sum: 65 − 5 = <b>NOK 60.000</b>.</p>`,
@@ -2941,8 +2956,8 @@ window.EDU_DATA.sjangre.push({
       id: "eksotisk-4",
       title: "From the table to the price",
       theory: `<p>With the table done, the contract is an ordinary two-year tree with four known payoffs. Work backwards as always: the node after a rise, the node after a fall and then today. There is one new danger. The two middle paths may end at the same share price, but their payoffs are different. So put the payoff from the right line into the right node.</p><div class="formula"><div class="eq">after a rise:<br>Δ = (Z<sub>uu</sub> − Z<sub>ud</sub>)/(S<sub>uu</sub> − S<sub>ud</sub>)<br>after a fall:<br>Δ = (Z<sub>du</sub> − Z<sub>dd</sub>)/(S<sub>du</sub> − S<sub>dd</sub>)</div><div class="where">Z is the sum in your table. B and the value are found with the formulas on the formula sheet, one node at a time.</div></div>`,
-      example: `<div class="worked"><span class="wh">Example</span><p>Take the portfolio from step 3's example. The sums are 17, 8, 12 and 0. The risk-free rate is 4% per year.</p><figure><svg viewBox="0 0 296 158" width="330" role="img" aria-label="Share price today 110. Year 1: 140 or 100. Year 2: 170 or 120 after 140, 120 or 80 after 100."><g font-size="12" fill="#6e6e73" text-anchor="middle"><text x="26" y="12">Today</text><text x="148" y="12">Year 1</text><text x="268" y="12">Year 2</text></g><path d="M51 89L123 55M51 89L123 123M173 55L243 37M173 55L243 71M173 123L243 107M173 123L243 141" stroke="#a1a1a6" stroke-width="1.4" fill="none"/><g font-size="16" font-weight="600" fill="#1d1d1f" text-anchor="middle"><text x="26" y="94">110</text><text x="148" y="60">140</text><text x="148" y="128">100</text><text x="268" y="42">170</text><text x="268" y="76">120</text><text x="268" y="112">120</text><text x="268" y="146">80</text></g></svg></figure><p><b>Up (140):</b> Δ = (17 − 8)/(170 − 120) = 0.18. B = (8 − 120 × 0.18)/1.04 = −13.077. Value = 140 × 0.18 − 13.077 = 12.123.</p><p><b>Down (100):</b> Δ = (12 − 0)/(120 − 80) = 0.3. B = (0 − 80 × 0.3)/1.04 = −23.077. Value = 100 × 0.3 − 23.077 = 6.923.</p><p><b>Today (110):</b> Δ = (12.123 − 6.923)/(140 − 100) = 0.13. B = (6.923 − 100 × 0.13)/1.04 = −5.843. Price = 110 × 0.13 − 5.843 = 8.457.</p></div>`,
-      q: `<p>These are the sums for the two puts from step 3.</p><table class="data"><tr><th>Path</th><th>Share price</th><th>Sum</th></tr><tr><td>Up, up</td><td class="n">230</td><td class="n">0</td></tr><tr><td>Up, down</td><td class="n">150</td><td class="n">12</td></tr><tr><td>Down, up</td><td class="n">150</td><td class="n">0</td></tr><tr><td>Down, down</td><td class="n">70</td><td class="n">60</td></tr></table><p>The share costs NOK 150 today and NOK 180 or NOK 120 in year 1. The risk-free rate is 4% per year.</p><p>What is the portfolio worth today?</p>`,
+      example: `<div class="worked"><span class="wh">Example</span><p>Take the portfolio from the example in the last step. The sums are 17, 8, 12 and 0. The risk-free rate is 4% per year.</p><figure><svg viewBox="0 0 296 158" width="330" role="img" aria-label="Share price today 110. Year 1: 140 or 100. Year 2: 170 or 120 after 140, 120 or 80 after 100."><g font-size="12" fill="#6e6e73" text-anchor="middle"><text x="26" y="12">Today</text><text x="148" y="12">Year 1</text><text x="268" y="12">Year 2</text></g><path d="M51 89L123 55M51 89L123 123M173 55L243 37M173 55L243 71M173 123L243 107M173 123L243 141" stroke="#a1a1a6" stroke-width="1.4" fill="none"/><g font-size="16" font-weight="600" fill="#1d1d1f" text-anchor="middle"><text x="26" y="94">110</text><text x="148" y="60">140</text><text x="148" y="128">100</text><text x="268" y="42">170</text><text x="268" y="76">120</text><text x="268" y="112">120</text><text x="268" y="146">80</text></g></svg></figure><p><b>Up (140):</b> Δ = (17 − 8)/(170 − 120) = 0.18. B = (8 − 120 × 0.18)/1.04 = −13.077. Value = 140 × 0.18 − 13.077 = 12.123.</p><p><b>Down (100):</b> Δ = (12 − 0)/(120 − 80) = 0.3. B = (0 − 80 × 0.3)/1.04 = −23.077. Value = 100 × 0.3 − 23.077 = 6.923.</p><p><b>Today (110):</b> Δ = (12.123 − 6.923)/(140 − 100) = 0.13. B = (6.923 − 100 × 0.13)/1.04 = −5.843. Price = 110 × 0.13 − 5.843 = 8.457.</p></div>`,
+      q: `<p>These are the sums for the two puts from the last step.</p><table class="data"><tr><th>Path</th><th>Share price</th><th>Sum</th></tr><tr><td>Up, up</td><td class="n">230</td><td class="n">0</td></tr><tr><td>Up, down</td><td class="n">150</td><td class="n">12</td></tr><tr><td>Down, up</td><td class="n">150</td><td class="n">0</td></tr><tr><td>Down, down</td><td class="n">70</td><td class="n">60</td></tr></table><p>The share costs NOK 150 today and NOK 180 or NOK 120 in year 1. The risk-free rate is 4% per year.</p><p>What is the portfolio worth today?</p>`,
       options: ["NOK 13.591", "NOK 10.551", "NOK 11.538", "NOK 10.973"],
       answer: 1,
       solution: `<p><b>Up (180):</b> Δ = (0 − 12)/(230 − 150) = −0.15. B = (12 − 150 × (−0.15))/1.04 = 33.173. Value = 180 × (−0.15) + 33.173 = 6.173.</p><p><b>Down (120):</b> Δ = (0 − 60)/(150 − 70) = −0.75. B = (60 − 70 × (−0.75))/1.04 = 108.173. Value = 120 × (−0.75) + 108.173 = 18.173.</p><p><b>Today (150):</b> Δ = (6.173 − 18.173)/(180 − 120) = −0.2. B = (18.173 − 120 × (−0.2))/1.04 = 40.551. Price = 150 × (−0.2) + 40.551 = <b>NOK 10.551</b>.</p><figure><svg viewBox="0 0 296 196" width="330" role="img" aria-label="Share price today 150. Year 1: 180 or 120. Year 2: 230 or 150 after 180, 150 or 70 after 120."><g font-size="12" fill="#6e6e73" text-anchor="middle"><text x="26" y="12">Today</text><text x="148" y="12">Year 1</text><text x="268" y="12">Year 2</text></g><path d="M51 107L123 67M51 107L123 147M173 67L243 45M173 67L243 87M173 147L243 127M173 147L243 169" stroke="#a1a1a6" stroke-width="1.4" fill="none"/><g font-size="16" font-weight="600" fill="#1d1d1f" text-anchor="middle"><text x="26" y="112">150</text><text x="148" y="72">180</text><text x="148" y="152">120</text><text x="268" y="50">230</text><text x="268" y="92">150</text><text x="268" y="132">150</text><text x="268" y="174">70</text></g><g font-size="13" fill="#0b57d0" text-anchor="middle"><text x="26" y="127">10.551</text><text x="148" y="87">6.173</text><text x="148" y="167">18.173</text><text x="268" y="65">0</text><text x="268" y="107">12</text><text x="268" y="147">0</text><text x="268" y="189">60</text></g></svg></figure><p>The numbers in blue are the values of the portfolio.</p>`,
@@ -2975,11 +2990,11 @@ window.EDU_DATA.sjangre.push({
       id: "eksotisk-6",
       title: "What is the impact of the new rule?",
       theory: `<p>The last sub-question often adds a rule and asks how the price changes. You do not have to price the whole contract again. The old contract and the new rule are two separate things, so their prices add up. Price only the extra money. Multiply it with the weight of the path and discount it from the year when it is paid. Money that you receive makes the contract more expensive. Money that you pay makes it cheaper. A rule that is never triggered changes nothing.</p><div class="formula"><div class="eq">impact = cash × weight of the path/(1 + r<sub>f</sub>)²</div><div class="where">The weight is π after a rise and 1 − π after a fall, one number from each of the two nodes on the path. Cash in year 1 uses one weight and one year of discounting. Not on the formula sheet.</div></div>`,
-      example: `<div class="worked"><span class="wh">Example</span><p>The portfolio from step 4's example costs 8.457. A new rule gives you NOK 10 after two falls. The rate is 4%.</p><p>Today: π = (1.04 × 110 − 100)/(140 − 100) = 0.36. After a fall: π = (1.04 × 100 − 80)/(120 − 80) = 0.6.</p><p>The weight of two falls is 0.64 × 0.4 = 0.256.</p><p>Impact = 10 × 0.256/1.04² = 2.367. The new price is 8.457 + 2.367 = 10.824.</p></div>`,
-      q: `<p>This is the tree from step 5. The risk-free rate is 5% per year.</p><figure><svg viewBox="0 0 296 158" width="330" role="img" aria-label="Share price today 100. Year 1: 140 or 70. Year 2: 190 or 90 after 140, 90 or 50 after 70."><g font-size="12" fill="#6e6e73" text-anchor="middle"><text x="26" y="12">Today</text><text x="148" y="12">Year 1</text><text x="268" y="12">Year 2</text></g><path d="M51 89L123 55M51 89L123 123M173 55L243 37M173 55L243 71M173 123L243 107M173 123L243 141" stroke="#a1a1a6" stroke-width="1.4" fill="none"/><g font-size="16" font-weight="600" fill="#1d1d1f" text-anchor="middle"><text x="26" y="94">100</text><text x="148" y="60">140</text><text x="148" y="128">70</text><text x="268" y="42">190</text><text x="268" y="76">90</text><text x="268" y="112">90</text><text x="268" y="146">50</text></g></svg></figure><p>You have already priced an option on this share. In the next sub-question the contract gets one new rule: you receive NOK 20 in every year when the return on the share is strictly lower than −30%.</p><p>What is the impact on the price?</p>`,
+      example: `<div class="worked"><span class="wh">Example</span><p>A portfolio on a share that costs 110 and goes to 140 or 100 costs 8.457. After 100 the share goes to 120 or 80. A new rule gives you NOK 10 after two falls. The rate is 4%.</p><p>Today: π = (1.04 × 110 − 100)/(140 − 100) = 0.36. After a fall: π = (1.04 × 100 − 80)/(120 − 80) = 0.6.</p><p>The weight of two falls is 0.64 × 0.4 = 0.256.</p><p>Impact = 10 × 0.256/1.04² = 2.367. The new price is 8.457 + 2.367 = 10.824.</p></div>`,
+      q: `<p>This is the tree from the last step. The risk-free rate is 5% per year.</p><figure><svg viewBox="0 0 296 158" width="330" role="img" aria-label="Share price today 100. Year 1: 140 or 70. Year 2: 190 or 90 after 140, 90 or 50 after 70."><g font-size="12" fill="#6e6e73" text-anchor="middle"><text x="26" y="12">Today</text><text x="148" y="12">Year 1</text><text x="268" y="12">Year 2</text></g><path d="M51 89L123 55M51 89L123 123M173 55L243 37M173 55L243 71M173 123L243 107M173 123L243 141" stroke="#a1a1a6" stroke-width="1.4" fill="none"/><g font-size="16" font-weight="600" fill="#1d1d1f" text-anchor="middle"><text x="26" y="94">100</text><text x="148" y="60">140</text><text x="148" y="128">70</text><text x="268" y="42">190</text><text x="268" y="76">90</text><text x="268" y="112">90</text><text x="268" y="146">50</text></g></svg></figure><p>You have already priced an option on this share. In the next sub-question the contract gets one new rule: you receive NOK 20 in every year when the return on the share is strictly lower than −30%.</p><p>What is the impact on the price?</p>`,
       options: ["It rises by NOK 8.190", "It rises by NOK 13.424", "It rises by NOK 4.300", "It rises by NOK 3.900"],
       answer: 3,
-      solution: `<p>From step 5: you receive the money only in year 2, after a rise and then a fall.</p><p>Today: π = (1.05 × 100 − 70)/(140 − 70) = 0.5.</p><p>After a rise: π = (1.05 × 140 − 90)/(190 − 90) = 0.57. The weight of a fall is 0.43.</p><p>The weight of the path is 0.5 × 0.43 = 0.215.</p><p>Impact = 20 × 0.215/1.05² = <b>NOK 3.900</b>. You receive money, so the price rises.</p>`,
+      solution: `<p>From the last step: you receive the money only in year 2, after a rise and then a fall.</p><p>Today: π = (1.05 × 100 − 70)/(140 − 70) = 0.5.</p><p>After a rise: π = (1.05 × 140 − 90)/(190 − 90) = 0.57. The weight of a fall is 0.43.</p><p>The weight of the path is 0.5 × 0.43 = 0.215.</p><p>Impact = 20 × 0.215/1.05² = <b>NOK 3.900</b>. You receive money, so the price rises.</p>`,
       check: `<p>With Δ and B for the extra money alone. Up (140): Δ = (0 − 20)/(190 − 90) = −0.2 and B = (20 + 90 × 0.2)/1.05 = 36.19. Value = −28 + 36.19 = 8.19. Today: Δ = (8.19 − 0)/(140 − 70) = 0.117 and B = (0 − 70 × 0.117)/1.05 = −7.8. Price = 11.7 − 7.8 = 3.900.</p>`,
       traps: [
         "Stopped in year 1: 20 × 0.43/1.05 = 8.19. That is the value after a rise. Take it one more step back.",
@@ -2992,7 +3007,7 @@ window.EDU_DATA.sjangre.push({
       id: "eksotisk-7",
       title: "Cash in year 1: add it in the node",
       theory: `<p>If a rule is triggered in year 1, the money comes in the year-1 node. First find what the option is worth in that node. That number covers only what happens later. Then add the cash you receive there, or subtract the cash you pay. The sum is the value you take back to today. Do not move the money to year 2, because then you discount it too much. Fall 2024 and fall 2025 both had cash in year 1.</p><div class="formula"><div class="eq">value in the node = S<sub>t</sub>Δ + B + cash in year 1</div><div class="where">S<sub>t</sub> is the share price in the node. The first two parts are on the formula sheet. The cash is not.</div></div>`,
-      example: `<div class="worked"><span class="wh">Example</span><p>Take the portfolio from step 4's example. It is worth 12.123 after a rise and 6.923 after a fall. A new rule gives you NOK 10 in a year when the return is between −10% and −5%.</p><p>In year 1 the share price can fall from 110 to 100. That is a return of −9.1%, so the rule is triggered in that node. No other return in the tree is between the limits.</p><p>The node after a fall is now worth 6.923 + 10 = 16.923.</p><p>Today π is 0.36. The price is (0.36 × 12.123 + 0.64 × 16.923)/1.04 = 14.611. Without the rule it was 8.457.</p></div>`,
+      example: `<div class="worked"><span class="wh">Example</span><p>Take the portfolio from the example in “From the table to the price”. It is worth 12.123 after a rise and 6.923 after a fall. A new rule gives you NOK 10 in a year when the return is between −10% and −5%.</p><p>In year 1 the share price can fall from 110 to 100. That is a return of −9.1%, so the rule is triggered in that node. No other return in the tree is between the limits.</p><p>The node after a fall is now worth 6.923 + 10 = 16.923.</p><p>Today π is 0.36. The price is (0.36 × 12.123 + 0.64 × 16.923)/1.04 = 14.611. Without the rule it was 8.457.</p></div>`,
       q: `<p>The figure shows the price of a share today and in the next two years. The share pays no dividends. The risk-free rate is 4% per year.</p><figure><svg viewBox="0 0 296 158" width="330" role="img" aria-label="Share price today 130. Year 1: 155 or 100. Year 2: 200 or 100 after 155, 140 or 90 after 100."><g font-size="12" fill="#6e6e73" text-anchor="middle"><text x="26" y="12">Today</text><text x="148" y="12">Year 1</text><text x="268" y="12">Year 2</text></g><path d="M51 89L123 55M51 89L123 123M173 55L243 37M173 55L243 71M173 123L243 107M173 123L243 141" stroke="#a1a1a6" stroke-width="1.4" fill="none"/><g font-size="16" font-weight="600" fill="#1d1d1f" text-anchor="middle"><text x="26" y="94">130</text><text x="148" y="60">155</text><text x="148" y="128">100</text><text x="268" y="42">200</text><text x="268" y="76">100</text><text x="268" y="112">140</text><text x="268" y="146">90</text></g></svg></figure><p>A contract works like a European put with a strike of NOK 135 that expires in year 2. You also receive NOK 15 in every year when the return on the share is strictly lower than −20%.</p><p>What is the contract worth today?</p>`,
       options: ["NOK 22.263", "NOK 37.263", "NOK 27.456", "NOK 31.050"],
       answer: 2,
@@ -3046,11 +3061,12 @@ window.EDU_DATA.sjangre.push({
 window.EDU_DATA.sjangre.push({
   id: "termin",
   num: 16,
+  kort: [1, 6, 7],
   title: "Forwards, futures and currency",
   summary: "From the forward price of one share to a currency arbitrage with the full cash flow table",
   chapters: [13],
   exam: "Spring 2019 III.2, Spring 2021 III.1, Spring 2025 P1 · Fall 2017 IV.1, Fall 2020 P5, Fall 2023 P4 and P6",
-  intro: `<p>A forward fixes a price today for a trade later. The exam asks for three things: the fair price, what you do when the market has another price and how much you earn. The recipe is the same for shares, indices, goods and currencies. The theme gives few points but they are easy to get. In spring 2025 one currency forward gave five. At the end of the ladder you can fill in the whole cash flow table for a contract that runs for two years.</p>`,
+  intro: `<p>A forward fixes a price today for a trade later. The exam asks for three things: the fair price, what you do when the market has another price and how much you earn. The recipe is the same for shares, indices, goods and currencies. The theme gives few points but they are easy to get. In spring 2025 one currency forward gave five.</p>`,
   steps: [
     {
       id: "termin-1",

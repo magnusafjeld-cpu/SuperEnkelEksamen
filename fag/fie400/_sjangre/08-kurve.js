@@ -2,11 +2,12 @@
 window.EDU_DATA.sjangre.push({
   id: "kurve",
   num: 8,
+  kort: [2, 4, 6],
   title: "Yield curve and forward loans",
   summary: "From one forward rate to a loan with several repayments that costs nothing today",
   chapters: [8],
   exam: "Fall 2026 Q2, Fall 2025 Q1, Fall 2024 Q2, Fall 2021 Q1, Fall 2020 Q3, Fall 2019 III, Spring 2021 II.2",
-  intro: `<p>The fall exam gives you a yield curve and asks for a forward rate. Then it asks you to build a loan that starts in the future, using zero-coupon bonds only. The last question is usually about the interest rate hidden in that loan. The theme was not on the spring exams from 2023 to 2026, so learn the method and move on. At the end of the ladder you can price a plan with two receipts and growing repayments. You can also judge its rate without solving for it.</p>`,
+  intro: `<p>The fall exam gives you a yield curve and asks for a forward rate. Then it asks you to build a loan that starts in the future, using zero-coupon bonds only. The last question is usually about the interest rate hidden in that loan. The theme was not on the spring exams from 2023 to 2026, so learn the method and move on.</p>`,
   steps: [
     {
       id: "kurve-1",

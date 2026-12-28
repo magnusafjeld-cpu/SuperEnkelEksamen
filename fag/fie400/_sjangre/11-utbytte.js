@@ -2,11 +2,12 @@
 window.EDU_DATA.sjangre.push({
   id: "utbytte",
   num: 11,
+  kort: [3, 4, 5, 7],
   title: "Dividend models: from Gordon to projects in several phases",
   summary: "From the value of next year's dividend to the best of three projects with a right to stop",
   chapters: [10],
   exam: "Spring 2021 III.2, Spring 2023 P3, Spring 2025 P2 · Fall 2023 P5, Fall 2024 P3, Fall 2025 P3, Fall 2026 P4",
-  intro: `<p>What is the share worth with each of three projects? Spring 2023 gave 7 points and spring 2025 gave 8 points for that single question. Payout and growth change in several phases, but the method is always the same: draw a timeline, use one formula per phase and move each value back to today. You start with one dividend. At the top you value three projects, use the right to stop and pick the best. Gordon's formula and the growing annuity are on the formula sheet. The way from earnings to dividends is not.</p>`,
+  intro: `<p>What is the share worth with each of three projects? Spring 2023 gave 7 points and spring 2025 gave 8 points for that single question. Payout and growth change in several phases, but the method is always the same: draw a timeline, use one formula per phase and move each value back to today. Gordon's formula and the growing annuity are on the formula sheet. The way from earnings to dividends is not.</p>`,
   steps: [
     {
       id: "utbytte-1",

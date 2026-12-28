@@ -2,11 +2,12 @@
 window.EDU_DATA.sjangre.push({
   id: "termin",
   num: 16,
+  kort: [1, 6, 7],
   title: "Forwards, futures and currency",
   summary: "From the forward price of one share to a currency arbitrage with the full cash flow table",
   chapters: [13],
   exam: "Spring 2019 III.2, Spring 2021 III.1, Spring 2025 P1 · Fall 2017 IV.1, Fall 2020 P5, Fall 2023 P4 and P6",
-  intro: `<p>A forward fixes a price today for a trade later. The exam asks for three things: the fair price, what you do when the market has another price and how much you earn. The recipe is the same for shares, indices, goods and currencies. The theme gives few points but they are easy to get. In spring 2025 one currency forward gave five. At the end of the ladder you can fill in the whole cash flow table for a contract that runs for two years.</p>`,
+  intro: `<p>A forward fixes a price today for a trade later. The exam asks for three things: the fair price, what you do when the market has another price and how much you earn. The recipe is the same for shares, indices, goods and currencies. The theme gives few points but they are easy to get. In spring 2025 one currency forward gave five.</p>`,
   steps: [
     {
       id: "termin-1",

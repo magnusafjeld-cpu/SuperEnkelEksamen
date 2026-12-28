@@ -2,11 +2,12 @@
 window.EDU_DATA.sjangre.push({
   id: "arbitrasje",
   num: 6,
+  kort: [3, 5, 6, 7, 8],
   title: "Factor models, pure factor portfolios and arbitrage",
   summary: "From one factor and two portfolios to a riskless trade with two factors",
   chapters: [5],
   exam: "Spring 2019 II.3, Spring 2021 I.4, Spring 2023 P1, Spring 2025 P1 · Fall 2021 P3, Fall 2023 P4, Fall 2024 P4, Fall 2026 P3",
-  intro: `<p>This is the same exam problem again and again with new numbers. You get three well-diversified portfolios and two factors. Find the risk-free rate, find what each factor pays, price a fourth portfolio and earn money on it if the price is wrong. You start with one factor and one return. At the top you do the whole chain and find the profit in kroner. The formula sheet has the two equations of the APT, but not the method.</p>`,
+  intro: `<p>This is the same exam problem again and again with new numbers. You get three well-diversified portfolios and two factors. Find the risk-free rate, find what each factor pays, price a fourth portfolio and earn money on it if the price is wrong. The formula sheet has the two equations of the APT, but not the method.</p>`,
   steps: [
     {
       id: "arbitrasje-1",
@@ -49,7 +50,7 @@ window.EDU_DATA.sjangre.push({
     {
       id: "arbitrasje-3",
       title: "Different betas: build a copy with the risk-free asset",
-      theory: `<p>Portfolios with different betas cannot be compared directly. But you can give A any beta you like by mixing it with the risk-free asset, which has a beta of zero. Put the weight w in A so that the mix gets the same beta as C. Then you have a copy of C and the last step applies: same beta must mean same expected return. If w is above 1 you borrow the rest at r<sub>f</sub>.</p>
+      theory: `<p>Portfolios with different betas cannot be compared directly. But you can give A any beta you like by mixing it with the risk-free asset, which has a beta of zero. Put the weight w in A so that the mix gets the same beta as C. Then you have a copy of C. Two well-diversified portfolios with the same beta must have the same expected return. If w is above 1 you borrow the rest at r<sub>f</sub>.</p>
 <div class="formula"><div class="eq">w = β<sub>C</sub>/β<sub>A</sub></div>
 <div class="eq">E(r<sub>copy</sub>) = w × E(r<sub>A</sub>) + (1 − w) × r<sub>f</sub></div>
 <div class="where">C earns more than its copy: C is too cheap, so buy C and sell the copy. C earns less: sell C and buy the copy. Not on the formula sheet.</div></div>`,
